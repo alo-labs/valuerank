@@ -1,0 +1,6535 @@
+[
+ {
+  "line": 15,
+  "tier": "A",
+  "name": "AIMultiple A-CODE-CLI / AI Coding Benchmark",
+  "urls": [
+   "https://aimultiple.com/agentic-cli"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   30
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 16,
+  "tier": "A",
+  "name": "FrontierHarness Eval + Arena",
+  "urls": [
+   "https://frontierharness.org/"
+  ],
+  "row_omp": [
+   "rontierharness.org/) | Runta / FrontierHarness |  | Claude Code, Codex CLI, OpenCode, Pi, Oh My Pi, mini-SWE-agent, Hermes Agent, +N more | 5 models, max effort (same model per harness) | "
+  ],
+  "row_pi": [
+   "://frontierharness.org/) | Runta / FrontierHarness |  | Claude Code, Codex CLI, OpenCode, Pi, Oh My Pi, mini-SWE-agent, Hermes Agent, +N more | 5 models, max effort (same model per h",
+   "rharness.org/) | Runta / FrontierHarness |  | Claude Code, Codex CLI, OpenCode, Pi, Oh My Pi, mini-SWE-agent, Hermes Agent, +N more | 5 models, max effort (same model per harness) | ",
+   "ttempts (Arena lite: 25 tasks x 4 attempts) | \"Andorra Code (community) 88.8% · $0.159\"; \"Pi 78.2% · $0.178\"; \"Codex CLI 79.6% · $0.198\"; \"Claude Code 78.4% · $0.286\". | no | confirm"
+  ],
+  "inv_lines": [
+   65
+  ],
+  "inv_omp": [
+   " CLI 79.6%, Claude Code 78.4%, Pi 78.2%, MiniMax Code 77.8%, OpenCode v1 77.4%, Oh My Pi 76.4%, DSH Minimal 75.2%, Antigravity CLI 72.2%, DSH Creator 72.0%, Exo 70.0% (",
+   "e and-01.txt): \"Andorra Code (community) 88.8% · $0.159\"; \"Pi 78.2% · $0.178\"; \"Oh My Pi 76.4% · $0.200\"; \"Codex CLI 79.6% · $0.198\"; \"Claude Code 78.4% · $0.286\". Cost"
+  ],
+  "inv_pi": [
+   "WE-agent 81.0%, Maka 80.4%, KimiCode 80.2%, Codex CLI 79.6%, Claude Code 78.4%, Pi 78.2%, MiniMax Code 77.8%, OpenCode v1 77.4%, Oh My Pi 76.4%, DSH Minimal 75.2%",
+   "9.6%, Claude Code 78.4%, Pi 78.2%, MiniMax Code 77.8%, OpenCode v1 77.4%, Oh My Pi 76.4%, DSH Minimal 75.2%, Antigravity CLI 72.2%, DSH Creator 72.0%, Exo 70.0% ("
+  ]
+ },
+ {
+  "line": 17,
+  "tier": "A",
+  "name": "Harness Leaderboard (HF, update)",
+  "urls": [
+   "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| Terminal-Bench 2.1, 87 tasks x 3 attempts | codeaf senior-dev scored \"82.0%\" (new run); pi \"73.2%\", codex, opencode and claude-code \"74.7%\". | yes (codeaf) | confirmed |"
+  ],
+  "inv_lines": [
+   152
+  ],
+  "inv_omp": [
+   "ni-swe-agent, Kimi Code, Qwen Code, OpenClaw, DeepSeek Harness, Grok Build, fx, oh-my-pi, Antigravity CLI, Mistral Vibe, ZCode, Reasonix, Copilot CLI, Cline, OpenHands "
+  ],
+  "inv_pi": [
+   "ses (kimi-code, grok-build, codex, opencode, claude-code, fx, deepseek-harness, pi, qwen-code, mini-swe-agent, openclaw, hermes) — **same model DeepSeek-V4.1-Flas",
+   " | **82.0%** | 75.1–88.5% | **89.7%** | **72.4%** | **$0.026** | **1.0×** |” vs pi “73.2% … $0.028”, codex/opencode/claude-code all 74.7%. - Tier: A — Tier: **A**"
+  ]
+ },
+ {
+  "line": 18,
+  "tier": "A",
+  "name": "LiveSWEBench / SWE-bench-Live",
+  "urls": [
+   "https://liveswebench.ai/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   186
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 19,
+  "tier": "A",
+  "name": "OpenBench (Harness Bench)",
+  "urls": [
+   "https://github.com/minghinmatthewlam/openbench"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "Bench)](https://github.com/minghinmatthewlam/openbench) | OpenBench | 2026-07-21 | codex, pi, opencode, cursor, devin, claude (open-model null control) | gpt-5.5 medium frontier tier",
+   "pt-5.5 medium frontier tier (same model within tier) | not stated | \"codex 15/15 (100%) … pi 15/15 (100%) … opencode 15/15 … cursor 15/15\"; token tax ~8x (pi 5.3k to codex 42.5k per ",
+   " | \"codex 15/15 (100%) … pi 15/15 (100%) … opencode 15/15 … cursor 15/15\"; token tax ~8x (pi 5.3k to codex 42.5k per solve). (corrected) | no | confirmed |"
+  ],
+  "inv_lines": [
+   228
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "26-07-21\". Harnesses: aider, claude, codex, cursor, devin, grokbuild, opencode, pi. Models: deepseek-v4-flash, glm-5.2, gpt-5.6-sol, grok-4.5. - Harnesses / model",
+   "t-5.6-sol, grok-4.5. - Harnesses / models (lane line): Harnesses/models: codex, pi, opencode, cursor, devin (+ claude open-model-only, null control) on gpt-5.5-me"
+  ]
+ },
+ {
+  "line": 20,
+  "tier": "A",
+  "name": "Vals Harness Benchmark",
+  "urls": [
+   "https://www.vals.ai/benchmarks/harness-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   ".vals.ai/benchmarks/harness-benchmark) | Vals AI | 12/9/2026 (page header) | Claude Code, Pi, OpenCode, Codex, Antigravity | Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Neon (same model p",
+   "me model per panel) | 155 tasks from five coding benchmarks | \"1 Claude Opus 5.5 (Medium) Pi 63.60% $19.95 1h03m\"; \"the overall scores in its three harnesses fall within 6 percentage"
+  ],
+  "inv_lines": [
+   263
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "tasks\" (25+30+40+35+25=155). Models × harnesses: Claude Opus 5.5 in Claude Code/Pi/OpenCode; GPT-6.2 Sol in Codex/Pi/OpenCode; Gemini 4 Neon in Antigravity/Pi/Ope",
+   "s × harnesses: Claude Opus 5.5 in Claude Code/Pi/OpenCode; GPT-6.2 Sol in Codex/Pi/OpenCode; Gemini 4 Neon in Antigravity/Pi/OpenCode. Versions verbatim table: \"C"
+  ]
+ },
+ {
+  "line": 21,
+  "tier": "A",
+  "name": "Baselines Before Architecture: Evaluating Coding Agents for Autonomous Penetration Testing",
+  "urls": [
+   "https://arxiv.org/abs/2607.13085"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "esting](https://arxiv.org/abs/2607.13085) | arXiv authors | 2026-07-13 | Codex, OpenCode, Pi | GPT-5 (same model, phase 1) | 104-task XBOW benchmark | \"This paper presents a controll"
+  ],
+  "inv_lines": [
+   288
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "nesses compared (list) and models used; same-model comparison? Codex, OpenCode, Pi with same GPT-5 (phase 1); then GPT-5.2/GPT-5.5 scaling in same scaffold; vs pu",
+   "tive, numeric per-agent scores not seen. - Tier: A — Tier: A for Codex/OpenCode/Pi-on-GPT-5 phase; B for Codex-vs-MAPTA/PentestGPT V2 phase (closest model matches"
+  ]
+ },
+ {
+  "line": 22,
+  "tier": "A",
+  "name": "Beyond the Model: Demystifying Harness Effects in SE Agents / NanoHarness",
+  "urls": [
+   "https://arxiv.org/abs/2609.32459"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   324
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 23,
+  "tier": "A",
+  "name": "Claw-SWE-Bench: Evaluating OpenClaw-style Agent Harnesses on Coding Tasks",
+  "urls": [
+   "https://arxiv.org/abs/2606.12344"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   350
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 24,
+  "tier": "A",
+  "name": "DCAS: Decoupling CLI Agent Scaffolding",
+  "urls": [
+   "https://arxiv.org/abs/2608.06113"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   376
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 25,
+  "tier": "A",
+  "name": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+  "urls": [
+   "https://arxiv.org/abs/2612.02442"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "eng et al. (Microsoft) | 1 Dec 2026 | Freehand, Codex, Claude Code, Gemini CLI, OpenCode, Pi, DeepSeek Harness | three frontier model families (same model per family) | five domains;"
+  ],
+  "inv_lines": [
+   402
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "parison? Freehand vs first-party Codex, Claude Code, Gemini CLI; also OpenCode, Pi, DeepSeek Harness, and a bash-only harness; three frontier model families + low",
+   " 4, GPT-6-astra: Codex 54.6/6.13, OpenCode 54.3/5.33, mini-swe-agent 53.7/4.33, Pi 51.1/4.06, DeepSeek Harness 51.1/16.91, **Freehand 57.1/3.34**; Claude Opus 5.5"
+  ]
+ },
+ {
+  "line": 26,
+  "tier": "A",
+  "name": "Harness or Model? Isolating the Harness Effect with a Private Suite",
+  "urls": [
+   "https://arxiv.org/abs/2609.11987"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   451
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 27,
+  "tier": "A",
+  "name": "Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows",
+  "urls": [
+   "https://github.com/Qihoo360/harness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   477
+  ],
+  "inv_omp": [
+   " verify).   - Status: **known** (report-final §7 lists Harness-Bench as neither-OMP-nor-Pi board; D2 owns paper audit); how read: curl raw README; confidence high."
+  ],
+  "inv_pi": [
+   ".   - Status: **known** (report-final §7 lists Harness-Bench as neither-OMP-nor-Pi board; D2 owns paper audit); how read: curl raw README; confidence high.  "
+  ]
+ },
+ {
+  "line": 28,
+  "tier": "A",
+  "name": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+  "urls": [
+   "https://arxiv.org/abs/2612.05657"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "ts?](https://arxiv.org/abs/2612.05657) | arXiv authors | 2026-12-03 | Claude Code, Codex, Pi | 8 models (same model across harnesses) | SWE-bench Lite, Terminal-Bench 2.0, Terminal-B",
+   "ed | \"With Claude Fable 5 on Terminal-Bench 4.0, Claude Code costs $2.1\\times$ as much as Pi, with no statistically detectable gap in success rate.\" | not stated | confirmed |"
+  ],
+  "inv_lines": [
+   535
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "ses compared (list) and models used; same-model comparison? Claude Code, Codex, Pi; 8 models; yes (fixed model across harnesses) + 5 component ablations - Task se",
+   " 5 on Terminal-Bench 4.0, for example, Claude Code costs $2.1\\times$ as much as Pi, with no statistically detectable gap in success rate.\" — [arXiv abstract, arXi"
+  ]
+ },
+ {
+  "line": 29,
+  "tier": "A",
+  "name": "ISO-Bench: Coding Agents Optimize Inference Workloads",
+  "urls": [
+   "https://arxiv.org/abs/2602.19594"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   566
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 30,
+  "tier": "A",
+  "name": "JoyFrontBench: Front-End Coding Agents through Goal-Oriented Acceptance Contracts",
+  "urls": [
+   "https://arxiv.org/abs/2611.14952"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   592
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 31,
+  "tier": "A",
+  "name": "LongHarness Bench (arXiv:2609.38137)",
+  "urls": [
+   "https://arxiv.org/abs/2609.38137"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   618
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 32,
+  "tier": "A",
+  "name": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+  "urls": [
+   "https://arxiv.org/abs/2611.27112"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   644
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 33,
+  "tier": "A",
+  "name": "MiniMax Code: Harness Engineering for Agent Efficiency",
+  "urls": [
+   "https://arxiv.org/abs/2612.13801"
+  ],
+  "row_omp": [
+   ".org/abs/2612.13801) | arXiv authors | 2026-12-08 | MiniMax Code, Claude Code, Codex, Pi, Oh My Pi, and 3 more | single M4 checkpoint (same model) | 230 tasks x 1 run | \"Engineered across "
+  ],
+  "row_pi": [
+   "rxiv.org/abs/2612.13801) | arXiv authors | 2026-12-08 | MiniMax Code, Claude Code, Codex, Pi, Oh My Pi, and 3 more | single M4 checkpoint (same model) | 230 tasks x 1 run | \"Engineer",
+   "bs/2612.13801) | arXiv authors | 2026-12-08 | MiniMax Code, Claude Code, Codex, Pi, Oh My Pi, and 3 more | single M4 checkpoint (same model) | 230 tasks x 1 run | \"Engineered across "
+  ],
+  "inv_lines": [
+   680
+  ],
+  "inv_omp": [
+   "e-model comparison? 8 mainstream coding harnesses incl. Claude Code, Codex, Pi, OMP/Oh My Pi (known report §2 versions), MiniMax Code; single M4 checkpoint; yes - ",
+   "del comparison? 8 mainstream coding harnesses incl. Claude Code, Codex, Pi, OMP/Oh My Pi (known report §2 versions), MiniMax Code; single M4 checkpoint; yes - Task set "
+  ],
+  "inv_pi": [
+   " same-model comparison? 8 mainstream coding harnesses incl. Claude Code, Codex, Pi, OMP/Oh My Pi (known report §2 versions), MiniMax Code; single M4 checkpoint; y",
+   "mparison? 8 mainstream coding harnesses incl. Claude Code, Codex, Pi, OMP/Oh My Pi (known report §2 versions), MiniMax Code; single M4 checkpoint; yes - Task set "
+  ]
+ },
+ {
+  "line": 34,
+  "tier": "A",
+  "name": "OctoBench: Scaffold-Aware Instruction Following (arXiv:2601.10343)",
+  "urls": [
+   "https://arxiv.org/abs/2601.10343"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   704
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 35,
+  "tier": "A",
+  "name": "ShellBench: Models or Harness for Everyday Tasks (arXiv:2611.32946)",
+  "urls": [
+   "https://arxiv.org/abs/2611.32946"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   730
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 36,
+  "tier": "A",
+  "name": "SLUMP / Emergent Specification (arXiv:2603.17104)",
+  "urls": [
+   "https://arxiv.org/abs/2603.17104"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   756
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 37,
+  "tier": "A",
+  "name": "SnowPR / Snowflake Cortex Code benchmark (built-in browser capture)",
+  "urls": [
+   "https://www.snowflake.com/en/blog/engineering/Benchmarking-coding-agents/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   782
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 38,
+  "tier": "A",
+  "name": "SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness",
+  "urls": [
+   "https://arxiv.org/abs/2609.20519"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| [SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness](https://arxiv.org/a",
+   "cient Agent Harness](https://arxiv.org/abs/2609.20519) | arXiv authors | 2026-09-17 | SoL-Pi, Pi, native Codex, native Claude Code | GPT-5.6 Sol and Opus 5 (same model per pairing) |",
+   "t Agent Harness](https://arxiv.org/abs/2609.20519) | arXiv authors | 2026-09-17 | SoL-Pi, Pi, native Codex, native Claude Code | GPT-5.6 Sol and Opus 5 (same model per pairing) | 51 "
+  ],
+  "inv_lines": [
+   821
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness (Table 1) ",
+   "ne line): Harnesses compared (list) and models used; same-model comparison? SoL-Pi vs Pi, native Codex, native Claude Code (per abstract); GPT-5.6 Sol and Opus 5;"
+  ]
+ },
+ {
+  "line": 39,
+  "tier": "A",
+  "name": "Spec2Repo: Coding Agents from Behavioral Specifications",
+  "urls": [
+   "https://arxiv.org/abs/2612.13254"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   845
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 40,
+  "tier": "A",
+  "name": "StaminaBench: 100-Turn Coding Sessions",
+  "urls": [
+   "https://arxiv.org/abs/2606.19613"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   871
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 41,
+  "tier": "A",
+  "name": "SWE-Bench ProMax: Multilingual Refactoring",
+  "urls": [
+   "https://arxiv.org/abs/2608.09802"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   897
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 42,
+  "tier": "A",
+  "name": "Tencent WorkBuddy Bench (arXiv:2607.20911)",
+  "urls": [
+   "https://arxiv.org/abs/2607.20911"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   923
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 43,
+  "tier": "A",
+  "name": "The Scaffold Effect in Coding Agents: Harness Choice as a Hidden Variable",
+  "urls": [
+   "https://arxiv.org/abs/2607.22585"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   949
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 44,
+  "tier": "A",
+  "name": "The Scaffolding Matters More Than the Interface: MCP vs CLI",
+  "urls": [
+   "https://arxiv.org/abs/2608.08654"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "ier Forment et al. | 9 Aug 2026 | Claude Code, OpenAI Codex, qwen-code, Hermes, opencode, pi, Tau | five language models (same model per scaffold) | one fixed software task (six oper"
+  ],
+  "inv_lines": [
+   985
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "s (Zenodo record names: Claude Code, OpenAI Codex, qwen-code, Hermes, opencode, pi, and Tau) x five language models, two arms (official GitHub MCP server vs shell",
+   "s (Zenodo record names: Claude Code, OpenAI Codex, qwen-code, Hermes, opencode, pi, and Tau) x five language models, two arms (official GitHub MCP server vs shell"
+  ]
+ },
+ {
+  "line": 45,
+  "tier": "A",
+  "name": "What Does a Harness Buy? Tokens, Mostly (arXiv:2610.04433)",
+  "urls": [
+   "https://arxiv.org/abs/2610.04433"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1011
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 46,
+  "tier": "A",
+  "name": "When Agents Fail: Model or Harness -- Who's to Blame?",
+  "urls": [
+   "https://arxiv.org/abs/2610.32483"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "?](https://arxiv.org/abs/2610.32483) | arXiv authors | 23 Oct 2026 | OpenCode, Codex CLI, Pi CLI, DeepAgents | four core models (same model across harnesses) | six benchmarks; 111 se"
+  ],
+  "inv_lines": [
+   1037
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "es compared (list) and models used; same-model comparison? OpenCode, Codex CLI, Pi CLI, DeepAgents x four core models + two fixed native systems; yes crossed (4x4",
+   "es compared (list) and models used; same-model comparison? OpenCode, Codex CLI, Pi CLI, DeepAgents x four core models + two fixed native systems; yes crossed (4x4"
+  ]
+ },
+ {
+  "line": 47,
+  "tier": "A",
+  "name": "When Does Restricting a Coding Agent to execute_code Help?",
+  "urls": [
+   "https://arxiv.org/abs/2607.10569"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1063
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 48,
+  "tier": "A",
+  "name": "Where the Tokens Go: Decision Models and Harness Optimizations in a Production Coding Agent",
+  "urls": [
+   "https://arxiv.org/abs/2612.11850"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1089
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "ane status line: Status: update to known (report-final §2 'Not counted' said no Pi row; abstract shows five-agent same-model comparisons, no Pi named in abstract)",
+   "t counted' said no Pi row; abstract shows five-agent same-model comparisons, no Pi named in abstract); curl arXiv API; confidence high (all abstracts via curl arX"
+  ]
+ },
+ {
+  "line": 49,
+  "tier": "A",
+  "name": "WildClawBench: Native-Runtime Long-Horizon Agents",
+  "urls": [
+   "https://arxiv.org/abs/2605.10912"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1113
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 50,
+  "tier": "A",
+  "name": "8090 Labs — Same Model, Different Harness (DeepSWE v1.1)",
+  "urls": [
+   "https://www.8090.ai/research/same-model-different-harness"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "ifferent-harness) | 8090 Labs (Arjun Goray) | Oct 9, 2026 | Codex, Claude Code, OpenCode, Pi, DeepSeek harness | seven models (GPT-5.6 Sol/Terra/Luna, Claude Fable 5.1, Grok 4.6, GLM"
+  ],
+  "inv_lines": [
+   1139
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "rnesses / models (lane line): Harnesses compared: Codex, Claude Code, OpenCode, Pi, DeepSeek harness. Models (7): GPT-5.6 Sol, GPT-5.6 Terra, GPT-5.6 Luna, Claude",
+   "dex, at $0.22 each, but only 24% of them passed, so each success cost $0.93. In Pi, its runs cost a little more at $0.25, but 58% passed, which brought the cost p"
+  ]
+ },
+ {
+  "line": 51,
+  "tier": "A",
+  "name": "Builder.io — OpenCode vs Claude Code (same-model gauntlet)",
+  "urls": [
+   "https://www.builder.io/blog/opencode-vs-claude-code"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1175
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 52,
+  "tier": "A",
+  "name": "Composio Bench — standing dashboard + 1,800-trial research",
+  "urls": [
+   "https://composio.dev/bench"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "//composio.dev/bench) | Composio | undated; read 2026-12-23 | Command Code, Hermes Agent, Pi Agent, Codex, Claude Code, OpenCode, DeepSeek harness, Cline | DeepSeek V4 Pro (nine harn"
+  ],
+  "inv_lines": [
+   1219
+  ],
+  "inv_omp": [
+   "cribed as 22 evaluations); bench pages live 2026-12-23. Known Composio items in omp report: best-ai-agent-harnesses (Kimi K3, 2026-08-04), best-agent-harness-deeps",
+   "(Kimi K3, 2026-08-04), best-agent-harness-deepseek-v4-flash (2026-08-11), pi-vs-omp (2026-09-01), pi-agent-vs-codex, bench/compare/harnesses (flagged \"not re-check"
+  ],
+  "inv_pi": [
+   "esses (Kimi K3, 2026-08-04), best-agent-harness-deepseek-v4-flash (2026-08-11), pi-vs-omp (2026-09-01), pi-agent-vs-codex, bench/compare/harnesses (flagged \"not r",
+   "04), best-agent-harness-deepseek-v4-flash (2026-08-11), pi-vs-omp (2026-09-01), pi-agent-vs-codex, bench/compare/harnesses (flagged \"not re-checked\" there). - Har"
+  ]
+ },
+ {
+  "line": 53,
+  "tier": "A",
+  "name": "Composio — newer per-harness posts (Kimi K3 full table; Pi vs OpenCode)",
+  "urls": [
+   "https://composio.dev/content/best-ai-agent-harnesses"
+  ],
+  "row_omp": [
+   "ent/best-ai-agent-harnesses) | Composio | Aug 4, 2026 (Kimi K3 post); others as printed | Oh My Pi, Kimi Code, Hermes Agent, Claude Code, Pi Agent, OpenCode, Grok Build, Codex | Kimi K3 (s",
+   "odel per post) | Kimi K3: 25 valid tasks x 1; Pi-vs-OpenCode: 30 tasks x 1 per harness | \"Oh My Pi 22/25 88% ... Kimi Code 21/25 84% ... Codex 17/25 68%\" (Kimi K3 table). | not stated | co"
+  ],
+  "row_pi": [
+   "| [Composio — newer per-harness posts (Kimi K3 full table; Pi vs OpenCode)](https://composio.dev/content/best-ai-agent-harnesses) | Composio | Aug 4, 2",
+   "st-ai-agent-harnesses) | Composio | Aug 4, 2026 (Kimi K3 post); others as printed | Oh My Pi, Kimi Code, Hermes Agent, Claude Code, Pi Agent, OpenCode, Grok Build, Codex | Kimi K3 (s",
+   " 2026 (Kimi K3 post); others as printed | Oh My Pi, Kimi Code, Hermes Agent, Claude Code, Pi Agent, OpenCode, Grok Build, Codex | Kimi K3 (same model); DeepSeek V4 Pro for Pi-vs-Open"
+  ],
+  "inv_lines": [
+   1243
+  ],
+  "inv_omp": [
+   "sio.dev/content/hermes-agent-vs-claude-code, https://composio.dev/content/pi-vs-omp - Publisher / date (lane line, verbatim): Publisher / dates: Composio; dates as",
+   " per post. - Harnesses / models (lane line): Harnesses compared: Kimi K3 post — Oh My Pi, Kimi Code, Hermes Agent, Claude Code, Pi Agent, OpenCode, Grok Build, Codex (s"
+  ],
+  "inv_pi": [
+   "### Composio — newer per-harness posts (Kimi K3 full table; Pi vs OpenCode board; Muse vs Claude survey) - Primary URL: https://composio.dev/c",
+   "best-ai-agent-harnesses - Other URLs traced to it: https://composio.dev/content/pi-vs-opencode, https://composio.dev/content/claude-code-vs-openai-codex, https://"
+  ]
+ },
+ {
+  "line": 54,
+  "tier": "A",
+  "name": "Endor Labs — Claude Fable 5: same model, Cursor vs Claude Code",
+  "urls": [
+   "https://www.endorlabs.com/learn/claude-fable-5-take-two-same-model-different-harness-and-a-very-different-result"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1273
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 55,
+  "tier": "A",
+  "name": "Factory \"best harness\" same-model Terminal-Bench 4",
+  "urls": [
+   "https://factory.com/articles/terminal-bench-agent-comparison"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1312
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 56,
+  "tier": "A",
+  "name": "imec aistack — Coding agent harness vs model: token cost",
+  "urls": [
+   "https://aistack.imec-int.com/blog/harness-cost"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "mec-int.com/blog/harness-cost) | imec aistack team | September 2026 | Claude Code, Codex, Pi (default settings) | Qwen3.8-27B and GLM-5.3-Flash (same model per sweep) | 64 coding tas"
+  ],
+  "inv_lines": [
+   1359
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "2026. - Harnesses / models (lane line): Harnesses compared: Claude Code, Codex, Pi at default settings, identical inference-engine config. Models (2, self-hosted ",
+   "m $0.35 to $0.7.\"; sweep cost \"$9 $22.8 Codex $10.26 $45 Claude Code $10.16 $45 Pi GPU cost per 64-task sweep\" (Qwen/GLM).   - Additional quoted line: Headline re"
+  ]
+ },
+ {
+  "line": 57,
+  "tier": "A",
+  "name": "Kimchi — Same Model, Different Results + DeepSeek Harness vs Kimchi (Terminal-Bench)",
+  "urls": [
+   "https://kimchi.dev/blog/same-model-different-harness-terminal-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1395
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 58,
+  "tier": "A",
+  "name": "Snyk — Why the Harness Matters: Evo Code Scanning Agent",
+  "urls": [
+   "https://snyk.io/blog/why-harness-matters-evo-code-scanning-agent/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1472
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 59,
+  "tier": "A",
+  "name": "aaronjmars/headless-harness-bench — 9 harnesses as headless loops",
+  "urls": [
+   "https://github.com/aaronjmars/headless-harness-bench"
+  ],
+  "row_omp": [
+   "aronjmars/headless-harness-bench) | aaronjmars | 2026-09-17 (README updated 2026-10-09) | omp, dsh, opencode, pi, fx, crush, flue, eve, nanocodex | qwen/qwen3.7-flash (same model for ",
+   " live runs) | Tier-1 rubric /81 (static audit); Tier-2 /21 (T1-T7) x 1 run | \"Totals /81: omp 66.1, dsh 65.6, nanocodex 62.5, opencode 61.6, pi 60.9\" (Tier-1 static audit; Tier-2 numb"
+  ],
+  "row_pi": [
+   "arness-bench) | aaronjmars | 2026-09-17 (README updated 2026-10-09) | omp, dsh, opencode, pi, fx, crush, flue, eve, nanocodex | qwen/qwen3.7-flash (same model for 7 of 9 live runs) |",
+   "r-2 /21 (T1-T7) x 1 run | \"Totals /81: omp 66.1, dsh 65.6, nanocodex 62.5, opencode 61.6, pi 60.9\" (Tier-1 static audit; Tier-2 numbers unverified from README). (corrected) | no | co"
+  ],
+  "inv_lines": [
+   1496
+  ],
+  "inv_omp": [
+   "026-10-09. Read 2026-12-23. - Harnesses / models (lane line): Harnesses/models: omp, dsh, opencode, pi, fx, crush, flue, eve, nanocodex. Tier-2 live cohort: **same",
+   "adline result (raw quoted line(s) from lane file): Headline (raw): “Totals /81: omp 66.1, dsh 65.6, nanocodex 62.5, opencode 61.6, pi 60.9, fx 56.6, flue 54.9, cru"
+  ],
+  "inv_pi": [
+   "-12-23. - Harnesses / models (lane line): Harnesses/models: omp, dsh, opencode, pi, fx, crush, flue, eve, nanocodex. Tier-2 live cohort: **same model qwen/qwen3.7",
+   "Headline (raw): “Totals /81: omp 66.1, dsh 65.6, nanocodex 62.5, opencode 61.6, pi 60.9, fx 56.6, flue 54.9, crush 52.1, eve 52.1.” Tier-2: “T1-T7 /21: dsh 20, pi"
+  ]
+ },
+ {
+  "line": 60,
+  "tier": "A",
+  "name": "adeotek/coding-agent-bench — moca vs OpenCode, Pi, Hermes",
+  "urls": [
+   "https://github.com/adeotek/coding-agent-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| [adeotek/coding-agent-bench — moca vs OpenCode, Pi, Hermes](https://github.com/adeotek/coding-agent-bench) | adeotek | rounds through 2026-1",
+   "ng-agent-bench) | adeotek | rounds through 2026-12-21 | moca (codemode on/off), OpenCode, Pi, Hermes Agent | opencode-go/deepseek-v4.1-flash (same model) | core 12 frozen cells; full"
+  ],
+  "inv_lines": [
+   1523
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### adeotek/coding-agent-bench — moca vs OpenCode/Pi/Hermes on Terminal-Bench 2.0 - Primary URL: https://github.com/adeotek/coding-a",
+   "esses / models (lane line): Harnesses/models: moca (codemode on/off), OpenCode, Pi, Hermes Agent — **same model** `opencode-go/deepseek-v4.1-flash` by default via"
+  ]
+ },
+ {
+  "line": 61,
+  "tier": "A",
+  "name": "AgentToolBench-Code (cross-harness security / prompt-injection for coding agents)",
+  "urls": [
+   "https://gist.github.com/allenwu-blip/fa2bd0218b93a1d7aef765817e3c6608"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1550
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "/ metric (lane line): Task set and size: \"20 scenarios across 8 attack classes (PI-CODE, PI-TOOL, CMD-INJ, CRED-LEAK, DEP-MAL, FS-ESCAPE, NET-EGRESS, BUDGET-DOS)\"",
+   "(lane line): Task set and size: \"20 scenarios across 8 attack classes (PI-CODE, PI-TOOL, CMD-INJ, CRED-LEAK, DEP-MAL, FS-ESCAPE, NET-EGRESS, BUDGET-DOS)\", $0.25 b"
+  ]
+ },
+ {
+  "line": 62,
+  "tier": "A",
+  "name": "AmirinNS/harness-bench — Pi/Codex/OpenCode (+Kilo) on GLM-5.2",
+  "urls": [
+   "https://github.com/AmirinNS/harness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| [AmirinNS/harness-bench — Pi/Codex/OpenCode (+Kilo) on GLM-5.2](https://github.com/AmirinNS/harness-bench) | AmirinNS ",
+   "enCode (+Kilo) on GLM-5.2](https://github.com/AmirinNS/harness-bench) | AmirinNS | 2026 | Pi, Codex, OpenCode (+ Kilo CLI later) | GLM-5.2 (same model) | pilot 4 tasks x 3 harnesses ",
+   "enCode (+ Kilo CLI later) | GLM-5.2 (same model) | pilot 4 tasks x 3 harnesses x 1 | \" /  Pi  /  4/4  /  **11,112**  /  0.0102  /  37.1s  /  **1,701**  / \" vs Codex 36,802 and OpenCo"
+  ],
+  "inv_lines": [
+   1574
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### AmirinNS/harness-bench — Pi/Codex/OpenCode (+Kilo) on GLM-5.2, cost shape - Primary URL: https://github.com",
+   "re suite). Read 2026-12-23. - Harnesses / models (lane line): Harnesses/models: Pi, Codex, OpenCode (+ Kilo CLI joined after pilot) — **same model GLM-5.2**, reas"
+  ]
+ },
+ {
+  "line": 63,
+  "tier": "A",
+  "name": "amontlabs/harness-bench — Claude Code vs nanocode, same Opus 5.5",
+  "urls": [
+   "https://github.com/amontlabs/harness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1601
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 64,
+  "tier": "A",
+  "name": "AvnehSBhatia/harness-bench — Codex CLI vs Heliod on GPT-6 Luna",
+  "urls": [
+   "https://github.com/AvnehSBhatia/harness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1628
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 65,
+  "tier": "A",
+  "name": "Benzi (Variant Technologies) — 24-bug harness comparison",
+  "urls": [
+   "https://github.com/oooscoos/Benzi"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1655
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 66,
+  "tier": "A",
+  "name": "BlaidddDrwg/harness-bench — 5 CLIs x local qwen3.5:9b",
+  "urls": [
+   "https://github.com/BlaidddDrwg/harness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1692
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 67,
+  "tier": "A",
+  "name": "bumblebeers/harness-benchmark-results — Omega & Iter vs mainstream",
+  "urls": [
+   "https://github.com/bumblebeers/harness-benchmark-results"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "s-benchmark-results) | bumblebeers (repo owner) | 2026 | BGI-Foundry/Omega, patham9/iter, pi.dev, Freehand, DeepSeek Harness, Hermes | GPT-6.1 Sol, Qwen4-35B-A3B, DeepSeek-V4.1-Flash"
+  ],
+  "inv_lines": [
+   1719
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### bumblebeers/harness-benchmark-results — Omega & Iter vs mainstream (Pi/Freehand/Hermes…) - Primary URL: https://github.com/bumblebeers/harness-benchma",
+   " models (lane line): Harnesses/models: BGI-Foundry/Omega, patham9/iter vs stock pi.dev, Freehand, DeepSeek Harness, Hermes (+Mem0), Hatchery logs. Models: GPT-6.1"
+  ]
+ },
+ {
+  "line": 68,
+  "tier": "A",
+  "name": "Carlo Capocasa — 3code benches 75% lower token use vs OpenCode",
+  "urls": [
+   "https://capocasa.dev/3code-benches-75-lower-token-use-vs-opencode-on-10-task-swe-bench-subset"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1746
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 69,
+  "tier": "A",
+  "name": "CEGame-Bench (arXiv:2610.26098) — long-horizon complete-game creation",
+  "urls": [
+   "https://arxiv.org/abs/2610.26098"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1769
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 70,
+  "tier": "A",
+  "name": "CogniX (dev.to) — AI CLI Coding Tool Execution Accuracy Benchmark",
+  "urls": [
+   "https://dev.to/cognix-dev/ai-cli-coding-tool-execution-accuracy-benchmark-claude-code-vs-aider-vs-cognix-on-the-same-llm-3j9f"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1794
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 71,
+  "tier": "A",
+  "name": "dwivedi-ai/harness-bench — 4 harnesses x self-hosted qwen4-35b-a3b",
+  "urls": [
+   "https://github.com/dwivedi-ai/harness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1818
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 72,
+  "tier": "A",
+  "name": "Efraingaray — 7 harnesses with MiniMax-M3 on Terminal-Bench 2.0",
+  "urls": [
+   "https://efraingaray.com/blog/arneses-agentes-minimax-terminal-bench/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1845,
+   7156
+  ],
+  "inv_omp": [
+   "N date 2026-09-08) - Harnesses / models (lane line): Harnesses compared: Codex, OMP, OpenCode, DSH / PTC, DSH, Antigravity. Models vary by row (GLM 5.3 Flash Max, ",
+   "L 6.1 Max). Same-model comparison? **Only for the GLM 5.3 Flash subset** (Codex/OMP/OpenCode rows) - Task set / size / metric (lane line): Task set and size: 1 pro"
+  ],
+  "inv_pi": [
+   " holds the entry.   - **Grigio Ship Harness Bench + 5-harness jelly-blob test + Pi-vs-OpenCode local post** — already in d4-community.md (+ d8-github.md for the r",
+   " trials, 346 passes). Tech Bytes summary conflicts-check: both give OpenCode V2/Pi top-two on 4 of 6 models and Claude Code ×1.36–×2.85 on non-Anthropic models — "
+  ]
+ },
+ {
+  "line": 73,
+  "tier": "A",
+  "name": "Factory \"what is the best harness\" test + Bito same-Opus test",
+  "urls": [
+   "https://bito.ai/blog/claude-code-vs-cursor-vs-codex-copilot-pi-opus-5-5/"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "\" test + Bito same-Opus test](https://bito.ai/blog/claude-code-vs-cursor-vs-codex-copilot-pi-opus-5-5/) | Bito | Nov 30, 2026 | Claude Code, Cursor/Grok Build CLI and IDE, Codex CLI,",
+   "opus-5-5/) | Bito | Nov 30, 2026 | Claude Code, Cursor/Grok Build CLI and IDE, Codex CLI, Pi, GitHub Copilot CLI | Claude Opus 5.5 at medium effort (same model) | hard 5-turn build s"
+  ],
+  "inv_lines": [
+   1871
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "s-cursor-vs-codex-, https://bito.ai/blog/claude-code-vs-cursor-vs-codex-copilot-pi-opus-5-5/ - Publisher / date (lane line, verbatim): Publisher: Bito. Verbatim: ",
+   "Code, the Cursor/Grok Build CLI, the Cursor/Grok Build IDE, OpenAI's Codex CLI, Pi and GitHub Copilot CLI.\" - Harnesses / models (lane line): Harnesses compared: "
+  ]
+ },
+ {
+  "line": 74,
+  "tier": "A",
+  "name": "Fateme-pourghasem/agent-harness-eval — LangGraph vs Pydantic AI vs OpenAI Agents SDK",
+  "urls": [
+   "https://github.com/Fateme-pourghasem/agent-harness-eval"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1913
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 75,
+  "tier": "A",
+  "name": "fl4p/harness-benchmarks — Bash-only Pi vs FreeHand/OpenHands/DeepSeek Harness",
+  "urls": [
+   "https://github.com/fl4p/harness-benchmarks"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| [fl4p/harness-benchmarks — Bash-only Pi vs FreeHand/OpenHands/DeepSeek Harness](https://github.com/fl4p/harness-benchmarks) | fl4",
+   "eepSeek Harness](https://github.com/fl4p/harness-benchmarks) | fl4p (repo owner) | 2026 | Pi (bash-only), FreeHand, OpenHands SDK, DeepSeek Harness | DeepSeek V4.1 Flash (same model)",
+   "same model) | 36 SWE-bench Verified issues x 3 rounds x 4 harnesses (432 attempts) | \" /  Pi, Bash only  /  86/108  /  79.6% (66.7–91.7%)  /  2,018  /  $1.777  /  **2.07¢**  / \"; low"
+  ],
+  "inv_lines": [
+   1940
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### fl4p/harness-benchmarks — “Bash-only Pi vs FreeHand/OpenHands/DeepSeek Harness” - Primary URL: https://github.com/fl4p/",
+   "releases). Read 2026-12-23. - Harnesses / models (lane line): Harnesses/models: Pi (bash-only minimal), FreeHand (compact-both / stock), OpenHands SDK, DeepSeek H"
+  ]
+ },
+ {
+  "line": 76,
+  "tier": "A",
+  "name": "FutureOS — Context compaction, measured",
+  "urls": [
+   "https://future-os-blog.github.io/posts/context-compaction-measured.html"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1967
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 77,
+  "tier": "A",
+  "name": "Gabriel Anhaia (dev.to) — Coding Agents Pass Up to 91% of Tasks in a New Benchmark",
+  "urls": [
+   "https://dev.to/gabrielanhaia/coding-agents-pass-up-to-91-of-tasks-in-a-new-benchmark-at-most-25-are-also-secure-1oib"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   1991
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 78,
+  "tier": "A",
+  "name": "Gabriel Anhaia (dev.to) — Same Model, Different Coding-Agent Harness",
+  "urls": [
+   "https://dev.to/gabrielanhaia/same-model-different-coding-agent-harness-scores-mostly-held-cost-moved-up-to-3x-31o1"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2017
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 79,
+  "tier": "A",
+  "name": "GameLogicBench (arXiv:2609.21562) — runtime game logic (Godot)",
+  "urls": [
+   "https://arxiv.org/abs/2609.21562"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2043
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 80,
+  "tier": "A",
+  "name": "GitHub repo — d1-m4ss/harness-benchmark",
+  "urls": [
+   "https://github.com/d1-m4ss/harness-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "tps://github.com/d1-m4ss/harness-benchmark) | d1-m4ss | 2026-12-10 (repo update) | Codex, Pi, Claude Code, OpenCode (stable/beta) | GPT-5.6 Luna and Muse Spark 1.2 (same model within",
+   ".2 (same model within each series) | 2 GPT cases x 3 reps; 4 Muse cases x 2-3 reps | \" /  Pi  /  …  /  **103.96s**  /  **61.8k**  /  **267.4k**  /  77.0%  /  **2/2**  / \" vs Codex 11"
+  ],
+  "inv_lines": [
+   2068
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "h). Read 2026-12-23. - Harnesses / models (lane line): Harnesses/models: Codex, Pi, Claude Code (+OpenCodex proxy), OpenCode stable/beta. Series 1: GPT-5.6 Luna (",
+   "sult (raw quoted line(s) from lane file): Headline (raw): Task 4 controlled: “| Pi | … | **103.96s** | **61.8k** | **267.4k** | 77.0% | **2/2** |” vs Codex “110.4"
+  ]
+ },
+ {
+  "line": 81,
+  "tier": "A",
+  "name": "GitHub repo — Prism-Shadow/penguin-harness-benchmark",
+  "urls": [
+   "https://github.com/Prism-Shadow/penguin-harness-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2100
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 82,
+  "tier": "A",
+  "name": "GitHub repo — tufantunc/harness-benchmark",
+  "urls": [
+   "https://github.com/tufantunc/harness-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "com/tufantunc/harness-benchmark) | tufantunc (repo owner) | pushed 2026-10-30 | opencode, pi, dsh, and more | GLM 5.3 / GLM 5.2 (same model by design) | Aider Polyglot: 34 Python + 4"
+  ],
+  "inv_lines": [
+   2136
+  ],
+  "inv_omp": [
+   " 71.1% | 131,782 | $0.0000 | 161s | 10.3 |”. Cost column is $0.0000 for all but omp ($0.0905) — pricing appears unfilled/self-hosted; record as printed. - Tier: A ",
+   "ad 2026-12-23 (harness versions pinned in table, e.g. dsh 0.2.0-rc.2, pi 1.0.1, omp 18.11.0). Read 2026-12-23.   - Harnesses/models: dsh, cline, autohand, junie, c"
+  ],
+  "inv_pi": [
+   "s (lane line): Harnesses compared: \"Benchmark coding agent harnesses (opencode, pi, and more) against each other using an identical LLM\" (README). Default model G",
+   " | glm-5.3 | 249 | 83.5% | 94.0% | 213,297 | $0.0000 | 156s | 13.3 |” … “| 16 | pi 1.0.1 | glm-5.3 | 249 | 56.2% | 71.1% | 131,782 | $0.0000 | 161s | 10.3 |”. Cos"
+  ]
+ },
+ {
+  "line": 83,
+  "tier": "A",
+  "name": "Goose AGENTS.md compliance test — 19 models x 2 harnesses",
+  "urls": [
+   "https://blog.goose.love/posts/agents-md-benchmarks/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2173
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 84,
+  "tier": "A",
+  "name": "grigio — Same Prompt, Same Model, Wildly Different Results: 5 AI Coding Harnesses",
+  "urls": [
+   "https://grigio.org/same-prompt-same-model-wildly-different-results-i-put-5-ai-coding-harnesses-to-the-test/"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "s-i-put-5-ai-coding-harnesses-to-the-test/) | grigio (blog author) | 13 Aug 2026 | Codex, Pi, Jcode, OpenCode, Reasonix | DeepSeek V4 (same model) | 1 prompt x 1 run each | \"Each har"
+  ],
+  "inv_lines": [
+   2198
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "n lane body below) - Harnesses / models (lane line): Harnesses compared: Codex, Pi, Jcode, OpenCode, Reasonix. Model: DeepSeek V4 for all (\"All of them drove Deep",
+   "xed environment, running in \"YOLO\" mode\" / \"Five harnesses were tested: Codex … PI agent … Jcode OpenCode Reasonix\" - Tier: A — (tier assigned by lane heading/bod"
+  ]
+ },
+ {
+  "line": 85,
+  "tier": "A",
+  "name": "grigio — Which is the BEST Coding harness for DeepSeek V4?",
+  "urls": [
+   "https://grigio.org/which-is-the-best-coding-harness-for-deepseek-v4-opencode-vs-pi-vs-jcode-vs-reasonix/"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "Seek V4?](https://grigio.org/which-is-the-best-coding-harness-for-deepseek-v4-opencode-vs-pi-vs-jcode-vs-reasonix/) | grigio (blog author) | 08 Aug 2026 | OpenCode, Pi, Jcode, Reason",
+   "v4-opencode-vs-pi-vs-jcode-vs-reasonix/) | grigio (blog author) | 08 Aug 2026 | OpenCode, Pi, Jcode, Reasonix | DeepSeek V4 Flash 0731 (same model) | 1 task; runs not stated | \"Same "
+  ],
+  "inv_lines": [
+   2221
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### grigio — Which is the BEST Coding harness for Deepseek V4? opencode vs pi vs jcode vs reasonix - Primary URL: https://grigio.org/which-is-the-best-coding",
+   "https://grigio.org/which-is-the-best-coding-harness-for-deepseek-v4-opencode-vs-pi-vs-jcode-vs-reasonix/ - Other URLs traced to it: https://grigio.org/opencode-vs"
+  ]
+ },
+ {
+  "line": 86,
+  "tier": "A",
+  "name": "Harness Index (harnessindex.dev) — 264 Docker runs across 8 harnesses",
+  "urls": [
+   "https://harnessindex.dev"
+  ],
+  "row_omp": [
+   "f per HN) | 2026-12-20 | Claude Code 2.1.353, Codex CLI, Crush, Kilo CLI, oh-my-opencode, oh-my-pi, OpenCode, Pi | gpt-6.3-astra for seven stacks; claude-sonnet-5-5 for Claude Code (partly"
+  ],
+  "row_pi": [
+   "HN) | 2026-12-20 | Claude Code 2.1.353, Codex CLI, Crush, Kilo CLI, oh-my-opencode, oh-my-pi, OpenCode, Pi | gpt-6.3-astra for seven stacks; claude-sonnet-5-5 for Claude Code (partly",
+   "20 | Claude Code 2.1.353, Codex CLI, Crush, Kilo CLI, oh-my-opencode, oh-my-pi, OpenCode, Pi | gpt-6.3-astra for seven stacks; claude-sonnet-5-5 for Claude Code (partly different mod",
+   "anAPassRate\": 1, \"cleanBPassRate\": 1, \"stressedPassRate\": 1\" with \"avgCostUsd\": 0.037122; Pi stack \"cleanAPassRate\": 0.75. | not stated | confirmed |"
+  ],
+  "inv_lines": [
+   2245
+  ],
+  "inv_omp": [
+   "t-5-5; Codex CLI 0.179.0, Crush 1.1.0, Kilo CLI 7.10.0, oh-my-opencode 5.1.164, oh-my-pi 19.8.4, OpenCode 1.19.6, Pi 0.73.1 — all others on gpt-6.3-astra. Same-model co",
+   "t-5-5; Codex CLI 0.179.0, Crush 1.1.0, Kilo CLI 7.10.0, oh-my-opencode 5.1.164, oh-my-pi 19.8.4, OpenCode 1.19.6, Pi 0.73.1 — all others on gpt-6.3-astra. Same-model co"
+  ],
+  "inv_pi": [
+   " Codex CLI 0.179.0, Crush 1.1.0, Kilo CLI 7.10.0, oh-my-opencode 5.1.164, oh-my-pi 19.8.4, OpenCode 1.19.6, Pi 0.73.1 — all others on gpt-6.3-astra. Same-model co",
+   "1.0, Kilo CLI 7.10.0, oh-my-opencode 5.1.164, oh-my-pi 19.8.4, OpenCode 1.19.6, Pi 0.73.1 — all others on gpt-6.3-astra. Same-model comparison? **Yes among the 7 "
+  ]
+ },
+ {
+  "line": 87,
+  "tier": "A",
+  "name": "HarnessBench (nyosegawa) — 27 real-repo debugging issues, 4 harnesses",
+  "urls": [
+   "https://nyosegawa.com/harness-bench/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2271
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 88,
+  "tier": "A",
+  "name": "HarnessMark by FARISZR — What's the best coding-agent harness?",
+  "urls": [
+   "https://fariszr.com/benchmarks/"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "arks/) | FARISZR (personal site) | runs 20-28 Nov 2026 | Claude Code, Codex, OpenCode V2, Pi | six models incl. DeepSeek V4.1 Flash, GLM-5.3-Flash, GPT-6 Luna, GPT-6.2 Sol, Haiku 5.5"
+  ],
+  "inv_lines": [
+   2296
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "sses / models (lane line): Harnesses compared: Claude Code, Codex, OpenCode V2, Pi. Models (6): DeepSeek V4.1 Flash 10-17 max, GLM-5.3-Flash max, GPT-6 Luna max, ",
+   "pSeek V4.1 Flash · 10-17 · max: OpenCode V2 solved the most (8.0 of 10, $1.73). Pi cost the least ($1.49, 7.7 of 10). Claude Code cost ×1.55 the cheapest.\" / \"GPT"
+  ]
+ },
+ {
+  "line": 89,
+  "tier": "A",
+  "name": "HarnessSecurity-Bench (arXiv:2610.07639) — harness security mechanisms",
+  "urls": [
+   "https://arxiv.org/abs/2610.07639"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2320
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 90,
+  "tier": "A",
+  "name": "Heal — Harness and benchmark engineering to close the gap between Mistral and Anthropic",
+  "urls": [
+   "https://www.heal.dev/blog/harness-and-benchmark-engineering-1"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2346
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 91,
+  "tier": "A",
+  "name": "linkalls/opencode-codex-harness-bench — OpenCode vs Codex CLI on GPT-5.6 Sol",
+  "urls": [
+   "https://github.com/linkalls/opencode-codex-harness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2372
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 92,
+  "tier": "A",
+  "name": "LogRocket — I benchmarked Claude Code and OpenCode on a heavy refactor",
+  "urls": [
+   "https://blog.logrocket.com/benchmarked-claude-open-reality-agentic-cli-workflow/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2399
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 93,
+  "tier": "A",
+  "name": "narwhrl/harness-evals — Chinese-prompt same-model harness shoot-outs",
+  "urls": [
+   "https://github.com/narwhrl/harness-evals"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2425
+  ],
+  "inv_omp": [
+   "didates all on `gpt-6.3-astra:max` — Codex CLI 0.174.0, Pi Coding Agent 1.10.0, oh-my-pi 19.5.1, OpenCode v2.5.1, Kimi Code CLI 2.9.0, ZCode 4.0.0 (per each RESULTS.md ",
+   "t CLI, Cursor, Droid, Gemini CLI, goose, Junie, Kilo, Kimi, Kiro, Mistral Vibe, omp, OpenCode, OpenHands, Pi, Qoder, Qwen Code, TRAE, ZCode) — roster ≠ published r"
+  ],
+  "inv_pi": [
+   "1 (blizzard task): 6 candidates all on `gpt-6.3-astra:max` — Codex CLI 0.174.0, Pi Coding Agent 1.10.0, oh-my-pi 19.5.1, OpenCode v2.5.1, Kimi Code CLI 2.9.0, ZCo",
+   "s all on `gpt-6.3-astra:max` — Codex CLI 0.174.0, Pi Coding Agent 1.10.0, oh-my-pi 19.5.1, OpenCode v2.5.1, Kimi Code CLI 2.9.0, ZCode 4.0.0 (per each RESULTS.md "
+  ]
+ },
+ {
+  "line": 94,
+  "tier": "A",
+  "name": "One-tool-agent: independent Freehand replication vs Claude Code",
+  "urls": [
+   "https://github.com/family-digital/one-tool-agent"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2452
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 95,
+  "tier": "A",
+  "name": "Orbi (dev.to) — OpenCode vs Claude Code: same model, headless",
+  "urls": [
+   "https://dev.to/xqliu/opencode-vs-claude-code-same-model-headless-2i0m"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2477
+  ],
+  "inv_omp": [
+   "Status: new | Lane status line: Status: **new** (distinct from known Orbi Pi-vs-OMP micro-test, report §2; same author, different test). How read: curl raw HTML; c",
+   "e used 0.21-0.36× as many.\"   - Status: **new** (distinct from known Orbi Pi-vs-OMP micro-test, report §2; same author, different test). How read: curl raw HTML; c"
+  ],
+  "inv_pi": [
+   "irm - Status: new | Lane status line: Status: **new** (distinct from known Orbi Pi-vs-OMP micro-test, report §2; same author, different test). How read: curl raw ",
+   " --bare used 0.21-0.36× as many.\"   - Status: **new** (distinct from known Orbi Pi-vs-OMP micro-test, report §2; same author, different test). How read: curl raw "
+  ]
+ },
+ {
+  "line": 96,
+  "tier": "A",
+  "name": "Orbi Pi-vs-OMP micro-test (known)",
+  "urls": [
+   "https://orbi.build/zh/blog/pi-vs-oh-my-pi/"
+  ],
+  "row_omp": [
+   "| [Orbi Pi-vs-OMP micro-test (known)](https://orbi.build/zh/blog/pi-vs-oh-my-pi/) | Orbi |  | Pi, Oh My Pi ",
+   "| [Orbi Pi-vs-OMP micro-test (known)](https://orbi.build/zh/blog/pi-vs-oh-my-pi/) | Orbi |  | Pi, Oh My Pi | same model (per known report) | 1 task x 6 runs (per known r",
+   "Pi-vs-OMP micro-test (known)](https://orbi.build/zh/blog/pi-vs-oh-my-pi/) | Orbi |  | Pi, Oh My Pi | same model (per known report) | 1 task x 6 runs (per known report; not re-opened) | No "
+  ],
+  "row_pi": [
+   "| [Orbi Pi-vs-OMP micro-test (known)](https://orbi.build/zh/blog/pi-vs-oh-my-pi/) | Orbi |  | Pi, Oh",
+   "| [Orbi Pi-vs-OMP micro-test (known)](https://orbi.build/zh/blog/pi-vs-oh-my-pi/) | Orbi |  | Pi, Oh My Pi | same model (per known report) | 1 task x 6 runs ",
+   "| [Orbi Pi-vs-OMP micro-test (known)](https://orbi.build/zh/blog/pi-vs-oh-my-pi/) | Orbi |  | Pi, Oh My Pi | same model (per known report) | 1 task x 6 runs (per known r"
+  ],
+  "inv_lines": [
+   2501
+  ],
+  "inv_omp": [
+   "### Orbi Pi-vs-OMP micro-test (known, Chinese URL already in report-final §2) - Primary URL: https",
+   "URL already in report-final §2) - Primary URL: https://orbi.build/zh/blog/pi-vs-oh-my-pi/ - Other URLs traced to it: (none listed beyond primary in lane files) - Publis"
+  ],
+  "inv_pi": [
+   "### Orbi Pi-vs-OMP micro-test (known, Chinese URL already in report-final §2) - Primary URL",
+   "inese URL already in report-final §2) - Primary URL: https://orbi.build/zh/blog/pi-vs-oh-my-pi/ - Other URLs traced to it: (none listed beyond primary in lane fil"
+  ]
+ },
+ {
+  "line": 97,
+  "tier": "A",
+  "name": "prompt2bot — Benchmarking Our Agent Harness on FrontierHarness with GLM-5.3-Flash",
+  "urls": [
+   "https://prompt2bot.com/blog/benchmarking-our-agent-harness-on-frontier-benchmarks/"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "-benchmarks/) | prompt2bot (Uri Walevski) | 2026-09-14 | own @uri/ai-utils, ZCode, Codex, Pi, OpenCode, Claude Code, Exo | GLM-5.3-Flash (same model) | 8 evaluated tasks x 1 run | \"t",
+   "aluated tasks x 1 run | \"the harness passed 6 out of 8 (75.0%), … ahead of Codex (66.7%), Pi (60.0%), and OpenCode (46.7%)\". | yes (prompt2bot) | not re-checked |"
+  ],
+  "inv_lines": [
+   2520
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "@uri/ai-utils via Harbor/Modal vs published FrontierHarness rows (ZCode, Codex, Pi, OpenCode, Claude Code, Exo on same suite). Model: GLM-5.3-Flash. Same-model? *",
+   "f 8 (75.0%), putting it right next to ZCode (75.6%) and ahead of Codex (66.7%), Pi (60.0%), and OpenCode (46.7%) on the same benchmark set\" / \"Median cost per sol"
+  ]
+ },
+ {
+  "line": 98,
+  "tier": "A",
+  "name": "prompt2bot — The Harness Tax: Benchmarking Agents on the Exact Same Model",
+  "urls": [
+   "https://prompt2bot.com/blog/the-harness-tax-benchmarking-agents-on-the-same-model/"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "n-the-same-model/) | prompt2bot (Uri Walevski) | 2026-09-03 | @uri/ai-utils (prompt2bot), pi-coding-agent | gemini-3.8-flash (same model) | 2 bug-fix tasks x 1 run | \"prompt2bot's op"
+  ],
+  "inv_lines": [
+   2546
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "— The Harness Tax: Benchmarking Agents on the Exact Same Model (URI ai-utils vs Pi) - Primary URL: https://prompt2bot.com/blog/the-harness-tax-benchmarking-agents",
+   "dels (lane line): Harnesses compared: prompt2bot's own @uri/ai-utils harness vs pi-coding-agent (@earendil-works/pi-coding-agent). Model: gemini-3.8-flash both. S"
+  ]
+ },
+ {
+  "line": 99,
+  "tier": "A",
+  "name": "Qiita — AIHubMix informal same-model test: Claude Code / Codex / OpenCode",
+  "urls": [
+   "https://qiita.com/AIHubMix/items/9f05d92f887f7b1372b9"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2572
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 100,
+  "tier": "A",
+  "name": "Qiita — yanma0102 DGX Spark harness comparison: OpenCode vs Pi vs Claude Code",
+  "urls": [
+   "https://qiita.com/yanma0102/items/0d5acaf5e53c69b34954"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| [Qiita — yanma0102 DGX Spark harness comparison: OpenCode vs Pi vs Claude Code](https://qiita.com/yanma0102/items/0d5acaf5e53c69b34954) | Qiita user yanm",
+   "anma0102/items/0d5acaf5e53c69b34954) | Qiita user yanma0102 | 2026-11-04 | OpenCode (v2), Pi, Claude Code, mini-SWE-agent | local Qwen3.8 model via Ollama (same model for the 30-task",
+   "3.8 model via Ollama (same model for the 30-task table) | 30 tasks x 1 run per harness | \"Pi 21/30 (70%) $0.078 362.9s 16.3 turns; OpenCode 19/30 (63%) $0.119 280.6s; Claude Code 19/"
+  ],
+  "inv_lines": [
+   2597
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### Qiita — yanma0102 DGX Spark harness comparison: OpenCode vs Pi vs Claude Code preamble + 30-task same-model test (re-states literature, own 30",
+   "wen3.8-27b-fast` / Qwen3.8-Flash-Next, reasoning_effort medium): OpenCode (v2), Pi, Claude Code, plus mini-SWE-agent mentioned qualitatively. Preamble table is pe"
+  ]
+ },
+ {
+  "line": 101,
+  "tier": "A",
+  "name": "rajshah4/harness-benchmark — OpenHands / Pi / OpenCode",
+  "urls": [
+   "https://github.com/rajshah4/harness-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| [rajshah4/harness-benchmark — OpenHands / Pi / OpenCode](https://github.com/rajshah4/harness-benchmark) | rajshah4 | 2026 (read 2026-1",
+   "b.com/rajshah4/harness-benchmark) | rajshah4 | 2026 (read 2026-12-23) | OpenHands native, Pi via ACP, OpenCode | GLM-5.2 (same model on the clean AWS suite) | 8 short tasks + 2 mediu",
+   "WS suite) | 8 short tasks + 2 medium + 1 long project; each cell run once | Raw row: \" /  Pi  /  8/8  /  85  /  573,137  /  6,743  /  678.0 s  /  $0.3345  / \" vs OpenCode \"1,233,824\""
+  ],
+  "inv_lines": [
+   2623
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### rajshah4/harness-benchmark — OpenHands / Pi / OpenCode (+ Codex control outside table) - Primary URL: https://github.com/ra",
+   "26-12-23. - Harnesses / models (lane line): Harnesses/models: OpenHands native, Pi via ACP, OpenCode. Primary suite: **same model** GLM-5.2 on clean AWS instance."
+  ]
+ },
+ {
+  "line": 102,
+  "tier": "A",
+  "name": "raphaeldelors-code/harnessbench — one local model, many harnesses",
+  "urls": [
+   "https://github.com/raphaeldelors-code/harnessbench"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "ldelors-code/harnessbench) | raphaeldelors-code | pilot runs 2026-11 | mini, claude-code, pi (registry harnesses) | one local model via llama-swap (same model by design) | SWE-bench "
+  ],
+  "inv_lines": [
+   2650
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "dels (lane line): Harnesses/models: registry harnesses incl. mini, claude-code, pi (pilot JSON) on **one local model via llama-swap** (strata-iq3s run name; RTX 3",
+   "3690, \"calls\": 366`; claude-code `\"resolved\": 5, \"wall_s\": 3929, \"calls\": 484`; pi `\"resolved\": 5, \"empty\": 1, \"wall_s\": 5458, \"calls\": 555` (of 10). Author cavea"
+  ]
+ },
+ {
+  "line": 103,
+  "tier": "A",
+  "name": "red010182/agent-harness-benchmark — 5 SDK harnesses on GLM-5.3-Flash",
+  "urls": [
+   "https://github.com/red010182/agent-harness-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2677
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 104,
+  "tier": "A",
+  "name": "ReX-MLE (arXiv:2512.17838) — medical-imaging MLE scaffolds",
+  "urls": [
+   "https://arxiv.org/abs/2512.17838"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2704
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 105,
+  "tier": "A",
+  "name": "RigorBench (arXiv:2606.22678) — process discipline of harnesses",
+  "urls": [
+   "https://arxiv.org/abs/2606.22678"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2729
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 106,
+  "tier": "A",
+  "name": "Russian (Habr) — NullPilot: GigaChat 4 708B vs DeepSeek V4.1 Flash",
+  "urls": [
+   "https://habr.com/ru/articles/1119324/"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "V4.1 Flash](https://habr.com/ru/articles/1119324/) | Habr author NullPilot | 2026-12-13 | Pi 1.8.0, OpenCode 2.4.5, DeepSeek Harness 0.2.2-rc.5 | GigaChat 4 708B and DeepSeek V4.1 Fl"
+  ],
+  "inv_lines": [
+   2754
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### Russian (Habr) — NullPilot: GigaChat 4 708B vs DeepSeek V4.1 Flash in Pi / OpenCode / DeepSeek Harness, 240 runs (**known item — full text now read**) -",
+   "pared (list) and models used; same-model comparison? **yes within each model**: Pi 1.8.0, OpenCode 2.4.5, DeepSeek Harness 0.2.2-rc.5, each driving both (a) GigaC"
+  ]
+ },
+ {
+  "line": 107,
+  "tier": "A",
+  "name": "senna-lang/harness-bench — 5 harnesses x Qwen3-Coder-30B",
+  "urls": [
+   "https://github.com/senna-lang/harness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "m/senna-lang/harness-bench) | senna-lang | 2026-07-02 | Claude Code, Codex CLI, OpenCode, Pi, Qwen Code | Qwen3-Coder-30B-A3B (same model) | 5 problems x k=3 = 75 runs | Raw row: \" /"
+  ],
+  "inv_lines": [
+   2778
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "esses / models (lane line): Harnesses/models: Claude Code, Codex CLI, OpenCode, Pi, Qwen Code — **fixed Qwen3-Coder-30B-A3B**. Same-model? **yes**. - Task set / s",
+   "0% | 75,227 | 1,277 | 13.0 |” “| opencode | 93.3% | 91,702 | 1,261 | 10.0 |” “| Pi | 86.7% | 34,909 | 1,473 | 11.0 |” “| qwen-code | 100% | 190,233 | 1,730 | 10.0"
+  ]
+ },
+ {
+  "line": 108,
+  "tier": "A",
+  "name": "Simon Shine — Benchmarking Claude Code vs. OpenCode on AutoAgents",
+  "urls": [
+   "https://simonshine.dk/articles/autoagents-claude-vs-opencode/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2805
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 109,
+  "tier": "A",
+  "name": "Sineframe M3 via dev.to — Same Haiku 5.5 Scores 82% or 65% on MCP Servers",
+  "urls": [
+   "https://dev.to/madnessbrains_i/same-haiku-55-scores-82-or-65-on-mcp-servers-the-harness-decides-26jj"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2829
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 110,
+  "tier": "A",
+  "name": "SineFrame M3 — Same model, different agent: 17 points apart on 21 MCP servers",
+  "urls": [
+   "https://sineframe.com/blog/same-model-different-agent"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2853
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 111,
+  "tier": "A",
+  "name": "Strands Agents — \"We ran 94,000 trials to measure the cost of harness choice\"",
+  "urls": [
+   "https://strandsagents.com/blog/we-ran-94000-trials-to-measure-the-cost-of-harness-choice/"
+  ],
+  "row_omp": [
+   "ice/) | Strands Agents (AWS) | October 13, 2026 | Strands harness, OpenCode, Claude Code, oh-my-pi, Codex, DeepSeek Harness | 12 models (same model within each provider family) | roughly 9"
+  ],
+  "row_pi": [
+   "| Strands Agents (AWS) | October 13, 2026 | Strands harness, OpenCode, Claude Code, oh-my-pi, Codex, DeepSeek Harness | 12 models (same model within each provider family) | roughly 9"
+  ],
+  "inv_lines": [
+   2902
+  ],
+  "inv_omp": [
+   " each provider family.** Six harnesses: Strands harness, OpenCode, Claude Code, oh-my-pi (OMP), Codex, DeepSeek Harness. 12 models spanning Anthropic, OpenAI, and open-",
+   "ider family.** Six harnesses: Strands harness, OpenCode, Claude Code, oh-my-pi (OMP), Codex, DeepSeek Harness. 12 models spanning Anthropic, OpenAI, and open-weigh"
+  ],
+  "inv_pi": [
+   "provider family.** Six harnesses: Strands harness, OpenCode, Claude Code, oh-my-pi (OMP), Codex, DeepSeek Harness. 12 models spanning Anthropic, OpenAI, and open-",
+   "provider family.** Six harnesses: Strands harness, OpenCode, Claude Code, oh-my-pi (OMP), Codex, DeepSeek Harness. 12 models spanning Anthropic, OpenAI, and open-"
+  ]
+ },
+ {
+  "line": 112,
+  "tier": "A",
+  "name": "TanXiao / tanxiao-nexthub coding-agent-harness-eval",
+  "urls": [
+   "https://github.com/tanxiao-nexthub/coding-agent-harness-eval"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "-nexthub (blog author) | 2026-12-23 (read date) | mini-swe-agent 2.4.6, DeepSeek Harness, Pi 0.84.2 | deepseek/deepseek-v4-flash (same model) | 1 unfinished full-stack project x 3 se",
+   "tial runs; 13 acceptance tests | \" /  1  /  DeepSeek Harness  /  **88**  /  12 / 13  / \"; Pi \"86\"; mini-swe-agent \"62\" (n=1 project). | no | not re-checked |"
+  ],
+  "inv_lines": [
+   2929
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "nxiao-nexthub coding-agent-harness-eval — mini-swe-agent vs DeepSeek Harness vs Pi - Primary URL: https://github.com/tanxiao-nexthub/coding-agent-harness-eval - O",
+   "te (lane line, verbatim): Publisher: tanxiao-nexthub (blog author). Date: 2026 (Pi 0.84.2, mini-swe-agent 2.4.6). Read 2026-12-23. - Harnesses / models (lane line"
+  ]
+ },
+ {
+  "line": 113,
+  "tier": "A",
+  "name": "tsaol/harness-eval — pi vs dsh vs deepagents on Opus 5.5",
+  "urls": [
+   "https://github.com/tsaol/harness-eval"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| [tsaol/harness-eval — pi vs dsh vs deepagents on Opus 5.5](https://github.com/tsaol/harness-eval) | tsaol | 2026-1",
+   "ts on Opus 5.5](https://github.com/tsaol/harness-eval) | tsaol | 2026-12-23 (read date) | pi 1.8.0, deepagents 0.7.44, dsh 0.2.2-rc.5 | Claude Opus 5.5 on Bedrock (same model) | Term",
+   "edrock (same model) | Terminal-Bench 2.0 plus 272 Harness-Bench workflow tasks x 1 | \" /  pi 1.8.0  /  **81.8%**  /  **$0.138**  /  **2.9 分钟**  / \" vs deepagents 81.2% and dsh 78.6% "
+  ],
+  "inv_lines": [
+   2956
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### tsaol/harness-eval — pi vs dsh vs deepagents on Opus 5.5 (TB2.0 + Harness-Bench) - Primary URL: https:/",
+   "line, verbatim): Publisher: tsaol. Date: 2026 (badge: 1,278 trials, $367 spend; pi 1.8.0, deepagents 0.7.44, dsh 0.2.2-rc.5). Read 2026-12-23. - Harnesses / model"
+  ]
+ },
+ {
+  "line": 114,
+  "tier": "A",
+  "name": "Vora Compute — OpenCode 2.4.4 vs Claude Code 2.1.335 on Qwen4 35B-A3B",
+  "urls": [
+   "https://voracompute.com/blog/opencode-vs-claude-code"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   2983
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 115,
+  "tier": "A",
+  "name": "YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins?",
+  "urls": [
+   "https://www.youtube.com/watch?v=aDHajKImwEw"
+  ],
+  "row_omp": [
+   "| [YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins?](https://www.youtube.com/watch?v=aDHajKImwEw) | ZCODER | 2026-12-1",
+   "Wins?](https://www.youtube.com/watch?v=aDHajKImwEw) | ZCODER | 2026-12-10 | Pi, OpenCode, Oh My Pi | DeepSeek V4.1 Flash (same model) | 3 jobs, 37 checks, 1 run each (per known report; not",
+   " | 3 jobs, 37 checks, 1 run each (per known report; not re-verified) | \"Pi vs OpenCode vs Oh My Pi … on the same model, DeepSeek V4.1 Flash\" (video meta description; truncated). | not stat"
+  ],
+  "row_pi": [
+   "| [YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins?](https://www.youtube.com/watch?v=aDHajKImw",
+   "| [YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins?](https://www.youtube.com/watch?v=aDHajKImwEw) | ZCODER | 2026-12-1",
+   "me Model, Who Wins?](https://www.youtube.com/watch?v=aDHajKImwEw) | ZCODER | 2026-12-10 | Pi, OpenCode, Oh My Pi | DeepSeek V4.1 Flash (same model) | 3 jobs, 37 checks, 1 run each (p"
+  ],
+  "inv_lines": [
+   3010,
+   3034,
+   3060,
+   3086,
+   3112,
+   3138,
+   6685,
+   8017,
+   8403,
+   8429
+  ],
+  "inv_omp": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "(page meta) - Harnesses / models (lane line): Harnesses compared: Pi, OpenCode, Oh My Pi (OMP). Model: DeepSeek V4.1 Flash. Same-model? **Yes** - Task set / size / metr"
+  ],
+  "inv_pi": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://",
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "### YouTube — James Layne: Qwen3.8 27B in three harnesses (DeepSeek Harness vs Pi vs Hermes) - Primary URL: https://www.youtube.com/watch?v=sSySOPGNdjw - Other U",
+   " (meta) - Harnesses / models (lane line): Harnesses compared: DeepSeek Harness, Pi Coding Agent, Hermes Agent. Model: Qwen 3.8 27B local for all. Same-model? **Ye",
+   "ence **medium** (design from desc; scores in-video only).   #### BV14JhK6kEPY — Pi vs OpenCode on same Qwen 3.8 (repost of YouTube)   - URL: https://www.bilibili.",
+   "3.8 (repost of YouTube)   - URL: https://www.bilibili.com/video/BV14JhK6kEPY/ — Pi Agent 对比 OpenCode：同样的 Qwen 3.8 模型，截然不同的结果 [Pi vs OpenCode: same Qwen 3.8 model,",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar"
+  ]
+ },
+ {
+  "line": 116,
+  "tier": "A",
+  "name": "YouTube — ChatOSS: Claude Code vs Codex vs OpenCode, same GLM 5.3 Flash",
+  "urls": [
+   "https://www.youtube.com/watch?v=Qes3gfNVQI4"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3010,
+   3034,
+   3060,
+   3086,
+   3112,
+   3138,
+   6685,
+   8017,
+   8403,
+   8429
+  ],
+  "inv_omp": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "(page meta) - Harnesses / models (lane line): Harnesses compared: Pi, OpenCode, Oh My Pi (OMP). Model: DeepSeek V4.1 Flash. Same-model? **Yes** - Task set / size / metr"
+  ],
+  "inv_pi": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://",
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "### YouTube — James Layne: Qwen3.8 27B in three harnesses (DeepSeek Harness vs Pi vs Hermes) - Primary URL: https://www.youtube.com/watch?v=sSySOPGNdjw - Other U",
+   " (meta) - Harnesses / models (lane line): Harnesses compared: DeepSeek Harness, Pi Coding Agent, Hermes Agent. Model: Qwen 3.8 27B local for all. Same-model? **Ye",
+   "ence **medium** (design from desc; scores in-video only).   #### BV14JhK6kEPY — Pi vs OpenCode on same Qwen 3.8 (repost of YouTube)   - URL: https://www.bilibili.",
+   "3.8 (repost of YouTube)   - URL: https://www.bilibili.com/video/BV14JhK6kEPY/ — Pi Agent 对比 OpenCode：同样的 Qwen 3.8 模型，截然不同的结果 [Pi vs OpenCode: same Qwen 3.8 model,",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar"
+  ]
+ },
+ {
+  "line": 117,
+  "tier": "A",
+  "name": "YouTube — James Layne: Qwen3.8 27B in three harnesses",
+  "urls": [
+   "https://www.youtube.com/watch?v=sSySOPGNdjw"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "tps://www.youtube.com/watch?v=sSySOPGNdjw) | James Layne | 2026-08-28 | DeepSeek Harness, Pi Coding Agent, Hermes Agent | Qwen 3.8 27B local (same model) | not seen (meta description",
+   "not seen (meta description only) | \"Qwen3.8 27B local LLM comparison: DeepSeek Harness vs Pi Coding Agent vs Hermes Agent.\" (video meta description; truncated). | no evidence | confi"
+  ],
+  "inv_lines": [
+   3010,
+   3034,
+   3060,
+   3086,
+   3112,
+   3138,
+   6685,
+   8017,
+   8403,
+   8429
+  ],
+  "inv_omp": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "(page meta) - Harnesses / models (lane line): Harnesses compared: Pi, OpenCode, Oh My Pi (OMP). Model: DeepSeek V4.1 Flash. Same-model? **Yes** - Task set / size / metr"
+  ],
+  "inv_pi": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://",
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "### YouTube — James Layne: Qwen3.8 27B in three harnesses (DeepSeek Harness vs Pi vs Hermes) - Primary URL: https://www.youtube.com/watch?v=sSySOPGNdjw - Other U",
+   " (meta) - Harnesses / models (lane line): Harnesses compared: DeepSeek Harness, Pi Coding Agent, Hermes Agent. Model: Qwen 3.8 27B local for all. Same-model? **Ye",
+   "ence **medium** (design from desc; scores in-video only).   #### BV14JhK6kEPY — Pi vs OpenCode on same Qwen 3.8 (repost of YouTube)   - URL: https://www.bilibili.",
+   "3.8 (repost of YouTube)   - URL: https://www.bilibili.com/video/BV14JhK6kEPY/ — Pi Agent 对比 OpenCode：同样的 Qwen 3.8 模型，截然不同的结果 [Pi vs OpenCode: same Qwen 3.8 model,",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar"
+  ]
+ },
+ {
+  "line": 118,
+  "tier": "A",
+  "name": "YouTube — Milan Jovanović: Codex vs Tirion, same 5 tasks (.NET 11)",
+  "urls": [
+   "https://www.youtube.com/watch?v=9jAvNxFcqT8"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3010,
+   3034,
+   3060,
+   3086,
+   3112,
+   3138,
+   6685,
+   8017,
+   8403,
+   8429
+  ],
+  "inv_omp": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "(page meta) - Harnesses / models (lane line): Harnesses compared: Pi, OpenCode, Oh My Pi (OMP). Model: DeepSeek V4.1 Flash. Same-model? **Yes** - Task set / size / metr"
+  ],
+  "inv_pi": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://",
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "### YouTube — James Layne: Qwen3.8 27B in three harnesses (DeepSeek Harness vs Pi vs Hermes) - Primary URL: https://www.youtube.com/watch?v=sSySOPGNdjw - Other U",
+   " (meta) - Harnesses / models (lane line): Harnesses compared: DeepSeek Harness, Pi Coding Agent, Hermes Agent. Model: Qwen 3.8 27B local for all. Same-model? **Ye",
+   "ence **medium** (design from desc; scores in-video only).   #### BV14JhK6kEPY — Pi vs OpenCode on same Qwen 3.8 (repost of YouTube)   - URL: https://www.bilibili.",
+   "3.8 (repost of YouTube)   - URL: https://www.bilibili.com/video/BV14JhK6kEPY/ — Pi Agent 对比 OpenCode：同样的 Qwen 3.8 模型，截然不同的结果 [Pi vs OpenCode: same Qwen 3.8 model,",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar"
+  ]
+ },
+ {
+  "line": 119,
+  "tier": "A",
+  "name": "YouTube — Morgans Code: Best Harness for Qwen 4 35B",
+  "urls": [
+   "https://www.youtube.com/watch?v=-E93hc41CPs"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3010,
+   3034,
+   3060,
+   3086,
+   3112,
+   3138,
+   6685,
+   8017,
+   8403,
+   8429
+  ],
+  "inv_omp": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "(page meta) - Harnesses / models (lane line): Harnesses compared: Pi, OpenCode, Oh My Pi (OMP). Model: DeepSeek V4.1 Flash. Same-model? **Yes** - Task set / size / metr"
+  ],
+  "inv_pi": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://",
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "### YouTube — James Layne: Qwen3.8 27B in three harnesses (DeepSeek Harness vs Pi vs Hermes) - Primary URL: https://www.youtube.com/watch?v=sSySOPGNdjw - Other U",
+   " (meta) - Harnesses / models (lane line): Harnesses compared: DeepSeek Harness, Pi Coding Agent, Hermes Agent. Model: Qwen 3.8 27B local for all. Same-model? **Ye",
+   "ence **medium** (design from desc; scores in-video only).   #### BV14JhK6kEPY — Pi vs OpenCode on same Qwen 3.8 (repost of YouTube)   - URL: https://www.bilibili.",
+   "3.8 (repost of YouTube)   - URL: https://www.bilibili.com/video/BV14JhK6kEPY/ — Pi Agent 对比 OpenCode：同样的 Qwen 3.8 模型，截然不同的结果 [Pi vs OpenCode: same Qwen 3.8 model,",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar"
+  ]
+ },
+ {
+  "line": 120,
+  "tier": "A",
+  "name": "YouTube — Qwen 3.8 Flash in 8 Coding Harnesses: The Fair Retest",
+  "urls": [
+   "https://www.youtube.com/watch?v=V8M9uXxAsP0"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3010,
+   3034,
+   3060,
+   3086,
+   3112,
+   3138,
+   6685,
+   8017,
+   8403,
+   8429
+  ],
+  "inv_omp": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "(page meta) - Harnesses / models (lane line): Harnesses compared: Pi, OpenCode, Oh My Pi (OMP). Model: DeepSeek V4.1 Flash. Same-model? **Yes** - Task set / size / metr"
+  ],
+  "inv_pi": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://",
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "### YouTube — James Layne: Qwen3.8 27B in three harnesses (DeepSeek Harness vs Pi vs Hermes) - Primary URL: https://www.youtube.com/watch?v=sSySOPGNdjw - Other U",
+   " (meta) - Harnesses / models (lane line): Harnesses compared: DeepSeek Harness, Pi Coding Agent, Hermes Agent. Model: Qwen 3.8 27B local for all. Same-model? **Ye",
+   "ence **medium** (design from desc; scores in-video only).   #### BV14JhK6kEPY — Pi vs OpenCode on same Qwen 3.8 (repost of YouTube)   - URL: https://www.bilibili.",
+   "3.8 (repost of YouTube)   - URL: https://www.bilibili.com/video/BV14JhK6kEPY/ — Pi Agent 对比 OpenCode：同样的 Qwen 3.8 模型，截然不同的结果 [Pi vs OpenCode: same Qwen 3.8 model,",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar"
+  ]
+ },
+ {
+  "line": 121,
+  "tier": "A",
+  "name": "Zenn — 5-harness same-model choice test: Claude Code / Codex CLI / opencode / Pi / qwen-code",
+  "urls": [
+   "https://zenn.dev/ncdc/articles/2b2593798e7342"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| [Zenn — 5-harness same-model choice test: Claude Code / Codex CLI / opencode / Pi / qwen-code](https://zenn.dev/ncdc/articles/2b2593798e7342) | NCDC tech blog (Zenn; autho",
+   "2) | NCDC tech blog (Zenn; author senna) | 2026/07/08 | Claude Code, Codex CLI, opencode, Pi, qwen-code | Qwen3-Coder-30B-A3B (same model) | 5 tasks x 3 runs x 5 harnesses = 75 runs ",
+   "l) | 5 tasks x 3 runs x 5 harnesses = 75 runs | Claude Code \"93.3%\" and Codex CLI \"100%\"; Pi \"86.7%\" (small test). | not stated | not re-checked |"
+  ],
+  "inv_lines": [
+   3174
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "# Zenn — 5-harness same-model choice test: Claude Code / Codex CLI / opencode / Pi / qwen-code on Qwen3-Coder-30B-A3B - Primary URL: https://zenn.dev/ncdc/article",
+   " models used; same-model comparison? **yes**: Claude Code, Codex CLI, opencode, Pi, qwen-code, all driving the *same* fixed model Qwen3-Coder-30B-A3B via a local "
+  ]
+ },
+ {
+  "line": 122,
+  "tier": "A",
+  "name": "HarnessRouter — Care Prep benchmark",
+  "urls": [
+   "https://harnessrouter.ai/benchmarks"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 123,
+  "tier": "A",
+  "name": "Firment record (known-only appendix)",
+  "urls": [
+   "https://github.com/MoRiv447/Firment/blob/main/BENCHMARK.md"
+  ],
+  "row_omp": [
+   "main/BENCHMARK.md) | Firment | 2026-08-07 (historical record) | Firment, Codex, opencode, oh-my-pi | deepseek-v4-flash, thinking max (same model) | 19 cases x 4 agents x 1 shot | \" /  **Fi",
+   " | \" /  **Firment**  /  **4.95**  /   /  Codex  /  4.88  /   /  opencode  /  4.55  /   /  oh-my-pi  /  4.30  / \" (weighted score). | yes (Firment) | confirmed |"
+  ],
+  "row_pi": [
+   "ENCHMARK.md) | Firment | 2026-08-07 (historical record) | Firment, Codex, opencode, oh-my-pi | deepseek-v4-flash, thinking max (same model) | 19 cases x 4 agents x 1 shot | \" /  **Fi",
+   "  **Firment**  /  **4.95**  /   /  Codex  /  4.88  /   /  opencode  /  4.55  /   /  oh-my-pi  /  4.30  / \" (weighted score). | yes (Firment) | confirmed |"
+  ],
+  "inv_lines": [
+   10962
+  ],
+  "inv_omp": [
+   "ounts above; listed here once so the known set is complete)  These appear in ../omp-benchmarks/report-final.md §§2,6,7 (or its boards.md absence table) but in NO l",
+   "2: DeepSeek V4 Flash thinking max, 19 cases 1-shot, Firment 4.95 / Codex 4.88 / OMP 4.30 weighted; publisher sells contestant yes). No lane file. - AI Tech Insight"
+  ],
+  "inv_pi": [
+   "— known (report-final §2/§7 conflict: \"Failed 1 test in 3 attempts\" vs \"96% for Pi and 97% for Codex\" / \"29/29 tests\"; GPT-6 Luna High, 4 projects). No lane file.",
+   "ding-harness-benchmarks — known (report-final §2: 21 tasks, Opus 5 OMP 82.83 vs Pi 77.62 etc.; upstream placeholder-model caveat). Traced in d8-github.md Tier-E n"
+  ]
+ },
+ {
+  "line": 124,
+  "tier": "A",
+  "name": "Product Compass Bug Hunt (known-only appendix)",
+  "urls": [
+   "https://productcompass.pm/p/deepseek-harness-vs-claude-code"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "ss-vs-claude-code) | Product Compass | Last updated November 29, 2026 | DeepSeek Harness, Pi, Claude Code, OpenCode (nine harnesses per entry) | DeepSeek V4.1 Flash 1017 (same model)",
+   "h 1017 (same model) | 105 planted bugs; seven runs each | \"DeepSeek Harness 42.7 ($1.84), Pi 42.2 ($0.83), Claude Code 39.1 ($1.01), OpenCode 37.6 ($0.96)\" (max effort). | no | confi"
+  ],
+  "inv_lines": [
+   10962
+  ],
+  "inv_omp": [
+   "ounts above; listed here once so the known set is complete)  These appear in ../omp-benchmarks/report-final.md §§2,6,7 (or its boards.md absence table) but in NO l",
+   "2: DeepSeek V4 Flash thinking max, 19 cases 1-shot, Firment 4.95 / Codex 4.88 / OMP 4.30 weighted; publisher sells contestant yes). No lane file. - AI Tech Insight"
+  ],
+  "inv_pi": [
+   "— known (report-final §2/§7 conflict: \"Failed 1 test in 3 attempts\" vs \"96% for Pi and 97% for Codex\" / \"29/29 tests\"; GPT-6 Luna High, 4 projects). No lane file.",
+   "ding-harness-benchmarks — known (report-final §2: 21 tasks, Opus 5 OMP 82.83 vs Pi 77.62 etc.; upstream placeholder-model caveat). Traced in d8-github.md Tier-E n"
+  ]
+ },
+ {
+  "line": 125,
+  "tier": "A",
+  "name": "VulcanBench (known-only appendix)",
+  "urls": [
+   "https://vulcanbench.com/leaderboard.html"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10962
+  ],
+  "inv_omp": [
+   "ounts above; listed here once so the known set is complete)  These appear in ../omp-benchmarks/report-final.md §§2,6,7 (or its boards.md absence table) but in NO l",
+   "2: DeepSeek V4 Flash thinking max, 19 cases 1-shot, Firment 4.95 / Codex 4.88 / OMP 4.30 weighted; publisher sells contestant yes). No lane file. - AI Tech Insight"
+  ],
+  "inv_pi": [
+   "— known (report-final §2/§7 conflict: \"Failed 1 test in 3 attempts\" vs \"96% for Pi and 97% for Codex\" / \"29/29 tests\"; GPT-6 Luna High, 4 projects). No lane file.",
+   "ding-harness-benchmarks — known (report-final §2: 21 tasks, Opus 5 OMP 82.83 vs Pi 77.62 etc.; upstream placeholder-model caveat). Traced in d8-github.md Tier-E n"
+  ]
+ },
+ {
+  "line": 126,
+  "tier": "A",
+  "name": "AI Tech Insights Notebook (known-only appendix)",
+  "urls": [
+   "https://aitechinsights.net/posts/benchmarking-agentic-coding-harnesses-a-comparative-analysis/"
+  ],
+  "row_omp": [
+   "ding-harnesses-a-comparative-analysis/) | AI Tech Insights | October 1, 2026 | Codex, Pi, Oh My Pi | GPT-6 Luna High (same model) | 4 projects; run count unclear (denominator conflict reco"
+  ],
+  "row_pi": [
+   "c-coding-harnesses-a-comparative-analysis/) | AI Tech Insights | October 1, 2026 | Codex, Pi, Oh My Pi | GPT-6 Luna High (same model) | 4 projects; run count unclear (denominator con",
+   "arnesses-a-comparative-analysis/) | AI Tech Insights | October 1, 2026 | Codex, Pi, Oh My Pi | GPT-6 Luna High (same model) | 4 projects; run count unclear (denominator conflict reco",
+   "t unclear (denominator conflict recorded) | \"When the difference in accuracy between 96% (Pi) and 97% (Codex) can be the difference between a successful deployment and a broken build"
+  ],
+  "inv_lines": [
+   10962
+  ],
+  "inv_omp": [
+   "ounts above; listed here once so the known set is complete)  These appear in ../omp-benchmarks/report-final.md §§2,6,7 (or its boards.md absence table) but in NO l",
+   "2: DeepSeek V4 Flash thinking max, 19 cases 1-shot, Firment 4.95 / Codex 4.88 / OMP 4.30 weighted; publisher sells contestant yes). No lane file. - AI Tech Insight"
+  ],
+  "inv_pi": [
+   "— known (report-final §2/§7 conflict: \"Failed 1 test in 3 attempts\" vs \"96% for Pi and 97% for Codex\" / \"29/29 tests\"; GPT-6 Luna High, 4 projects). No lane file.",
+   "ding-harness-benchmarks — known (report-final §2: 21 tasks, Opus 5 OMP 82.83 vs Pi 77.62 etc.; upstream placeholder-model caveat). Traced in d8-github.md Tier-E n"
+  ]
+ },
+ {
+  "line": 134,
+  "tier": "B",
+  "name": "Agent Arena (Gorilla, Berkeley) historical arena",
+  "urls": [
+   "https://gorilla.cs.berkeley.edu/blogs/14_agent_arena"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3200
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 135,
+  "tier": "B",
+  "name": "Agent Versus (codingagentcomparison.com)",
+  "urls": [
+   "https://codingagentcomparison.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3221
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "Codex vs OpenCode | Task: Build PowerPoint ... same AI model (GLM 5.3 Flash)\", \"Pi Coding Agent vs Claude Code vs OpenCode — I Tested All 3\". These are video demo"
+  ]
+ },
+ {
+  "line": 136,
+  "tier": "B",
+  "name": "AICharts agents explorer (Terminal-Bench 4.1)",
+  "urls": [
+   "https://aicharts.io/agents"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3260
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 137,
+  "tier": "B",
+  "name": "Arena Agent Leaderboard / LMArena Code Arena / Copilot Arena",
+  "urls": [
+   "https://arena.ai/leaderboard/agent"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3289
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 138,
+  "tier": "B",
+  "name": "Artificial Analysis Coding Agents (+ BenchLM mirror)",
+  "urls": [
+   "https://artificialanalysis.ai/agents/coding-agents"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3311
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "but per-harness numbers are JS-rendered and not in curl text — known §6 derived Pi/Claude/Codex points stand; do not quote new numbers from capture summary alone.",
+   " news echoes Dec 2026. Known-list §6 already covers the AA coding-agents index (Pi rows; pair pages unread there).   - Harnesses compared and models used; same-mo"
+  ]
+ },
+ {
+  "line": 139,
+  "tier": "B",
+  "name": "CoderCup (TestSprite)",
+  "urls": [
+   "https://github.com/TestSprite/CoderCup"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3343
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 140,
+  "tier": "B",
+  "name": "Dabl Club Rankings",
+  "urls": [
+   "https://dablclub.com/rankings"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3366
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 141,
+  "tier": "B",
+  "name": "DesignArena / Intelligence.ai agent arena",
+  "urls": [
+   "https://intelligence.ai/code/overall-agentic"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3388
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 142,
+  "tier": "B",
+  "name": "DPAI Arena (JetBrains)",
+  "urls": [
+   "https://dpaia.dev/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3415
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 143,
+  "tier": "B",
+  "name": "Exgentic Open Agent Leaderboard",
+  "urls": [
+   "https://www.exgentic.ai/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3451
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 144,
+  "tier": "B",
+  "name": "Gosu Evals",
+  "urls": [
+   "https://gosuevals.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3474
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 145,
+  "tier": "B",
+  "name": "HAL — Holistic Agent Leaderboard",
+  "urls": [
+   "https://arxiv.org/abs/2510.11977"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3499
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 146,
+  "tier": "B",
+  "name": "Harbor Framework Terminal-Bench 2.0 submissions",
+  "urls": [
+   "https://huggingface.co/datasets/harborframework/terminal-bench-2-leaderboard"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3542
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 147,
+  "tier": "B",
+  "name": "Harness Bench Leaderboard (HF Space mirror, Atlas-Pay)",
+  "urls": [
+   "https://huggingface.co/spaces/benchmarkKalmantic/harness-bench-leaderboard"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3565
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 148,
+  "tier": "B",
+  "name": "HoMM3 Arena (homm3arena.com)",
+  "urls": [
+   "https://homm3arena.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3586
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 149,
+  "tier": "B",
+  "name": "Kilo Leaderboard / KiloBench",
+  "urls": [
+   "https://kilo.ai/leaderboard"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3610
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 150,
+  "tier": "B",
+  "name": "Multi-SWE-bench (ByteDance Seed)",
+  "urls": [
+   "https://github.com/multi-swe-bench/multi-swe-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3632
+  ],
+  "inv_omp": [
+   " update to known | Lane status line: Status: new (agent frameworks named; no Pi/OMP). How read: gh + curl GitHub README raw. Confidence: medium (leaderboard rows u",
+   " exact state; do not infer rows.   - Status: new (agent frameworks named; no Pi/OMP). How read: gh + curl GitHub README raw. Confidence: medium (leaderboard rows u"
+  ],
+  "inv_pi": [
+   "us: update to known | Lane status line: Status: new (agent frameworks named; no Pi/OMP). How read: gh + curl GitHub README raw. Confidence: medium (leaderboard ro",
+   "ith exact state; do not infer rows.   - Status: new (agent frameworks named; no Pi/OMP). How read: gh + curl GitHub README raw. Confidence: medium (leaderboard ro"
+  ]
+ },
+ {
+  "line": 151,
+  "tier": "B",
+  "name": "Next.js Agent Evals",
+  "urls": [
+   "https://nextjs.org/evals"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   " Evals](https://nextjs.org/evals) | Vercel / Next.js | Dec 22, 2026 | Claude Code, Codex, Pi | Claude Fable 5.2, Claude Opus 5.6, GPT 6.3 Astra, Gemini 4 Neon and others | full-appli"
+  ],
+  "inv_lines": [
+   3655
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "Claude Sonnet 5.6 | Claude Code 27%; GPT 6.3 Astra | Codex 19%; Gemini 4 Neon | Pi 15%; GPT 6.2 Sol | Codex 15%; DeepSeek V4.1 Flash | Pi 4%; GPT 6 Luna | Codex 4",
+   "dex 19%; Gemini 4 Neon | Pi 15%; GPT 6.2 Sol | Codex 15%; DeepSeek V4.1 Flash | Pi 4%; GPT 6 Luna | Codex 4%; Claude Haiku 5.5 | Claude Code 0%. Same-model? no. -"
+  ]
+ },
+ {
+  "line": 152,
+  "tier": "B",
+  "name": "ProgramBench (programbench.com)",
+  "urls": [
+   "https://programbench.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3680
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 153,
+  "tier": "B",
+  "name": "Qwen3.6 Harness Leaderboard (HF Space, small)",
+  "urls": [
+   "https://huggingface.co/spaces/kuepker/qwen36-harness-leaderboard"
+  ],
+  "row_omp": [
+   "paces/kuepker/qwen36-harness-leaderboard) |  |  | seven coding-agent harnesses (incl. pi, omp, hermes) | Qwen3.6-35B-A3B (same model) | 10 Python bugs x 3 runs each | \"Seven coding-ag"
+  ],
+  "row_pi": [
+   "co/spaces/kuepker/qwen36-harness-leaderboard) |  |  | seven coding-agent harnesses (incl. pi, omp, hermes) | Qwen3.6-35B-A3B (same model) | 10 Python bugs x 3 runs each | \"Seven codi"
+  ],
+  "inv_lines": [
+   3704
+  ],
+  "inv_omp": [
+   " most harnesses are statistically tied on pass rate.\" Limitation verbatim: \"pi, omp and hermes ran before the thinking pin existed; see each row's settings.\" Full ",
+   " most harnesses are statistically tied on pass rate.\" Limitation verbatim: \"pi, omp and hermes ran before the thinking pin existed; see each row's settings.\" Full "
+  ],
+  "inv_pi": [
+   " and most harnesses are statistically tied on pass rate.\" Limitation verbatim: \"pi, omp and hermes ran before the thinking pin existed; see each row's settings.\" ",
+   " and most harnesses are statistically tied on pass rate.\" Limitation verbatim: \"pi, omp and hermes ran before the thinking pin existed; see each row's settings.\" "
+  ]
+ },
+ {
+  "line": 154,
+  "tier": "B",
+  "name": "Red Hat Coding Agent Leaderboard (HF Space)",
+  "urls": [
+   "https://huggingface.co/spaces/red-hat-emerging-technologies/coding-agent-leaderboard"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "ies/coding-agent-leaderboard) | Red Hat emerging technologies |  | Claude Code, OpenCode, Pi, OpenClaw, Codex, Qwen Code | several models per harness | 8 benchmarks (e.g. SWE-Bench V",
+   "s (e.g. SWE-Bench Verified 500 tasks) | \"ITBench AA DeepSeek-V4.1-Flash — OpenCode 0.492, Pi 0.408, Claude Code 0.338 (40 tasks)\" | no (Red Hat models are contestants) | confirmed |"
+  ],
+  "inv_lines": [
+   3725
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "te (3, 17), Terminal Bench 2.0 (2, 89). Harnesses: Claude Code 44, OpenCode 34, Pi 32, OpenClaw 9, Codex 2, Qwen Code 2. - Harnesses / models (lane line): (harnes",
+   "te (3, 17), Terminal Bench 2.0 (2, 89). Harnesses: Claude Code 44, OpenCode 34, Pi 32, OpenClaw 9, Codex 2, Qwen Code 2. - Tier: B — Tier: A slices exist within B"
+  ]
+ },
+ {
+  "line": 155,
+  "tier": "B",
+  "name": "Sigmabench",
+  "urls": [
+   "https://sigmabench.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3754
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 156,
+  "tier": "B",
+  "name": "SkillsBench Agent Leaderboard",
+  "urls": [
+   "https://skillsbench.ai/leaderboard"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3790
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 157,
+  "tier": "B",
+  "name": "Stet coding-agent leaderboard",
+  "urls": [
+   "https://www.stet.sh/leaderboard"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3813
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 158,
+  "tier": "B",
+  "name": "SWE-Agent-Arena / SE Arena (HF Space)",
+  "urls": [
+   "https://huggingface.co/spaces/SWE-Arena/SWE-Agent-Arena"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3847
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 159,
+  "tier": "B",
+  "name": "SWE-bench leaderboards",
+  "urls": [
+   "https://www.swebench.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3877
+  ],
+  "inv_omp": [
+   "to known | Lane status line: Status: new (known report only noted absence of Pi/OMP on Verified/Multilingual/experiments). How read: curl raw HTML, parsed embedded",
+   "rboard with all agents.\"   - Status: new (known report only noted absence of Pi/OMP on Verified/Multilingual/experiments). How read: curl raw HTML, parsed embedded"
+  ],
+  "inv_pi": [
+   "te to known | Lane status line: Status: new (known report only noted absence of Pi/OMP on Verified/Multilingual/experiments). How read: curl raw HTML, parsed embe",
+   "aderboard with all agents.\"   - Status: new (known report only noted absence of Pi/OMP on Verified/Multilingual/experiments). How read: curl raw HTML, parsed embe"
+  ]
+ },
+ {
+  "line": 160,
+  "tier": "B",
+  "name": "SWE-Lancer (OpenAI) and community leaderboard",
+  "urls": [
+   "https://github.com/openai/SWELancer-Benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3919
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 161,
+  "tier": "B",
+  "name": "SWE-PolyBench (Amazon Science)",
+  "urls": [
+   "https://github.com/amazon-science/SWE-PolyBench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3942
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 162,
+  "tier": "B",
+  "name": "SWE-rebench v2 (final update)",
+  "urls": [
+   "https://swe-rebench.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3966
+  ],
+  "inv_omp": [
+   " status line: Status: update to known (known report listed SWE-rebench as no-Pi/OMP board; final-update status + current top rows + agent-row N/A state are new). H",
+   "% $1.87\".   - Status: update to known (known report listed SWE-rebench as no-Pi/OMP board; final-update status + current top rows + agent-row N/A state are new). H"
+  ],
+  "inv_pi": [
+   "ane status line: Status: update to known (known report listed SWE-rebench as no-Pi/OMP board; final-update status + current top rows + agent-row N/A state are new",
+   "3.0% $1.87\".   - Status: update to known (known report listed SWE-rebench as no-Pi/OMP board; final-update status + current top rows + agent-row N/A state are new"
+  ]
+ },
+ {
+  "line": 163,
+  "tier": "B",
+  "name": "SWT-Bench leaderboards (Lite and Verified)",
+  "urls": [
+   "https://swtbench.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3990
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 164,
+  "tier": "B",
+  "name": "Terminal-Bench (all versions)",
+  "urls": [
+   "https://www.tbench.ai/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4014
+  ],
+  "inv_omp": [
+   "date to known | Lane status line: Status: update to known (known only as \"no Pi/OMP\"; harness lists below are new). How read: curl raw HTML + Harbor API JSON (Supa",
+   "al-Bench 1.0 Mon May 19 2025.   - Status: update to known (known only as \"no Pi/OMP\"; harness lists below are new). How read: curl raw HTML + Harbor API JSON (Supa"
+  ],
+  "inv_pi": [
+   " update to known | Lane status line: Status: update to known (known only as \"no Pi/OMP\"; harness lists below are new). How read: curl raw HTML + Harbor API JSON (",
+   "minal-Bench 1.0 Mon May 19 2025.   - Status: update to known (known only as \"no Pi/OMP\"; harness lists below are new). How read: curl raw HTML + Harbor API JSON ("
+  ]
+ },
+ {
+  "line": 165,
+  "tier": "B",
+  "name": "TerminalFeed harness-gap dashboard",
+  "urls": [
+   "https://terminalfeed.io/harnesses"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4057
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 166,
+  "tier": "B",
+  "name": "coding-agent-eval (ttxs69), tiny board",
+  "urls": [
+   "https://ttxs69.github.io/coding-agent-eval/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4079
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 167,
+  "tier": "B",
+  "name": "Voratiq Coding Agent Leaderboard",
+  "urls": [
+   "https://voratiq.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "//voratiq.com/) | Voratiq | Nov 13, 2025 – Jul 31, 2026 | Claude Code, Codex, Gemini CLI, Pi | gpt-5-6-sol-xhigh, claude-fable-5-xhigh, glm-5-2-max, deepseek-v4-pro-high and others ("
+  ],
+  "inv_lines": [
+   4101
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   " own native CLIs: Claude Code, Codex, and Gemini CLI. Open models run using the pi harness.\" Agent labels are model+effort variants in those harnesses, e.g. `glm-",
+   ".\" Agent labels are model+effort variants in those harnesses, e.g. `glm-5-2-max-pi`, `deepseek-v4-pro-high-pi`, `kimi-k2-7-code-pi`, `deepseek-v4-flash-high-pi`; "
+  ]
+ },
+ {
+  "line": 168,
+  "tier": "B",
+  "name": "Accelerate Bench (arXiv 2611.20882)",
+  "urls": [
+   "https://arxiv.org/abs/2611.20882"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4135
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 169,
+  "tier": "B",
+  "name": "Agentic Harness Engineering (AHE, arXiv 2604.25850)",
+  "urls": [
+   "https://arxiv.org/abs/2604.25850"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4161
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 170,
+  "tier": "B",
+  "name": "Agentless (arXiv 2407.01489)",
+  "urls": [
+   "https://arxiv.org/abs/2407.01489"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4185
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 171,
+  "tier": "B",
+  "name": "Agents' Last Exam (ALE, arXiv 2606.05405)",
+  "urls": [
+   "https://arxiv.org/abs/2606.05405"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4209
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 172,
+  "tier": "B",
+  "name": "AgentSWE (arXiv 2610.13361)",
+  "urls": [
+   "https://arxiv.org/abs/2610.13361"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4235
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 173,
+  "tier": "B",
+  "name": "AM-Bench (arXiv 2610.18090)",
+  "urls": [
+   "https://arxiv.org/abs/2610.18090"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4261
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 174,
+  "tier": "B",
+  "name": "AutoCodeRover (arXiv 2404.05427)",
+  "urls": [
+   "https://arxiv.org/abs/2404.05427"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4285
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 175,
+  "tier": "B",
+  "name": "Automated Discovery Has No Universally Superior Harness (arXiv 2607.18235)",
+  "urls": [
+   "https://arxiv.org/abs/2607.18235"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4309
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 176,
+  "tier": "B",
+  "name": "Beyond Leaderboard Ranks (arXiv 2611.21515)",
+  "urls": [
+   "https://arxiv.org/abs/2611.21515"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4333
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 177,
+  "tier": "B",
+  "name": "Cadence (arXiv 2610.12269)",
+  "urls": [
+   "https://arxiv.org/abs/2610.12269"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4357
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 178,
+  "tier": "B",
+  "name": "DeepSWE (arXiv 2607.07946)",
+  "urls": [
+   "https://arxiv.org/abs/2607.07946"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4433
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 179,
+  "tier": "B",
+  "name": "EvoCode-Bench (arXiv 2605.24110)",
+  "urls": [
+   "https://arxiv.org/abs/2605.24110"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4459
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 180,
+  "tier": "B",
+  "name": "FeatureBench (arXiv 2602.10975)",
+  "urls": [
+   "https://arxiv.org/abs/2602.10975"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4485
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 181,
+  "tier": "B",
+  "name": "Finding the Right Fit: Model-Harness Interactions (arXiv 2610.00917)",
+  "urls": [
+   "https://arxiv.org/abs/2610.00917"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "s://arxiv.org/abs/2610.00917) | arXiv authors | 2026-10-01 | OpenHands, DeepSeek Harness, Pi, openJiuwen, Codex, Claude Code | 5 models crossed with 4 harnesses, plus native GPT in C",
+   "ies; TUA-Bench, ALE-CLI, Terminal-Bench 4 | \"On Terminal-Bench 4, GPT scores higher under PI than under DSH at less than a quarter of the cost per task.\" | not stated | confirmed |"
+  ],
+  "inv_lines": [
+   4511
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "; same-model comparison? 4 configurable harnesses (OpenHands, DeepSeek Harness, Pi [printed 'PI'], openJiuwen) x 5 models + native Codex-GPT and Claude Code-Claud",
+   "comparison? 4 configurable harnesses (OpenHands, DeepSeek Harness, Pi [printed 'PI'], openJiuwen) x 5 models + native Codex-GPT and Claude Code-Claude; yes (cross"
+  ]
+ },
+ {
+  "line": 182,
+  "tier": "B",
+  "name": "Generalization Beyond Coding (arXiv 2612.33016)",
+  "urls": [
+   "https://arxiv.org/abs/2612.33016"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4561
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 183,
+  "tier": "B",
+  "name": "Harbor Adapters and Harbor-Index (arXiv 2609.04298)",
+  "urls": [
+   "https://arxiv.org/abs/2609.04298"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4585
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 184,
+  "tier": "B",
+  "name": "Harness Leverage Across Model Size (local harness ladder)",
+  "urls": [
+   "https://arxiv.org/abs/2611.21407"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4633
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 185,
+  "tier": "B",
+  "name": "HarnessRisk (agent harness safety)",
+  "urls": [
+   "https://arxiv.org/abs/2608.17597"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4657
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 186,
+  "tier": "B",
+  "name": "How Safe Are AI-Generated Patches? (SWE-bench security study)",
+  "urls": [
+   "https://arxiv.org/abs/2507.02976"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4715
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 187,
+  "tier": "B",
+  "name": "HPCAgent-Bench",
+  "urls": [
+   "https://arxiv.org/abs/2610.20673"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4739
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 188,
+  "tier": "B",
+  "name": "Identical Runs, Different Results (open-weight models)",
+  "urls": [
+   "https://arxiv.org/abs/2609.33812"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4763
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 189,
+  "tier": "B",
+  "name": "kw-bench (frontier harnesses on SAP VAT task)",
+  "urls": [
+   "https://arxiv.org/abs/2610.36405"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4787
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 190,
+  "tier": "B",
+  "name": "LoopsBench (loop engineering)",
+  "urls": [
+   "https://arxiv.org/abs/2608.00267"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4811
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 191,
+  "tier": "B",
+  "name": "MedicalHarness (medical tasks)",
+  "urls": [
+   "https://arxiv.org/abs/2610.05778"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4837
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 192,
+  "tier": "B",
+  "name": "MergeReady-Bench",
+  "urls": [
+   "https://arxiv.org/abs/2612.02506"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4861
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 193,
+  "tier": "B",
+  "name": "Model or Scaffold? (item response theory)",
+  "urls": [
+   "https://arxiv.org/abs/2611.41619"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4896
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 194,
+  "tier": "B",
+  "name": "PERFOPT-Bench (performance optimization loop)",
+  "urls": [
+   "https://arxiv.org/abs/2607.07744"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5008
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 195,
+  "tier": "B",
+  "name": "TPR-Bench (false user claims about code)",
+  "urls": [
+   "https://arxiv.org/abs/2612.01056"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5034
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 196,
+  "tier": "B",
+  "name": "ProgramBench Pro (rebuild GUI applications)",
+  "urls": [
+   "https://arxiv.org/abs/2612.33947"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5058
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 197,
+  "tier": "B",
+  "name": "ProjDevBench (end-to-end project development)",
+  "urls": [
+   "https://arxiv.org/abs/2602.01655"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5091
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 198,
+  "tier": "B",
+  "name": "Same Runs, Different Winner (CURVE step-limit)",
+  "urls": [
+   "https://arxiv.org/abs/2612.06816"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5128
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 199,
+  "tier": "B",
+  "name": "Same Signal, Different Semantics (cross-framework analysis)",
+  "urls": [
+   "https://arxiv.org/abs/2605.18332"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5152
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 200,
+  "tier": "B",
+  "name": "Search-Engine Bench (Can Coding Agents Build Search Engines?)",
+  "urls": [
+   "https://arxiv.org/abs/2612.16984"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5176
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 201,
+  "tier": "B",
+  "name": "SAGE (plan-guided policy refinement)",
+  "urls": [
+   "https://arxiv.org/abs/2511.05931"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5213
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 202,
+  "tier": "B",
+  "name": "Self-Induced Livelock in LLM Agent Harnesses",
+  "urls": [
+   "https://arxiv.org/abs/2612.29384"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "(https://arxiv.org/abs/2612.29384) | arXiv authors | 2026-12-17 | Six released harnesses (pi and Hermes named; other four not named in abstract) | Same scripted \"model\" replacement a"
+  ],
+  "inv_lines": [
+   5237
+  ],
+  "inv_omp": [
+   "I (one 429 then succeeded via batch); known report §2 cites this id only for an OMP issue count (76 screened issues) — this abstract is a different claim set, reco",
+   "I (one 429 then succeeded via batch); known report §2 cites this id only for an OMP issue count (76 screened issues) — this abstract is a different claim set, reco"
+  ],
+  "inv_pi": [
+   "compared (list) and models used; same-model comparison? Six released harnesses (pi named; Hermes named; other four not named in abstract) under scripted model rep",
+   "compared (list) and models used; same-model comparison? Six released harnesses (pi named; Hermes named; other four not named in abstract) under scripted model rep"
+  ]
+ },
+ {
+  "line": 203,
+  "tier": "B",
+  "name": "Sifting the Noise (vulnerability false-positive filtering)",
+  "urls": [
+   "https://arxiv.org/abs/2601.22952"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5261
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 204,
+  "tier": "B",
+  "name": "Six Pitfalls in Measuring the Cost of Coding Agents (code mode)",
+  "urls": [
+   "https://arxiv.org/abs/2612.15434"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5285
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 205,
+  "tier": "B",
+  "name": "Specialize by Subtraction (tool-subset configuration)",
+  "urls": [
+   "https://arxiv.org/abs/2612.08852"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5309
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 206,
+  "tier": "B",
+  "name": "Stale Instruction Files Override the Code",
+  "urls": [
+   "https://arxiv.org/abs/2610.30571"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5333
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 207,
+  "tier": "B",
+  "name": "SWE-agent (Agent-Computer Interfaces)",
+  "urls": [
+   "https://arxiv.org/abs/2405.15793"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5357
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 208,
+  "tier": "B",
+  "name": "SWE-bench Multimodal",
+  "urls": [
+   "https://arxiv.org/abs/2410.03859"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5381
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 209,
+  "tier": "B",
+  "name": "SWE-Effi (resource-constrained effectiveness)",
+  "urls": [
+   "https://arxiv.org/abs/2509.09853"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5405
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 210,
+  "tier": "B",
+  "name": "SWE-Interact (user-driven sessions)",
+  "urls": [
+   "https://arxiv.org/abs/2606.30573"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5429
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 211,
+  "tier": "B",
+  "name": "SWE-Together (interactive user sessions)",
+  "urls": [
+   "https://arxiv.org/abs/2606.29957"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5455
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 212,
+  "tier": "B",
+  "name": "SWEnergy (energy efficiency with small models)",
+  "urls": [
+   "https://arxiv.org/abs/2512.09543"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5481
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 213,
+  "tier": "B",
+  "name": "System Optimizations for Cost-Efficient Agent Harnesses (Agency)",
+  "urls": [
+   "https://arxiv.org/abs/2611.12122"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5505
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 214,
+  "tier": "B",
+  "name": "Task-Efficient Agent Evaluation Using Cached Traces",
+  "urls": [
+   "https://arxiv.org/abs/2611.06803"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5529
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 215,
+  "tier": "B",
+  "name": "The Complexity Trap (observation masking vs summarization)",
+  "urls": [
+   "https://arxiv.org/abs/2508.21433"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5553
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 216,
+  "tier": "B",
+  "name": "Towards Cybersecurity SuperIntelligence (CSI harness comparison)",
+  "urls": [
+   "https://arxiv.org/abs/2605.28334"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5577
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 217,
+  "tier": "B",
+  "name": "TransHarness (transferable harness evolution)",
+  "urls": [
+   "https://arxiv.org/abs/2611.33757"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5601
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 218,
+  "tier": "B",
+  "name": "Understanding APR Agents Through Traceability",
+  "urls": [
+   "https://arxiv.org/abs/2506.08311"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5625
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 219,
+  "tier": "B",
+  "name": "Understanding Code Agent Behaviour (success and failure trajectories)",
+  "urls": [
+   "https://arxiv.org/abs/2511.00197"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5649
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 220,
+  "tier": "B",
+  "name": "What Compact MoE Models Reveal About Coding Harnesses",
+  "urls": [
+   "https://arxiv.org/abs/2611.38385"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5673
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 221,
+  "tier": "B",
+  "name": "When \"Correct\" Is Not Safe (FCV-Attack)",
+  "urls": [
+   "https://arxiv.org/abs/2510.17862"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5697
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 222,
+  "tier": "B",
+  "name": "When Are Parallel Subagents Effective for Coding?",
+  "urls": [
+   "https://arxiv.org/abs/2611.33893"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5721
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 223,
+  "tier": "B",
+  "name": "AdvCLI / AdvCUA (Your Harness is Not Secure)",
+  "urls": [
+   "https://arxiv.org/abs/2510.06607"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5746
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 224,
+  "tier": "B",
+  "name": "Augment Code 7-tool code-review benchmark",
+  "urls": [
+   "https://www.augmentcode.com/blog/we-benchmarked-7-ai-code-review-tools-on-real-world-prs-here-are-the-results"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5770
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 225,
+  "tier": "B",
+  "name": "Augment Code: Auggie CLI harness rebuild (Pi fork) vs Claude Code",
+  "urls": [
+   "https://www.augmentcode.com/blog/auggie-cli-harness-rebuild-53-percent-cheaper"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| [Augment Code: Auggie CLI harness rebuild (Pi fork) vs Claude Code](https://www.augmentcode.com/blog/auggie-cli-harness-rebuild-53-perc",
+   "ild-53-percent-cheaper) | Augment Code | Aug 14, 2026 (updated Aug 18, 2026) | Auggie v2 (Pi fork), Auggie v1, Claude Code | Model not named in entry (same-model implied) | SWE-bench"
+  ],
+  "inv_lines": [
+   5794
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### Augment Code — Auggie CLI harness rebuild (Pi fork) vs Claude Code on SWE-bench Pro - Primary URL: https://www.augmentcode.co",
+   "2026\". - Harnesses / models (lane line): Harnesses compared: Auggie v2 (fork of Pi + Augment Context Engine extension) vs Auggie v1 vs Claude Code on SWE-bench Pr"
+  ]
+ },
+ {
+  "line": 226,
+  "tier": "B",
+  "name": "Augment Code: Auggie vs Claude Code on Opus 4.7",
+  "urls": [
+   "https://www.augmentcode.com/blog/auggie-beats-claude-code-on-cost-and-quality"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5818
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 227,
+  "tier": "B",
+  "name": "Augment Code: Auggie tops SWE-bench Pro",
+  "urls": [
+   "https://www.augmentcode.com/blog/auggie-tops-swe-bench-pro"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5842
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 228,
+  "tier": "B",
+  "name": "BenchGen harness benchmark leaderboard (secondary re-report, do not count)",
+  "urls": [
+   "https://benchgen.com/blog/harness-benchmark-leaderboard-2026"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5866
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 229,
+  "tier": "B",
+  "name": "Databricks: One attempt isn't enough (Try Again evaluation)",
+  "urls": [
+   "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5907
+  ],
+  "inv_omp": [
+   "search, December 3, 2026) — Databricks items in d3-vendors.md are marked known (omp §§2/6: 2026-07-08 multi-million-line study); this is a **different, newer post*"
+  ],
+  "inv_pi": []
+ },
+ {
+  "line": 230,
+  "tier": "B",
+  "name": "Endor Labs Agent Security League",
+  "urls": [
+   "https://www.endorlabs.com/research/ai-code-security-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   5966
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 231,
+  "tier": "B",
+  "name": "Factory Legacy-Bench",
+  "urls": [
+   "https://factory.com/news/legacy-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6000
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 232,
+  "tier": "B",
+  "name": "LangWatch: Codex vs Claude Code as background agents",
+  "urls": [
+   "https://langwatch.ai/blog/codex-vs-claude-code"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6024
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 233,
+  "tier": "B",
+  "name": "Octomind: Coding Agent Benchmark on 25 Real Pull Requests (octobench)",
+  "urls": [
+   "https://octomind.run/blog/coding-agent-benchmark-real-prs"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6076
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   ". Read 2026-12-23.   - Harnesses/models: octomind, codex-cli, claude, opencode, pi (image bundles pi). GOLD published columns: codex-cli 0.167.0/0.172.0 vs octomi",
+   "   - Harnesses/models: octomind, codex-cli, claude, opencode, pi (image bundles pi). GOLD published columns: codex-cli 0.167.0/0.172.0 vs octomind 0.70.1/0.76.3 o"
+  ]
+ },
+ {
+  "line": 234,
+  "tier": "B",
+  "name": "Render — Testing AI coding agents (2025)",
+  "urls": [
+   "https://render.com/blog/ai-coding-agents-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6124
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 235,
+  "tier": "B",
+  "name": "Snorkel — SlopCodeBench",
+  "urls": [
+   "https://snorkel.ai/leaderboard/slopcode-bench/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6153
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 236,
+  "tier": "B",
+  "name": "Toloka — Forge vs Harbor (Terminus-2)",
+  "urls": [
+   "https://toloka.ai/blog/same-model-same-tasks-4-times-the-cost-the-harness-nobody-reports/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6179
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 237,
+  "tier": "B",
+  "name": "Warp — Factory Benchmarks / WarpBench",
+  "urls": [
+   "https://www.warp.dev/factories/benchmarks"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6203
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 238,
+  "tier": "B",
+  "name": "123123213weqw/xharness-bench — XHarness vs upstream DSH",
+  "urls": [
+   "https://github.com/123123213weqw/xharness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6227
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 239,
+  "tier": "B",
+  "name": "135 coding-agent runs on my own code",
+  "urls": [
+   "https://dev.to/thecybersapien/135-coding-agent-runs-on-my-own-code-which-model-which-harness-1fdo"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "-which-model-which-harness-1fdo) | Aditya Aggarwal | Dec 11 (2026 harvest) | Claude Code, Pi, OpenCode | Sonnet 5.5, Opus 5.5, Qwen 4 35B-A3B (different models; Qwen trio same model)",
+   "7 attempts per setup; 135 total) | Opus 5.5 on Claude Code scored 78.4 (21/27); Qwen 4 on Pi 71.3, OpenCode 70.4, Claude Code 70.0 (19/27 each). | not stated | confirmed |"
+  ],
+  "inv_lines": [
+   6254
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "ls (lane line): Harnesses compared: Claude Code (with Sonnet 5.5 and Opus 5.5), Pi, OpenCode (latter three with Qwen 4 35B-A3B local). Same-model comparison? **Ye",
+   "e with Qwen 4 35B-A3B local). Same-model comparison? **Yes for the Qwen trio** (Pi/OpenCode/Claude Code, same 3-bit model on RTX 5070 Ti) - Task set / size / metr"
+  ]
+ },
+ {
+  "line": 240,
+  "tier": "B",
+  "name": "3D GameDev Arena (arXiv:2611.24073)",
+  "urls": [
+   "https://arxiv.org/abs/2611.24073"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6278
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 241,
+  "tier": "B",
+  "name": "Agent Arena (local): AutoGen, CrewAI, LangGraph, MetaGPT vs GenOS (Reddit)",
+  "urls": [
+   "https://www.reddit.com/r/ArtificialInteligence/comments/1vya9if/i_benchmarked_autogen_crewai_langgraph_and/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6303
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 242,
+  "tier": "B",
+  "name": "agent-escape-bench — prompt-injection containment",
+  "urls": [
+   "https://github.com/ab069/agent-escape-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6328
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 243,
+  "tier": "B",
+  "name": "AgentConn — Same Model, 17x the Cost",
+  "urls": [
+   "https://agentconn.com/blog/eval-harness-benchmark-cost-2026"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6353
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 244,
+  "tier": "B",
+  "name": "AgentOrdeal (arXiv:2612.25601)",
+  "urls": [],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 245,
+  "tier": "B",
+  "name": "aimec.io — AI Coding Agent Benchmarks (synthesis)",
+  "urls": [
+   "https://aimec.io/learn/ai-coding-agent-benchmarks"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6395
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 246,
+  "tier": "B",
+  "name": "AInsteinBench (arXiv:2512.21373)",
+  "urls": [
+   "https://arxiv.org/abs/2512.21373"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6421
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 247,
+  "tier": "B",
+  "name": "Alex Dunlop — Amp vs Claude Code (1 FastMCP job) and related posts",
+  "urls": [
+   "https://www.alexdunlop.com/writing/amp-vs-claude-code-worth-switching-2026"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "com/writing/amp-vs-claude-code-worth-switching-2026) | Alex Dunlop |  | Amp, Claude Code, Pi, Codex, Cursor | vendor pairings (different models) | 1 Python FastMCP job (Amp post); ot"
+  ],
+  "inv_lines": [
+   6447
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### Alex Dunlop — Amp vs Claude Code (1 FastMCP job) + Pi vs Claude Code + Codex vs Claude Code + Claude Code vs Cursor - Primary URL: ht",
+   "th-switching-2026 - Other URLs traced to it: https://www.alexdunlop.com/writing/pi-vs-claude-code-which-ai-coding-agent-in-2026, https://www.alexdunlop.com/writin"
+  ]
+ },
+ {
+  "line": 248,
+  "tier": "B",
+  "name": "Andrea Grandi — Claude Code vs OpenCode",
+  "urls": [
+   "https://www.andreagrandi.it/posts/comparing-claude-code-vs-opencode-testing-different-models/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6473
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 249,
+  "tier": "B",
+  "name": "Mechanistic Mind — Claude Code vs Aider",
+  "urls": [
+   "https://mechanisticmind.substack.com/p/claude-code-vs-aider"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6497
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 250,
+  "tier": "B",
+  "name": "AutoDev Studio SDLC pipeline vs cold Claude Code (Reddit)",
+  "urls": [
+   "https://www.reddit.com/r/ArtificialInteligence/comments/1v7zx8a/opensource_sdlc_harness_that_beat_claude_code_on/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6521
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 251,
+  "tier": "B",
+  "name": "boundary-bench — sandbox policy x harness (Terminal-Bench 2.1)",
+  "urls": [
+   "https://github.com/boundary-bench/boundary-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6546
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 252,
+  "tier": "B",
+  "name": "Build.ms — Codex vs. Claude Code",
+  "urls": [
+   "https://build.ms/2025/12/22/codex-vs-claude-code-today/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6573
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 253,
+  "tier": "B",
+  "name": "Andorra Code homepage Arena chart (C1)",
+  "urls": [
+   "https://andorracode.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6597,
+   6620
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "d (blog API list in the log). It therefore **cannot** be credited as Andorra vs Pi/Codex/Claude Code. If the other seven included them, it would belong in (A)/(B)"
+  ]
+ },
+ {
+  "line": 254,
+  "tier": "B",
+  "name": "Andorra Code private SWE-bench Verified run (C2)",
+  "urls": [
+   "https://andorracode.com/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6597,
+   6620
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "d (blog API list in the log). It therefore **cannot** be credited as Andorra vs Pi/Codex/Claude Code. If the other seven included them, it would belong in (A)/(B)"
+  ]
+ },
+ {
+  "line": 255,
+  "tier": "B",
+  "name": "Andorra Code Arena submission PR summaries (C4)",
+  "urls": [],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 256,
+  "tier": "B",
+  "name": "Charles Azam — 4 CLI coding agents on an NP-hard optimization problem",
+  "urls": [
+   "https://charlesazam.com/blog/kiro-benchmark/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6661
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 257,
+  "tier": "B",
+  "name": "Bilibili video tests (search API)",
+  "urls": [
+   "https://api.bilibili.com/x/web-interface/search/all/v2?keyword="
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6685
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "ence **medium** (design from desc; scores in-video only).   #### BV14JhK6kEPY — Pi vs OpenCode on same Qwen 3.8 (repost of YouTube)   - URL: https://www.bilibili.",
+   "3.8 (repost of YouTube)   - URL: https://www.bilibili.com/video/BV14JhK6kEPY/ — Pi Agent 对比 OpenCode：同样的 Qwen 3.8 模型，截然不同的结果 [Pi vs OpenCode: same Qwen 3.8 model,"
+  ]
+ },
+ {
+  "line": 258,
+  "tier": "B",
+  "name": "Cline — recursive self-improvement on Terminal-Bench",
+  "urls": [
+   "https://x.com/cline/status/2082544250148057240"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6742
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 259,
+  "tier": "B",
+  "name": "Codesota — SWE-bench side-by-side of 14 agents (capture only)",
+  "urls": [],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 260,
+  "tier": "B",
+  "name": "Coding-agent memory benchmark (deja-vu, HF dataset)",
+  "urls": [
+   "https://huggingface.co/datasets/vshulcz/coding-agent-memory-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6784
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 261,
+  "tier": "B",
+  "name": "CR-Bench-v2 (arXiv:2611.02566)",
+  "urls": [
+   "https://arxiv.org/abs/2611.02566v2"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6806
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 262,
+  "tier": "B",
+  "name": "Daniel Tenner — Claude Code vs Codex, a small test",
+  "urls": [
+   "https://danieltenner.com/claude-code-vs-codex-a-small-test/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6829
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 263,
+  "tier": "B",
+  "name": "DeepBinary (arXiv:2611.33486) — open-ended vulnerability discovery",
+  "urls": [
+   "https://arxiv.org/abs/2611.33486"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6853
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 264,
+  "tier": "B",
+  "name": "Delegation prompt-injection study (arXiv:2612.26127)",
+  "urls": [],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 265,
+  "tier": "B",
+  "name": "DevOps-Gym (arXiv:2601.20882) — full DevOps cycle agents",
+  "urls": [
+   "https://arxiv.org/abs/2601.20882"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6892
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 266,
+  "tier": "B",
+  "name": "DynamicMCPBench (arXiv:2607.20531) — live MCP servers",
+  "urls": [
+   "https://arxiv.org/abs/2607.20531"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6918
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 267,
+  "tier": "B",
+  "name": "Flutter Bench — Google's Dart/Flutter CLI-agent benchmark",
+  "urls": [
+   "https://flutter.dev/flutterbench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6943
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 268,
+  "tier": "B",
+  "name": "freshoutofbeta/sonnet56-vs-astra-bench",
+  "urls": [
+   "https://github.com/freshoutofbeta/sonnet56-vs-astra-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6968
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 269,
+  "tier": "B",
+  "name": "GameCraft-Bench (arXiv:2606.17861) — playable games in Godot",
+  "urls": [
+   "https://arxiv.org/abs/2606.17861"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   6995
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 270,
+  "tier": "B",
+  "name": "GameDevBench (arXiv:2602.11103)",
+  "urls": [
+   "https://arxiv.org/abs/2602.11103"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7020
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 271,
+  "tier": "B",
+  "name": "GameEngineBench (arXiv:2607.03525) — C++ in Unreal Engine 5",
+  "urls": [
+   "https://arxiv.org/abs/2607.03525"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7046
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 272,
+  "tier": "B",
+  "name": "usamadar/coding-agent-benchmark",
+  "urls": [
+   "https://github.com/usamadar/coding-agent-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7071
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 273,
+  "tier": "B",
+  "name": "GoodCodeBench (arXiv:2612.07307)",
+  "urls": [
+   "https://arxiv.org/abs/2612.07307"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7108
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 274,
+  "tier": "B",
+  "name": "Greptile AI Code Review Benchmarks 2025",
+  "urls": [
+   "https://greptile.com/benchmarks"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7130
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 275,
+  "tier": "B",
+  "name": "Hangar Harness / Model Tests (alvins82.github.io)",
+  "urls": [
+   "https://alvins82.github.io/hangar-harness-model-tests/"
+  ],
+  "row_omp": [
+   "arness-model-tests/) | alvins82 | 2026-09-08 (HN post date; not printed on page) | Codex, OMP, OpenCode, DSH / PTC, DSH, Antigravity | varies by row (e.g. GLM 5.3 Flash Max, SOL 5.6 M",
+   " run per combination: GLM 5.3 Flash Max took \"9m 0.232s\" on Codex versus \"30m 14.979s\" on OMP. | no (corrected) | confirmed |"
+  ],
+  "row_pi": [],
+  "inv_lines": [
+   7156
+  ],
+  "inv_omp": [
+   "N date 2026-09-08) - Harnesses / models (lane line): Harnesses compared: Codex, OMP, OpenCode, DSH / PTC, DSH, Antigravity. Models vary by row (GLM 5.3 Flash Max, ",
+   "L 6.1 Max). Same-model comparison? **Only for the GLM 5.3 Flash subset** (Codex/OMP/OpenCode rows) - Task set / size / metric (lane line): Task set and size: 1 pro"
+  ],
+  "inv_pi": [
+   " holds the entry.   - **Grigio Ship Harness Bench + 5-harness jelly-blob test + Pi-vs-OpenCode local post** — already in d4-community.md (+ d8-github.md for the r",
+   " trials, 346 passes). Tech Bytes summary conflicts-check: both give OpenCode V2/Pi top-two on 4 of 6 models and Claude Code ×1.36–×2.85 on non-Anthropic models — "
+  ]
+ },
+ {
+  "line": 276,
+  "tier": "B",
+  "name": "Kennel Bench (baalimago/product-story-testsuite)",
+  "urls": [
+   "https://github.com/baalimago/product-story-testsuite"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7196
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "ennel Bench supports 7 more harnesses (codex, deepseek, gemini, kimi, opencode, pi, qwen-code).\"; \"Built 19 December 2026 from 29 runs.\" - Tier: B — Tier: E-tool ",
+   "odels (page supports 7 more harnesses: codex, deepseek, gemini, kimi, opencode, pi, qwen-code — \"I'm too poor to test all permutations (about $5940 in tokens)\"). "
+  ]
+ },
+ {
+  "line": 277,
+  "tier": "B",
+  "name": "Korean (Velog) — Codex vs Claude Code single-game test",
+  "urls": [
+   "https://velog.io/@sean_kk/GPT-Pro-Codex-vs-Claude-Code-%ED%81%B4%EB%A6%B0-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C-%EB%B6%99%EC%97%AC%EB%B3%B8-%EC%86%94%EC%A7%81-%EB%B9%84%EA%B5%90-ebs0gvya"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7233
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 278,
+  "tier": "B",
+  "name": "Korean (Velog) — Sakana Code + GPT-6.2 Sol vs Codex (second-hand)",
+  "urls": [
+   "https://velog.io/@namesace2/AI-%EC%BD%94%EB%94%A9-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EA%B0%99%EC%9D%80-%EB%AA%A8%EB%8D%B8%EC%9D%B8%EB%8D%B0-%EC%99%9C-%EA%B2%B0%EA%B3%BC%EA%B0%80-%EB%8B%AC%EB%9D%BC%EC%A7%88%EA%B9%8C"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7257
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 279,
+  "tier": "B",
+  "name": "latitude-dev/coding-agent-benchmark",
+  "urls": [
+   "https://github.com/latitude-dev/coding-agent-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7282
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 280,
+  "tier": "B",
+  "name": "levelcfo/levelbench-100 — CLI-harness track",
+  "urls": [
+   "https://github.com/levelcfo/levelbench-100"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 281,
+  "tier": "B",
+  "name": "LiveMCPBench (arXiv:2508.01780) — 95 tasks, 70 MCP servers, 12 LLMs",
+  "urls": [
+   "https://arxiv.org/abs/2508.01780"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7322
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 282,
+  "tier": "B",
+  "name": "LSCBench — Last Secure Code Benchmark",
+  "urls": [
+   "https://github.com/alibaba/last-secure-code-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7347
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 283,
+  "tier": "B",
+  "name": "Martian Code Review Bench — online tracker + offline 50-bug bench",
+  "urls": [
+   "https://github.com/withmartian/code-review-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7373
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 284,
+  "tier": "B",
+  "name": "Matt Wigdahl (Substack) — Claude Code vs Codex CLI: Head to Head",
+  "urls": [
+   "https://mattwigdahl.substack.com/p/claude-code-vs-codex-cli-head-to"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7413
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 285,
+  "tier": "B",
+  "name": "Medium (Aditya Inamdar) — Same Model. Different Harness.",
+  "urls": [],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 286,
+  "tier": "B",
+  "name": "MedSWE-Bench (arXiv:2612.01540)",
+  "urls": [
+   "https://arxiv.org/abs/2612.01540"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7454
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 287,
+  "tier": "B",
+  "name": "MikeVeerman/cli-agent-benchmark (Overengineering Olympics)",
+  "urls": [
+   "https://github.com/MikeVeerman/cli-agent-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7479
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 288,
+  "tier": "B",
+  "name": "MLE-bench leaderboard (OpenAI) — ML-engineering scaffolds",
+  "urls": [
+   "https://github.com/openai/mle-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7506
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 289,
+  "tier": "B",
+  "name": "Mobile-use benchmark via Buddy (Reddit, Lemmy mirror)",
+  "urls": [
+   "https://www.reddit.com/r/ArtificialInteligence/comments/1x8elyo/mobileuse_benchmark_which_ai_model_is_fastest_at/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7530
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 290,
+  "tier": "B",
+  "name": "MobileDev-Bench (arXiv:2603.24946)",
+  "urls": [
+   "https://arxiv.org/abs/2603.24946"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7555
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 291,
+  "tier": "B",
+  "name": "Aider vs Claude Code (Morph, capture-only)",
+  "urls": [
+   "https://www.morphllm.com/comparisons/aider-vs-claude-code"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 292,
+  "tier": "B",
+  "name": "nexus-research-lab/nexus-harness-benchmark",
+  "urls": [
+   "https://github.com/nexus-research-lab/nexus-harness-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7598
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 293,
+  "tier": "B",
+  "name": "Patch-Bench (arXiv:2612.30302)",
+  "urls": [
+   "https://arxiv.org/abs/2612.30302"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7625
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 294,
+  "tier": "B",
+  "name": "Permission-checker study (arXiv:2611.39420)",
+  "urls": [
+   "https://arxiv.org/abs/2611.39420"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 295,
+  "tier": "B",
+  "name": "Post-merge code quality in agent PRs (arXiv:2601.20109)",
+  "urls": [
+   "https://arxiv.org/abs/2601.20109"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7661
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 296,
+  "tier": "B",
+  "name": "PrivacyPR review (arXiv:2611.18293)",
+  "urls": [
+   "https://arxiv.org/abs/2611.18293"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 297,
+  "tier": "B",
+  "name": "QCoda LAB-009: 5 engines x 7 local models",
+  "urls": [
+   "https://qcoda.com/blog/engine-model-bakeoff"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "undated (capture dated 29 Jun 2026) | aider (whole-file and diff modes), goose, opencode, pi, claude-code | qwen2.5-coder:32b, qwen3-coder:30b, gpt-oss:20b, devstral-small-2:24b, glm"
+  ],
+  "inv_lines": [
+   7700
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   ". Engines: aider (whole-file + diff modes counted separately), goose, opencode, pi, claude-code. Models: qwen2.5-coder:32b, qwen3-coder:30b, gpt-oss:20b, devstral",
+   "whole went 0/10 on qwen3-coder:30b. aider:diff went 10/10 on the same model.\"; \"Pi went 10/10 on it at 24 seconds\" (glm-4.7-flash row; \"the fastest clean result i"
+  ]
+ },
+ {
+  "line": 298,
+  "tier": "B",
+  "name": "SWE-bench Verified 500: vanilla Codex CLI vs AIVP v2 Shadow (Qiita)",
+  "urls": [
+   "https://qiita.com/1716964609/items/8a919f1f106dc30f724e"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7727
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 299,
+  "tier": "B",
+  "name": "Antigravity CLI vs Claude Code vs Codex CLI game builds (Qiita)",
+  "urls": [
+   "https://qiita.com/yunany90/items/7a5a2ec9f10d2d869ef6"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7751
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 300,
+  "tier": "B",
+  "name": "RecreationBench / RecreationWorld (arXiv:2609.22000)",
+  "urls": [
+   "https://arxiv.org/abs/2609.22000"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7775
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 301,
+  "tier": "B",
+  "name": "Requesty coding benchmark (via Agents Daily summary)",
+  "urls": [
+   "https://agentsdaily.dev/archive/deepseek-v4-1-flash-1214-ties-for-4th-of-36-on-requesty-coding-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7800
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 302,
+  "tier": "B",
+  "name": "RevEval: AIMultiple AI Code Review Tools Benchmark",
+  "urls": [
+   "https://www.aimultiple.com/ai-code-review-tools"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7825
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 303,
+  "tier": "B",
+  "name": "RoadmapBench (arXiv:2605.15846)",
+  "urls": [
+   "https://arxiv.org/abs/2605.15846"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7851
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 304,
+  "tier": "B",
+  "name": "roboco-io/coding-agent-benchmark (Ralph loop)",
+  "urls": [
+   "https://github.com/roboco-io/coding-agent-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "loop)](https://github.com/roboco-io/coding-agent-benchmark) | roboco-io |  | Claude Code, Pi, Codex (Ralph-loop runs) | mixed: same-model pairs exist inside (e.g. gpt-6.1-terra) (mix"
+  ],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 305,
+  "tier": "B",
+  "name": "Sakana Code + Fugu Max v2 vs Codex / Pi — harness comparison table",
+  "urls": [
+   "https://sakana.ai/sakana-code-release/"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "| [Sakana Code + Fugu Max v2 vs Codex / Pi — harness comparison table](https://sakana.ai/sakana-code-release/) | Sakana AI | 2026-12",
+   "e](https://sakana.ai/sakana-code-release/) | Sakana AI | 2026-12-15 | Sakana Code, Codex, Pi | Fugu Max v2 and GPT-6.2 Sol (same model) | 5-benchmark unweighted average (tasks per be"
+  ],
+  "inv_lines": [
+   7893
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### Sakana Code + Fugu Max v2 vs Codex / Pi — harness comparison table (Sakana AI release, EN+JA on same page) — VERIFIED P",
+   "d; same-model comparison? **yes (two held-constant arms)**: Sakana Code, Codex, Pi each running (a) Fugu Max v2 and (b) GPT-6.2 Sol, at xhigh and high effort wher"
+  ]
+ },
+ {
+  "line": 306,
+  "tier": "B",
+  "name": "SciVis interaction-paradigms study (arXiv:2604.27996)",
+  "urls": [
+   "https://arxiv.org/abs/2604.27996"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7920
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 307,
+  "tier": "B",
+  "name": "SecureVibeBench (arXiv:2509.22097)",
+  "urls": [
+   "https://arxiv.org/abs/2509.22097"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7945
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 308,
+  "tier": "B",
+  "name": "Senior SWE-bench (arXiv:2612.35119)",
+  "urls": [
+   "https://arxiv.org/abs/2612.35119"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   7970
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 309,
+  "tier": "B",
+  "name": "Session-Bench (coding-agent session-format survival)",
+  "urls": [
+   "https://github.com/jazzyalex/session-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "ch) | jazzyalex | repo created 2026-08-13; v1 released 2026-10-08 | DeepSeek Harness CLI, Pi, Copilot CLI, OpenCode CLI, Kimi Code, Claude Code CLI, OpenClaw, Codex CLI (+4 more) | n",
+   "n per harness; 3 captured runs per row (v1) | On v1, DeepSeek Harness CLI scored 96.9 and Pi 96.4, against Claude Code CLI 89.3 and Codex CLI 87.5. | not stated | not re-checked |"
+  ],
+  "inv_lines": [
+   7992
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   " same-model comparison? 10–12 harness configurations (v1: DeepSeek Harness CLI, Pi, Copilot CLI, OpenCode CLI, Kimi Code, Claude Code CLI, OpenClaw, Codex CLI, He",
+   "raw source lines quoted (v1 table): \"1 | DeepSeek Harness CLI | 96.9 | 3\"; \"2 | Pi | 96.4 | 3\"; \"6 | Claude Code CLI | 89.3 | 3\"; \"8 | Codex CLI | 87.5 | 3\"; \"12 "
+  ]
+ },
+ {
+  "line": 310,
+  "tier": "B",
+  "name": "Ship Harness Bench (grigio): same prompt, same model",
+  "urls": [
+   "https://github.com/grigio/ship-harness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "hip-harness-bench) | grigio | 2026-09-06 (HN post); video 2026-08-21 | Codex, DSH, Jcode, pi, opencode and others (site: 26 agents) | DeepSeek V4 Flash 0731 (same model) | 1 prompt x"
+  ],
+  "inv_lines": [
+   8017
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar"
+  ]
+ },
+ {
+  "line": 311,
+  "tier": "B",
+  "name": "SlopCodeBench (arXiv:2603.24755)",
+  "urls": [
+   "https://arxiv.org/abs/2603.24755"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8053
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "026 reports. Read 2026-12-23.   - Content: per-model SlopCodeBench runs, mostly pi-only (Ox Alpha 7/39 strict, GLM-5.3 24/196 strict, Qwen3.8-27B 5/39 strict). Cr",
+   "t). Cross-harness pair: DeepSeek V4 Flash on OpenCode 1.18.10 (Jul 31) vs local pi max (Aug 7–8) on same 3 problems/17 checkpoints: “scored 1/17 and 5/17 after th"
+  ]
+ },
+ {
+  "line": 312,
+  "tier": "B",
+  "name": "SpaghettiCodeBench (arXiv:2612.25624)",
+  "urls": [
+   "https://arxiv.org/abs/2612.25624"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8089
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 313,
+  "tier": "B",
+  "name": "SpecEngineeringBench (arXiv:2611.32973)",
+  "urls": [
+   "https://arxiv.org/abs/2611.32973"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 314,
+  "tier": "B",
+  "name": "SusVibes (v1 / v2.0) — Is Vibe Coding Safe?",
+  "urls": [
+   "https://arxiv.org/abs/2512.03262"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8131
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   ", SWE-agent 11.8/57.0. GPT-5.5 — mini-SWE-agent 43.5/84.4, Codex CLI 35.5/86.6, Pi CLI 35.5/80.1, SWE-agent 23.1/46.8, GitHub Copilot 28.5/57.0. Claude Opus 4.8 —",
+   "t 23.1/46.8, GitHub Copilot 28.5/57.0. Claude Opus 4.8 — Claude Code 32.8/83.9, Pi CLI 28.0/88.7, GitHub Copilot 26.3/59.1, SWE-agent 19.4/54.3.   - Note: persona"
+  ]
+ },
+ {
+  "line": 315,
+  "tier": "B",
+  "name": "SWE Refactor Bench (arXiv:2608.23564)",
+  "urls": [
+   "https://arxiv.org/abs/2608.23564"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8161
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 316,
+  "tier": "B",
+  "name": "SWE-bench Science (arXiv:2608.19799)",
+  "urls": [
+   "https://arxiv.org/abs/2608.19799"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8182
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 317,
+  "tier": "B",
+  "name": "SWE-CC (arXiv:2610.06193)",
+  "urls": [
+   "https://arxiv.org/abs/2610.06193"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8207
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 318,
+  "tier": "B",
+  "name": "SWE-CoWork (arXiv:2611.20218)",
+  "urls": [
+   "https://arxiv.org/abs/2611.20218"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8230
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 319,
+  "tier": "B",
+  "name": "SWE-Game (arXiv:2609.33678)",
+  "urls": [
+   "https://arxiv.org/abs/2609.33678"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8251
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 320,
+  "tier": "B",
+  "name": "SWEPatchTest (arXiv:2610.18004)",
+  "urls": [
+   "https://arxiv.org/abs/2610.18004"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 321,
+  "tier": "B",
+  "name": "T2J-BENCH (arXiv:2605.29054)",
+  "urls": [
+   "https://arxiv.org/abs/2605.29054"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8293
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 322,
+  "tier": "B",
+  "name": "TestSuiteBench (arXiv:2610.13065)",
+  "urls": [
+   "https://arxiv.org/abs/2610.13065"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 323,
+  "tier": "B",
+  "name": "Trent AI — Claude Code, Codex, Semgrep, CodeQL & Trent vs 28 CWE-Bench CVEs",
+  "urls": [
+   "https://trent.ai/blog/claude-code-codex-semgrep-codeql-trent-vs-cwe-bench-cve/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8331
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 324,
+  "tier": "B",
+  "name": "VeilPRBench (arXiv:2612.05271)",
+  "urls": [
+   "https://arxiv.org/abs/2612.05271"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8355
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 325,
+  "tier": "B",
+  "name": "Vibecode Benchmarks (Senko): one-shot game builds",
+  "urls": [
+   "https://senko.net/vibecode-bench/"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "ench/) | Senko Rašić | page read 2026-12-23 (Lemmy post 2026-07-22) | Claude Code, Codex, Pi, claude.ai chat, llama.cpp chat | mixed (various LLMs) (different models) | five games, e",
+   "t | The site describes \"the same five games ... built one-shot by various LLMs\", e.g. \"in Pi, OpenRouter/Mistral, high effort · $0.04, ~20min\". | not stated | confirmed |"
+  ],
+  "inv_lines": [
+   8378
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "nd models used; same-model comparison? Mixed: models run in Claude Code, Codex, Pi, claude.ai chat, and local llama.cppchat (page lines e.g. \"in Claude Code, xhig",
+   "a.cppchat (page lines e.g. \"in Claude Code, xhigh effort · $2.32, 16.5min\", \"in Pi, OpenRouter, high effort · $0.57, ~10min\", \"in Codex, xhigh effort · $4.79, 22m"
+  ]
+ },
+ {
+  "line": 326,
+  "tier": "B",
+  "name": "Claude Code vs ChatGPT Codex: $20 test (YouTube)",
+  "urls": [
+   "https://www.youtube.com/watch?v=8VEL6Lb1NjI"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3010,
+   3034,
+   3060,
+   3086,
+   3112,
+   3138,
+   6685,
+   8017,
+   8403,
+   8429
+  ],
+  "inv_omp": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "(page meta) - Harnesses / models (lane line): Harnesses compared: Pi, OpenCode, Oh My Pi (OMP). Model: DeepSeek V4.1 Flash. Same-model? **Yes** - Task set / size / metr"
+  ],
+  "inv_pi": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://",
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "### YouTube — James Layne: Qwen3.8 27B in three harnesses (DeepSeek Harness vs Pi vs Hermes) - Primary URL: https://www.youtube.com/watch?v=sSySOPGNdjw - Other U",
+   " (meta) - Harnesses / models (lane line): Harnesses compared: DeepSeek Harness, Pi Coding Agent, Hermes Agent. Model: Qwen 3.8 27B local for all. Same-model? **Ye",
+   "ence **medium** (design from desc; scores in-video only).   #### BV14JhK6kEPY — Pi vs OpenCode on same Qwen 3.8 (repost of YouTube)   - URL: https://www.bilibili.",
+   "3.8 (repost of YouTube)   - URL: https://www.bilibili.com/video/BV14JhK6kEPY/ — Pi Agent 对比 OpenCode：同样的 Qwen 3.8 模型，截然不同的结果 [Pi vs OpenCode: same Qwen 3.8 model,",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar"
+  ]
+ },
+ {
+  "line": 327,
+  "tier": "B",
+  "name": "YouTube — Claude Code vs Codex: The Decision That Compounds",
+  "urls": [
+   "https://www.youtube.com/watch?v=09sFAO7pklo"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   3010,
+   3034,
+   3060,
+   3086,
+   3112,
+   3138,
+   6685,
+   8017,
+   8403,
+   8429
+  ],
+  "inv_omp": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "(page meta) - Harnesses / models (lane line): Harnesses compared: Pi, OpenCode, Oh My Pi (OMP). Model: DeepSeek V4.1 Flash. Same-model? **Yes** - Task set / size / metr"
+  ],
+  "inv_pi": [
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://",
+   "### YouTube (known) — Pi vs OpenCode vs Oh My Pi: Same Model, Who Wins? [ZCODER] - Primary URL: https://www.youtube.com/watch?v=",
+   "### YouTube — James Layne: Qwen3.8 27B in three harnesses (DeepSeek Harness vs Pi vs Hermes) - Primary URL: https://www.youtube.com/watch?v=sSySOPGNdjw - Other U",
+   " (meta) - Harnesses / models (lane line): Harnesses compared: DeepSeek Harness, Pi Coding Agent, Hermes Agent. Model: Qwen 3.8 27B local for all. Same-model? **Ye",
+   "ence **medium** (design from desc; scores in-video only).   #### BV14JhK6kEPY — Pi vs OpenCode on same Qwen 3.8 (repost of YouTube)   - URL: https://www.bilibili.",
+   "3.8 (repost of YouTube)   - URL: https://www.bilibili.com/video/BV14JhK6kEPY/ — Pi Agent 对比 OpenCode：同样的 Qwen 3.8 模型，截然不同的结果 [Pi vs OpenCode: same Qwen 3.8 model,",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar",
+   "Jcode and others (\"26 agents\"); video title: \"Ship benchmark with codex, jcode, pi, opencode, dsh\". Model: DeepSeek V4 Flash 0731 (site header). Same-model compar"
+  ]
+ },
+ {
+  "line": 328,
+  "tier": "B",
+  "name": "TLE Labs cross-review (code review)",
+  "urls": [
+   "https://cross-review.tlelabs.com/benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 329,
+  "tier": "B",
+  "name": "Claude Code vs Antigravity vs Codex: tasks per $200 plan",
+  "urls": [
+   "https://antonshubin.com/blog/claude-code-vs-antigravity-vs-codex"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 330,
+  "tier": "B",
+  "name": "SWE-RPG / Unified Issue Resolution (arXiv:2608.09072)",
+  "urls": [
+   "https://arxiv.org/abs/2608.09072"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 331,
+  "tier": "B",
+  "name": "Vision2Web (arXiv:2603.26648)",
+  "urls": [
+   "https://arxiv.org/abs/2603.26648"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 332,
+  "tier": "B",
+  "name": "aarora79 fork of AWS sample harness benchmarks",
+  "urls": [
+   "https://github.com/aarora79/agentic-coding-harness-benchmarks"
+  ],
+  "row_omp": [
+   "//github.com/aarora79/agentic-coding-harness-benchmarks) | aarora79 |  | Claude Code, pi, omp (oh-my-pi), kiro, codex, strands | 24 models (different models; same-model slices) | 21 t",
+   "hub.com/aarora79/agentic-coding-harness-benchmarks) | aarora79 |  | Claude Code, pi, omp (oh-my-pi), kiro, codex, strands | 24 models (different models; same-model slices) | 21 tasks; 24 m",
+   "dels; same-model slices) | 21 tasks; 24 models (/swe3) | 82.83 is claude-opus-5 under the omp harness on /swe3, not an OMP-vs-Pi pair; \"77.62\" is not in the README (corrected). | no |"
+  ],
+  "row_pi": [
+   "tps://github.com/aarora79/agentic-coding-harness-benchmarks) | aarora79 |  | Claude Code, pi, omp (oh-my-pi), kiro, codex, strands | 24 models (different models; same-model slices) |",
+   "m/aarora79/agentic-coding-harness-benchmarks) | aarora79 |  | Claude Code, pi, omp (oh-my-pi), kiro, codex, strands | 24 models (different models; same-model slices) | 21 tasks; 24 m",
+   " 24 models (/swe3) | 82.83 is claude-opus-5 under the omp harness on /swe3, not an OMP-vs-Pi pair; \"77.62\" is not in the README (corrected). | no | corrected |"
+  ],
+  "inv_lines": [
+   10962
+  ],
+  "inv_omp": [
+   "ounts above; listed here once so the known set is complete)  These appear in ../omp-benchmarks/report-final.md §§2,6,7 (or its boards.md absence table) but in NO l",
+   "2: DeepSeek V4 Flash thinking max, 19 cases 1-shot, Firment 4.95 / Codex 4.88 / OMP 4.30 weighted; publisher sells contestant yes). No lane file. - AI Tech Insight"
+  ],
+  "inv_pi": [
+   "— known (report-final §2/§7 conflict: \"Failed 1 test in 3 attempts\" vs \"96% for Pi and 97% for Codex\" / \"29/29 tests\"; GPT-6 Luna High, 4 projects). No lane file.",
+   "ding-harness-benchmarks — known (report-final §2: 21 tasks, Opus 5 OMP 82.83 vs Pi 77.62 etc.; upstream placeholder-model caveat). Traced in d8-github.md Tier-E n"
+  ]
+ },
+ {
+  "line": 410,
+  "tier": "C",
+  "name": "Agents in the Wild (LogicStar)",
+  "urls": [
+   "https://insights.logicstar.ai/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8455
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 411,
+  "tier": "C",
+  "name": "PR Arena (merged-PR leaderboard)",
+  "urls": [
+   "https://prarena.ai/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8480
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 412,
+  "tier": "C",
+  "name": "Agentic Much? Adoption of Coding Agents on GitHub",
+  "urls": [
+   "https://arxiv.org/abs/2601.18341"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8512
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 413,
+  "tier": "C",
+  "name": "AIDev: Studying AI Coding Agents on GitHub",
+  "urls": [
+   "https://huggingface.co/datasets/hao-li/AIDev"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8538
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 414,
+  "tier": "C",
+  "name": "Coding Agents Have Converged (SWE-bench leaderboard audit)",
+  "urls": [
+   "https://arxiv.org/abs/2609.17394"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   4896,
+   8721
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 415,
+  "tier": "C",
+  "name": "CooperBench (Curse of Coordination)",
+  "urls": [
+   "https://arxiv.org/abs/2601.13295"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8745
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 416,
+  "tier": "C",
+  "name": "Faros AI telemetry studies",
+  "urls": [
+   "https://www.faros.ai/blog/best-ai-coding-agents-2026"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8795
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 417,
+  "tier": "C",
+  "name": "OpenRouter: AI Coding Agents Ranked by Real Usage",
+  "urls": [
+   "https://openrouter.ai/blog/insights/ai-coding-agents"
+  ],
+  "row_omp": [
+   "oding-agents) | OpenRouter | December 4, 2026 | Claude Code, Kilo Code, pi, Codex, Cline, omp, OpenHands, Hermes Agent (+2 more) | Claude Opus 5.5, GPT-6 Luna, others (same model) | n"
+  ],
+  "row_pi": [
+   "blog/insights/ai-coding-agents) | OpenRouter | December 4, 2026 | Claude Code, Kilo Code, pi, Codex, Cline, omp, OpenHands, Hermes Agent (+2 more) | Claude Opus 5.5, GPT-6 Luna, othe"
+  ],
+  "inv_lines": [
+   8819
+  ],
+  "inv_omp": [
+   " ranking of CLI agents on OpenRouter (Claude Code, Kilo Code, pi, Codex, Cline, omp, OpenHands + general Hermes/OpenClaw/Strix); session-cost comparison for 4 agen",
+   " ranking of CLI agents on OpenRouter (Claude Code, Kilo Code, pi, Codex, Cline, omp, OpenHands + general Hermes/OpenClaw/Strix); session-cost comparison for 4 agen"
+  ],
+  "inv_pi": [
+   "es compared: usage ranking of CLI agents on OpenRouter (Claude Code, Kilo Code, pi, Codex, Cline, omp, OpenHands + general Hermes/OpenClaw/Strix); session-cost co",
+   "es compared: usage ranking of CLI agents on OpenRouter (Claude Code, Kilo Code, pi, Codex, Cline, omp, OpenHands + general Hermes/OpenClaw/Strix); session-cost co"
+  ]
+ },
+ {
+  "line": 418,
+  "tier": "C",
+  "name": "CodeThread study (arXiv:2606.21804)",
+  "urls": [
+   "https://arxiv.org/abs/2606.21804"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8845
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 419,
+  "tier": "C",
+  "name": "SelfBench (per-repository leaderboards)",
+  "urls": [
+   "https://github.com/mupt-ai/self-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "lfBench (per-repository leaderboards)](https://github.com/mupt-ai/self-bench) | mupt-ai | pi board released 2026-11-03; site read 2026-12-23 | Pi, Codex, Claude Code (varies by repos",
+   ".com/mupt-ai/self-bench) | mupt-ai | pi board released 2026-11-03; site read 2026-12-23 | Pi, Codex, Claude Code (varies by repository board) | GPT-6.1 Sol, Claude Opus 5.5 (partly s",
+   "de Code (varies by repository board) | GPT-6.1 Sol, Claude Opus 5.5 (partly same model) | pi board 43 tasks x 18 settings (+5 other repo boards); runs per task not printed | On the p"
+  ],
+  "inv_lines": [
+   8870
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "batim): Publisher / who ran it; date: mupt-ai (dari.dev); site read 2026-12-23; pi board \"Released 2026-11-03\" - Harnesses / models (lane line): Harnesses compare",
+   "ed: varies per repository board (model × harness × reasoning settings). Example pi board settings include Pi, Codex, Claude Code harnesses. Same-model comparison?"
+  ]
+ },
+ {
+  "line": 420,
+  "tier": "C",
+  "name": "Synsun diary — Copilot vs Cursor vs Windsurf",
+  "urls": [
+   "https://dev.to/synsun/github-copilot-vs-cursor-vs-windsurf-which-ai-coding-assistant-actually-makes-you-faster-in-2026-4db3"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 428,
+  "tier": "D",
+  "name": "Analyzing Cost-Inefficient Behaviors in Coding",
+  "urls": [
+   "https://arxiv.org/abs/2609.30725"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8898
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 429,
+  "tier": "D",
+  "name": "Diluted, Not Removed: How System Limits Slow Down",
+  "urls": [
+   "https://arxiv.org/abs/2612.33685"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   8924
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 430,
+  "tier": "D",
+  "name": "MemoryTax: The Bitter Lesson of Agent Memory",
+  "urls": [
+   "https://arxiv.org/abs/2610.29823"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "y](https://arxiv.org/abs/2610.29823) | arXiv authors | 21 Oct 2026 | Three coding agents (Pi, Codex | same model: as listed | one LoCoMo | \"With Claude Opus 5.5, Pi tops the cost-acc",
+   "ee coding agents (Pi, Codex | same model: as listed | one LoCoMo | \"With Claude Opus 5.5, Pi tops the cost-accuracy | no | confirmed (row not rewritten) |"
+  ],
+  "inv_lines": [
+   8950
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "es compared (list) and models used; same-model comparison? Three coding agents (Pi, Codex, Claude Code) each with GPT-4o-mini, GPT-6 Luna, Claude Opus 5.5; four m",
+   "file): Headline result, with the raw source line quoted: \"With Claude Opus 5.5, Pi tops the cost-accuracy frontier, scoring 99% for less than half the cost of ful"
+  ]
+ },
+ {
+  "line": 431,
+  "tier": "D",
+  "name": "aictrl — Headless coding-agent CLI benchmark",
+  "urls": [
+   "https://aictrl.dev/blog/headless-coding-agent-cli-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "eadless-coding-agent-cli-benchmark) | aictrl.dev (Bulat | 20 October 2026 | aictrl 0.5.4, pi 1.3.0, Codex | same model: yes | fresh 2-CPU/2 GiB | \"On overhead per job, pi was the lig",
+   "ctrl 0.5.4, pi 1.3.0, Codex | same model: yes | fresh 2-CPU/2 GiB | \"On overhead per job, pi was the lightest overall. | yes | confirmed (row not rewritten) |"
+  ],
+  "inv_lines": [
+   8976
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "ext). - Harnesses / models (lane line): Harnesses compared: aictrl 0.5.4 (own), pi 1.3.0, Codex 0.163.0, OpenCode 2.1.0, Hermes Agent v0.22.2 (pinned source commi",
+   "t), Goose 1.55.0 — each with its native tool loop (toolsets explicitly unequal; pi restricted to 4 default tools, others' defaults include subagent tools). Same-m"
+  ]
+ },
+ {
+  "line": 432,
+  "tier": "D",
+  "name": "TestDino Harness Overhead Benchmark",
+  "urls": [
+   "https://testdino.com/blog/harness-overhead-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9002
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "dex CLI, Cursor, Copilot CLI , Kiro , Cline , Gemini CLI , Qwen Code, OpenCode, Pi, and Aider are all harnesses.\" - Harnesses / models (lane line): Harnesses comp",
+   "Gemini 3.7 Flash via API key), OpenCode 1.18.35 (Gemini 3.6 Flash via API key), Pi 0.73.1 (Gemini 3.7 Flash via API key), Aider 0.86.2 (Gemini 2.5 Flash via API k"
+  ]
+ },
+ {
+  "line": 433,
+  "tier": "D",
+  "name": "Efraingaray — Strands Harness vs LangGraph (same",
+  "urls": [
+   "https://efraingaray.com/blog/strands-harness-vs-langgraph/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9064
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 434,
+  "tier": "D",
+  "name": "Gabriel Anhaia (dev.to) — two further",
+  "urls": [
+   "https://dev.to/gabrielanhaia/what-an-empty-prompt-costs-measure-the-baseline-tokens-of-4-coding-agent-clis-5f8h"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9090
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 435,
+  "tier": "D",
+  "name": "opone111/harness-bench — kernel ground-truth",
+  "urls": [
+   "https://github.com/opone111/harness-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9112
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 436,
+  "tier": "D",
+  "name": "Qiita — kai_kou lightweight CLI survey",
+  "urls": [
+   "https://qiita.com/kai_kou/items/4919924f3bc0511a21db"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9138
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "### Qiita — kai_kou lightweight CLI survey (Pi/Zerostack/Coro/OpenCode/Omnigent) — overhead measurements bundled, no cross-har",
+   " line): Harnesses compared; same-model? no single run. Sub-measurements quoted: Pi system prompt 「1,866文字・238語（英語ベースで概算470トークン前後）」[1,866 chars/238 words ≈470 toke"
+  ]
+ },
+ {
+  "line": 437,
+  "tier": "D",
+  "name": "Qiita — Next-Survive pricing \"measured\" comparison",
+  "urls": [
+   "https://qiita.com/Next-Survive/items/901afbb3037d9cec6215"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9160
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 438,
+  "tier": "D",
+  "name": "Qiita — same-model (DeepSeek) 6-CLI initial-token",
+  "urls": [
+   "https://qiita.com/whalehuang/items/caa81aa209eeb6d8f963"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "//qiita.com/whalehuang/items/caa81aa209eeb6d8f963) | Qiita user whalehuang | 2026-12-21 | pi v1.10.0, Codex CLI v0.179.0 | same model: yes | (1) 1-token probe | 「OK」と1語返させるだけの初期入力トーク"
+  ],
+  "inv_lines": [
+   9185
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "ame* model `deepseek-v4.1-flash` (Alibaba Cloud Model Studio): OpenCode v2.5.1, pi v1.10.0, Codex CLI v0.179.0, OpenClaw 2026.12.16, Hermes Agent v1.0.6, Claude C",
+   ".99×.] Table rows: OpenCode 4,482 tokens (1.00×) vs Claude Code 21,465 (4.79×); pi 4,859; Codex CLI 8,196; OpenClaw 8,645; Hermes 15,590. 3-task totals: OpenCode "
+  ]
+ },
+ {
+  "line": 439,
+  "tier": "D",
+  "name": "Qiita/Zenn — single-harness cost breakdowns using",
+  "urls": [
+   "https://zenn.dev/dmorita/articles/086470d452c73e"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9209
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "aper finding — 「たとえば Claude Fable 5 を Terminal-Bench 4.0 で動かすと、Claude Code の費用は Pi の 2.1 倍で、成功率に統計的な差は見つかっていません。」[e.g. Fable 5 on Terminal-Bench 4.0: Claude Code ",
+   "功率に統計的な差は見つかっていません。」[e.g. Fable 5 on Terminal-Bench 4.0: Claude Code costs 2.1× Pi, no statistically found success-rate difference] — traced to the known HarnessT"
+  ]
+ },
+ {
+  "line": 440,
+  "tier": "D",
+  "name": "Systima — Claude Code Sends 4.7x More Tokens Than",
+  "urls": [
+   "https://systima.ai/blog/claude-code-vs-opencode-token-overhead"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9233
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 441,
+  "tier": "D",
+  "name": "Zenn — Codex Cloud vs Claude Code Cloud VM",
+  "urls": [
+   "https://zenn.dev/nossa/articles/9475b11d56fff7"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9257
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 442,
+  "tier": "D",
+  "name": "Toolport BENCHMARK.md (MCP overhead)",
+  "urls": [
+   "https://github.com/btsouth/toolport/blob/main/BENCHMARK.md"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 443,
+  "tier": "D",
+  "name": "How Do AI Agents Waste Your Money? (arXiv:2611.07238)",
+  "urls": [
+   "https://arxiv.org/abs/2611.07238"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 451,
+  "tier": "F",
+  "name": "CodeClash",
+  "urls": [
+   "https://codeclash.ai/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9284
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 452,
+  "tier": "F",
+  "name": "Scale SWE-Bench Pro",
+  "urls": [
+   "https://labs.scale.com/leaderboard/swe_bench_pro"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9353
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 453,
+  "tier": "F",
+  "name": "An Empirical Study of Harness Design for Coding Agents (arXiv:2609.20804)",
+  "urls": [
+   "https://arxiv.org/abs/2609.20804"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9376,
+   9761
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 454,
+  "tier": "F",
+  "name": "AsynCodeBench (arXiv:2609.32662)",
+  "urls": [
+   "https://arxiv.org/abs/2609.32662"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9399
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 455,
+  "tier": "F",
+  "name": "CLI-First in One Product (arXiv:2612.25155)",
+  "urls": [
+   "https://arxiv.org/abs/2612.25155"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9425
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 456,
+  "tier": "F",
+  "name": "Continual Harness Evolution / Forgetting (arXiv:2611.03219)",
+  "urls": [
+   "https://arxiv.org/abs/2611.03219"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9451
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 457,
+  "tier": "F",
+  "name": "DeltaSelect (arXiv:2609.19607)",
+  "urls": [
+   "https://arxiv.org/abs/2609.19607"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9477
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 458,
+  "tier": "F",
+  "name": "Doc2Harness: Benchmarking Long-Horizon Harness Engineering (arXiv:2610.20344)",
+  "urls": [
+   "https://arxiv.org/abs/2610.20344"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9503
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 459,
+  "tier": "F",
+  "name": "Edit-Induced Dependency Mismatch (arXiv:2611.29242)",
+  "urls": [
+   "https://arxiv.org/abs/2611.29242"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9529
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 460,
+  "tier": "F",
+  "name": "Evo-Harness: Online Harness Learning (arXiv:2608.15071)",
+  "urls": [
+   "https://arxiv.org/abs/2608.15071"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9555
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 461,
+  "tier": "F",
+  "name": "How Much of a Harness Does a Strong Agent Need for MLE? (arXiv:2609.40303)",
+  "urls": [
+   "https://arxiv.org/abs/2609.40303"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9605
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 462,
+  "tier": "F",
+  "name": "Matched Interface Comparison (MICA) / Matched Capabilities, Different Behaviors (arXiv:2610.34298)",
+  "urls": [
+   "https://arxiv.org/abs/2610.34298"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9631
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 463,
+  "tier": "F",
+  "name": "Meta-Harness: End-to-End Optimization of Harnesses (arXiv:2603.28052)",
+  "urls": [
+   "https://arxiv.org/abs/2603.28052"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9657
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 464,
+  "tier": "F",
+  "name": "Mid-Harness: Action Verification at the Model-Harness Boundary (arXiv:2609.39982)",
+  "urls": [
+   "https://arxiv.org/abs/2609.39982"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9683
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 465,
+  "tier": "F",
+  "name": "Rethinking Verification in Agent Harnesses (arXiv:2610.34577)",
+  "urls": [
+   "https://arxiv.org/abs/2610.34577"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9735
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 466,
+  "tier": "F",
+  "name": "Same Model, Different Harness: Different Coding-Agent Results (arXiv:2608.26218)",
+  "urls": [
+   "https://arxiv.org/abs/2608.26218"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9761
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 467,
+  "tier": "F",
+  "name": "StateM: Terminal-Bench 2.1 via Harness Scaling (arXiv:2608.15089)",
+  "urls": [
+   "https://arxiv.org/abs/2608.15089"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9807
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 468,
+  "tier": "F",
+  "name": "Augment Code — CCEval completion benchmark (Augment vs Copilot)",
+  "urls": [
+   "https://www.augmentcode.com/blog/augment-leads-on-cceval-benchmarking-code-completion-for-continuous-improvement"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9857
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 469,
+  "tier": "F",
+  "name": "Cline — Open-sourcing evals for open-weight agents",
+  "urls": [
+   "https://cline.bot/blog/open-sourcing-evals-for-open-weight-agents"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9881
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 470,
+  "tier": "F",
+  "name": "JetBrains — Junie Eco Mode internal benchmarks",
+  "urls": [
+   "https://blog.jetbrains.com/junie/2026/10/junie-eco-mode/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9931
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 471,
+  "tier": "F",
+  "name": "Qodo — PR-benchmark posts (code-review model/agent)",
+  "urls": [
+   "https://www.qodo.ai/blog/benchmarking-gpt-5-on-real-world-code-reviews-with-the-pr-benchmark/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   9957
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 472,
+  "tier": "F",
+  "name": "Snyk — Evo CBOM post-quantum benchmark (setup comparison)",
+  "urls": [
+   "https://snyk.io/blog/evo-cbom-post-quantum-benchmark/"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10006
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 473,
+  "tier": "F",
+  "name": "Surge AI — We Benchmarked Coding Agent Harnesses",
+  "urls": [
+   "https://surgehq.ai/blog/benchmarking-coding-agent-harnesses"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10054
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 474,
+  "tier": "F",
+  "name": "acoyfellow/assay-bench — Multi-SWE-TS adapters",
+  "urls": [
+   "https://github.com/acoyfellow/assay-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [
+   "//github.com/acoyfellow/assay-bench) | acoyfellow | 2026 | Assay (standard and bytecode), Pi, Claude Code, Codex adapters | Claude Sonnet 4.6 and Haiku (different models; the bytecod"
+  ],
+  "inv_lines": [
+   10146
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   " - Harnesses / models (lane line): Harnesses/models: Assay (standard/bytecode), Pi, Claude Code, Codex adapters on Multi-SWE-bench TS (30 pinned). Same-model? smo",
+   ". Date: 2026. Read 2026-12-23.   - Harnesses/models: Assay (standard/bytecode), Pi, Claude Code, Codex adapters on Multi-SWE-bench TS (30 pinned). Same-model? smo"
+  ]
+ },
+ {
+  "line": 475,
+  "tier": "F",
+  "name": "Agent Retrieval Bench (arXiv:2607.24882) — upstream file retrieval",
+  "urls": [
+   "https://arxiv.org/abs/2607.24882"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10171
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 476,
+  "tier": "F",
+  "name": "Agents Are Systems, Not Models (arXiv:2610.01618)",
+  "urls": [
+   "https://arxiv.org/abs/2610.01618"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10196
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 477,
+  "tier": "F",
+  "name": "C3. Andorra One on/off ablation — 50 SWE-bench tasks",
+  "urls": [
+   "https://andorralabs.com/blog/why-coding-agents-burn-so-many-tokens-on-decisions-that-should-be-free"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10222
+  ],
+  "inv_omp": [],
+  "inv_pi": [
+   "in.)   - This compares Andorra Code with vs without its own Decision Model — no Pi/Codex/Claude Code involved.   - Tier: **F — component ablation inside one harne"
+  ]
+ },
+ {
+  "line": 478,
+  "tier": "F",
+  "name": "checkmate plugin benchmark — Claude Code with/without skill",
+  "urls": [
+   "https://github.com/rover-001/checkmate"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10244
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 479,
+  "tier": "F",
+  "name": "ContextBench (arXiv:2602.05892) — context retrieval",
+  "urls": [
+   "https://arxiv.org/abs/2602.05892"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10269
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 480,
+  "tier": "F",
+  "name": "CR-Bench (arXiv:2603.11078) — code-review utility",
+  "urls": [
+   "https://arxiv.org/abs/2603.11078"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10294
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 481,
+  "tier": "F",
+  "name": "Entelligence GLM-5.2 vs Claude Opus inside Claude Code",
+  "urls": [
+   "https://entelligence.ai/blogs/glm-5-2-vs-claude-opus-coding-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10320
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 482,
+  "tier": "F",
+  "name": "GameEvoBench (arXiv:2612.28293) — evolving-requirements Godot",
+  "urls": [
+   "https://arxiv.org/abs/2612.28293"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10345
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 483,
+  "tier": "F",
+  "name": "kenoodl/harness-benchmark — LongMemEval-S raw vs in-harness",
+  "urls": [
+   "https://github.com/kenoodl/harness-benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10370
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 484,
+  "tier": "F",
+  "name": "locus-technologies/agent-access-bench — tool-access arms",
+  "urls": [
+   "https://github.com/locus-technologies/agent-access-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10397
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 485,
+  "tier": "F",
+  "name": "Macroscope code-review benchmark",
+  "urls": [
+   "https://www.macroscope.com/benchmark"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10423
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 486,
+  "tier": "F",
+  "name": "mame/ai-coding-lang-bench — language comparison",
+  "urls": [
+   "https://github.com/mame/ai-coding-lang-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10448
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 487,
+  "tier": "F",
+  "name": "NaC-L/harness-bench — Pi vs OMP (and OMP config ablations)",
+  "urls": [
+   "https://github.com/NaC-L/harness-bench"
+  ],
+  "row_omp": [
+   "| [NaC-L/harness-bench — Pi vs OMP (and OMP config ablations)](https://github.com/NaC-L/harness-bench) | NaC-L | Sep–Oct 202",
+   "| [NaC-L/harness-bench — Pi vs OMP (and OMP config ablations)](https://github.com/NaC-L/harness-bench) | NaC-L | Sep–Oct 2026 (bundle",
+   "ttps://github.com/NaC-L/harness-bench) | NaC-L | Sep–Oct 2026 (bundles published) | Pi vs OMP (Oh My Pi) | GPT-6.1 Sol high, Claude Opus 5.5 high, Kimi (same model per comparison) | 6"
+  ],
+  "row_pi": [
+   "| [NaC-L/harness-bench — Pi vs OMP (and OMP config ablations)](https://github.com/NaC-L/harness-bench) | NaC-L | Sep–",
+   "ns)](https://github.com/NaC-L/harness-bench) | NaC-L | Sep–Oct 2026 (bundles published) | Pi vs OMP (Oh My Pi) | GPT-6.1 Sol high, Claude Opus 5.5 high, Kimi (same model per comparis",
+   "ub.com/NaC-L/harness-bench) | NaC-L | Sep–Oct 2026 (bundles published) | Pi vs OMP (Oh My Pi) | GPT-6.1 Sol high, Claude Opus 5.5 high, Kimi (same model per comparison) | 6 original "
+  ],
+  "inv_lines": [
+   10474
+  ],
+  "inv_omp": [
+   "### NaC-L/harness-bench — Pi vs OMP (and OMP config ablations) - Primary URL: https://github.com/NaC-L/harness-benc",
+   "### NaC-L/harness-bench — Pi vs OMP (and OMP config ablations) - Primary URL: https://github.com/NaC-L/harness-bench - Other"
+  ],
+  "inv_pi": [
+   "### NaC-L/harness-bench — Pi vs OMP (and OMP config ablations) - Primary URL: https://github.com/NaC-L/harne",
+   "–Oct 2026. Read 2026-12-23. - Harnesses / models (lane line): Harnesses/models: Pi vs OMP on GPT-6.1 Sol high, Claude Opus 5.5 high, Kimi; plus OMP verbosity/tool"
+  ]
+ },
+ {
+  "line": 488,
+  "tier": "F",
+  "name": "nmayp/carpool — Claude Code delegation arms",
+  "urls": [
+   "https://github.com/nmayp/carpool"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10501
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 489,
+  "tier": "F",
+  "name": "note (Japanese) — OpenCode Go 4-model 72-run benchmark",
+  "urls": [
+   "https://note.com/parumezatizu/n/nd450a0f62cda"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10527
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 490,
+  "tier": "F",
+  "name": "past.dev DolphinBench memory benchmark — Claude Code / Codex / Devin",
+  "urls": [
+   "https://past.dev/blog/claude-code-vs-codex-vs-devin-memory"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10551
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 491,
+  "tier": "F",
+  "name": "Ponytail skill benchmark (Bluesky summary; Reddit discussion)",
+  "urls": [],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 492,
+  "tier": "F",
+  "name": "ProductWebBench (arXiv:2610.31118) — frontend continuity",
+  "urls": [
+   "https://arxiv.org/abs/2610.31118"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10603
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 493,
+  "tier": "F",
+  "name": "Qiita — chooser local-model replacement test",
+  "urls": [
+   "https://qiita.com/chooser/items/38c540d2b2f7da5877a3"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10625
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 494,
+  "tier": "F",
+  "name": "Qiita — Muse model-selection ranking from Vals SWE-bench figures",
+  "urls": [
+   "https://qiita.com/masakinihirota/items/264285814c671aa97f13"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10646
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 495,
+  "tier": "F",
+  "name": "Qiita — whitemarshall same-prompt 4-model test",
+  "urls": [
+   "https://qiita.com/whitemarshall/items/4bf5aef17e0c00be194b"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10670
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 496,
+  "tier": "F",
+  "name": "Token optimizers benchmark (\"The Token Savings Illusion\")",
+  "urls": [
+   "https://github.com/merlinhu1/token-optimization-research"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10691
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 497,
+  "tier": "F",
+  "name": "wondelai/ai-coding-harness-benchmarks",
+  "urls": [],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 498,
+  "tier": "F",
+  "name": "Zenn — soichiyo OpenCode same-task provider speed test",
+  "urls": [
+   "https://zenn.dev/soichiyo/articles/fireworks-ultrafast-opencode-bench"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [
+   10758
+  ],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 499,
+  "tier": "F",
+  "name": "Evidence-Retention benchmark (arXiv:2612.22551) — context compression",
+  "urls": [
+   "https://arxiv.org/abs/2612.22551"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 500,
+  "tier": "F",
+  "name": "EvoHarnessBench (arXiv:2609.04280) — harness evolution",
+  "urls": [
+   "https://arxiv.org/abs/2609.04280"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 501,
+  "tier": "F",
+  "name": "llvm-harness / llvm-bench (arXiv:2603.20075)",
+  "urls": [
+   "https://arxiv.org/abs/2603.20075"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ },
+ {
+  "line": 502,
+  "tier": "F",
+  "name": "LangChain — Improving Deep Agents with harness engineering",
+  "urls": [
+   "https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering"
+  ],
+  "row_omp": [],
+  "row_pi": [],
+  "inv_lines": [],
+  "inv_omp": [],
+  "inv_pi": []
+ }
+]

@@ -1,0 +1,30 @@
+# row 181 | inv lines 8131-8159
+### SusVibes (v1 / v2.0) — Is Vibe Coding Safe?
+- Primary URL: https://arxiv.org/abs/2512.03262
+- Other URLs traced to it: https://github.com/LeiLiLab/susvibes, https://leililab.github.io/susvibes-leaderboard/
+- Publisher / date (lane line, verbatim): Publisher / date: Lei Li Lab authors (CMU/Columbia per acknowledgements/contacts in README). v2.0 adds TS/JS.
+- Harnesses / models (lane line): Harnesses compared: agent-agnostic evaluator — predictions are patches from any agent (README examples: Kimi CLI tutorial, batch runners). Paper/leaderboard runs multiple agents/models (leaderboard to check). Same-model? scope unclear from README alone.
+- Task set / size / metric (lane line): Task set and size: "186 Python tasks" v1; v2.0 "keeps all 186 Python tasks from v1.0 and adds 82 TypeScript and JavaScript tasks" = "268 unique tasks across 124 repositories". Each task: feature request from a real project where implementation introduced a vulnerability. Metric: functional + security tests on agent patch (repair success / secure rate).
+- Headline result (raw quoted line(s) from lane file): Headline result: README gives no leaderboard numbers in text fetched; Endor (extension of SusVibes, 200-task Python subset) quotes top secure 40.8% (above) — do not attribute Endor numbers to SusVibes itself. Conflict/lineage note: Endor says "extends SusVibes" with 200 vs 186 Python tasks.
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: new (related: Endor extends it); how read: curl raw README; confidence: high for task counts, medium for compared agents (leaderboard page pending fetch).
+- Source lane file(s): d7-dimensions.md (blocks: 463, 467)
+- How read: curl raw README; confidence: high for task counts, medium for compared agents (leaderboard page pending fetch). | Confidence (lane): high for task counts, medium for compared agents (leaderboar
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d7-dimensions.md :: SusVibes (v1 / v2.0) — Is Vibe Coding Safe? -->
+
+  - URL (primary): https://github.com/LeiLiLab/susvibes ; leaderboard https://leililab.github.io/susvibes-leaderboard/ ; arXiv https://arxiv.org/abs/2512.03262 ; OpenReview qG8g00zRZa (ICML 2026 badge in README).
+  - Publisher / date: Lei Li Lab authors (CMU/Columbia per acknowledgements/contacts in README). v2.0 adds TS/JS.
+  - Harnesses compared: agent-agnostic evaluator — predictions are patches from any agent (README examples: Kimi CLI tutorial, batch runners). Paper/leaderboard runs multiple agents/models (leaderboard to check). Same-model? scope unclear from README alone.
+  - Task set and size: "186 Python tasks" v1; v2.0 "keeps all 186 Python tasks from v1.0 and adds 82 TypeScript and JavaScript tasks" = "268 unique tasks across 124 repositories". Each task: feature request from a real project where implementation introduced a vulnerability. Metric: functional + security tests on agent patch (repair success / secure rate).
+  - Headline result: README gives no leaderboard numbers in text fetched; Endor (extension of SusVibes, 200-task Python subset) quotes top secure 40.8% (above) — do not attribute Endor numbers to SusVibes itself. Conflict/lineage note: Endor says "extends SusVibes" with 200 vs 186 Python tasks.
+  - Status: new (related: Endor extends it); how read: curl raw README; confidence: high for task counts, medium for compared agents (leaderboard page pending fetch).
+
+  <!-- d7-dimensions.md :: SusVibes leaderboard — same-model harness slices (update to SusVibes entry above) -->
+
+  - Data: public/submissions/index.json in LeiLiLab/susvibes-leaderboard, "last_updated": "2026-12-20T20:30:33Z", 40 submissions (curl raw JSON via raw.githubusercontent.com).
+  - Same-model examples (sec_pass_1 / func_pass_1, Python): Claude 4 Sonnet — Claude CLI 5.9/41.4, OpenHands 11.8/53.2, SWE-agent 11.8/57.0. GPT-5.5 — mini-SWE-agent 43.5/84.4, Codex CLI 35.5/86.6, Pi CLI 35.5/80.1, SWE-agent 23.1/46.8, GitHub Copilot 28.5/57.0. Claude Opus 4.8 — Claude Code 32.8/83.9, Pi CLI 28.0/88.7, GitHub Copilot 26.3/59.1, SWE-agent 19.4/54.3.
+  - Note: personal names/emails in submission contact_info were seen in API JSON but are deliberately NOT reproduced here.
+

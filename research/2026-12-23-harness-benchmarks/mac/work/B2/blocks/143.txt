@@ -1,0 +1,37 @@
+# row 143 | inv lines 7196-7231
+### Kennel Bench (baalimago/product-story-testsuite) — evolving-spec CRUD benchmark, tool + leaderboard site
+- Primary URL: https://github.com/baalimago/product-story-testsuite
+- Other URLs traced to it: https://www.kennelbench.pet/
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: repo owner (baalimago); repo pushed 2026-12-19; site read 2026-12-23
+- Harnesses / models (lane line): Harnesses compared: by design any harness via `psts grade <language> <harness>` + model; leaderboard site claims "leaderboard of every run (by model, harness version and language)" per docs/SITE.md as summarised in README. Same-model? **Depends on operator**
+- Task set / size / metric (lane line): Task set and size: 1 product story, 18 versioned OpenAPI specs (1.0.0 → 5.0.0), hidden tests per version, load gate from 1.1.0; repeats configurable (`-runs N`). Metric: hidden-test pass per version, tokens, wall time, CPU/memory-time.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source line (README): "An agent receives spec `1.0.0` and builds an implementation in a given language. It then receives each later spec in turn and adapts its implementation until the hidden test suite passes again." — **no comparative scores read** (leaderboard data not extracted from JS site in this lane; site title calls it a "coding agent cost leaderboard" and "Benchmark v1.0.1-30-g885d41f")
+  - Additional quoted line: Headline result, raw source lines quoted: "Ranked by releases passed (mean of complete runs), ties to the cheaper. Cost is dollars at list price for a whole run."; "Kennel Bench supports 7 more harnesses (codex, deepseek, gemini, kimi, opencode, pi, qwen-code)."; "Built 19 December 2026 from 29 runs."
+- Tier: B — Tier: E-tool leaning B (enables multi-harness runs; published multi-agent results not verified here) — list, do not count until results read
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no evidence
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML (site shell + story) + gh API readme; confidence **low** for results (none seen), **high** for design
+- Source lane file(s): d4-community-b.md, d5-social.md (blocks: 349, 382)
+- How read: curl raw HTML (site shell + story) + gh API readme; confidence **low** for results (none seen), **high** for design | Confidence (lane): low** for results (none seen), **high** for design
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d4-community-b.md :: Kennel Bench (baalimago/product-story-testsuite) — evolving-spec CRUD benchmark, tool + leaderboard site -->
+
+  - URL: https://www.kennelbench.pet/ (repo: https://github.com/baalimago/product-story-testsuite ; HN 50868825, 2026-12-12)
+  - Publisher / who ran it; date: repo owner (baalimago); repo pushed 2026-12-19; site read 2026-12-23
+  - Harnesses compared: by design any harness via `psts grade <language> <harness>` + model; leaderboard site claims "leaderboard of every run (by model, harness version and language)" per docs/SITE.md as summarised in README. Same-model? **Depends on operator**
+  - Task set and size: 1 product story, 18 versioned OpenAPI specs (1.0.0 → 5.0.0), hidden tests per version, load gate from 1.1.0; repeats configurable (`-runs N`). Metric: hidden-test pass per version, tokens, wall time, CPU/memory-time.
+  - Headline result, raw source line (README): "An agent receives spec `1.0.0` and builds an implementation in a given language. It then receives each later spec in turn and adapts its implementation until the hidden test suite passes again." — **no comparative scores read** (leaderboard data not extracted from JS site in this lane; site title calls it a "coding agent cost leaderboard" and "Benchmark v1.0.1-30-g885d41f")
+  - Tier: E-tool leaning B (enables multi-harness runs; published multi-agent results not verified here) — list, do not count until results read
+  - Publisher sells a contestant: no evidence
+  - Status: **new**; how read: curl raw HTML (site shell + story) + gh API readme; confidence **low** for results (none seen), **high** for design
+
+  <!-- d5-social.md :: KennelBench — 18-release evolving-spec cost leaderboard (Bluesky lead → primary site) -->
+
+
+  - URL (primary source): https://www.kennelbench.pet/ ("Kennel Bench: coding agent cost leaderboard"). Found via Bluesky @jeremymorgan.com (2026-12-17): "A coding agent benchmark that looks like real work: build an API from a spec, then survive 18 releases of changing requirements, hidden tests, and a kill -9 mid-run. Every listed combo passed, so the leaderboard is really about cost."
+  - Publisher / who ran it; date: KennelBench operator (site footer/issue tracker). "Built 19 December 2026 from 29 runs."
+  - Harnesses compared and models used; same-model comparison? Listed combos are Claude Code 2.1.334 across languages/models (page supports 7 more harnesses: codex, deepseek, gemini, kimi, opencode, pi, qwen-code — "I'm too poor to test all permutations (about $5940 in tokens)"). Same-model harness comparison **not yet run** on the page as read; the board compares model×language combos inside (mostly) one harness — scope note: include with that caveat.
+  - Task set and size; metric: 1 API built from an OpenAPI spec, then 18 releases of changing requirements; hidden tests grade every release; Postgres; 100ms gate; new session per version, harness state wiped. Metric: releases passed (mean of complete runs), ties to cheaper; cost = list-price $ for a whole run. Per-combo pass counts are in page charts (not text-extracted); only the "Every listed combo passed" Bluesky line is quoted for the outcome.
+  - Headline result, raw source lines quoted: "Ranked by releases passed (mean of complete runs), ties to the cheaper. Cost is dollars at list price for a whole run."; "Kennel Bench supports 7 more harnesses (codex, deepseek, gemini, kimi, opencode, pi, qwen-code)."; "Built 19 December 2026 from 29 runs."
+  - Status: **new**; how read: Bluesky searchPosts (discovery) + curl primary page. Confidence: **medium** (structure high; per-combo scores chart-only, not extracted).
+

@@ -1,0 +1,423 @@
+{
+  "note": "Pareto frontier (mean score vs mean cost/task) behind docs/images/cost-quality-*-swe3.png. Emitted by plot_cost_quality.py. A model is on a frontier when nothing scores at least as high for at most the cost. Use the per-hosting frontiers for cost claims; the combined frontier mixes a metered Bedrock bill with a hardware-derived self-hosted figure and is directional only (see cost-per-task-methodology.md).",
+  "harness": "omp",
+  "skill": "swe3",
+  "repo": "mcp-gateway-registry-v2",
+  "models_filter": null,
+  "throughput_arm_overrides": null,
+  "frontier_rule": "non-dominated on (max score, min cost/task)",
+  "combined_frontier_cross_hosting_directional": [
+    {
+      "model": "claude-haiku-5-5",
+      "mean_score": 72.69,
+      "mean_cost_per_task": 0.14,
+      "hosting": "Bedrock",
+      "n_scored": 20,
+      "n_tasks": 21,
+      "completed": "20/21",
+      "excluded_tasks": [
+        "registration-admission-control-gate"
+      ]
+    },
+    {
+      "model": "qwen3.8-27b",
+      "mean_score": 78.48,
+      "mean_cost_per_task": 1.4738,
+      "hosting": "self-hosted",
+      "n_scored": 20,
+      "n_tasks": 21,
+      "completed": "20/21",
+      "excluded_tasks": [
+        "lifecycle-workflow-webhooks"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "mean_score": 79.49,
+      "mean_cost_per_task": 2.62,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "claude-opus-5-5",
+      "mean_score": 81.16,
+      "mean_cost_per_task": 4.44,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "claude-opus-5",
+      "mean_score": 82.83,
+      "mean_cost_per_task": 11.9543,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    }
+  ],
+  "bedrock_frontier": [
+    {
+      "model": "claude-haiku-5-5",
+      "mean_score": 72.69,
+      "mean_cost_per_task": 0.14,
+      "hosting": "Bedrock",
+      "n_scored": 20,
+      "n_tasks": 21,
+      "completed": "20/21",
+      "excluded_tasks": [
+        "registration-admission-control-gate"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "mean_score": 79.49,
+      "mean_cost_per_task": 2.62,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "claude-opus-5-5",
+      "mean_score": 81.16,
+      "mean_cost_per_task": 4.44,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "claude-opus-5",
+      "mean_score": 82.83,
+      "mean_cost_per_task": 11.9543,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    }
+  ],
+  "self_hosted_frontier": [
+    {
+      "model": "qwen3.6-35b",
+      "mean_score": 59.24,
+      "mean_cost_per_task": 0.2594,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "gemma-4-31b",
+      "mean_score": 59.74,
+      "mean_cost_per_task": 0.8708,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "qwen3.8-27b",
+      "mean_score": 78.48,
+      "mean_cost_per_task": 1.4738,
+      "hosting": "self-hosted",
+      "n_scored": 20,
+      "n_tasks": 21,
+      "completed": "20/21",
+      "excluded_tasks": [
+        "lifecycle-workflow-webhooks"
+      ]
+    },
+    {
+      "model": "kimi-k3",
+      "mean_score": 79.17,
+      "mean_cost_per_task": 4.331,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "glm-5.3",
+      "mean_score": 80.11,
+      "mean_cost_per_task": 7.0397,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    }
+  ],
+  "all_models": [
+    {
+      "model": "claude-opus-5",
+      "mean_score": 82.83,
+      "mean_cost_per_task": 11.9543,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "claude-opus-5-5",
+      "mean_score": 81.16,
+      "mean_cost_per_task": 4.44,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "glm-5.3",
+      "mean_score": 80.11,
+      "mean_cost_per_task": 7.0397,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "mean_score": 79.49,
+      "mean_cost_per_task": 2.62,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "ergo-1.0",
+      "mean_score": 79.31,
+      "mean_cost_per_task": 2.66,
+      "hosting": "Bedrock",
+      "n_scored": 20,
+      "n_tasks": 21,
+      "completed": "20/21",
+      "excluded_tasks": [
+        "build-docker-images-from-uv-lock"
+      ]
+    },
+    {
+      "model": "kimi-k3",
+      "mean_score": 79.17,
+      "mean_cost_per_task": 4.331,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "qwen3.8-27b",
+      "mean_score": 78.48,
+      "mean_cost_per_task": 1.4738,
+      "hosting": "self-hosted",
+      "n_scored": 20,
+      "n_tasks": 21,
+      "completed": "20/21",
+      "excluded_tasks": [
+        "lifecycle-workflow-webhooks"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5",
+      "mean_score": 76.97,
+      "mean_cost_per_task": 4.6715,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "claude-opus-4-7",
+      "mean_score": 75.6,
+      "mean_cost_per_task": 7.3514,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "claude-opus-4-8",
+      "mean_score": 74.69,
+      "mean_cost_per_task": 5.32,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "kimi-k3-bedrock",
+      "mean_score": 72.87,
+      "mean_cost_per_task": 3.87,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "mean_score": 72.69,
+      "mean_cost_per_task": 0.14,
+      "hosting": "Bedrock",
+      "n_scored": 20,
+      "n_tasks": 21,
+      "completed": "20/21",
+      "excluded_tasks": [
+        "registration-admission-control-gate"
+      ]
+    },
+    {
+      "model": "claude-opus-4-6-v1",
+      "mean_score": 70.64,
+      "mean_cost_per_task": 4.95,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "kimi-k2.7-code",
+      "mean_score": 69.13,
+      "mean_cost_per_task": 2.4709,
+      "hosting": "self-hosted",
+      "n_scored": 19,
+      "n_tasks": 21,
+      "completed": "19/21",
+      "excluded_tasks": [
+        "idp-authenticated-embedding-endpoint",
+        "server-side-oauth-token-storage"
+      ]
+    },
+    {
+      "model": "claude-opus-4-5",
+      "mean_score": 66.32,
+      "mean_cost_per_task": 4.18,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "deepseek-v3.2",
+      "mean_score": 61.66,
+      "mean_cost_per_task": 2.1485,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "minimax-m3",
+      "mean_score": 60.51,
+      "mean_cost_per_task": 3.5108,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "gemma-4-31b",
+      "mean_score": 59.74,
+      "mean_cost_per_task": 0.8708,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "qwen3.6-35b",
+      "mean_score": 59.24,
+      "mean_cost_per_task": 0.2594,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "claude-haiku-4-5",
+      "mean_score": 56.18,
+      "mean_cost_per_task": 0.7648,
+      "hosting": "Bedrock",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "minimax-m2.5",
+      "mean_score": 55.94,
+      "mean_cost_per_task": 0.4765,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    },
+    {
+      "model": "devstral-2-123b",
+      "mean_score": 51.15,
+      "mean_cost_per_task": 0.7862,
+      "hosting": "self-hosted",
+      "n_scored": 16,
+      "n_tasks": 21,
+      "completed": "16/21",
+      "excluded_tasks": [
+        "configurable-ui-title",
+        "default-create-in-idp-checkbox-unchecked",
+        "derive-repo-url-from-skill-md",
+        "logout-id-token-hint-out-of-browser-url",
+        "pass-ssrf-allowlist-env-to-registry-container"
+      ]
+    },
+    {
+      "model": "minicpm5-2b",
+      "mean_score": 42.59,
+      "mean_cost_per_task": 0.3993,
+      "hosting": "self-hosted",
+      "n_scored": 19,
+      "n_tasks": 21,
+      "completed": "19/21",
+      "excluded_tasks": [
+        "derive-repo-url-from-skill-md",
+        "registration-admission-control-gate"
+      ]
+    },
+    {
+      "model": "qwen3-coder-30b",
+      "mean_score": 42.58,
+      "mean_cost_per_task": 0.4733,
+      "hosting": "self-hosted",
+      "n_scored": 21,
+      "n_tasks": 21,
+      "completed": "21/21",
+      "excluded_tasks": []
+    }
+  ]
+}

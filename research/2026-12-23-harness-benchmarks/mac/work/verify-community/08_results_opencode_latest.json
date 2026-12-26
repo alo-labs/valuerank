@@ -1,0 +1,1376 @@
+{
+  "schema": 1,
+  "harness": "opencode",
+  "generated_at": "2026-12-21T11:51:22Z",
+  "started_at": "2026-12-21T11:51:06Z",
+  "version": "2.6.6",
+  "binary": {
+    "path": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode",
+    "realpath": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode",
+    "bytes": 271636656,
+    "mb": 259.053,
+    "sha256": "5328c4344c275168580a3c44657079ecfa4edd5d63602cf98acd3aec76463134"
+  },
+  "measurement": {
+    "mode": "standalone",
+    "format": "json",
+    "auto_approve": true,
+    "isolated_profile": true,
+    "mock_provider": "harness-analysis local OpenAI-compatible mock",
+    "scenario_count": 7,
+    "timeout_seconds": 90.0,
+    "python": "3.14.4",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43"
+  },
+  "github": {
+    "origin": "github-actions",
+    "repository": "ribauderie/HarnessAnalysis",
+    "run_id": "50794327070",
+    "run_number": "4",
+    "run_attempt": "1",
+    "run_url": "https://github.com/ribauderie/HarnessAnalysis/actions/runs/50794327070",
+    "workflow": "OpenCode benchmark",
+    "event": "schedule",
+    "ref": "main",
+    "sha": "d33f8e4d1b01566aa169f5fb5aa6bd916ccdbeda",
+    "commit_url": "https://github.com/ribauderie/HarnessAnalysis/commit/d33f8e4d1b01566aa169f5fb5aa6bd916ccdbeda",
+    "runner_name": "GitHub Actions 1000000296",
+    "runner_os": "Linux",
+    "runner_arch": "X64",
+    "runner_temp": "/home/runner/work/_temp",
+    "runner_image": "ubuntu26",
+    "runner_image_version": "20261214.36.1",
+    "actor": "ribauderie",
+    "workflow_url": "https://github.com/ribauderie/HarnessAnalysis/actions/workflows/opencode.yml",
+    "repo_url": "https://github.com/ribauderie/HarnessAnalysis"
+  },
+  "system": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-1024-azure",
+    "arch": "x86_64",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "cpu_count": 4,
+    "memory_total_bytes": 16759398400,
+    "python": "3.14.4",
+    "filesystem_total_bytes": 154993672192,
+    "filesystem_free_bytes": 91893342208
+  },
+  "install": {
+    "timestamp": "2026-12-21T11:51:06Z",
+    "platform": {
+      "system": "Linux",
+      "machine": "x86_64",
+      "python": "3.14.4"
+    },
+    "installer": {
+      "url": "https://opencode.ai/install",
+      "http_code": 200,
+      "script_bytes": 18930,
+      "download_seconds": 0.081416,
+      "download_ms": 81.42,
+      "connect_ms": 42.8,
+      "starttransfer_ms": 80.23
+    },
+    "download_wall_ms": 97.53,
+    "install_exec_ms": 1882.39,
+    "install_exec_seconds": 1.8824,
+    "total_ms": 1979.92,
+    "total_seconds": 1.9799,
+    "binary_path": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode",
+    "binary_realpath": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode",
+    "binary_bytes": 271636656,
+    "binary_mb": 259.053,
+    "sha256": "5328c4344c275168580a3c44657079ecfa4edd5d63602cf98acd3aec76463134",
+    "version_raw": "opencode v2.6.6",
+    "version": "2.6.6",
+    "install_home": "/home/runner/work/_temp/opencode-install-home",
+    "installer_log_bytes": 1065,
+    "installer_log_tail": [
+      "Installing opencode version: 2.6.6",
+      "Added /home/runner/work/_temp/opencode-install-home/.opencode/bin to $GITHUB_PATH",
+      "▄",
+      "█▀▀█ █▀▀█ █▀▀█ █▀▀▄ █▀▀▀ █▀▀█ █▀▀█ █▀▀█",
+      "█░░█ █░░█ █▀▀▀ █░░█ █░░░ █░░█ █░░█ █▀▀▀",
+      "▀▀▀▀ █▀▀▀ ▀▀▀▀ ▀  ▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀",
+      "OpenCode includes free models, to start:",
+      "cd <project>  # Open directory",
+      "opencode      # Run command",
+      "For more information visit https://opencode.ai/docs"
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "cold_simple",
+      "prompt": "[bench:simple] Reply with exactly PONG",
+      "continue_flag": false,
+      "command": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode run --standalone --format json --auto <prompt>",
+      "exit_code": 0,
+      "timed_out": false,
+      "verified": true,
+      "verify_detail": "reply='PONG'",
+      "wall_ms": 1446.79,
+      "first_request_ms": 1287.36,
+      "first_main_request_ms": 1316.88,
+      "event_span_ms": 12.0,
+      "llm_requests": 2,
+      "title_requests": 1,
+      "main_requests": 1,
+      "mock_body_bytes": 28170,
+      "mock_response_bytes": 1473,
+      "mock_prompt_tokens_est": 7042,
+      "mock_out_tokens": 3,
+      "usage": {
+        "input_tokens": 6506,
+        "output_tokens": 1,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost": 0.0
+      },
+      "events": {
+        "lines": 3,
+        "malformed_lines": 0,
+        "total": 3,
+        "types": {
+          "step_start": 1,
+          "text": 1,
+          "step_finish": 1
+        },
+        "steps": 1,
+        "step_reasons": [
+          "stop"
+        ]
+      },
+      "tools": [],
+      "session_ids": [
+        "ses_d678f13edffeBq5YLJSmK0BR79"
+      ],
+      "text_preview": "PONG",
+      "stdout_bytes": 908,
+      "stderr_bytes": 0,
+      "stderr_preview": "",
+      "rusage": {
+        "user_ms": 2571.71,
+        "system_ms": 322.76,
+        "cpu_total_ms": 2894.47,
+        "maxrss_kb": 352712,
+        "minflt": 88624,
+        "majflt": 0,
+        "nvcsw": 4738,
+        "nivcsw": 848,
+        "inblock": 56,
+        "oublock": 46288
+      },
+      "tree_peak_rss_kb": 444372,
+      "tree_peak_procs": 2,
+      "peak_rss_kb": 444372,
+      "peak_rss_mb": 433.96,
+      "requests": [
+        {
+          "n": 1,
+          "kind": "title",
+          "scenario": "title",
+          "offset_ms": 1287.36,
+          "duration_ms": 0.38,
+          "ttfb_ms": 0.25,
+          "body_bytes": 2145,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 0,
+          "stream": true,
+          "out_bytes": 640,
+          "stream_chunks": 3,
+          "prompt_tokens_est": 536,
+          "out_tokens": 2,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:simple]"
+        },
+        {
+          "n": 2,
+          "kind": "main",
+          "scenario": "simple",
+          "offset_ms": 1316.88,
+          "duration_ms": 0.57,
+          "ttfb_ms": 0.36,
+          "body_bytes": 26025,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 12,
+          "stream": true,
+          "out_bytes": 833,
+          "stream_chunks": 4,
+          "prompt_tokens_est": 6506,
+          "out_tokens": 1,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:simple]"
+        }
+      ],
+      "disk_before": {
+        "profile_total_bytes": 0,
+        "data_bytes": 0,
+        "db_bytes": 0,
+        "log_bytes": 0,
+        "workspace_bytes": 527
+      },
+      "disk_after": {
+        "profile_total_bytes": 482371,
+        "data_bytes": 482371,
+        "db_bytes": 475136,
+        "log_bytes": 7235,
+        "workspace_bytes": 527
+      },
+      "extra": {},
+      "raw_stdout_file": "results/opencode/raw/20261221T115106Z/cold_simple.stdout.jsonl",
+      "raw_requests_file": "results/opencode/raw/20261221T115106Z/cold_simple.requests.jsonl"
+    },
+    {
+      "name": "warm_simple",
+      "prompt": "[bench:simple] Reply with exactly PONG",
+      "continue_flag": false,
+      "command": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode run --standalone --format json --auto <prompt>",
+      "exit_code": 0,
+      "timed_out": false,
+      "verified": true,
+      "verify_detail": "reply='PONG'",
+      "wall_ms": 2023.34,
+      "first_request_ms": 1183.78,
+      "first_main_request_ms": 1877.24,
+      "event_span_ms": 9.0,
+      "llm_requests": 2,
+      "title_requests": 1,
+      "main_requests": 1,
+      "mock_body_bytes": 28170,
+      "mock_response_bytes": 1473,
+      "mock_prompt_tokens_est": 7042,
+      "mock_out_tokens": 3,
+      "usage": {
+        "input_tokens": 6506,
+        "output_tokens": 1,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost": 0.0
+      },
+      "events": {
+        "lines": 3,
+        "malformed_lines": 0,
+        "total": 3,
+        "types": {
+          "step_start": 1,
+          "text": 1,
+          "step_finish": 1
+        },
+        "steps": 1,
+        "step_reasons": [
+          "stop"
+        ]
+      },
+      "tools": [],
+      "session_ids": [
+        "ses_d678f0e82ffecm5i4cYKRtQNm9"
+      ],
+      "text_preview": "PONG",
+      "stdout_bytes": 908,
+      "stderr_bytes": 0,
+      "stderr_preview": "",
+      "rusage": {
+        "user_ms": 3626.61,
+        "system_ms": 474.78,
+        "cpu_total_ms": 4101.39,
+        "maxrss_kb": 532468,
+        "minflt": 149391,
+        "majflt": 0,
+        "nvcsw": 5555,
+        "nivcsw": 674,
+        "inblock": 0,
+        "oublock": 936
+      },
+      "tree_peak_rss_kb": 619368,
+      "tree_peak_procs": 2,
+      "peak_rss_kb": 619368,
+      "peak_rss_mb": 604.85,
+      "requests": [
+        {
+          "n": 1,
+          "kind": "title",
+          "scenario": "title",
+          "offset_ms": 1183.78,
+          "duration_ms": 0.31,
+          "ttfb_ms": 0.16,
+          "body_bytes": 2145,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 0,
+          "stream": true,
+          "out_bytes": 640,
+          "stream_chunks": 3,
+          "prompt_tokens_est": 536,
+          "out_tokens": 2,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:simple]"
+        },
+        {
+          "n": 2,
+          "kind": "main",
+          "scenario": "simple",
+          "offset_ms": 1877.24,
+          "duration_ms": 0.67,
+          "ttfb_ms": 0.52,
+          "body_bytes": 26025,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 12,
+          "stream": true,
+          "out_bytes": 833,
+          "stream_chunks": 4,
+          "prompt_tokens_est": 6506,
+          "out_tokens": 1,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:simple]"
+        }
+      ],
+      "disk_before": {
+        "profile_total_bytes": 482371,
+        "data_bytes": 482371,
+        "db_bytes": 475136,
+        "log_bytes": 7235,
+        "workspace_bytes": 527
+      },
+      "disk_after": {
+        "profile_total_bytes": 489342,
+        "data_bytes": 489342,
+        "db_bytes": 475136,
+        "log_bytes": 14206,
+        "workspace_bytes": 527
+      },
+      "extra": {},
+      "raw_stdout_file": "results/opencode/raw/20261221T115106Z/warm_simple.stdout.jsonl",
+      "raw_requests_file": "results/opencode/raw/20261221T115106Z/warm_simple.requests.jsonl"
+    },
+    {
+      "name": "tool_loop",
+      "prompt": "[bench:tool] Create mock_output.txt with content \"hello from mock\", read it back, then reply exactly TOOL_OK.",
+      "continue_flag": false,
+      "command": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode run --standalone --format json --auto <prompt>",
+      "exit_code": 0,
+      "timed_out": false,
+      "verified": true,
+      "verify_detail": "reply='TOOL_OK', file=ok, tools=['write', 'read']",
+      "wall_ms": 2098.24,
+      "first_request_ms": 1186.18,
+      "first_main_request_ms": 1218.89,
+      "event_span_ms": 98.0,
+      "llm_requests": 4,
+      "title_requests": 1,
+      "main_requests": 3,
+      "mock_body_bytes": 81418,
+      "mock_response_bytes": 3355,
+      "mock_prompt_tokens_est": 20353,
+      "mock_out_tokens": 19,
+      "usage": {
+        "input_tokens": 19799,
+        "output_tokens": 17,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost": 0.0
+      },
+      "events": {
+        "lines": 9,
+        "malformed_lines": 0,
+        "total": 9,
+        "types": {
+          "step_start": 3,
+          "tool_use": 2,
+          "step_finish": 3,
+          "text": 1
+        },
+        "steps": 3,
+        "step_reasons": [
+          "tool-calls",
+          "tool-calls",
+          "stop"
+        ]
+      },
+      "tools": [
+        {
+          "tool": "write",
+          "status": "completed",
+          "duration_ms": 11.0,
+          "input": {
+            "path": "mock_output.txt",
+            "content": "hello from mock\n"
+          },
+          "output_preview": "Created file successfully: mock_output.txt"
+        },
+        {
+          "tool": "read",
+          "status": "completed",
+          "duration_ms": 11.0,
+          "input": {
+            "path": "mock_output.txt"
+          },
+          "output_preview": "Read file mock_output.txt, lines 1-1 1: hello from mock"
+        }
+      ],
+      "session_ids": [
+        "ses_d678f0689ffeeKzUKq7p4R4HAn"
+      ],
+      "text_preview": "TOOL_OK",
+      "stdout_bytes": 3649,
+      "stderr_bytes": 0,
+      "stderr_preview": "",
+      "rusage": {
+        "user_ms": 3827.58,
+        "system_ms": 434.79,
+        "cpu_total_ms": 4262.37,
+        "maxrss_kb": 536092,
+        "minflt": 142866,
+        "majflt": 0,
+        "nvcsw": 6171,
+        "nivcsw": 893,
+        "inblock": 0,
+        "oublock": 1376
+      },
+      "tree_peak_rss_kb": 625268,
+      "tree_peak_procs": 2,
+      "peak_rss_kb": 625268,
+      "peak_rss_mb": 610.61,
+      "requests": [
+        {
+          "n": 1,
+          "kind": "title",
+          "scenario": "title",
+          "offset_ms": 1186.18,
+          "duration_ms": 0.26,
+          "ttfb_ms": 0.17,
+          "body_bytes": 2218,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 0,
+          "stream": true,
+          "out_bytes": 640,
+          "stream_chunks": 3,
+          "prompt_tokens_est": 554,
+          "out_tokens": 2,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:tool]"
+        },
+        {
+          "n": 2,
+          "kind": "main",
+          "scenario": "tool",
+          "offset_ms": 1218.89,
+          "duration_ms": 0.55,
+          "ttfb_ms": 0.32,
+          "body_bytes": 26098,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 12,
+          "stream": true,
+          "out_bytes": 1059,
+          "stream_chunks": 4,
+          "prompt_tokens_est": 6524,
+          "out_tokens": 8,
+          "tool_call": "write",
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:tool]"
+        },
+        {
+          "n": 3,
+          "kind": "main",
+          "scenario": "tool",
+          "offset_ms": 1270.13,
+          "duration_ms": 0.55,
+          "ttfb_ms": 0.36,
+          "body_bytes": 26408,
+          "messages": 4,
+          "roles": [
+            "system",
+            "user",
+            "assistant",
+            "tool"
+          ],
+          "tool_results": 1,
+          "tools_sent": 12,
+          "stream": true,
+          "out_bytes": 1020,
+          "stream_chunks": 4,
+          "prompt_tokens_est": 6602,
+          "out_tokens": 8,
+          "tool_call": "read",
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:tool]"
+        },
+        {
+          "n": 4,
+          "kind": "main",
+          "scenario": "tool",
+          "offset_ms": 1313.38,
+          "duration_ms": 0.6,
+          "ttfb_ms": 0.37,
+          "body_bytes": 26694,
+          "messages": 6,
+          "roles": [
+            "system",
+            "user",
+            "assistant",
+            "tool",
+            "assistant",
+            "tool"
+          ],
+          "tool_results": 2,
+          "tools_sent": 12,
+          "stream": true,
+          "out_bytes": 636,
+          "stream_chunks": 3,
+          "prompt_tokens_est": 6673,
+          "out_tokens": 1,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:tool]"
+        }
+      ],
+      "disk_before": {
+        "profile_total_bytes": 489342,
+        "data_bytes": 489342,
+        "db_bytes": 475136,
+        "log_bytes": 14206,
+        "workspace_bytes": 527
+      },
+      "disk_after": {
+        "profile_total_bytes": 496389,
+        "data_bytes": 496389,
+        "db_bytes": 475136,
+        "log_bytes": 21253,
+        "workspace_bytes": 543
+      },
+      "extra": {
+        "file_exists": true,
+        "file_bytes": 16,
+        "file_content_ok": true,
+        "tool_sequence_ok": true
+      },
+      "raw_stdout_file": "results/opencode/raw/20261221T115106Z/tool_loop.stdout.jsonl",
+      "raw_requests_file": "results/opencode/raw/20261221T115106Z/tool_loop.requests.jsonl"
+    },
+    {
+      "name": "stream_512",
+      "prompt": "[bench:stream:512] Stream the token tok exactly 512 times.",
+      "continue_flag": false,
+      "command": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode run --standalone --format json --auto <prompt>",
+      "exit_code": 0,
+      "timed_out": false,
+      "verified": true,
+      "verify_detail": "tokens=512, chars=2047, match=True",
+      "wall_ms": 2245.69,
+      "first_request_ms": 1259.74,
+      "first_main_request_ms": 1299.87,
+      "event_span_ms": 50.0,
+      "llm_requests": 2,
+      "title_requests": 1,
+      "main_requests": 1,
+      "mock_body_bytes": 28210,
+      "mock_response_bytes": 105519,
+      "mock_prompt_tokens_est": 7052,
+      "mock_out_tokens": 514,
+      "usage": {
+        "input_tokens": 6511,
+        "output_tokens": 512,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost": 0.0
+      },
+      "events": {
+        "lines": 3,
+        "malformed_lines": 0,
+        "total": 3,
+        "types": {
+          "step_start": 1,
+          "text": 1,
+          "step_finish": 1
+        },
+        "steps": 1,
+        "step_reasons": [
+          "stop"
+        ]
+      },
+      "tools": [],
+      "session_ids": [
+        "ses_d678efe56ffeJcsrrUgZ9DBP2U"
+      ],
+      "text_preview": "tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok tok ",
+      "stdout_bytes": 2954,
+      "stderr_bytes": 0,
+      "stderr_preview": "",
+      "rusage": {
+        "user_ms": 3906.73,
+        "system_ms": 460.07,
+        "cpu_total_ms": 4366.8,
+        "maxrss_kb": 547760,
+        "minflt": 148722,
+        "majflt": 0,
+        "nvcsw": 5730,
+        "nivcsw": 1446,
+        "inblock": 0,
+        "oublock": 928
+      },
+      "tree_peak_rss_kb": 637948,
+      "tree_peak_procs": 2,
+      "peak_rss_kb": 637948,
+      "peak_rss_mb": 623.0,
+      "requests": [
+        {
+          "n": 1,
+          "kind": "title",
+          "scenario": "title",
+          "offset_ms": 1259.74,
+          "duration_ms": 0.27,
+          "ttfb_ms": 0.15,
+          "body_bytes": 2165,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 0,
+          "stream": true,
+          "out_bytes": 640,
+          "stream_chunks": 3,
+          "prompt_tokens_est": 541,
+          "out_tokens": 2,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:stream:512]"
+        },
+        {
+          "n": 2,
+          "kind": "main",
+          "scenario": "stream_512",
+          "offset_ms": 1299.87,
+          "duration_ms": 9.21,
+          "ttfb_ms": 0.39,
+          "body_bytes": 26045,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 12,
+          "stream": true,
+          "out_bytes": 104879,
+          "stream_chunks": 514,
+          "prompt_tokens_est": 6511,
+          "out_tokens": 512,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:stream:512]"
+        }
+      ],
+      "disk_before": {
+        "profile_total_bytes": 496389,
+        "data_bytes": 496389,
+        "db_bytes": 475136,
+        "log_bytes": 21253,
+        "workspace_bytes": 543
+      },
+      "disk_after": {
+        "profile_total_bytes": 503380,
+        "data_bytes": 503380,
+        "db_bytes": 475136,
+        "log_bytes": 28244,
+        "workspace_bytes": 543
+      },
+      "extra": {
+        "expected_chars": 2047,
+        "received_chars": 2047
+      },
+      "raw_stdout_file": "results/opencode/raw/20261221T115106Z/stream_512.stdout.jsonl",
+      "raw_requests_file": "results/opencode/raw/20261221T115106Z/stream_512.requests.jsonl"
+    },
+    {
+      "name": "delay_250",
+      "prompt": "[bench:delay:250] Reply with exactly PONG",
+      "continue_flag": false,
+      "command": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode run --standalone --format json --auto <prompt>",
+      "exit_code": 0,
+      "timed_out": false,
+      "verified": true,
+      "verify_detail": "reply='PONG'",
+      "wall_ms": 2531.64,
+      "first_request_ms": 2115.15,
+      "first_main_request_ms": 2138.62,
+      "event_span_ms": 13.0,
+      "llm_requests": 2,
+      "title_requests": 1,
+      "main_requests": 1,
+      "mock_body_bytes": 28176,
+      "mock_response_bytes": 1273,
+      "mock_prompt_tokens_est": 7044,
+      "mock_out_tokens": 3,
+      "usage": {
+        "input_tokens": 6507,
+        "output_tokens": 1,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost": 0.0
+      },
+      "events": {
+        "lines": 3,
+        "malformed_lines": 0,
+        "total": 3,
+        "types": {
+          "step_start": 1,
+          "text": 1,
+          "step_finish": 1
+        },
+        "steps": 1,
+        "step_reasons": [
+          "stop"
+        ]
+      },
+      "tools": [],
+      "session_ids": [
+        "ses_d678ef534ffeYoQHv3csxPX9YX"
+      ],
+      "text_preview": "PONG",
+      "stdout_bytes": 908,
+      "stderr_bytes": 0,
+      "stderr_preview": "",
+      "rusage": {
+        "user_ms": 4111.24,
+        "system_ms": 507.38,
+        "cpu_total_ms": 4618.62,
+        "maxrss_kb": 518948,
+        "minflt": 159394,
+        "majflt": 0,
+        "nvcsw": 5503,
+        "nivcsw": 2105,
+        "inblock": 8,
+        "oublock": 4432
+      },
+      "tree_peak_rss_kb": 609016,
+      "tree_peak_procs": 2,
+      "peak_rss_kb": 609016,
+      "peak_rss_mb": 594.74,
+      "requests": [
+        {
+          "n": 1,
+          "kind": "title",
+          "scenario": "title",
+          "offset_ms": 2115.15,
+          "duration_ms": 0.28,
+          "ttfb_ms": 0.16,
+          "body_bytes": 2148,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 0,
+          "stream": true,
+          "out_bytes": 640,
+          "stream_chunks": 3,
+          "prompt_tokens_est": 537,
+          "out_tokens": 2,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:delay:250]"
+        },
+        {
+          "n": 2,
+          "kind": "main",
+          "scenario": "delay_250",
+          "offset_ms": 2138.62,
+          "duration_ms": 250.65,
+          "ttfb_ms": 250.52,
+          "body_bytes": 26028,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 12,
+          "stream": true,
+          "out_bytes": 633,
+          "stream_chunks": 3,
+          "prompt_tokens_est": 6507,
+          "out_tokens": 1,
+          "tool_call": null,
+          "injected_delay_ms": 250,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:delay:250]"
+        }
+      ],
+      "disk_before": {
+        "profile_total_bytes": 503380,
+        "data_bytes": 503380,
+        "db_bytes": 475136,
+        "log_bytes": 28244,
+        "workspace_bytes": 543
+      },
+      "disk_after": {
+        "profile_total_bytes": 1387532,
+        "data_bytes": 1387532,
+        "db_bytes": 1351680,
+        "log_bytes": 35852,
+        "workspace_bytes": 543
+      },
+      "extra": {},
+      "raw_stdout_file": "results/opencode/raw/20261221T115106Z/delay_250.stdout.jsonl",
+      "raw_requests_file": "results/opencode/raw/20261221T115106Z/delay_250.requests.jsonl"
+    },
+    {
+      "name": "continue_1",
+      "prompt": "[bench:continue:1] Remember the word ALPHA. Reply exactly ALPHA.",
+      "continue_flag": false,
+      "command": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode run --standalone --format json --auto <prompt>",
+      "exit_code": 0,
+      "timed_out": false,
+      "verified": true,
+      "verify_detail": "reply='ALPHA'",
+      "wall_ms": 1518.22,
+      "first_request_ms": 1366.86,
+      "first_main_request_ms": 1388.47,
+      "event_span_ms": 9.0,
+      "llm_requests": 2,
+      "title_requests": 1,
+      "main_requests": 1,
+      "mock_body_bytes": 28222,
+      "mock_response_bytes": 1274,
+      "mock_prompt_tokens_est": 7054,
+      "mock_out_tokens": 3,
+      "usage": {
+        "input_tokens": 6512,
+        "output_tokens": 1,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost": 0.0
+      },
+      "events": {
+        "lines": 3,
+        "malformed_lines": 0,
+        "total": 3,
+        "types": {
+          "step_start": 1,
+          "text": 1,
+          "step_finish": 1
+        },
+        "steps": 1,
+        "step_reasons": [
+          "stop"
+        ]
+      },
+      "tools": [],
+      "session_ids": [
+        "ses_d678eeb78ffe7t5tA2CfkFfq2t"
+      ],
+      "text_preview": "ALPHA",
+      "stdout_bytes": 909,
+      "stderr_bytes": 0,
+      "stderr_preview": "",
+      "rusage": {
+        "user_ms": 2609.01,
+        "system_ms": 322.21,
+        "cpu_total_ms": 2931.21,
+        "maxrss_kb": 325756,
+        "minflt": 84420,
+        "majflt": 0,
+        "nvcsw": 4529,
+        "nivcsw": 1624,
+        "inblock": 0,
+        "oublock": 936
+      },
+      "tree_peak_rss_kb": 416848,
+      "tree_peak_procs": 2,
+      "peak_rss_kb": 416848,
+      "peak_rss_mb": 407.08,
+      "requests": [
+        {
+          "n": 1,
+          "kind": "title",
+          "scenario": "title",
+          "offset_ms": 1366.86,
+          "duration_ms": 0.28,
+          "ttfb_ms": 0.14,
+          "body_bytes": 2171,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 0,
+          "stream": true,
+          "out_bytes": 640,
+          "stream_chunks": 3,
+          "prompt_tokens_est": 542,
+          "out_tokens": 2,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:continue:1]"
+        },
+        {
+          "n": 2,
+          "kind": "main",
+          "scenario": "continue_1",
+          "offset_ms": 1388.47,
+          "duration_ms": 1.76,
+          "ttfb_ms": 0.28,
+          "body_bytes": 26051,
+          "messages": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 12,
+          "stream": true,
+          "out_bytes": 634,
+          "stream_chunks": 3,
+          "prompt_tokens_est": 6512,
+          "out_tokens": 1,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": false,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:continue:1]"
+        }
+      ],
+      "disk_before": {
+        "profile_total_bytes": 1387532,
+        "data_bytes": 1387532,
+        "db_bytes": 1351680,
+        "log_bytes": 35852,
+        "workspace_bytes": 543
+      },
+      "disk_after": {
+        "profile_total_bytes": 1394519,
+        "data_bytes": 1394519,
+        "db_bytes": 1351680,
+        "log_bytes": 42839,
+        "workspace_bytes": 543
+      },
+      "extra": {},
+      "raw_stdout_file": "results/opencode/raw/20261221T115106Z/continue_1.stdout.jsonl",
+      "raw_requests_file": "results/opencode/raw/20261221T115106Z/continue_1.requests.jsonl"
+    },
+    {
+      "name": "continue_2",
+      "prompt": "[bench:continue:2] Reply with the remembered word followed by BETA.",
+      "continue_flag": true,
+      "command": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode run --standalone --format json --auto --continue <prompt>",
+      "exit_code": 0,
+      "timed_out": false,
+      "verified": true,
+      "verify_detail": "reply='ALPHA BETA', history_ok=True",
+      "wall_ms": 1543.99,
+      "first_request_ms": 1410.1,
+      "first_main_request_ms": 1410.1,
+      "event_span_ms": 13.0,
+      "llm_requests": 1,
+      "title_requests": 0,
+      "main_requests": 1,
+      "mock_body_bytes": 26186,
+      "mock_response_bytes": 639,
+      "mock_prompt_tokens_est": 6546,
+      "mock_out_tokens": 2,
+      "usage": {
+        "input_tokens": 6546,
+        "output_tokens": 2,
+        "reasoning_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost": 0.0
+      },
+      "events": {
+        "lines": 3,
+        "malformed_lines": 0,
+        "total": 3,
+        "types": {
+          "step_start": 1,
+          "text": 1,
+          "step_finish": 1
+        },
+        "steps": 1,
+        "step_reasons": [
+          "stop"
+        ]
+      },
+      "tools": [],
+      "session_ids": [
+        "ses_d678eeb78ffe7t5tA2CfkFfq2t"
+      ],
+      "text_preview": "ALPHA BETA",
+      "stdout_bytes": 914,
+      "stderr_bytes": 0,
+      "stderr_preview": "",
+      "rusage": {
+        "user_ms": 2569.96,
+        "system_ms": 283.54,
+        "cpu_total_ms": 2853.5,
+        "maxrss_kb": 318804,
+        "minflt": 77944,
+        "majflt": 0,
+        "nvcsw": 4787,
+        "nivcsw": 1849,
+        "inblock": 0,
+        "oublock": 760
+      },
+      "tree_peak_rss_kb": 406784,
+      "tree_peak_procs": 2,
+      "peak_rss_kb": 406784,
+      "peak_rss_mb": 397.25,
+      "requests": [
+        {
+          "n": 1,
+          "kind": "main",
+          "scenario": "continue_2",
+          "offset_ms": 1410.1,
+          "duration_ms": 0.55,
+          "ttfb_ms": 0.42,
+          "body_bytes": 26186,
+          "messages": 4,
+          "roles": [
+            "system",
+            "user",
+            "assistant",
+            "user"
+          ],
+          "tool_results": 0,
+          "tools_sent": 12,
+          "stream": true,
+          "out_bytes": 639,
+          "stream_chunks": 3,
+          "prompt_tokens_est": 6546,
+          "out_tokens": 2,
+          "tool_call": null,
+          "injected_delay_ms": 0,
+          "assistant_contains_alpha": true,
+          "request_model": "mock-model",
+          "scenario_tag": "[bench:continue:2]"
+        }
+      ],
+      "disk_before": {
+        "profile_total_bytes": 1394519,
+        "data_bytes": 1394519,
+        "db_bytes": 1351680,
+        "log_bytes": 42839,
+        "workspace_bytes": 543
+      },
+      "disk_after": {
+        "profile_total_bytes": 1401533,
+        "data_bytes": 1401533,
+        "db_bytes": 1351680,
+        "log_bytes": 49853,
+        "workspace_bytes": 543
+      },
+      "extra": {
+        "history_carried_alpha": true,
+        "request_roles": [
+          "system",
+          "user",
+          "assistant",
+          "user"
+        ]
+      },
+      "raw_stdout_file": "results/opencode/raw/20261221T115106Z/continue_2.stdout.jsonl",
+      "raw_requests_file": "results/opencode/raw/20261221T115106Z/continue_2.requests.jsonl"
+    }
+  ],
+  "scenario_errors": [],
+  "continuation": {
+    "checked": true,
+    "continue_1_session": "ses_d678eeb78ffe7t5tA2CfkFfq2t",
+    "continue_2_session": "ses_d678eeb78ffe7t5tA2CfkFfq2t",
+    "same_session": true,
+    "history_carried_alpha": true
+  },
+  "serve": {
+    "command": "/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode serve --hostname 127.0.0.1 --port 43057",
+    "port": 43057,
+    "url": "http://127.0.0.1:43057/api/info",
+    "startup_ms": 335.54,
+    "ready": true,
+    "early_exit": false,
+    "http_status": 200,
+    "api_info_preview": "{\"version\":\"2.6.6\",\"pid\":2677,\"hostname\":\"runnervmee2he\",\"urls\":[\"http://127.0.0.1:43057\"],\"paths\":{\"tmp\":\"/tmp/opencode/harnessanalysis-opencode-6mfxmm2w/tmp/opencode\"},\"capabilities\":{\"persistentPty\":true}}",
+    "api_info_keys": [
+      "version",
+      "pid",
+      "hostname",
+      "urls",
+      "paths",
+      "capabilities"
+    ],
+    "rss_kb": 149964,
+    "hwm_kb": 150172,
+    "tree_peak_rss_kb": 149964,
+    "peak_rss_kb": 150172,
+    "peak_rss_mb": 146.65,
+    "terminated_cleanly": true,
+    "exit_code": 143,
+    "stdout_preview": "server listening on http://127.0.0.1:43057 server password <redacted>",
+    "stderr_preview": ""
+  },
+  "cli": [
+    {
+      "name": "version",
+      "command": "--version",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 125.63,
+      "stdout_bytes": 16,
+      "stderr_bytes": 0,
+      "stdout_preview": "opencode v2.6.6",
+      "stderr_preview": "",
+      "verified": true,
+      "rusage": {
+        "user_ms": 130.45,
+        "system_ms": 41.09,
+        "cpu_total_ms": 171.53,
+        "maxrss_kb": 91228,
+        "minflt": 10417,
+        "majflt": 0,
+        "nvcsw": 500,
+        "nivcsw": 202,
+        "inblock": 0,
+        "oublock": 0
+      },
+      "peak_rss_kb": 91228,
+      "peak_rss_mb": 89.09
+    },
+    {
+      "name": "help",
+      "command": "--help",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 134.59,
+      "stdout_bytes": 2367,
+      "stderr_bytes": 0,
+      "stdout_preview": "DESCRIPTION OpenCode command line interface USAGE opencode <subcommand> [flags] [<directory>] ARGUMENTS directory string Directory to start OpenCode in (optional) FLAGS --standalone Run with a private server instead of the background service --server string Co",
+      "stderr_preview": "",
+      "verified": null,
+      "rusage": {
+        "user_ms": 141.41,
+        "system_ms": 32.47,
+        "cpu_total_ms": 173.88,
+        "maxrss_kb": 91156,
+        "minflt": 10616,
+        "majflt": 0,
+        "nvcsw": 486,
+        "nivcsw": 235,
+        "inblock": 0,
+        "oublock": 0
+      },
+      "peak_rss_kb": 91156,
+      "peak_rss_mb": 89.02
+    },
+    {
+      "name": "models",
+      "command": "--standalone models",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 1397.05,
+      "stdout_bytes": 302,
+      "stderr_bytes": 0,
+      "stdout_preview": "mock/mock-model opencode/big-pickle opencode/deepseek-v4.1-flash-free opencode/flint-v1.1-free opencode/hy4-flash-free opencode/iceman-free opencode/mimo-v2.6-flash-free opencode/muse-ember-1.1-free opencode/nemotron-3.5-lightning-free opencode/nemotron-3.5-su",
+      "stderr_preview": "",
+      "verified": true,
+      "rusage": {
+        "user_ms": 2402.76,
+        "system_ms": 279.6,
+        "cpu_total_ms": 2682.36,
+        "maxrss_kb": 295240,
+        "minflt": 74779,
+        "majflt": 0,
+        "nvcsw": 3903,
+        "nivcsw": 1396,
+        "inblock": 0,
+        "oublock": 152
+      },
+      "peak_rss_kb": 376388,
+      "peak_rss_mb": 367.57
+    },
+    {
+      "name": "debug_paths",
+      "command": "debug paths",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 122.28,
+      "stdout_bytes": 833,
+      "stderr_bytes": 0,
+      "stdout_preview": "home /tmp/opencode/harnessanalysis-opencode-6mfxmm2w/home data /tmp/opencode/harnessanalysis-opencode-6mfxmm2w/home/.local/share/opencode cache /tmp/opencode/harnessanalysis-opencode-6mfxmm2w/home/.cache/opencode config /tmp/opencode/harnessanalysis-opencode-6",
+      "stderr_preview": "",
+      "verified": null,
+      "rusage": {
+        "user_ms": 126.48,
+        "system_ms": 44.17,
+        "cpu_total_ms": 170.65,
+        "maxrss_kb": 91284,
+        "minflt": 10436,
+        "majflt": 0,
+        "nvcsw": 417,
+        "nivcsw": 180,
+        "inblock": 0,
+        "oublock": 8
+      },
+      "peak_rss_kb": 91284,
+      "peak_rss_mb": 89.14
+    },
+    {
+      "name": "stats_json",
+      "command": "--standalone stats --json",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 558.31,
+      "stdout_bytes": 1189,
+      "stderr_bytes": 0,
+      "stdout_preview": "{ \"range\": { \"from\": 1767225600000, \"to\": 1797853882641 }, \"sessions\": 6, \"subagents\": 0, \"prompts\": 7, \"steps\": 9, \"tokens\": { \"input\": 58887, \"output\": 535, \"reasoning\": 0, \"cache\": { \"read\": 0, \"write\": 0 } }, \"cost\": 0, \"tools\": { \"mode\": \"detail\", \"totals",
+      "stderr_preview": "",
+      "verified": null,
+      "rusage": {
+        "user_ms": 784.5,
+        "system_ms": 121.03,
+        "cpu_total_ms": 905.54,
+        "maxrss_kb": 155816,
+        "minflt": 35384,
+        "majflt": 0,
+        "nvcsw": 2136,
+        "nivcsw": 818,
+        "inblock": 0,
+        "oublock": 128
+      },
+      "peak_rss_kb": 246724,
+      "peak_rss_mb": 240.94
+    }
+  ],
+  "disk": {
+    "profile_total_bytes": 1409504,
+    "data_bytes": 1409504,
+    "db_bytes": 1351680,
+    "log_bytes": 57824,
+    "cache_bytes": 0,
+    "config_bytes": 0,
+    "state_bytes": 0,
+    "workspace_bytes": 543,
+    "profile_files": 2,
+    "workspace_files": 2,
+    "top_profile_files": [
+      {
+        "path": ".local/share/opencode/opencode.db",
+        "bytes": 1351680
+      },
+      {
+        "path": ".local/share/opencode/log/opencode.log",
+        "bytes": 57824
+      }
+    ],
+    "workspace_file_list": [
+      {
+        "path": "mock_output.txt",
+        "bytes": 16
+      },
+      {
+        "path": "opencode.jsonc",
+        "bytes": 527
+      }
+    ]
+  },
+  "highlights": {
+    "scenarios_total": 7,
+    "scenarios_passed": 7,
+    "all_ok": true,
+    "cold_wall_ms": 1446.79,
+    "warm_wall_ms": 2023.34,
+    "warm_minus_cold_ms": -576.55,
+    "tool_loop_wall_ms": 2098.24,
+    "tool_loop_tools": 2,
+    "tool_loop_llm_requests": 4,
+    "tool_loop_tool_ms": 22.0,
+    "stream_tokens": 512,
+    "stream_wall_ms": 2245.69,
+    "stream_event_span_ms": 50.0,
+    "stream_tokens_per_s": 10240.0,
+    "stream_chars_per_s": 40940.0,
+    "stream_mock_request_ms": 9.21,
+    "stream_tokens_per_s_mock_clock": 55591.75,
+    "delay_250_wall_ms": 2531.64,
+    "delay_delta_vs_warm_ms": 508.3,
+    "peak_rss_kb": 637948,
+    "peak_rss_mb": 623.0,
+    "serve_startup_ms": 335.54,
+    "serve_peak_rss_mb": 146.65,
+    "profile_total_bytes": 1409504,
+    "db_bytes": 1351680,
+    "data_bytes": 1409504,
+    "log_bytes": 57824,
+    "install_total_seconds": 1.9799,
+    "install_exec_ms": 1882.39,
+    "binary_bytes": 271636656,
+    "binary_mb": 259.053
+  },
+  "raw_dir": "results/opencode/raw/20261221T115106Z",
+  "workdir": "/tmp/opencode/harnessanalysis-opencode-6mfxmm2w"
+}

@@ -1,0 +1,3 @@
+Wrote `verify-vendors-2.md` (293 lines): 50 round-2 verdicts — independent re-fetch of all 44 slice entries (all HTTP 200; arXiv:2610.38617 via arXiv abs after HF API 404) plus first verdicts for 6 Tier E/X vendor short-list entries (1 UNREADABLE: Backslash HTTP 403). Counts: CONFIRMED 30, CORRECTED 8, NOT A COMPARISON 10, DUPLICATE OF 1, UNREADABLE 1. Key drift found: Factory TB4 page now leads with a newer Oct 2026 round, Composio Bench live board changed. Across both rounds: 44/44 slice entries have verdicts (R1: 48 incl. 4 spanning extras); no slice entry remains without a verdict. Scratch in `work/V3b/`.
+
+<!-- tool calls: {"bash": 36} -->

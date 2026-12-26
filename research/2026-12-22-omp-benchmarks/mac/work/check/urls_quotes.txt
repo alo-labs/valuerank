@@ -1,0 +1,66 @@
+SoL arithmetic: 17.912
+AWS sonnet cost: 4.671428571428571
+AWS haiku cost: 0.7647619047619048
+AWS gaps: 5.209999999999994 4.439999999999998 1.0799999999999983
+Frontier gap: 0.4000000000000057
+Stencil: 1.5999999999999943
+== URLs in report vs allowed sources ==
+L15 FOUND https://huggingface.co/spaces/harness-hub/harness-leaderboard
+L16 FOUND https://runta.com/blog/introducing-frontierharness-eval-v1-1/
+L17 FOUND https://arxiv.org/abs/2612.13801
+L18 NOT-FOUND https://github.com/aarora79/agentic-coding-harness-benchmarks
+   host search: ['discovery.md', 'discovery2-code.md', 'discovery2-web.md', 'prompts/REPORT.md', 'work/report/aws-check.txt']
+L19 FOUND https://runta.com/blog/introducing-frontierharness-eval/
+L20 FOUND https://arxiv.org/abs/2609.20519
+L21 FOUND https://composio.dev/content/best-ai-agent-harnesses
+L22 FOUND https://composio.dev/content/pi-vs-omp
+L23 FOUND https://strandsagents.com/blog/we-ran-94000-trials-to-measure-the-cost-of-harness-choice
+L24 FOUND https://huggingface.co/blog/harness-adapters-for-all
+L25 FOUND https://github.com/MoRiv447/Firment/blob/main/BENCHMARK.md
+L26 FOUND https://www.youtube.com/watch?v=aDHajKImwEw
+L27 FOUND https://orbi.build/zh/blog/pi-vs-oh-my-pi/
+L28 FOUND https://aitechinsights.net/posts/benchmarking-agentic-coding-harnesses-a-comparative-analysis/
+L98 FOUND https://stencil.so/blog/the-harness-problem
+L106 FOUND https://artificialanalysis.ai/agents/coding-agents
+L107 FOUND https://vals.ai/benchmarks/harness-benchmark
+L108 FOUND https://arena.ai/blog/coding-agents-harness-tax
+L108 FOUND https://arxiv.org/pdf/2612.05657
+L109 FOUND https://productcompass.pm/p/deepseek-harness-vs-claude-code
+L110 FOUND https://openbench.run/openbench/
+L111 FOUND https://composio.dev/content/pi-agent-vs-codex
+L112 FOUND https://composio.dev/bench/compare/harnesses
+L113 FOUND https://habr.com/ru/articles/1119324
+L114 FOUND https://github.com/d1-m4ss/harness-benchmark
+L115 FOUND https://databricks.com/blog/benchmarking-coding-agents-databricks-multi-million-line-codebase
+L116 FOUND https://github.com/YuGiMob/pi-edit-benchmark
+== quotes verbatim in allowed ==
+L3 FOUND '(my arithmetic)'
+L3 FOUND 'built-in browser capture'
+L32 FOUND 'mcp-gateway-registry-v2'
+L32 FOUND 'openai.gpt-5.6-sol'
+L32 FOUND '| claude-sonnet-5 | 76.97 | 21/21 |'
+L32 FOUND 'Different task sets and harnesses, so the scores here do not compare with it.'
+L42 NOTVERBATIM 'The board computes a 95% confidence interval for the difference in their scores, from a bootstrap over tasks. If that in'
+   partial in harness-leaderboard.md
+L58 FOUND '| Pi | $0.976 | 57.7% | 94.5% | 54m 01s | `1.4.0` |'
+L58 FOUND '| Oh My Pi | $0.983 | 57.3% | 93.1% | 59m 13s | `18.12.6` |'
+L58 NOTVERBATIM 'But each pass rate has a 95% interval of about ±10 points, so a gap of a few points is a tie.'
+   partial in frontierharness.md
+L71 FOUND 'measured where captured, else inferred'
+L71 FOUND 's: 81.21, c: 1.2912'
+L71 FOUND 's: 82.74, c: 1.0189'
+L71 FOUND 's: 62.48, c: 0.0421'
+L71 FOUND 's: 79.13, c: 0.7398'
+L86 NOTVERBATIM 'ΔQ = −0.05 pt [−3.93, +3.76] vs. oh-my-pi'
+L88 FOUND 'the paired per-task delta is +2.22 with sd 8.27, a 95% confidence interval of -1.32 to +5.'
+L92 NOTVERBATIM 'I ran each task once, and one task changes the pass rate by 4 percentage points, so small differences mean little.'
+   partial in discovery.md
+L92 FOUND 'Pi ran on high reasoning instead of max, and 24 of its 30 trials went through the official'
+L98 FOUND 'hashline beats patch in 14/16 models'
+L98 FOUND 'Grok Code Fast 1 went from 6.7% to 68.3%'
+L98 FOUND 'replace 66.7%'
+L100 FOUND 'get opposite answers'
+L107 FOUND 'within 6 percentage points of each other, around the size of the error bars'
+L108 FOUND 'Claude Code costs about twice as much as Pi ($1.33 vs $0.67)'
+L122 FOUND 'archived_snapshots'
+L122 FOUND "Making sure you're not a bot!"

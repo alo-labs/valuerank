@@ -1,0 +1,659 @@
+[
+ {
+  "idx": 1,
+  "tier": "E",
+  "name": "Airine/coding-harness-benchmark (“Coding Harness Arena”) — tool + imported baselines, no own run",
+  "url": "https://github.com/Airine/coding-harness-benchmark",
+  "lanes": "d8-github.md",
+  "meta": "__HTTP__200 251524 https://github.com/Airine/coding-harness-benchmark",
+  "err": "",
+  "bytes": 247648,
+  "text_len": 6565,
+  "text_head": " GitHub - Airine/coding-harness-benchmark: Benchmark coding harnesses, models, reasoning levels, and sandboxes under controlled environments · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for ",
+  "agent_hits": {
+   "Claude Code": 2,
+   "Codex": 9,
+   "OpenCode": 9,
+   "Pi": 14,
+   "Copilot": 4,
+   "OMP": 1,
+   "Kimi": 1
+  },
+  "quote_check": [],
+  "readme_meta": "__HTTP__200 4866 https://raw.githubusercontent.com/Airine/coding-harness-benchmark/HEAD/README.md",
+  "readme_len": 3519,
+  "readme_head": "# Coding Harness Arena\n\n同一个编码任务，在同一代码库快照、同一 MCP 配置下，并行分发给 **M 个 Coding Harness × N 个底层模型**，各路在独立 git worktree 中执行，产出 diff 供人工验收打分，结果沉淀为个人偏好数据库——为「任务 → 最优 harness+model 组合」的智能路由积累数据。\n\n> 当前状态：**M1 完成**（CLI + 执行引擎 + 三个适配器，冒烟通过）。下一步 M2：`arena serve` Web 对比/打分 UI。设计见 [docs/design/architecture-v1.md](docs/design/architecture-v1.md)，调研见 [docs/research/](docs/research/)。\n\n## 快速开始\n\n```bash\nnpm install\n./bin/arena run \"在 app.js 加 greet(name) 并 module.exports\" \\\n  --repo /path/to/your/repo \\\n  --matrix \"claude-code:sonnet,opus:low codex:default:low opencode:opencode/big-pickle:low\" \\\n  --timeout-min 15\n```\n\n矩阵语法：`harness:model1,model2:effort1,effort2`（effort ∈ `off|low|high`，多组空格分隔）。\n\n其他命令：\n\n```bash\n./bin/arena serve -p 3939    # Web UI：diff 并排对比、打分/采用、A/B 两两对比、排行榜\n./bin/arena verdict <taskId> # 终端交互式验收（逐格打分 + pairwise）\n./bin/arena stats            # 按组合聚合的表现排行榜\n./bin/arena accept <runId>   # 输出把该 run 合入目标 repo 的 merge/apply 命令\n./bin/arena list            # 历史任务\n./bin/arena show <taskId>   # 某任务各 run 状态/指标/diff 路径（id 可前缀）\n./bin/arena export -o x.jsonl\n./bin/arena adapters        # 已支持 harness 列表\n./bin/arena run ... --dry-run   # 只建档展开矩阵不执行\n./bin/arena run ... --mcp ./arena.mcp.json  # 注入统一 MCP 配置（公平性）\n```\n\n数据落在 `~/.arena/`：`arena.db`（SQLite：task/run/verdict/pairwise 四表）、`tasks/<taskId>/artifacts/`（每 run 的原始事件流 `*.jsonl` + 补丁 `*.patch`）。每个 run 在目标 repo 留一个 `arena/<taskId>/<runId>` 分支，diff 可复核、可 cherry-pick。\n\n## 已支持的 harness × 模型\n\n| harness | 模型 | effort 映射 | 凭证 |\n|---|---|---|---|\n| `claude-code` | `sonnet`/`opus`/`haiku`/全名 | `--effort low/high` | `ANTHROPIC_API_KEY` 或已 `claude login` |\n| `codex` | `default`（或 `-m` 任意模型） | `model_reasoning_effort=minimal/low/high` | `~/.codex/auth.json`（自动复制进隔离 CODEX_HOME） |\n| `opencode` | `provider/model`（如 `anthropic/claude-sonnet-4-6`、`opencode/big-pickle`） | `--variant minimal/low/high` | `opencode auth login` / `~/.config/opencode/opencode.json` 自定义 provider |\n\n注意：\n- **Claude Code 与 Codex 走各自的官方模型**；Claude Code × 非 Claude 模型需要 `ANTHROPIC_BASE_URL` 代理（△ 探索格，适配器已支持 `extraEnv` 注入）。\n- Codex 无头模式有 TTY/stdin 两个已知 bug，适配器已内置 workaround（stdin 空写端 + 隔离 CODEX_HOME）。\n- 单机并行瓶颈是 API 限流而非 CPU：默认每 provider 并发 2，用 `--concurrency '{\"openai\":3}'` 调。\n\n## 架构\n\n```\nsrc/\n  cli.ts          # commander CLI（run/list/show/serve/verdict/stats/accept/export/adapters）\n  engine.ts       # 单 run 生命周期：worktree → 子进程 → diff 导出 → 指标入库\n  runner.ts       # 并发调度：按 provider 分桶限流 + 失败重试\n  server.ts       # arena serve 的 REST API（Node 原生 http，无框架）\n  verdict.ts      # 终",
+  "readme_agent_hits": {
+   "Claude Code": 2,
+   "Codex": 9,
+   "OpenCode": 9,
+   "Pi": 10,
+   "Kimi": 1
+  },
+  "extras": {
+   "web/benchmark-results.json": "__HTTP__200 6248 https://raw.githubusercontent.com/Airine/coding-harness-benchmark/HEAD/web/benchmark-results.json"
+  },
+  "extras_text_web/benchmark-results.json": "{\n  \"benchmarks\": [\n    {\n      \"id\": \"terminal-bench-2.1\",\n      \"name\": \"Terminal-Bench 2.1\",\n      \"description\": \"Agentic terminal coding\",\n      \"metric\": \"Pass rate\",\n      \"source\": \"Gemini model benchmark comparison supplied 2026-09-01\"\n    },\n    {\n      \"id\": \"terminal-bench-3.0\",\n      \"name\": \"Terminal-Bench 3.0\",\n      \"description\": \"General agent capabilities\",\n      \"metric\": \"Pass rate\",\n      \"source\": \"Gemini model benchmark comparison supplied 2026-09-01\"\n    }\n  ],\n  \"results\": [\n    {\n      \"id\": \"penguin-deepseek-tb21\",\n      \"benchmark\": \"terminal-bench-2.1\",\n      \"harness\": \"Penguin\",\n      \"harnessVersion\": \"setup pending\",\n      \"model\": \"DeepSeek\",\n      \"provider\": \"Open source\",\n      \"thinkingLevel\": \"xhigh\",\n      \"sandbox\": \"Docker\",\n      \"score\": null,\n      \"status\": \"scheduled\",\n      \"configuration\": {\n        \"runWindow\": \"Night off-peak\",\n        \"goal\": \"Establish the Penguin harness threshold\",\n        \"isolation\": \"Fresh container per task\",\n        \"notes\": \"First open-source model candidate; exact checkpoint and image digest must be pinned before the run.\"\n      }\n    },\n    {\n      \"id\": \"gpt56-terra-tb21\",\n      \"benchmark\": \"terminal-bench-2.1\",\n      \"harness\": \"Official baseline\",\n      \"harnessVersion\": \"not disclosed\",\n      \"model\": \"GPT-5.6 Terra\",\n      \"provider\": \"OpenAI\",\n      \"thinkingLevel\": \"not disclosed\",\n      \"sandbox\": \"Official evaluation\",\n      \"score\": 87.4,\n      \"status\": \"reference\",\n      \"configuration\": { \"source\": \"Supplied Gemini comparison chart\", \"reproducibility\": \"Configuration not disclosed in source chart\" }\n    },\n    {\n      \"id\": \"gemini37-tb21\",\n      \"benchmark\": \"terminal-bench-2.1\",\n      \"harness\": \"Official baseline\",\n      \"harnessVersion\": \"not disclosed\",\n      \"model\": \"Gemini 3.7 Flash\",\n      \"provider\": \"Google\",\n      \"thinkingLevel\": \"not disclosed\",\n      \"sandbox\": \"Official evaluation\",\n      \"score\": 85.8,\n      \"status\": \"reference\",\n      \"configuration\": { ",
+  "contexts": [
+   "[Claude Code] ...model （如 anthropic/claude-sonnet-4-6 、 opencode/big-pickle ） --variant minimal/low/high opencode auth login / ~/.config/opencode/opencode.json 自定义 provider 注意： Claude Code 与 Codex 走各自的官方模型 ；Claude Code × 非 Claude 模型需要 ANTHROPIC_BASE_URL 代理（△ 探索格，适配器已支持 extraEnv 注入）。 Codex 无头模式有 TTY/stdin 两个已知 bug，适配器已内置 workaround（stdin 空写端 + 隔离 CODEX_HOME）。 单机并行瓶颈是 API 限流而非 CPU：默认每 provider 并发 2，用 --concurrency '{\"openai\":3...",
+   "[Claude Code] ...et-4-6 、 opencode/big-pickle ） --variant minimal/low/high opencode auth login / ~/.config/opencode/opencode.json 自定义 provider 注意： Claude Code 与 Codex 走各自的官方模型 ；Claude Code × 非 Claude 模型需要 ANTHROPIC_BASE_URL 代理（△ 探索格，适配器已支持 extraEnv 注入）。 Codex 无头模式有 TTY/stdin 两个已知 bug，适配器已内置 workaround（stdin 空写端 + 隔离 CODEX_HOME）。 单机并行瓶颈是 API 限流而非 CPU：默认每 provider 并发 2，用 --concurrency '{\"openai\":3}' 调。 架构 src/ cli.ts # command...",
+   "[Codex] ...s/research/ 。 快速开始 npm install ./bin/arena run \" 在 app.js 加 greet(name) 并 module.exports \" \\ --repo /path/to/your/repo \\ --matrix \" claude-code:sonnet,opus:low codex:default:low opencode:opencode/big-pickle:low \" \\ --timeout-min 15 矩阵语法： harness:model1,model2:effort1,effort2 （effort ∈ off|low|high ，多组空格分隔）。 其他命令： ./bin/arena serve -p 3939 # Web UI：diff 并排对比、打分/采用、A/B 两两对比、排行榜 ./bin/arena verdict < task...",
+   "[Codex] ... 分支，diff 可复核、可 cherry-pick。 已支持的 harness × 模型 harness 模型 effort 映射 凭证 claude-code sonnet / opus / haiku /全名 --effort low/high ANTHROPIC_API_KEY 或已 claude login codex default （或 -m 任意模型） model_reasoning_effort=minimal/low/high ~/.codex/auth.json （自动复制进隔离 CODEX_HOME） opencode provider/model （如 anthropic/claude-sonnet-4-6 、 opencode/big-pickle ） --variant minimal/low/high opencode auth login / ~/.config/o...",
+   "[OpenCode] ... npm install ./bin/arena run \" 在 app.js 加 greet(name) 并 module.exports \" \\ --repo /path/to/your/repo \\ --matrix \" claude-code:sonnet,opus:low codex:default:low opencode:opencode/big-pickle:low \" \\ --timeout-min 15 矩阵语法： harness:model1,model2:effort1,effort2 （effort ∈ off|low|high ，多组空格分隔）。 其他命令： ./bin/arena serve -p 3939 # Web UI：diff 并排对比、打分/采用、A/B 两两对比、排行榜 ./bin/arena verdict < taskId > # 终端交互式验收（逐格打分 +...",
+   "[OpenCode] ...all ./bin/arena run \" 在 app.js 加 greet(name) 并 module.exports \" \\ --repo /path/to/your/repo \\ --matrix \" claude-code:sonnet,opus:low codex:default:low opencode:opencode/big-pickle:low \" \\ --timeout-min 15 矩阵语法： harness:model1,model2:effort1,effort2 （effort ∈ off|low|high ，多组空格分隔）。 其他命令： ./bin/arena serve -p 3939 # Web UI：diff 并排对比、打分/采用、A/B 两两对比、排行榜 ./bin/arena verdict < taskId > # 终端交互式验收（逐格打分 + pairwise...",
+   "[Pi] ...es under controlled environments · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detecti...",
+   "[Pi] ...on and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Ente...",
+   "[Copilot] ...oxes under controlled environments · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection ...",
+   "[Copilot] ...tion and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterpr..."
+  ]
+ },
+ {
+  "idx": 2,
+  "tier": "E",
+  "name": "cli-arena (dev.to, littlepig) — Why Most AI Coding CLI Benchmarks Are Broken",
+  "url": "https://dev.to/p12bbbb/why-most-ai-coding-cli-benchmarks-are-broken-and-how-i-built-cli-arena-to-fix-mine-2ld7",
+  "lanes": "d4-community.md",
+  "meta": "__HTTP__403 0 https://dev.to/p12bbbb/why-most-ai-coding-cli-benchmarks-are-broken-and-how-i-built-cli-arena-to-fix-mine-2ld7",
+  "err": "",
+  "bytes": 0,
+  "text_len": 0,
+  "text_head": "",
+  "agent_hits": {},
+  "quote_check": [],
+  "contexts": []
+ },
+ {
+  "idx": 3,
+  "tier": "E",
+  "name": "GitHub repo — HangYu8123/MiHaCoBench",
+  "url": "https://github.com/HangYu8123/MiHaCoBench",
+  "lanes": "d4-community.md",
+  "meta": "__HTTP__200 347447 https://github.com/HangYu8123/MiHaCoBench",
+  "err": "",
+  "bytes": 345695,
+  "text_len": 16550,
+  "text_head": " GitHub - HangYu8123/MiHaCoBench: A mini harness benchmark for coding · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade ",
+  "agent_hits": {
+   "Claude Code": 3,
+   "Codex": 4,
+   "Pi": 18,
+   "Copilot": 8,
+   "Roo": 8,
+   "Amp": 1,
+   "OMP": 25
+  },
+  "quote_check": [],
+  "readme_meta": "__HTTP__200 15287 https://raw.githubusercontent.com/HangYu8123/MiHaCoBench/HEAD/README.md",
+  "readme_len": 14814,
+  "readme_head": "# MiHaCoBench\n\n**A Python coding benchmark that scores model–harness configurations, not models in isolation.**\n\n![Python](https://img.shields.io/badge/python-3.11.x-blue)\n![Tasks](https://img.shields.io/badge/tasks-95-success)\n![Categories](https://img.shields.io/badge/categories-11-informational)\n![Self-check](https://img.shields.io/badge/self--check-passing-brightgreen)\n\nMost code benchmarks score a model. MiHaCoBench scores the **final artifact**\nproduced by a complete coding system — model, prompt handling, file I/O, planning,\ntool use, and dependency management included. It ships 95 tasks across 11\ncategories, each graded by an independent pytest grader against the public\ncontract (never internal names or layout).\n\nSee [`RUBRIC.md`](RUBRIC.md) for the authoritative scoring methodology.\n\n---\n\n## Quick start\n\n```bash\ngit clone https://github.com/Hangyu8123/MiHaCoBench.git\ncd MiHaCoBench\n\n./scripts/setup.sh          # macOS / Linux / WSL / Git Bash\n.\\scripts\\setup.ps1         # Windows PowerShell\n```\n\nOne command creates `.venv` on a suitable interpreter (Python 3.10+, preferring\n3.11), installs the dependencies, and runs the preflight check. Then:\n\n```bash\n# Validate a category first — the full suite takes ~30 minutes\npython run_benchmark.py --self-check --category easy\n\n# Validate all 95 graders (gold passes, broken fails)\npython run_benchmark.py --self-check        # or just: python run_benchmark.py\n\n# Score your own coding harness, end to end\npython run_benchmark.py \\\n  --run-harness \"claude -p 'Read TASK.md and implement it' --permission-mode acceptEdits\" \\\n  --workspace ../mihaco-candidate\n```\n\n<details>\n<summary>Manual install instead of the setup script</summary>\n\n```bash\npython3.11 -m venv .venv\nsource .venv/bin/activate        # Windows: .\\.venv\\Scripts\\Activate.ps1\npip install -r requirements.txt\npython run_benchmark.py --preflight\n```\n</details>\n\n---\n\n## Task categories\n\nEach category stresses a different ability. Tasks are **weighted** when\naggregating so easy wins cannot inflate the total score.\n\n| Category | Count | What it probes | Weight |\n|---|---|---|---|\n| `easy` | 4 | Single-file (~100 LOC), stdlib / ≤4 packages — baseline competence | 1 |\n| `complex` | 10 | Multi-file / multi-class systems (gold ≈400–800 LOC) using SQLAlchemy, jinja2, networkx, or pandas | 5 |\n| `data_analysis` | 7 | Load → analyse → correct statistics → visualise | 3 |\n| `algorithmic` | 12 | Time / space complexity + readability (2 medium, 10 hard) | 4 / 8 |\n| `lo",
+  "readme_agent_hits": {
+   "Claude Code": 3,
+   "Codex": 4,
+   "Pi": 14,
+   "Copilot": 4,
+   "Roo": 8,
+   "Amp": 1,
+   "OMP": 24
+  },
+  "contexts": [
+   "[Claude Code] ...tional KV store, …) 4–6 Overall weighted score = Σ(weight × partial) / Σ weight . Running your own harness MiHaCoBench scores whatever produced the solutions — Claude Code, GitHub Copilot, OpenAI Codex, your own agent, or a human. --run-harness does the whole loop in one command — scaffold an isolated workspace, run your agent CLI once per task folder, then score the result: python run_benchmark.py --run-har...",
+   "[Claude Code] ...ule} , {task_dir} , and {task_md} are substituted per task. Substitution happens after argument splitting, so a path containing spaces stays a single argument. Claude Code python run_benchmark.py --workspace ../mihaco-candidate --run-harness \\ \" claude -p 'Read TASK.md and implement the solution it specifies. Write the solution file(s) into this directory. Do not read files outside it.' --permission-mode acc...",
+   "[Codex] ...hted score = Σ(weight × partial) / Σ weight . Running your own harness MiHaCoBench scores whatever produced the solutions — Claude Code, GitHub Copilot, OpenAI Codex, your own agent, or a human. --run-harness does the whole loop in one command — scaffold an isolated workspace, run your agent CLI once per task folder, then score the result: python run_benchmark.py --run-harness \" <your-agent-cli> \" --wo...",
+   "[Codex] ...rsed with POSIX quoting rules on every platform, so one invocation works identically on Windows and POSIX — and Windows .cmd shims (how npm installs claude and codex ) are resolved automatically. Flag Purpose --workspace DIR Where the scaffold lives. Must be outside the repo. --harness-timeout SECS Per-task budget (default 900). --resume Reuse an existing workspace, skipping tasks already solved — for ...",
+   "[Pi] ...ini harness benchmark for coding · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detecti...",
+   "[Pi] ...on and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Ente...",
+   "[Copilot] ... mini harness benchmark for coding · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection ...",
+   "[Copilot] ...tion and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterpr...",
+   "[Roo] ...se an existing workspace, skipping tasks already solved — for interrupted or expensive runs. --no-score Stop after the agent runs; score later with --candidate-root . Combine with --category / --task to try one slice before committing to all 95. Each run's output is written to <workspace>-logs/ , beside the workspace rather than inside it, so one task's agent can never read another's transcript. Plac...",
+   "[Roo] ...e, switch Copilot Chat to Agent mode, and prompt: \"Read TASK.md in this folder and implement the solution; write the file(s) here.\" Then score with --candidate-root ../mihaco-candidate . Task isolation rule The agent under test may see only task-declared visible inputs: TASK.md , optional data/ , and optional validated starter files. It must not see graders, expected/ , gold/broken references, task.j..."
+  ]
+ },
+ {
+  "idx": 4,
+  "tier": "E",
+  "name": "GitHub repo — mrexodia/harness-benchmark (fishing game, blind rating)",
+  "url": "https://github.com/mrexodia/harness-benchmark",
+  "lanes": "d4-community.md",
+  "meta": "__HTTP__200 271401 https://github.com/mrexodia/harness-benchmark",
+  "err": "",
+  "bytes": 271351,
+  "text_len": 15462,
+  "text_head": " GitHub - mrexodia/harness-benchmark: [Slop] Blindly compare harnesses with a pixel-art fishing game. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features P",
+  "agent_hits": {
+   "Pi": 25,
+   "Copilot": 4,
+   "Roo": 3,
+   "Amp": 5,
+   "OMP": 15
+  },
+  "quote_check": [],
+  "readme_meta": "__HTTP__200 13167 https://raw.githubusercontent.com/mrexodia/harness-benchmark/HEAD/README.md",
+  "readme_len": 13161,
+  "readme_head": "# Harness benchmark: fishing game task\n\nThe idea of comparing coding agents on a pixel-art fishing game comes from\nOtis' AI Lab, in [this video](https://www.youtube.com/watch?v=V8M9uXxAsP0). The\ntask prompt is derived from the one in the video, changed substantially to\nremove ambiguity that made results vary between runs and wording aimed at\nparticular harnesses.\n\nImplementation of [plan.md](plan.md): run environment, evaluator and rating kit.\n\n```\nhc                      run wrapper: build, run, eval, schedule, batch\ntask/prompt.txt         the task prompt, byte for byte from plan.md (sha256 recorded in each run)\ntask/history/           earlier prompt versions; task/prompt-versions.json maps each hash to a version\nconfig/benchmark.env    provider, thinking level, wall-clock limit, images (local/benchmark.env overrides it)\nconfig/rerun-policy.md  rerun rule (draft, confirm before the first counted run)\ndocker/                 base image (Node 24.22.3, Python 3.11, git, Playwright 1.65.1 + Chromium),\n                        agent image (base + harnesses), evaluator image (base + ffmpeg)\negress/                 per-run forward proxy: allowlist + JSON log of every outbound request\nharnesses/<name>/       install.sh, run.sh, VERSION, collect.sh (paths to copy out as the trace)\nproviders/<name>/       model backend: provider.env (model, hosts, secrets) + optional <harness>.sh setup hook\nlocal/                  gitignored: private providers (local/providers/<name>/) and local/benchmark.env\nevaluator/              Playwright session script (evaluate.mjs) and container entry\nrating/                 prepare.py (blinding), serve.py + static/ (launcher UI), report.py\nfixtures/               reference game and a deliberately broken copy, for testing the evaluator\nruns/<run-id>/          one folder per run (see below)\n```\n\n## Quick start\n\n```sh\n./hc build                                   # base, agent and evaluator images; writes config/images.lock.json\ncp -r providers/example local/providers/mine # then edit provider.env (see providers/README.md)\necho PROVIDER=mine > local/benchmark.env\nexport ANTHROPIC_API_KEY=...                 # every name in the provider's SECRET_ENV must be set on the host\n./hc run --harness pi                        # one run, then the evaluator\n./hc schedule --harnesses pi,other --blocks 8 && ./hc batch   # interleaved blocks, resumable\npython3 rating/report.py --functional-only   # functional layer only, before any rating\n```\n\nBlind rating, ",
+  "readme_agent_hits": {
+   "Pi": 16,
+   "Roo": 3,
+   "Amp": 5,
+   "OMP": 11
+  },
+  "contexts": [
+   "[Pi] ... GitHub - mrexodia/harness-benchmark: [Slop] Blindly compare harnesses with a pixel-art fishing game. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD an...",
+   "[Pi] ...s with a pixel-art fishing game. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detecti...",
+   "[Copilot] ...ses with a pixel-art fishing game. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection ...",
+   "[Copilot] ...tion and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterpr...",
+   "[Roo] ... the package registries in egress/allowlist.txt plus MODEL_HOSTS , and logs every request, allowed or blocked. Creates a new agent container from hc-agent (non-root agent user, fresh home), mounts the provider folder read-only at /opt/provider , passes the secrets by name, and starts it. The entrypoint makes /home/agent/work with git init and one empty commit, sources the provider's <harness>.sh hook...",
+   "[Roo] ...ion first), then hides the tab for 20 s. Layout: overflow past 1280×720 fails only on an axis the viewer can scroll; content clipped by overflow: hidden on the root or body is counted in clipped_overflow_seen but passes. Game in a subfolder: if the workspace has no index.html but exactly one top-level folder has one (e.g. the agent built everything in fishing/ ), the evaluator serves that folder as i...",
+   "[Amp] ...uator runs/<run-id>/ one folder per run (see below) Quick start ./hc build # base, agent and evaluator images; writes config/images.lock.json cp -r providers/example local/providers/mine # then edit provider.env (see providers/README.md) echo PROVIDER=mine > local/benchmark.env export ANTHROPIC_API_KEY=... # every name in the provider's SECRET_ENV must be set on the host ./hc run --harness pi # one r...",
+   "[Amp] ...quest with allowed true or false workspace/ the final workspace, including .git eval/results.json every check with status and detail, pass rate, showcase timestamps, timeline eval/session.mp4 , eval/showcase.mp4 full recording and the showcase cut (H.264, plays on iOS) eval/screenshots/ idle.png , ambience.png , bite.png , reveal-<tier>.png for all six tiers eval/console.log , eval/requests.json brow...",
+   "[OMP] ... GitHub - mrexodia/harness-benchmark: [Slop] Blindly compare harnesses with a pixel-art fishing game. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build ...",
+   "[OMP] ...n & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pricing Search / Sign in Sign up Appearance settings You signed in with another tab or wind..."
+  ]
+ },
+ {
+  "idx": 5,
+  "tier": "E",
+  "name": "HarnessRank (harnessrank.net) — multi-harness leaderboard with no published rows yet",
+  "url": "https://harnessrank.net",
+  "lanes": "d4-community-b.md",
+  "meta": "__HTTP__200 9871 https://harnessrank.net/",
+  "err": "",
+  "bytes": 9842,
+  "text_len": 3319,
+  "text_head": " HarnessRank — coding-agent harness rankings HarnessRank Methodology Which coding harness is best? A harness is the software that wraps a language model and turns it into a working coding agent. We run several of them on the same benchmark with the same model, so each score reflects the harness, not the model behind it. Leaderboard No published full benchmark rows are available yet. Rank Harness Model / effort Score Uncached tokens / task Cost / task Capability vs. token cost The ranking is by pass rate, but the harness that scores best can also be the one that spends the most. This plots each harness by pass rate against tokens spent per task, so you can see the trade you are actually making. How to read it: each dot is one harness. The higher a dot sits, the more of the benchmark's tasks that harness solved; the further left it sits, the fewer tokens it spent per task. The best place to be is the top-left — strong scores without burning through tokens. The amber dot is the current top-ranked harness. Methodology Every harness faces the exact same test. Same benchmark, same model, same effort setting — currently the same benchmark and model . The only thing that changes from one r",
+  "agent_hits": {
+   "Pi": 1,
+   "OMP": 1
+  },
+  "quote_check": [
+   {
+    "q": "Data current as of — · terminal-bench-2.1 · — harnesses",
+    "nums": [
+     "2.1"
+    ],
+    "found": [
+     "2.1"
+    ]
+   }
+  ],
+  "contexts": [
+   "[Pi] ...s, with a ± showing how much those runs varied. Cost and token use sit next to the score as context — a cheaper harness with a similar score may be the smarter pick — but they never change the order. Only complete, clean runs count. A run is included only if it finished and we could tell, task by task, whether each one passed or failed. We throw out runs where the test machine or its setup broke, ru...",
+   "[OMP] .... Cost and token use sit next to the score as context — a cheaper harness with a similar score may be the smarter pick — but they never change the order. Only complete, clean runs count. A run is included only if it finished and we could tell, task by task, whether each one passed or failed. We throw out runs where the test machine or its setup broke, runs that were stopped partway, and runs where th..."
+  ]
+ },
+ {
+  "idx": 6,
+  "tier": "E",
+  "name": "OpenCastor Agent Harness Evaluator Leaderboard — robotics harness evaluator (HN/Bluesky trace; Tier E/scope-unclear)",
+  "url": "https://github.com/craigm26/OpenCastor",
+  "lanes": "d5-social-b.md",
+  "meta": "__HTTP__200 439209 https://github.com/craigm26/OpenCastor",
+  "err": "",
+  "bytes": 438307,
+  "text_len": 19820,
+  "text_head": " GitHub - craigm26/OpenCastor: OpenCastor — open-core RCAN runtime. Gateway-as-kernel + drivers + fleet + cloud bridge + UI. Layer 4 of the OpenCastor stack. See rcan.dev/compatibility for protocol versions. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons G",
+  "agent_hits": {
+   "Claude Code": 2,
+   "Cursor": 1,
+   "Gemini": 6,
+   "Pi": 37,
+   "Copilot": 4,
+   "Roo": 1,
+   "Amp": 4,
+   "OMP": 10
+  },
+  "quote_check": [],
+  "readme_meta": "__HTTP__200 20106 https://raw.githubusercontent.com/craigm26/OpenCastor/HEAD/README.md",
+  "readme_len": 19853,
+  "readme_head": "<p align=\"center\">\n  <img src=\"brand/icon-192.png\" alt=\"OpenCastor\" width=\"200\"/>\n</p>\n\n<h1 align=\"center\">OpenCastor</h1>\n\n<p align=\"center\">\n  An open-source robot runtime and product — drivers, AI routing, fleet, cloud bridge, UI. One client of <a href=\"https://github.com/RobotRegistryFoundation/robot-md-gateway\">robot-md-gateway</a>, and separate from the vendor-neutral <a href=\"https://rcan.dev/spec/\">RCAN spec</a> and <a href=\"https://github.com/RobotRegistryFoundation/bounded-embodiment\">Bounded Embodiment</a> test method and kit.\n</p>\n\n<p align=\"center\">\n  <b>Peer runtime:</b> opencastor and <a href=\"https://github.com/RobotRegistryFoundation/robot-md\">robot-md</a> are first-class peer RCAN 3.x runtimes against a single <code>ROBOT.md</code> — see <a href=\"https://github.com/craigm26/opencastor-ops/blob/master/PEER_RUNTIMES.md\">PEER_RUNTIMES.md</a> for the side-by-side.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://pypi.org/project/opencastor/\"><img src=\"https://img.shields.io/pypi/v/opencastor?color=blue&label=PyPI\" alt=\"PyPI\"></a>\n  <a href=\"https://rcan.dev/compatibility\"><img src=\"https://img.shields.io/badge/RCAN-live%20matrix-brightgreen\" alt=\"RCAN compatibility matrix\"></a>\n  <a href=\"https://rcan.dev/docs/safety/\"><img src=\"https://img.shields.io/badge/Protocol%2066-94%25-orange\" alt=\"Protocol 66\"></a>\n  <a href=\"https://github.com/craigm26/OpenCastor/blob/main/LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache%202.0-green\" alt=\"License\"></a>\n  <a href=\"https://github.com/craigm26/OpenCastor/actions\"><img src=\"https://img.shields.io/github/actions/workflow/status/craigm26/OpenCastor/ci.yml?label=CI\" alt=\"CI\"></a>\n  <a href=\"https://app.opencastor.com\"><img src=\"https://img.shields.io/badge/Fleet%20UI-app.opencastor.com-orange\" alt=\"Fleet UI\"></a>\n  <a href=\"https://docs.opencastor.com\"><img src=\"https://img.shields.io/badge/Docs-docs.opencastor.com-00bcd4\" alt=\"Docs\"></a>\n  <a href=\"https://discord.gg/jMjA8B26Bq\"><img src=\"https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\n<p align=\"center\">\n  <b>94,438 lines of Python · 7,334 tests · Python 3.10–3.13</b>\n</p>\n\n---\n\n## What is OpenCastor\n\nOpenCastor is an open-source robot runtime and product. It implements the [RCAN open protocol](https://rcan.dev/spec/) and handles the hard parts: safety gates, multi-provider AI routing, hardware drivers, messaging channels, and fleet management.\n\nIt is one client of [robot-md-gateway](https:/",
+  "readme_agent_hits": {
+   "Claude Code": 2,
+   "Cursor": 1,
+   "Gemini": 6,
+   "Pi": 33,
+   "Roo": 1,
+   "OMP": 9
+  },
+  "site_meta": "__HTTP__200 1189 https://craigm26.github.io/OpenCastor/",
+  "site_text_head": " OpenCastor · Harness Research Leaderboard ",
+  "site_raw_head": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta name=\"description\" content=\"OpenCastor Harness Research Leaderboard — open benchmark for robot AI runtimes across hardware tiers.\" />\n    <meta property=\"og:title\" content=\"OpenCastor Harness Research Leaderboard\" />\n    <meta property=\"og:description\" content=\"Which robot AI harness config wins on Pi5+Hailo8L vs Jetson vs Server? Open benchmark, real data, community-driven.\" />\n    <meta property=\"og:url\" content=\"https://craigm26.github.io/opencastor-ops/demo/\" />\n    <title>OpenCastor · Harness Research Leaderboard</title>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link href=\"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap\" rel=\"stylesheet\" />\n    <script type=\"module\" crossorigin src=\"/OpenCastor/assets/index-CdWCm41n.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/OpenCastor/assets/index-Bzka26fJ.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n",
+  "contexts": [
+   "[Claude Code] ...frontmatter + markdown prose. Declares identity, capabilities, safety gates. Spec + Python CLI. Agent bridge robot-md-mcp MCP server that exposes a ROBOT.md to Claude Code, Claude Desktop, Cursor, Zed, Gemini CLI — any MCP-aware agent. Wire protocol RCAN How robots, gateways, and planners talk. Signed envelopes, LoA enforcement, PQC crypto. Think HTTP for robots. Python SDK rcan-py pip install rcan — RCANMes...",
+   "[Claude Code] ...ulti-provider AI routing, 18+ hardware drivers, messaging channels, fleet management. See also: the ROBOT.md quickstart — one command puts a Bob-class robot in Claude Code via the MCP bridge. Ecosystem (versions) Project Version OpenCastor (this) v2026.4.17.0 Fleet UI live RCAN Protocol live matrix rcan-py v2.0.0 rcan-ts v2.0.0 ROBOT.md v0.2.0 (schema v1.1) robot-md-mcp v0.1.3 Robot Registry Foundation v3.0 ...",
+   "[Cursor] ... Declares identity, capabilities, safety gates. Spec + Python CLI. Agent bridge robot-md-mcp MCP server that exposes a ROBOT.md to Claude Code, Claude Desktop, Cursor, Zed, Gemini CLI — any MCP-aware agent. Wire protocol RCAN How robots, gateways, and planners talk. Signed envelopes, LoA enforcement, PQC crypto. Think HTTP for robots. Python SDK rcan-py pip install rcan — RCANMessage , RobotURI , Confid...",
+   "[Gemini] ...beside the runtime ( Ports ). OpenCastor does not embed the gateway yet; the safety notice at the end of this README says what that means. Point it at any LLM (Gemini, GPT-4.1, Claude, Ollama, and 13 more) and any robot body (Raspberry Pi, Jetson, Arduino, ESP32, LEGO) via a single YAML config. Your robot answers to WhatsApp, Telegram, Discord, Slack, and Home Assistant — and learns from its own experie...",
+   "[Gemini] ...nerate a config file at ~/.config/opencastor/<name>.rcan.yaml Show a QR code to connect to the Fleet UI at app.opencastor.com Configure your AI brain provider (Gemini, Claude, OpenAI, or local Ollama) Have a Pollen Microduck ? Skip the wizard — one command does everything: castor duck It finds the duck on your network, checks SSH and robot group access (printing the exact fix if either is missing), asks...",
+   "[Pi] ...atibility for protocol versions. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detecti...",
+   "[Pi] ...on and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Ente...",
+   "[Copilot] ...mpatibility for protocol versions. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection ...",
+   "[Copilot] ...tion and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterpr...",
+   "[Roo] ...ese pieces. Everything else in the ecosystem is independent; adopt one, or all seven. Layer Piece What it is Declaration ROBOT.md The file a robot ships at its root. YAML frontmatter + markdown prose. Declares identity, capabilities, safety gates. Spec + Python CLI. Agent bridge robot-md-mcp MCP server that exposes a ROBOT.md to Claude Code, Claude Desktop, Cursor, Zed, Gemini CLI — any MCP-aware age..."
+  ]
+ },
+ {
+  "idx": 7,
+  "tier": "E",
+  "name": "Pasquale Minervini (neuralnoise.com) — [WIP] Benchmarking Local LLMs Against Coding Agent Harnesses (harness-bench)",
+  "url": "https://neuralnoise.com/2026/harness-bench-wip/",
+  "lanes": "d4-community-b.md",
+  "meta": "__HTTP__200 62408 https://neuralnoise.com/2026/harness-bench-wip/",
+  "err": "",
+  "bytes": 62227,
+  "text_len": 19093,
+  "text_head": " [WIP] Benchmarking Local LLMs Against Coding Agent Harnesses neuralnoise.com Homepage of Dr Pasquale Minervini Researcher/Faculty at the University of Edinburgh , School of Informatics Co-Founder and CTO at Miniml.AI ELLIS Scholar, Edinburgh Unit Generative AI Laboratory Fellow Generative AI Hub PI Publications Posts Lab X Bluesky LinkedIn GitHub Google Scholar CV Email RSS Pasquale Minervini [WIP] Benchmarking Local LLMs Against Coding Agent Harnesses 28 Apr 2026 • on llama-cpp , agents , coding-agents , quantisation , local-llms [WIP] Benchmarking Local LLMs Against Coding Agent Harnesses I’ve been running a small benchmark, harness-bench , that pairs local LLMs (served via llama.cpp ’s llama-server ) with agent harnesses (Aider, Claude Code, OpenCode, Pi, Qwen CLI) on 16 software-engineering tasks across Python, PyTorch, JAX, C, C++, Rust, and SQL. Each (model, harness, task) cell is sandboxed: the agent only sees a scratch workspace/ and grading is done by a hidden test.sh that the agent never sees. The current sweep is 17 model-quants × 5 harnesses × 16 tasks = 1360 runs on a single M3 Max / 128 GB laptop. (The benchmark repository itself – task prompts, hidden graders, raw a",
+  "agent_hits": {
+   "Claude Code": 3,
+   "OpenCode": 29,
+   "Aider": 13,
+   "Pi": 42,
+   "Roo": 1,
+   "Amp": 1,
+   "OMP": 34
+  },
+  "quote_check": [],
+  "contexts": [
+   "[Claude Code] ...Agent Harnesses I’ve been running a small benchmark, harness-bench , that pairs local LLMs (served via llama.cpp ’s llama-server ) with agent harnesses (Aider, Claude Code, OpenCode, Pi, Qwen CLI) on 16 software-engineering tasks across Python, PyTorch, JAX, C, C++, Rust, and SQL. Each (model, harness, task) cell is sandboxed: the agent only sees a scratch workspace/ and grading is done by a hidden test.sh t...",
+   "[Claude Code] ...he accuracy gap between pi / qwen and claude / opencode / aider is a clear ~10-15 percentage points, big enough that I wouldn’t want to call it noise. (Caveat: Claude Code in particular is being talked to via the Anthropic-compat shim against a local llama-server , which is not the configuration its prompt scaffolding was tuned for.) The (model × harness) breakdown shows that the harness ranking isn’t unifor...",
+   "[OpenCode] ...es I’ve been running a small benchmark, harness-bench , that pairs local LLMs (served via llama.cpp ’s llama-server ) with agent harnesses (Aider, Claude Code, OpenCode, Pi, Qwen CLI) on 16 software-engineering tasks across Python, PyTorch, JAX, C, C++, Rust, and SQL. Each (model, harness, task) cell is sandboxed: the agent only sees a scratch workspace/ and grading is done by a hidden test.sh that the ag...",
+   "[OpenCode] ...07 s gpt-oss-120b MXFP4 + pi 15/16 34 s Qwen3.6-35B-A3B UD-Q4_K_XL + qwen 15/16 108 s Qwen3.6-35B-A3B Q8_0 + claude 15/16 244 s gemma-4-26B-A4B-it UD-Q4_K_XL + opencode 15/16 307 s Qwen3.6-27B Q8_0 + qwen 15/16 395 s gemma-4-31b-it Q4_K_M + pi 15/16 422 s Qwen3.6-27B Q8_0 + opencode 15/16 462 s pi shows up 3 times in the 15/16-or-better tier; qwen and opencode twice; claude once; aider not at all. A clear...",
+   "[Aider] ...Coding Agent Harnesses I’ve been running a small benchmark, harness-bench , that pairs local LLMs (served via llama.cpp ’s llama-server ) with agent harnesses (Aider, Claude Code, OpenCode, Pi, Qwen CLI) on 16 software-engineering tasks across Python, PyTorch, JAX, C, C++, Rust, and SQL. Each (model, harness, task) cell is sandboxed: the agent only sees a scratch workspace/ and grading is done by a hid...",
+   "[Aider] ...4-31b-it Q4_K_M + pi 15/16 422 s Qwen3.6-27B Q8_0 + opencode 15/16 462 s pi shows up 3 times in the 15/16-or-better tier; qwen and opencode twice; claude once; aider not at all. A clearer way to see the same information is to plot every cell in the matrix on (avg time, pass rate). The pareto frontier is what you actually care about as a user: Qwen3.6-27B + pi (top-left blue circle, ~207 s) is the only ...",
+   "[Pi] ...University of Edinburgh , School of Informatics Co-Founder and CTO at Miniml.AI ELLIS Scholar, Edinburgh Unit Generative AI Laboratory Fellow Generative AI Hub PI Publications Posts Lab X Bluesky LinkedIn GitHub Google Scholar CV Email RSS Pasquale Minervini [WIP] Benchmarking Local LLMs Against Coding Agent Harnesses 28 Apr 2026 • on llama-cpp , agents , coding-agents , quantisation , local-llms [W...",
+   "[Pi] ...en running a small benchmark, harness-bench , that pairs local LLMs (served via llama.cpp ’s llama-server ) with agent harnesses (Aider, Claude Code, OpenCode, Pi, Qwen CLI) on 16 software-engineering tasks across Python, PyTorch, JAX, C, C++, Rust, and SQL. Each (model, harness, task) cell is sandboxed: the agent only sees a scratch workspace/ and grading is done by a hidden test.sh that the agent ...",
+   "[Roo] ...peeking. If I subtract those, opencode ’s pass rate drops from 63.8% to roughly 55%, which would put it last. I’m planning to re-run with a stricter sandbox (chroot or container) before drawing harder conclusions, when/if I find the time. Q5 – Does 4-bit vs 8-bit quantisation make a difference? For the seven sub-50B models I re-ran the full sweep at Q8_0 . The headline is that Q8 is a slight net regr...",
+   "[Amp] ... 13/16 → 8/16 collapse for gemma-4-31b-it + opencode ). Quantisation effects show up most clearly on the hardest, numerically-finicky tasks. The two cleanest examples are jax1_complex_lp (ComplEx + filtered MRR) – where Q8 gives 14/35 vs Q4’s 17/35, mixed at the model level – and pt7_prompt_blend , the only task where Q8 cleanly beats Q4 (51% vs 42%). The dominant pt7 failure mode is a structural one..."
+  ]
+ },
+ {
+  "idx": 8,
+  "tier": "E",
+  "name": "ribauderie/HarnessAnalysis — OpenCode overhead under GitHub Actions (single harness published)",
+  "url": "https://github.com/ribauderie/HarnessAnalysis",
+  "lanes": "d8-github.md",
+  "meta": "__HTTP__200 229498 https://github.com/ribauderie/HarnessAnalysis",
+  "err": "",
+  "bytes": 229084,
+  "text_len": 7685,
+  "text_head": " GitHub - ribauderie/HarnessAnalysis: Harness benchmarking and reports — OpenCode, Claude Code, Codex and more, measured on GitHub Actions · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for bu",
+  "agent_hits": {
+   "Claude Code": 4,
+   "Codex": 4,
+   "OpenCode": 33,
+   "Cursor": 1,
+   "Aider": 1,
+   "Gemini": 1,
+   "Pi": 8,
+   "Copilot": 4,
+   "Roo": 1,
+   "Amp": 2,
+   "OMP": 6
+  },
+  "quote_check": [],
+  "readme_meta": "__HTTP__200 5119 https://raw.githubusercontent.com/ribauderie/HarnessAnalysis/HEAD/README.md",
+  "readme_len": 5023,
+  "readme_head": "# HarnessAnalysis\n\nBenchmarking AI coding harnesses under GitHub Actions — install cost, startup, protocol\noverhead, tool execution, streaming throughput, memory, and disk footprint, measured\nagainst a deterministic local mock provider.\n\n## Reports\n\n| Harness | Report | Workflow | Status |\n|---|---|---|---|\n| OpenCode | [OPENCODE.md](OPENCODE.md) | [`.github/workflows/opencode.yml`](.github/workflows/opencode.yml) | Active |\n| Claude Code | Planning | — | Planned |\n| Codex | Planning | — | Planned |\n| Cursor CLI | Planning | — | Planned |\n| Aider | Planning | — | Planned |\n| Gemini CLI | Planning | — | Planned |\n\nThe OpenCode report is regenerated on every benchmark run and committed back to `main`\nby `github-actions[bot]`. History accumulates in\n[`results/opencode/history.jsonl`](results/opencode/history.jsonl), raw results live in\n[`results/opencode/latest.json`](results/opencode/latest.json), and raw per-run event logs\nare uploaded as workflow artifacts.\n\n## What is measured\n\n- **Install:** installer download time/bytes, install execution time, binary size and SHA-256, version.\n- **Headless runs:** cold vs warm `opencode run --standalone --format json --auto` wall time, exit code, JSON event counts, event span, session IDs, stdout/stderr size.\n- **Request anatomy:** title-generation request vs main agent requests, request offsets, time-to-first-byte, body sizes, message/tool counts, offered tools, transcript growth across tool turns.\n- **Tool execution:** write + read round trip, per-tool duration, status, output previews, file-content assertion.\n- **Tokens:** OpenCode-reported input/output/reasoning/cache tokens and cost, plus scripted mock usage.\n- **Streaming:** 512-token SSE stream throughput on both the event clock and the mock server clock.\n- **Latency sanity:** injected 250 ms provider delay vs warm baseline delta.\n- **Sessions:** `--continue` continuity verified by mock transcript inspection and session ID comparison.\n- **CLI commands:** `--version`, `--help`, `models`, `debug paths`, `stats --json` wall time and RSS.\n- **Server API:** `opencode serve` startup to HTTP 200 on `/api/info`, memory while serving, clean shutdown.\n- **Resources:** exact `wait4` child rusage (user/system CPU, `ru_maxrss`, page faults, context switches), sampled process-tree RSS, isolated profile disk usage and largest files.\n\n## How it works\n\nEach harness has a workflow that runs on `ubuntu-latest` (plus weekly schedule and manual\ndispatch), installs the harness from i",
+  "readme_agent_hits": {
+   "Claude Code": 1,
+   "Codex": 1,
+   "OpenCode": 28,
+   "Cursor": 1,
+   "Aider": 1,
+   "Gemini": 1,
+   "Pi": 4,
+   "Roo": 1,
+   "Amp": 2,
+   "OMP": 5
+  },
+  "extras": {
+   "results/opencode/latest.json": "__HTTP__200 40287 https://raw.githubusercontent.com/ribauderie/HarnessAnalysis/HEAD/results/opencode/latest.json",
+   "OPENCODE.md": "__HTTP__200 17107 https://raw.githubusercontent.com/ribauderie/HarnessAnalysis/HEAD/OPENCODE.md"
+  },
+  "extras_text_results/opencode/latest.json": "{\n  \"schema\": 1,\n  \"harness\": \"opencode\",\n  \"generated_at\": \"2026-12-21T11:51:22Z\",\n  \"started_at\": \"2026-12-21T11:51:06Z\",\n  \"version\": \"2.6.6\",\n  \"binary\": {\n    \"path\": \"/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode\",\n    \"realpath\": \"/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode\",\n    \"bytes\": 271636656,\n    \"mb\": 259.053,\n    \"sha256\": \"5328c4344c275168580a3c44657079ecfa4edd5d63602cf98acd3aec76463134\"\n  },\n  \"measurement\": {\n    \"mode\": \"standalone\",\n    \"format\": \"json\",\n    \"auto_approve\": true,\n    \"isolated_profile\": true,\n    \"mock_provider\": \"harness-analysis local OpenAI-compatible mock\",\n    \"scenario_count\": 7,\n    \"timeout_seconds\": 90.0,\n    \"python\": \"3.14.4\",\n    \"platform\": \"Linux-7.0.0-1024-azure-x86_64-with-glibc2.43\"\n  },\n  \"github\": {\n    \"origin\": \"github-actions\",\n    \"repository\": \"ribauderie/HarnessAnalysis\",\n    \"run_id\": \"50794327070\",\n    \"run_number\": \"4\",\n    \"run_attempt\": \"1\",\n    \"run_url\": \"https://github.com/ribauderie/HarnessAnalysis/actions/runs/50794327070\",\n    \"workflow\": \"OpenCode benchmark\",\n    \"event\": \"schedule\",\n    \"ref\": \"main\",\n    \"sha\": \"d33f8e4d1b01566aa169f5fb5aa6bd916ccdbeda\",\n    \"commit_url\": \"https://github.com/ribauderie/HarnessAnalysis/commit/d33f8e4d1b01566aa169f5fb5aa6bd916ccdbeda\",\n    \"runner_name\": \"GitHub Actions 1000000296\",\n    \"runner_os\": \"Linux\",\n    \"runner_arch\": \"X64\",\n    \"runner_temp\": \"/home/runner/work/_temp\",\n    \"runner_image\": \"ubuntu26\",\n    \"runner_image_version\": \"20261214.36.1\",\n    \"actor\": \"ribauderie\",\n    \"workflow_url\": \"https://github.com/ribauderie/HarnessAnalysis/actions/workflows/opencode.yml\",\n    \"repo_url\": \"https://github.com/ribauderie/HarnessAnalysis\"\n  },\n  \"system\": {\n    \"os\": \"Ubuntu 26.04.1 LTS\",\n    \"kernel\": \"7.0.0-1024-azure\",\n    \"arch\": \"x86_64\",\n    \"cpu_model\": \"AMD EPYC 7763 64-Core Processor\",\n    \"cpu_count\": 4,\n    \"memory_total_bytes\": 16759398400,\n    \"python\": \"3.14.4\",\n    \"filesystem_total_bytes\": 154",
+  "extras_text_OPENCODE.md": "# OpenCode — harness benchmark report\n\n**Status: PASS** (7/7 scenarios verified) · **OpenCode 2.6.6** · **Ubuntu 26.04.1 LTS** · **x86_64** · **[run #4](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50794327070)**\n\nGenerated automatically by [`scripts/render_opencode_report.py`](scripts/render_opencode_report.py) from [`results/opencode/latest.json`](results/opencode/latest.json). Run timestamp: `2026-12-21T11:51:22Z` · origin: `github-actions` · event: `schedule`.\n\nThis benchmark measures the **harness itself** — installation cost, process startup, request anatomy, tool-call round trips, streaming throughput, session continuation, server startup, CLI latency, memory, and disk footprint — against a deterministic local OpenAI-compatible mock provider. Model quality is out of scope.\n\n## At a glance\n\n| Metric | Value | Notes |\n|---|---|---|\n| Installer end-to-end | 1.98 s | download 97.5 ms + install 1,882.4 ms |\n| Installed binary | 259.05 MB | sha256 `5328c4344c27` |\n| Cold `opencode run` | 1,447 ms | fresh profile · 2 LLM requests · exit 0 |\n| Warm `opencode run` | 2,023 ms | same profile, new session |\n| Tool loop | 2,098 ms | 2 tool calls (22.0 ms in tools) · 3 main LLM turns |\n| Streaming 512 tokens | 10,240.0 tok/s | event span 50.0 ms · 40,940.0 chars/s |\n| Injected 250 ms model delay | 2,532 ms wall | delta vs warm simple: 508.3 ms |\n| `opencode serve` startup | 335.5 ms | to HTTP 200 `/api/info` · 146.7 MB RSS |\n| Peak child RSS | 623.0 MB | max of wait4 `ru_maxrss` and sampled process tree |\n| Profile footprint | 1.34 MiB | data 1.34 MiB · DB 1.29 MiB · logs 56.5 KiB |\n\n## Environment\n\n| Field | Value |\n|---|---|\n| GitHub Actions | yes |\n| Workflow run | [run #4](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50794327070) — OpenCode benchmark |\n| Event / ref | schedule / main |\n| Commit | `d33f8e4d1b01` |\n| Repository | [ribauderie/HarnessAnalysis](https://github.com/ribauderie/HarnessAnalysis) |\n| Runner | GitHub Actions 1000000296 ",
+  "contexts": [
+   "[Claude Code] ... GitHub - ribauderie/HarnessAnalysis: Harness benchmarking and reports — OpenCode, Claude Code, Codex and more, measured on GitHub Actions · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build ...",
+   "[Claude Code] ...gned in to change notification settings Fork 0 ( 0 ) Star 0 ( 0 ) You must be signed in to star a repository About Harness benchmarking and reports — OpenCode, Claude Code, Codex and more, measured on GitHub Actions Resources Readme Activity Stars 0 stars Watchers 0 watching Forks 0 forks Report repository main Branches Tags Go to file Code Open more actions menu Latest commit History 5 Commits 5 Commits Fol...",
+   "[Codex] ... GitHub - ribauderie/HarnessAnalysis: Harness benchmarking and reports — OpenCode, Claude Code, Codex and more, measured on GitHub Actions · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship ...",
+   "[Codex] ...ange notification settings Fork 0 ( 0 ) Star 0 ( 0 ) You must be signed in to star a repository About Harness benchmarking and reports — OpenCode, Claude Code, Codex and more, measured on GitHub Actions Resources Readme Activity Stars 0 stars Watchers 0 watching Forks 0 forks Report repository main Branches Tags Go to file Code Open more actions menu Latest commit History 5 Commits 5 Commits Folders an...",
+   "[OpenCode] ... GitHub - ribauderie/HarnessAnalysis: Harness benchmarking and reports — OpenCode, Claude Code, Codex and more, measured on GitHub Actions · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automate...",
+   "[OpenCode] ...must be signed in to change notification settings Fork 0 ( 0 ) Star 0 ( 0 ) You must be signed in to star a repository About Harness benchmarking and reports — OpenCode, Claude Code, Codex and more, measured on GitHub Actions Resources Readme Activity Stars 0 stars Watchers 0 watching Forks 0 forks Report repository main Branches Tags Go to file Code Open more actions menu Latest commit History 5 Commits ...",
+   "[Cursor] ...ider. Reports Harness Report Workflow Status OpenCode OPENCODE.md .github/workflows/opencode.yml Active Claude Code Planning — Planned Codex Planning — Planned Cursor CLI Planning — Planned Aider Planning — Planned Gemini CLI Planning — Planned The OpenCode report is regenerated on every benchmark run and committed back to main by github-actions[bot] . History accumulates in results/opencode/history.jso...",
+   "[Aider] ...orkflow Status OpenCode OPENCODE.md .github/workflows/opencode.yml Active Claude Code Planning — Planned Codex Planning — Planned Cursor CLI Planning — Planned Aider Planning — Planned Gemini CLI Planning — Planned The OpenCode report is regenerated on every benchmark run and committed back to main by github-actions[bot] . History accumulates in results/opencode/history.jsonl , raw results live in resu...",
+   "[Gemini] ...PENCODE.md .github/workflows/opencode.yml Active Claude Code Planning — Planned Codex Planning — Planned Cursor CLI Planning — Planned Aider Planning — Planned Gemini CLI Planning — Planned The OpenCode report is regenerated on every benchmark run and committed back to main by github-actions[bot] . History accumulates in results/opencode/history.jsonl , raw results live in results/opencode/latest.json ,..."
+  ]
+ },
+ {
+  "idx": 9,
+  "tier": "E",
+  "name": "thoughtlesslabs harness benchmark (Bluesky-native announcement, no numbers yet)",
+  "url": "(no URL)",
+  "lanes": "d5-social.md",
+  "status": "NO_URL",
+  "note": "Bluesky at://did:plc:7ndjxn3wn2fx2cfyqqe7e4ge/app.bsky.feed.post/3msdqzgwloj2r per inventory; try bsky public API below",
+  "bsky_meta": "__HTTP__200 1140 https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://did:plc:7ndjxn3wn2fx2cfyqqe7e4ge/app.bsky.feed.post/3msdqzgwloj2r",
+  "bsky_err": "",
+  "bsky_text": "{\"thread\":{\"post\":{\"uri\":\"at://did:plc:7ndjxn3wn2fx2cfyqqe7e4ge/app.bsky.feed.post/3msdqzgwloj2r\",\"cid\":\"bafyreib2zw7gwuk6ubvttwjgdydbfeqilfgrxp2co5gzaqkkfdl5l72ckm\",\"author\":{\"did\":\"did:plc:7ndjxn3wn2fx2cfyqqe7e4ge\",\"handle\":\"thoughtlesslabs.bsky.social\",\"displayName\":\"John Dietrich\",\"avatar\":\"https://cdn.bsky.app/img/avatar/plain/did:plc:7ndjxn3wn2fx2cfyqqe7e4ge/bafkreidcjub5d4uyjaqysj35donx234clykne2hhxytf4hjxzqxg7wgpzi\",\"banner\":\"https://cdn.bsky.app/img/banner/plain/did:plc:7ndjxn3wn2fx2cfyqqe7e4ge/bafkreiezsiykph6tnqijg6eg3qxyiwqzxkekzhd75hwtlhitfy6hf3hnk4\",\"associated\":{\"activitySubscription\":{\"allowSubscriptions\":\"followers\"}},\"labels\":[],\"createdAt\":\"2023-09-12T23:01:56.227Z\"},\"record\":{\"$type\":\"app.bsky.feed.post\",\"createdAt\":\"2026-08-05T14:39:57.162Z\",\"text\":\"the thoughtlesslabs harness benchmark is now available:\\n\\n1. codex - fine\\n2. opencode - fine\\n3. claude code - fine\\n4. cursor - fine\\n5. t3 - fine\"},\"bookmarkCount\":0,\"replyCount\":0,\"repostCount\":0,\"likeCount\":0,\"quoteCount\":0,\"indexedAt\":\"2026-08-05T14:39:57.462Z\",\"labels\":[]},\"replies\":[],\"threadContext\":{},\"$type\":\"app.bsky.feed.defs#threadViewPost\"}}"
+ },
+ {
+  "idx": 10,
+  "tier": "X",
+  "name": "IBM Research (Hugging Face blog) — CUGA vs Hermes vs Deep Agents",
+  "url": "https://huggingface.co/blog/ibm-research/cuga-harness",
+  "lanes": "d3-vendors-b.md, d4-community.md",
+  "meta": "__HTTP__200 199252 https://huggingface.co/blog/ibm-research/cuga-harness",
+  "err": "",
+  "bytes": 199198,
+  "text_len": 10917,
+  "text_head": " Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA? Hugging Face Search models, datasets, users... Ctrl K Models Datasets Spaces Buckets Docs Enterprise Pricing More Website Tasks HuggingChat Container Repos Kernels Collections Organizations Community Blog Posts Daily Papers Hardware Learn Discord Forum GitHub Solutions Team & Enterprise Hugging Face PRO Enterprise Support Inference Providers Inference Endpoints Storage Buckets Log In Sign Up Back to Articles a]:hidden\"> Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA? Community Article Published November 3, 2026 Upvote 38 +32 Sami Marreed samimarreed Follow ibm-research Anupama Murthi anupamamurthi Follow ibm-research Vinod Muthusamy vinodmut Follow ibm-research Ankita Naik ankita-naik Follow ibm-research Segev Shlomov segevshlomov Follow ibm-research Jayaram Radhakrishnan jayaramkr Follow ibm-research Aminat A aadebiyi Follow ibm-research Ayhan Sebin ayhansebin Follow ibm-research Hamid Adebayo harmedox Follow ibm-research Erez Bilgory erezbi Follow ibm-research Asaf Adi AsafAdi Follow ibm-research Jim Laredo laredoj Follow ibm-research Merve Unuvar mrvnvr Follow ibm",
+  "agent_hits": {
+   "Claude Code": 1,
+   "Codex": 1,
+   "OpenCode": 1,
+   "Pi": 15,
+   "Hermes": 11,
+   "CUGA": 36,
+   "Deep Agents": 9,
+   "Amp": 2,
+   "OMP": 15
+  },
+  "quote_check": [],
+  "contexts": [
+   "[Claude Code] ...t a draft, and publish a version. When to pick something else CUGA is not the right harness for every job: For a terminal coding agent, use opencode, Codex, or Claude Code. For a personal, always-on assistant that lives in your chat apps, use OpenClaw or Hermes. For a blank-canvas graph framework, use LangGraph directly. CUGA is built on it. CUGA is for automating business work across APIs, apps, and web UIs...",
+   "[Codex] ...r SDK, test a draft, and publish a version. When to pick something else CUGA is not the right harness for every job: For a terminal coding agent, use opencode, Codex, or Claude Code. For a personal, always-on assistant that lives in your chat apps, use OpenClaw or Hermes. For a blank-canvas graph framework, use LangGraph directly. CUGA is built on it. CUGA is for automating business work across APIs, a...",
+   "[OpenCode] ...n the UI or SDK, test a draft, and publish a version. When to pick something else CUGA is not the right harness for every job: For a terminal coding agent, use opencode, Codex, or Claude Code. For a personal, always-on assistant that lives in your chat apps, use OpenClaw or Hermes. For a blank-canvas graph framework, use LangGraph directly. CUGA is built on it. CUGA is for automating business work across ...",
+   "[Pi] ... Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA? Hugging Face Search models, datasets, users... Ctrl K Models Datasets Spaces Buckets Docs Enterprise Pricing More Website Tasks HuggingChat Container Repos Kernels Collections Organizations Community Blog Posts Daily Papers Hardwar...",
+   "[Pi] ...roviders Inference Endpoints Storage Buckets Log In Sign Up Back to Articles a]:hidden\"> Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA? Community Article Published November 3, 2026 Upvote 38 +32 Sami Marreed samimarreed Follow ibm-research Anupama Murthi anupamamurthi Follow ibm-research Vinod Muthusamy vinodmut Follow ibm-research Ankita Naik ankita-naik Follow ib...",
+   "[Hermes] ... Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA? Hugging Face Search models, datasets, users... Ctrl K Models Datasets Spaces Buckets Docs Enterprise Pricing More Website Tasks HuggingChat Container Repos Kernels Collections Organizations Community B...",
+   "[Hermes] ...PRO Enterprise Support Inference Providers Inference Endpoints Storage Buckets Log In Sign Up Back to Articles a]:hidden\"> Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA? Community Article Published November 3, 2026 Upvote 38 +32 Sami Marreed samimarreed Follow ibm-research Anupama Murthi anupamamurthi Follow ibm-research Vinod Muthusamy vinodmut Follow ibm-research Ank...",
+   "[CUGA] ... Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA? Hugging Face Search models, datasets, users... Ctrl K Models Datasets Spaces Buckets Docs Enterprise Pricing More Website Tasks HuggingChat Container Repos Kernels Collections Organizations Com...",
+   "[CUGA] ... Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA? Hugging Face Search models, datasets, users... Ctrl K Models Datasets Spaces Buckets Docs Enterprise Pricing More Website Tasks HuggingChat Container Repos Kernels Collections Organizations Community Blog Posts Daily Papers Hardware Learn..."
+  ]
+ },
+ {
+  "idx": 11,
+  "tier": "X",
+  "name": "Korean (Tistory) — calib \"Codex vs Claude Code 완벽 비교 2025\" spec-table survey (no run)",
+  "url": "https://calib.tistory.com/entry/Codex-vs-Claude-Code-%EC%99%84%EB%B2%BD-%EB%B9%84%EA%B5%90-2025-AI-%EC%BD%94%EB%94%A9-%EB%8F%84%EC%9A%B0%EB%AF%B8-%EC%84%A0%ED%83%9D-%EA%B0%80%EC%9D%B4%EB%93%9C",
+  "lanes": "d6-nonenglish-b.md",
+  "meta": "__HTTP__200 84695 https://calib.tistory.com/entry/Codex-vs-Claude-Code-%EC%99%84%EB%B2%BD-%EB%B9%84%EA%B5%90-2025-AI-%EC%BD%94%EB%94%A9-%EB%8F%84%EC%9A%B0%EB%AF%B8-%EC%84%A0%ED%83%9D-%EA%B0%80%EC%9D%B4%EB%93%9C",
+  "err": "",
+  "bytes": 74730,
+  "text_len": 7761,
+  "text_head": " Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 Vibe Coder 홈 태그 방명록 Contact me About me Terms of Use Privacy Policy AI Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 만듀s 2025. 6. 15. 09:52 목차 AI 코딩 도우미란 무엇인가? OpenAI Codex 심층 분석 Anthropic Claude Code 완벽 가이드 Codex vs Claude Code 상세 비교 실제 사용 사례와 성능 벤치마크 개발자를 위한 최적 활용 전략 2025년 최신 업데이트와 미래 전망 비용 분석과 ROI 자주 묻는 질문(FAQ) 결론: 당신의 프로젝트에 맞는 선택 AI 코딩 도우미란 무엇인가? AI 코딩 도우미는 인공지능 기술을 활용하여 개발자의 코딩 작업을 지원하는 혁신적인 도구입니다. 2025년 현재, 이러한 도구들은 단순한 자동완성을 넘어 복잡한 알고리즘 설계, 버그 수정, 코드 최적화, 심지어 전체 애플리케이션 아키텍처 설계까지 지원하고 있습니다. 현대 소프트웨어 개발에서 AI 코딩 도우미는 더 이상 선택이 아닌 필수가 되었습니다. 개발 생산성을 획기적으로 향상시키고, 코드 품질을 높이며, 개발자가 더 창의적인 문제 해결에 집중할 수 있게 해줍니다. 이 중에서도 OpenAI의 Codex 와 Anthropic의 Claude Code 는 가장 주목받는 두 가지 솔루션입니다. 코드 생성 AI Codex와 문맥 중심 AI Claude의 대표적 대립 이미지 — 각자의 강점을 상징하는 시각적 비교 OpenAI Codex 분석 Codex란 무엇인가? OpenAI Codex는 GPT 기술을 기반으로 한 AI 코드 생성 모델로, GitHub Copilot의 핵심 엔진으로 널리 알려져 있습니다. 수십억 줄의 공개 소스 코드로 학습되어, 자연어 명령을 실행 가능한 코드로 변환하는 뛰어난 능력을 보여줍니다. Codex의 주요 특징 1. 다양한 프로그래밍 언어 지원 Python, JavaScript, TypeScript, Ruby, Go, C++, C#, Java 등 주요 언어 모두 지원 각 언어의 관용적 표현과 베스트 프랙티스 반영 프레임워크별 특화 코드 생성 (React, Django, Spring 등) 2. IDE 통합의 우수성 Visual Studio Code 완벽 통합 JetBrains 제품",
+  "agent_hits": {
+   "Claude Code": 28,
+   "Codex": 36,
+   "Pi": 28,
+   "Copilot": 4
+  },
+  "quote_check": [
+   {
+    "q": "Codex vs Claude Code 완벽 비교 2025",
+    "nums": [
+     "2025"
+    ],
+    "found": [
+     "2025"
+    ]
+   }
+  ],
+  "contexts": [
+   "[Claude Code] ... Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 Vibe Coder 홈 태그 방명록 Contact me About me Terms of Use Privacy Policy AI Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 만듀s 2025. 6. 15. 09:52 목차 AI 코딩 도우미란 무엇인가? OpenAI Codex 심층 분석 Anthropic Claude Code 완벽 가이...",
+   "[Claude Code] ... Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 Vibe Coder 홈 태그 방명록 Contact me About me Terms of Use Privacy Policy AI Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 만듀s 2025. 6. 15. 09:52 목차 AI 코딩 도우미란 무엇인가? OpenAI Codex 심층 분석 Anthropic Claude Code 완벽 가이드 Codex vs Claude Code 상세 비교 실제 사용 사례와 성능 벤치마크 개발자를 위한 최적 활용 전략 2025년 최신 업데이트와 미래 전망 비용 분석과 ROI 자주 묻는 질문(FAQ) 결론: 당신의 프로젝...",
+   "[Codex] ... Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 Vibe Coder 홈 태그 방명록 Contact me About me Terms of Use Privacy Policy AI Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 만듀s 2025. 6. 15. 09:52 목차 AI 코딩 도우미란 무엇인가? OpenAI Codex 심층 분석 Anthropic Cl...",
+   "[Codex] ... Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 Vibe Coder 홈 태그 방명록 Contact me About me Terms of Use Privacy Policy AI Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 만듀s 2025. 6. 15. 09:52 목차 AI 코딩 도우미란 무엇인가? OpenAI Codex 심층 분석 Anthropic Claude Code 완벽 가이드 Codex vs Claude Code 상세 비교 실제 사용 사례와 성능 벤치마크 개발자를 위한 최적 활용 전략 2025년 최신 업데이트와 미래 전망 비용 분석과 ROI 자주 묻는 질문(F...",
+   "[Pi] ...e About me Terms of Use Privacy Policy AI Codex vs Claude Code 완벽 비교 2025: AI 코딩 도우미 선택 가이드 만듀s 2025. 6. 15. 09:52 목차 AI 코딩 도우미란 무엇인가? OpenAI Codex 심층 분석 Anthropic Claude Code 완벽 가이드 Codex vs Claude Code 상세 비교 실제 사용 사례와 성능 벤치마크 개발자를 위한 최적 활용 전략 2025년 최신 업데이트와 미래 전망 비용 분석과 ROI 자주 묻는 질문(FAQ) 결론: 당신의 프로젝트에 맞는 선택 AI 코딩 도우미란 무엇인가? AI 코딩 도우미는 인공지능 기술을 활용하여 개발자의 코딩 작업을 지원하는 혁신적인 도구입니다. 2025년 현재, 이러한 도구들은 단...",
+   "[Pi] ...설계까지 지원하고 있습니다. 현대 소프트웨어 개발에서 AI 코딩 도우미는 더 이상 선택이 아닌 필수가 되었습니다. 개발 생산성을 획기적으로 향상시키고, 코드 품질을 높이며, 개발자가 더 창의적인 문제 해결에 집중할 수 있게 해줍니다. 이 중에서도 OpenAI의 Codex 와 Anthropic의 Claude Code 는 가장 주목받는 두 가지 솔루션입니다. 코드 생성 AI Codex와 문맥 중심 AI Claude의 대표적 대립 이미지 — 각자의 강점을 상징하는 시각적 비교 OpenAI Codex 분석 Codex란 무엇인가? OpenAI Codex는 GPT 기술을 기반으로 한 AI 코드 생성 모델로, GitHub Copilot의 핵심 엔진으로 널리 알려져 있습니다. 수십억 줄의 공개 소스 코드로 학습되어, 자연어 ...",
+   "[Copilot] ...는 두 가지 솔루션입니다. 코드 생성 AI Codex와 문맥 중심 AI Claude의 대표적 대립 이미지 — 각자의 강점을 상징하는 시각적 비교 OpenAI Codex 분석 Codex란 무엇인가? OpenAI Codex는 GPT 기술을 기반으로 한 AI 코드 생성 모델로, GitHub Copilot의 핵심 엔진으로 널리 알려져 있습니다. 수십억 줄의 공개 소스 코드로 학습되어, 자연어 명령을 실행 가능한 코드로 변환하는 뛰어난 능력을 보여줍니다. Codex의 주요 특징 1. 다양한 프로그래밍 언어 지원 Python, JavaScript, TypeScript, Ruby, Go, C++, C#, Java 등 주요 언어 모두 지원 각 언어의 관용적 표현과 베스트 프랙티스 반영 프레임워크별 특화 코드 생성 (React, Dja...",
+   "[Copilot] ... 지원 CI/CD 파이프라인 통합 자동화된 코드 리뷰 Codex 로드맵 계획된 업데이트 GPT-5 기반 모델 업그레이드 더 많은 프로그래밍 언어 지원 향상된 보안 코드 생성 팀 협업 기능 강화 비용 분석과 ROI 가격 정책 비교 (2025년 기준) OpenAI Codex (GitHub Copilot) 개인: $10/월 또는 $100/년 팀: $19/사용자/월 기업: $39/사용자/월 학생/오픈소스: 무료 Claude Code 기본: $20/월 프로: $40/월 (API 포함) 팀: 맞춤 견적 API: $0.015/1K 토큰 ROI 계산 예시 중급 개발자 기준 (연봉 $80,000) 시간당 비용: 약 $40 AI 도구로 인한 생산성 향상: 40% 월간 절감 시간: 약 32시간 월간 절감 비용: $1,280 도구 비용: $..."
+  ]
+ },
+ {
+  "idx": 12,
+  "tier": "X",
+  "name": "Korean (Velog) — \"코딩 에이전트 8가지(2026)\" 8-agent feature/price survey (no run)",
+  "url": "https://velog.io/@pjy1147/%EC%BD%94%EB%94%A9-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-8%EA%B0%80%EC%A7%80-2026",
+  "lanes": "d6-nonenglish.md",
+  "meta": "__HTTP__200 79612 https://velog.io/@pjy1147/%EC%BD%94%EB%94%A9-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-8%EA%B0%80%EC%A7%80-2026",
+  "err": "",
+  "bytes": 62642,
+  "text_len": 6885,
+  "text_head": " 코딩 에이전트 8가지(2026) lull.log 로그인 코딩 에이전트 8가지(2026) lull · 2026년 6월 22일 팔로우 0 비교 대상 에이전트별 상세 1. Claude Code (Anthropic) 2. OpenAI Codex (OpenAI) 3. Cursor (Anysphere) 4. Windsurf → Devin Desktop (Cognition AI) 5. GitHub Copilot (Microsoft/GitHub) 6. Aider (오픈소스) 7. Devin (Cognition AI) 8. Sweep (sweepai) 요약 어떤 걸 써야 할까? AI 에이전트 목록 보기 2 / 7 Claude Code를 시작으로 주요 코딩 에이전트를 직접 비교 정리한 글입니다. 가격 및 기능은 2026년 6월 기준입니다. 비교 대상 Claude Code OpenAI Codex Cursor Windsurf (→ Devin Desktop) GitHub Copilot Aider Devin Sweep 에이전트별 상세 1. Claude Code (Anthropic) 요약: 터미널 기반의 강력한 멀티파일 에이전트. 복잡한 리팩토링과 긴 컨텍스트 처리에 강점. 실행 방식: CLI (터미널) 기반 모델: Claude Opus 4.8(Max / Team / Enterprise 플랜), Sonnet 4.6(Pro 플랜) 핵심 특징 1M 토큰 컨텍스트 윈도우. 대형 코드베이스 전체를 한 번에 파악 멀티파일 편집, 터미널 명령 실행, Git 통합 서브에이전트(subagent) 시스템으로 병렬 태스크 처리 MCP(Model Context Protocol) 지원으로 외부 도구 연동 namespace 기반 샌드박스 격리 및 네트워크 차단으로 보안 강화 SWE-bench Pro 69.2% (Opus 4.8 기준), Terminal-Bench 2.1 78.9%로 업계 최상위권 BYOM(모델 직접 지정): ❌ Anthropic 모델만 사용 가격 플랜 가격 Pro 20 / 월 ( 20/월 ( 20/ 월 ( 17/월 연간 결제) Max (5x) $100/월 Max (20x) $200/월 Team $25/유저/월 Enterprise 별도 문의 이런 사람에게 추천 복잡한 멀티파일 리팩토링이 잦은 시니어 개발자 터미널 중심 워크플로우를 선호하는 개발자 예측 가능한 정액제 요금을 원하는 헤비유저 2. OpenAI Codex (OpenAI) 한 줄 요약",
+  "agent_hits": {
+   "Claude Code": 8,
+   "Codex": 7,
+   "Cursor": 6,
+   "Aider": 6,
+   "Gemini": 5,
+   "Pi": 17,
+   "Copilot": 10,
+   "Windsurf": 6,
+   "Devin": 14,
+   "OMP": 2
+  },
+  "quote_check": [
+   {
+    "q": "코딩 에이전트 8가지(2026)",
+    "nums": [
+     "8",
+     "2026"
+    ],
+    "found": [
+     "8",
+     "2026"
+    ]
+   }
+  ],
+  "contexts": [
+   "[Claude Code] ... 코딩 에이전트 8가지(2026) lull.log 로그인 코딩 에이전트 8가지(2026) lull · 2026년 6월 22일 팔로우 0 비교 대상 에이전트별 상세 1. Claude Code (Anthropic) 2. OpenAI Codex (OpenAI) 3. Cursor (Anysphere) 4. Windsurf → Devin Desktop (Cognition AI) 5. GitHub Copilot (Microsoft/GitHub) 6. Aider (오픈소스) 7. Devin (Cognition AI) 8. Sweep (sweepai) 요약 어떤 걸 써야 할까? AI 에이전트 목록 보기 2 / 7 Claude...",
+   "[Claude Code] ...Devin Desktop (Cognition AI) 5. GitHub Copilot (Microsoft/GitHub) 6. Aider (오픈소스) 7. Devin (Cognition AI) 8. Sweep (sweepai) 요약 어떤 걸 써야 할까? AI 에이전트 목록 보기 2 / 7 Claude Code를 시작으로 주요 코딩 에이전트를 직접 비교 정리한 글입니다. 가격 및 기능은 2026년 6월 기준입니다. 비교 대상 Claude Code OpenAI Codex Cursor Windsurf (→ Devin Desktop) GitHub Copilot Aider Devin Sweep 에이전트별 상세 1. Claude Code (Anthropic) 요약: 터미널 기반의 강력한 멀티파일 에이전트. 복잡한 리팩토링과 긴 컨텍스트 처리...",
+   "[Codex] ... 코딩 에이전트 8가지(2026) lull.log 로그인 코딩 에이전트 8가지(2026) lull · 2026년 6월 22일 팔로우 0 비교 대상 에이전트별 상세 1. Claude Code (Anthropic) 2. OpenAI Codex (OpenAI) 3. Cursor (Anysphere) 4. Windsurf → Devin Desktop (Cognition AI) 5. GitHub Copilot (Microsoft/GitHub) 6. Aider (오픈소스) 7. Devin (Cognition AI) 8. Sweep (sweepai) 요약 어떤 걸 써야 할까? AI 에이전트 목록 보기 2 / 7 Claude Code를 시작으로 주요 코딩 에이전트를 직접 비...",
+   "[Codex] ...ition AI) 8. Sweep (sweepai) 요약 어떤 걸 써야 할까? AI 에이전트 목록 보기 2 / 7 Claude Code를 시작으로 주요 코딩 에이전트를 직접 비교 정리한 글입니다. 가격 및 기능은 2026년 6월 기준입니다. 비교 대상 Claude Code OpenAI Codex Cursor Windsurf (→ Devin Desktop) GitHub Copilot Aider Devin Sweep 에이전트별 상세 1. Claude Code (Anthropic) 요약: 터미널 기반의 강력한 멀티파일 에이전트. 복잡한 리팩토링과 긴 컨텍스트 처리에 강점. 실행 방식: CLI (터미널) 기반 모델: Claude Opus 4.8(Max / Team / Enterprise 플랜), Sonnet 4.6(Pro ...",
+   "[Cursor] ... 코딩 에이전트 8가지(2026) lull.log 로그인 코딩 에이전트 8가지(2026) lull · 2026년 6월 22일 팔로우 0 비교 대상 에이전트별 상세 1. Claude Code (Anthropic) 2. OpenAI Codex (OpenAI) 3. Cursor (Anysphere) 4. Windsurf → Devin Desktop (Cognition AI) 5. GitHub Copilot (Microsoft/GitHub) 6. Aider (오픈소스) 7. Devin (Cognition AI) 8. Sweep (sweepai) 요약 어떤 걸 써야 할까? AI 에이전트 목록 보기 2 / 7 Claude Code를 시작으로 주요 코딩 에이전트를 직접 비교 정리한 글입니다. 가격 및 기능...",
+   "[Cursor] ...AI) 8. Sweep (sweepai) 요약 어떤 걸 써야 할까? AI 에이전트 목록 보기 2 / 7 Claude Code를 시작으로 주요 코딩 에이전트를 직접 비교 정리한 글입니다. 가격 및 기능은 2026년 6월 기준입니다. 비교 대상 Claude Code OpenAI Codex Cursor Windsurf (→ Devin Desktop) GitHub Copilot Aider Devin Sweep 에이전트별 상세 1. Claude Code (Anthropic) 요약: 터미널 기반의 강력한 멀티파일 에이전트. 복잡한 리팩토링과 긴 컨텍스트 처리에 강점. 실행 방식: CLI (터미널) 기반 모델: Claude Opus 4.8(Max / Team / Enterprise 플랜), Sonnet 4.6(Pro 플랜) 핵심 ...",
+   "[Aider] ...상세 1. Claude Code (Anthropic) 2. OpenAI Codex (OpenAI) 3. Cursor (Anysphere) 4. Windsurf → Devin Desktop (Cognition AI) 5. GitHub Copilot (Microsoft/GitHub) 6. Aider (오픈소스) 7. Devin (Cognition AI) 8. Sweep (sweepai) 요약 어떤 걸 써야 할까? AI 에이전트 목록 보기 2 / 7 Claude Code를 시작으로 주요 코딩 에이전트를 직접 비교 정리한 글입니다. 가격 및 기능은 2026년 6월 기준입니다. 비교 대상 Claude Code OpenAI Codex Cursor Windsurf (→ Devin Desktop) GitHub Copilot Aid...",
+   "[Aider] ...보기 2 / 7 Claude Code를 시작으로 주요 코딩 에이전트를 직접 비교 정리한 글입니다. 가격 및 기능은 2026년 6월 기준입니다. 비교 대상 Claude Code OpenAI Codex Cursor Windsurf (→ Devin Desktop) GitHub Copilot Aider Devin Sweep 에이전트별 상세 1. Claude Code (Anthropic) 요약: 터미널 기반의 강력한 멀티파일 에이전트. 복잡한 리팩토링과 긴 컨텍스트 처리에 강점. 실행 방식: CLI (터미널) 기반 모델: Claude Opus 4.8(Max / Team / Enterprise 플랜), Sonnet 4.6(Pro 플랜) 핵심 특징 1M 토큰 컨텍스트 윈도우. 대형 코드베이스 전체를 한 번에 파악 멀티파일 편집,...",
+   "[Gemini] ...운드 병렬 작업이 많은 팀 3. Cursor (Anysphere) 한 줄 요약: AI가 깊이 통합된 VS Code 포크. 인라인 편집과 멀티파일 에이전트를 동시에 제공하는 가장 인기 있는 AI 에디터. 실행 방식: 전용 IDE (VS Code 기반) 기반 모델: Claude, GPT, Gemini 등 선택 가능 핵심 특징 Tab 자동완성: 다음 편집을 멀티라인으로 예측 Agent 모드: 자연어로 지시하면 멀티파일 수정 계획·실행 Composer 2.5: 버그 탐지 속도 90초로 단축, 탐지율 10% 향상 2026년 3월부터 JetBrains 지원 추가 (ACP 기반) VS Code 설정, 확장 그대로 이전 가능 OS 수준 샌드박스 도입 (2026년 초) 직업 개발자 기준 시장 점유율 18% (Copilot과 공동 1위...",
+   "[Gemini] ...율 10% 향상 2026년 3월부터 JetBrains 지원 추가 (ACP 기반) VS Code 설정, 확장 그대로 이전 가능 OS 수준 샌드박스 도입 (2026년 초) 직업 개발자 기준 시장 점유율 18% (Copilot과 공동 1위) BYOM: ✅ 부분 지원 (Claude, GPT, Gemini 등 선택) 가격 플랜 가격 Hobby 무료 Pro $20/월 Pro+ $60/월 (3x 사용량) Ultra $200/월 (20x 사용량) Teams Standard $40/유저/월 Teams Premium $120/유저/월 이런 사람에게 추천 기존 VS Code 환경을 유지하면서 AI를 쓰고 싶은 개발자 인라인 자동완성 + 에이전트 모드를 동시에 원하는 개발자 Stripe, Figma, Adobe처럼 팀 단위로 AI 에디터를..."
+  ]
+ },
+ {
+  "idx": 13,
+  "tier": "X",
+  "name": "note (Japanese) — snow3labo Freehand paper summary series (copy of known arXiv:2612.02442 — do not count)",
+  "url": "https://note.com/cheeky_acacia728/n/n57ccad644dd0",
+  "lanes": "d6-nonenglish-b.md",
+  "meta": "__HTTP__200 214269 https://note.com/cheeky_acacia728/n/n57ccad644dd0",
+  "err": "",
+  "bytes": 198997,
+  "text_len": 2318,
+  "text_head": " Claude Codeに「11戦全勝」した無料ツールFreehand（第1回）｜勝因は\"引き算\"だった｜snow3labo メインコンテンツへスキップ Claude Codeに「11戦全勝」した無料ツールFreehand（第1回）｜勝因は\"引き算\"だった snow3labo 2026年12月9日 10:42 AIエージェントの道具は、機能を足せば足すほど賢くなる。ここ1〜2年、多くの人がそう信じてきました。 2026年12月1日、Microsoft Researchの研究者らが公開した論文「Freehand: The Bitter Lesson Comes to Agent Harnesses」（arXiv:2612.02442）は、その前提を実測データでひっくり返しました。最上位モデルでは、作り込んだ公式ツールより、「ほぼ何もしない」極小のハーネスのほうが、正確で、安くて、速かったのです。 このシリーズでは、論文の内容を3回に分けて要約します。第1回は論文の主張と実験結果、第2回は「弱いモデルでは逆転する」という条件と安全に試す手順、第3回はそのまま使えるプロンプト2本をお渡しします。 出典：Zeng et al., \"Freehand: The Bitter Lesson Comes to Agent Harnesses\", arXiv:2612.02442（2026年12月1日）。コードはMITライセンスで公開（ github.com/microsoft/FreeHand）。 論文の主張：ハーネスにも「苦い教訓」が来た 「Bitter Lesson（苦い教訓）」は、人間が作り込んだ知識やルールは最初は効いても、やがて汎用的な手法（学習と計算資源のスケール）に追い抜かれる、というAI研究の原則です。 論文は、これがAIエージェントの「ハーネス」（モデルを包む実行の仕組み）にも当てはまると言います。 主流のハーネスは、モデルの代わりに多くのことを先に決めています。プロンプトが進め方を規定し、ツール群とタイムアウトが行動を固定し、自動圧縮が何を覚えるかを決める。しかもそれらはすべて、モデルがタスクを見る前に固定されています。 弱いモデルにとって、こうした作り込みは「杖」になります。しかし最上位（フロンティア）モデルにとっては、同じ作り込みが動きを縛る「檻」に変わる、というのが論文の見立てです。 Freehandがやったこと：シェルと記憶とメーターだけ Freehandの設計ルールは1つだけです。「モデルにシェル（bash）と、自分の記憶と、メーターを与え、それ以外は全部モデルに決めさせる」。 具体的には、従来のハーネスが固定していたものを削りました。 戦略 ：分厚いシステムプロンプトをやめ、約200語の短い環境説明だけにする。進め方はモデルに委ねる ツール",
+  "agent_hits": {
+   "Claude Code": 3,
+   "Codex": 1,
+   "OpenCode": 1,
+   "Gemini": 2,
+   "DeepSeek Harness": 1
+  },
+  "quote_check": [
+   {
+    "q": "だった; author snow3labo; 2026年12月9日. Explicit 3-part summary of Zeng et al. ",
+    "nums": [
+     "3",
+     "2026",
+     "12",
+     "9"
+    ],
+    "found": [
+     "3",
+     "2026",
+     "12",
+     "9"
+    ]
+   }
+  ],
+  "contexts": [
+   "[Claude Code] ... Claude Codeに「11戦全勝」した無料ツールFreehand（第1回）｜勝因は\"引き算\"だった｜snow3labo メインコンテンツへスキップ Claude Codeに「11戦全勝」した無料ツールFreehand（第1回）｜勝因は\"引き算\"だった snow3labo 2026年12月9日 10:42 AIエージェントの道具は、機能を足せば足すほど賢くなる。ここ1〜2年、多くの人がそう信じてきました。 2026年12月1日、Microsoft Researchの研究者らが公開した論文「Fre...",
+   "[Claude Code] ... Claude Codeに「11戦全勝」した無料ツールFreehand（第1回）｜勝因は\"引き算\"だった｜snow3labo メインコンテンツへスキップ Claude Codeに「11戦全勝」した無料ツールFreehand（第1回）｜勝因は\"引き算\"だった snow3labo 2026年12月9日 10:42 AIエージェントの道具は、機能を足せば足すほど賢くなる。ここ1〜2年、多くの人がそう信じてきました。 2026年12月1日、Microsoft Researchの研究者らが公開した論文「Freehand: The Bitter Lesson Comes to Agent Harnesses」（arXiv:2612.02442）は、その前提を実...",
+   "[Codex] ...h 4、Terminal-Bench Science、Agents' Last Exam、OSWorld 2.1、AutomationBench）で、最上位モデル3系統（GPT、Claude、Geminiの各最上位）を使い、計11の設定で比較した結果が、論文の要旨に明記されています。 スコア ：各モデルの公式ハーネス（Codex、Claude Code、Gemini CLI）に全11設定で勝利。平均5.1ポイント上回った コスト ：1タスクあたり平均で約49%低い 速度 ：条件をそろえた再実行では、他のハーネスはFreehandより17〜62%長くかかった OpenCodeやDeepSeek Harnessなど、他のサードパーティ製ハーネスも上回った 正直な注意書き これは著者ら自身による評価です。第三者による再現検証はこれからです。ベンチマークの数値は「論文の主張」として読んでください。 そして大...",
+   "[OpenCode] ...た結果が、論文の要旨に明記されています。 スコア ：各モデルの公式ハーネス（Codex、Claude Code、Gemini CLI）に全11設定で勝利。平均5.1ポイント上回った コスト ：1タスクあたり平均で約49%低い 速度 ：条件をそろえた再実行では、他のハーネスはFreehandより17〜62%長くかかった OpenCodeやDeepSeek Harnessなど、他のサードパーティ製ハーネスも上回った 正直な注意書き これは著者ら自身による評価です。第三者による再現検証はこれからです。ベンチマークの数値は「論文の主張」として読んでください。 そして大事な条件があります。この圧勝は「最上位モデルを使ったときだけ」の話で、中位・軽量モデルでは結果が逆転しました。その話と、安全に試すための手順は第2回で扱います。 （第2回に続く） # AI活用 # AIエージェント # エンジニア # ClaudeC...",
+   "[Gemini] ...、経過時間を「メーター」として返す 結果：全11設定で公式ツールを上回った 5つの実務系ベンチマーク（Terminal-Bench 4、Terminal-Bench Science、Agents' Last Exam、OSWorld 2.1、AutomationBench）で、最上位モデル3系統（GPT、Claude、Geminiの各最上位）を使い、計11の設定で比較した結果が、論文の要旨に明記されています。 スコア ：各モデルの公式ハーネス（Codex、Claude Code、Gemini CLI）に全11設定で勝利。平均5.1ポイント上回った コスト ：1タスクあたり平均で約49%低い 速度 ：条件をそろえた再実行では、他のハーネスはFreehandより17〜62%長くかかった OpenCodeやDeepSeek Harnessなど、他のサードパーティ製ハーネスも上回った 正直な注意書き これは著...",
+   "[Gemini] ... Science、Agents' Last Exam、OSWorld 2.1、AutomationBench）で、最上位モデル3系統（GPT、Claude、Geminiの各最上位）を使い、計11の設定で比較した結果が、論文の要旨に明記されています。 スコア ：各モデルの公式ハーネス（Codex、Claude Code、Gemini CLI）に全11設定で勝利。平均5.1ポイント上回った コスト ：1タスクあたり平均で約49%低い 速度 ：条件をそろえた再実行では、他のハーネスはFreehandより17〜62%長くかかった OpenCodeやDeepSeek Harnessなど、他のサードパーティ製ハーネスも上回った 正直な注意書き これは著者ら自身による評価です。第三者による再現検証はこれからです。ベンチマークの数値は「論文の主張」として読んでください。 そして大事な条件があります。この圧勝は「最上位...",
+   "[DeepSeek Harness] ...旨に明記されています。 スコア ：各モデルの公式ハーネス（Codex、Claude Code、Gemini CLI）に全11設定で勝利。平均5.1ポイント上回った コスト ：1タスクあたり平均で約49%低い 速度 ：条件をそろえた再実行では、他のハーネスはFreehandより17〜62%長くかかった OpenCodeやDeepSeek Harnessなど、他のサードパーティ製ハーネスも上回った 正直な注意書き これは著者ら自身による評価です。第三者による再現検証はこれからです。ベンチマークの数値は「論文の主張」として読んでください。 そして大事な条件があります。この圧勝は「最上位モデルを使ったときだけ」の話で、中位・軽量モデルでは結果が逆転しました。その話と、安全に試すための手順は第2回で扱います。 （第2回に続く） # AI活用 # AIエージェント # エンジニア # ClaudeCode # 論文要約 # AI活用..."
+  ]
+ },
+ {
+  "idx": 14,
+  "tier": "X",
+  "name": "Paper Trail (Balise Research) — context-layer stacks on 150 document tasks (adjacent, fixed-model slice)",
+  "url": "https://baliseresearch.com/paper-trail/",
+  "lanes": "d4-community-b.md",
+  "meta": "__HTTP__200 221892 https://baliseresearch.com/paper-trail/",
+  "err": "",
+  "bytes": 221446,
+  "text_len": 30078,
+  "text_head": " Paper Trail: A Benchmark for Context Layers, Content Systems, and Enterprise Agents \"> Balise Research Paper Trail Research notes About GitHub Run it Submit Balise Research Context Layer Benchmark v2.1.0 Paper Trail The benchmark for enterprise context layers. 150 document tasks, ~10,000 real enterprise documents, every result scored as a full stack. Most benchmarks hand the model its context. Paper Trail makes the system find it: nearly 10,000 real records (agreements, contracts, audits, directives), filed the way working archives end up, and 150 tasks that need every matching file. Explore leaderboard Submit a run Paper (PDF) How to run GitHub Hugging Face Context layers · Claude Opus 5.5 fixed Score / 100 Vertesia context layer Vertesia agent 96.7 Vertesia context layer Mastra 93 Amazon S3 (raw files) Claude Code 77.3 Workspace + Pinecone Mastra 65 Pinecone Serverless Mastra 46.3 SharePoint search Claude.ai 42.3 AWS Context Claude Code 39.7 Bedrock Knowledge Base Claude Code 22.3 Same model, same 150 tasks, 74.4-point spread. Full leaderboard ↓ 9,832 real NASA docs (178,937 pages) 150 tasks (25 open · 125 held out) 45 configurations (12 labs · 10 backends) 3-model jury (Anthrop",
+  "agent_hits": {
+   "Claude Code": 8,
+   "Gemini": 15,
+   "Pi": 52,
+   "Copilot": 15,
+   "Amp": 4,
+   "OMP": 22
+  },
+  "quote_check": [],
+  "contexts": [
+   "[Claude Code] ...gging Face Context layers · Claude Opus 5.5 fixed Score / 100 Vertesia context layer Vertesia agent 96.7 Vertesia context layer Mastra 93 Amazon S3 (raw files) Claude Code 77.3 Workspace + Pinecone Mastra 65 Pinecone Serverless Mastra 46.3 SharePoint search Claude.ai 42.3 AWS Context Claude Code 39.7 Bedrock Knowledge Base Claude Code 22.3 Same model, same 150 tasks, 74.4-point spread. Full leaderboard ↓ 9,8...",
+   "[Claude Code] ...er Mastra 93 Amazon S3 (raw files) Claude Code 77.3 Workspace + Pinecone Mastra 65 Pinecone Serverless Mastra 46.3 SharePoint search Claude.ai 42.3 AWS Context Claude Code 39.7 Bedrock Knowledge Base Claude Code 22.3 Same model, same 150 tasks, 74.4-point spread. Full leaderboard ↓ 9,832 real NASA docs (178,937 pages) 150 tasks (25 open · 125 held out) 45 configurations (12 labs · 10 backends) 3-model jury (...",
+   "[Gemini] ...nt, so abstaining beats guessing. One-hour per-question limit for API/CLI runs; 10-minute cap for browser assistants (with a one-hour diagnostic check noted on Gemini Business). Question set v2.1, graded – with the three-model rubric jury. Table Pareto frontier Reliability-30 Category matrix Tokens Paper Trail score Held-out 125 No penalty (0) Context layers Models ( 25 ) All 45 Filters 0 Reset Share Ba...",
+   "[Gemini] ...nd writes the answer: the Vertesia agent, an external API/CLI harness (Mastra, Claude Code, OpenAI Responses API), or an assistant product (Claude.ai, ChatGPT, Gemini Business, Microsoft 365 Copilot Chat or Copilot Cowork). Model The language model the harness runs, at the effort shown. Copilot picks its own model (“Auto”) and does not say which. Content / context layer Ten backends spanning six distinc...",
+   "[Pi] ...laude Opus 5.5 fixed Score / 100 Vertesia context layer Vertesia agent 96.7 Vertesia context layer Mastra 93 Amazon S3 (raw files) Claude Code 77.3 Workspace + Pinecone Mastra 65 Pinecone Serverless Mastra 46.3 SharePoint search Claude.ai 42.3 AWS Context Claude Code 39.7 Bedrock Knowledge Base Claude Code 22.3 Same model, same 150 tasks, 74.4-point spread. Full leaderboard ↓ 9,832 real NASA docs (1...",
+   "[Pi] ...d Score / 100 Vertesia context layer Vertesia agent 96.7 Vertesia context layer Mastra 93 Amazon S3 (raw files) Claude Code 77.3 Workspace + Pinecone Mastra 65 Pinecone Serverless Mastra 46.3 SharePoint search Claude.ai 42.3 AWS Context Claude Code 39.7 Bedrock Knowledge Base Claude Code 22.3 Same model, same 150 tasks, 74.4-point spread. Full leaderboard ↓ 9,832 real NASA docs (178,937 pages) 150 t...",
+   "[Copilot] ...sia agent, an external API/CLI harness (Mastra, Claude Code, OpenAI Responses API), or an assistant product (Claude.ai, ChatGPT, Gemini Business, Microsoft 365 Copilot Chat or Copilot Cowork). Model The language model the harness runs, at the effort shown. Copilot picks its own model (“Auto”) and does not say which. Content / context layer Ten backends spanning six distinct architectures: structured cont...",
+   "[Copilot] ...ternal API/CLI harness (Mastra, Claude Code, OpenAI Responses API), or an assistant product (Claude.ai, ChatGPT, Gemini Business, Microsoft 365 Copilot Chat or Copilot Cowork). Model The language model the harness runs, at the effort shown. Copilot picks its own model (“Auto”) and does not say which. Content / context layer Ten backends spanning six distinct architectures: structured context layers ( Ver...",
+   "[Amp] ...Google) Run by Eric Barroca, also CEO of Vertesia, a system on this leaderboard. Same jury and scoring for every row. How it is governed Leaderboard Findings Examples Method Submit 45 configurations on 150 tasks Paper Trail scores run from −100 to +100: wrong answers deduct a full point, so abstaining beats guessing. One-hour per-question limit for API/CLI runs; 10-minute cap for browser assistants (...",
+   "[Amp] ...orkspace / AWS Context / Raw S3) Structured context layer Same jury and scoring for every row. Governance & disclosure ↓ Explore the benchmark Inspect worked examples, browse all 150 tasks (25 open keys, 125 held out), or search the 9,832-file NASA library manifest. Worked examples 3 Questions 150 Document library 9,832 1 · P42 (v2.1): Multimodal signature-page audit 2 · P20 (v2.1): Expired files sti..."
+  ]
+ },
+ {
+  "idx": 15,
+  "tier": "X",
+  "name": "Pawel Jozefiak (thoughts.jock.pl, Substack) — Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor (2026)",
+  "url": "https://thoughts.jock.pl/p/ai-coding-harness-agents-2026",
+  "lanes": "d4-community.md",
+  "meta": "__HTTP__200 234370 https://thoughts.jock.pl/p/ai-coding-harness-agents-2026",
+  "err": "",
+  "bytes": 234316,
+  "text_len": 12628,
+  "text_head": " Claude Code vs Codex vs Aider vs OpenCode vs Pi (2026) Digital Thoughts Subscribe Sign in Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor: Which AI Coding Harness Actually Works Without You? April usage notes and a documented October update to six coding workflows. Pawel Jozefiak Apr 15, 2026 26 11 2 Share Updated 3 October 2026. This article started as my April notes on coding agents. This update corrects product capabilities against current documentation and keeps the older usage notes dated. I have not run a new six-tool benchmark for this update. My AI agent works through tasks while I sleep . That makes finishing a task, recovering from errors, and leaving a result I can review more useful to me than a good autocomplete demo. Which AI coding harness fits the work? For the setup described in my original article, Claude Code was my choice for longer agent tasks. A wider shortlist makes sense today. Codex CLI runs locally and supports scripted execution. OpenCode supports project instructions and subagents. Pi can be embedded in another application, and its September releases added MCP support. Cursor also has cloud agents. Claude Code: a starting point for a Claud",
+  "agent_hits": {
+   "Claude Code": 13,
+   "Codex": 14,
+   "OpenCode": 17,
+   "Cursor": 8,
+   "Aider": 9,
+   "Gemini": 1,
+   "Pi": 20,
+   "Hermes": 1,
+   "OMP": 25
+  },
+  "quote_check": [
+   {
+    "q": "Updated 3 October 2026",
+    "nums": [
+     "3",
+     "2026"
+    ],
+    "found": [
+     "3",
+     "2026"
+    ]
+   }
+  ],
+  "contexts": [
+   "[Claude Code] ... Claude Code vs Codex vs Aider vs OpenCode vs Pi (2026) Digital Thoughts Subscribe Sign in Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor: Which AI Coding Harness Actually Works Without You? April usage notes and a documented October upd...",
+   "[Claude Code] ... Claude Code vs Codex vs Aider vs OpenCode vs Pi (2026) Digital Thoughts Subscribe Sign in Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor: Which AI Coding Harness Actually Works Without You? April usage notes and a documented October update to six coding workflows. Pawel Jozefiak Apr 15, 2026 26 11 2 Share Updated 3 October 2...",
+   "[Codex] ... Claude Code vs Codex vs Aider vs OpenCode vs Pi (2026) Digital Thoughts Subscribe Sign in Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor: Which AI Coding Harness Actually Works Without You? April usage notes and a documented October update to si...",
+   "[Codex] ... Claude Code vs Codex vs Aider vs OpenCode vs Pi (2026) Digital Thoughts Subscribe Sign in Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor: Which AI Coding Harness Actually Works Without You? April usage notes and a documented October update to six coding workflows. Pawel Jozefiak Apr 15, 2026 26 11 2 Share Updated 3 October 2026. This...",
+   "[OpenCode] ... Claude Code vs Codex vs Aider vs OpenCode vs Pi (2026) Digital Thoughts Subscribe Sign in Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor: Which AI Coding Harness Actually Works Without You? April usage notes and a documented October update to six coding workflows. P...",
+   "[OpenCode] ... Claude Code vs Codex vs Aider vs OpenCode vs Pi (2026) Digital Thoughts Subscribe Sign in Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor: Which AI Coding Harness Actually Works Without You? April usage notes and a documented October update to six coding workflows. Pawel Jozefiak Apr 15, 2026 26 11 2 Share Updated 3 October 2026. This article started as my Ap...",
+   "[Cursor] ... Claude Code vs Codex vs Aider vs OpenCode vs Pi (2026) Digital Thoughts Subscribe Sign in Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor: Which AI Coding Harness Actually Works Without You? April usage notes and a documented October update to six coding workflows. Pawel Jozefiak Apr 15, 2026 26 11 2 Share Updated 3 October 2026. This article started as my April notes on cod...",
+   "[Cursor] ...ipted execution. OpenCode supports project instructions and subagents. Pi can be embedded in another application, and its September releases added MCP support. Cursor also has cloud agents. Claude Code: a starting point for a Claude-based workflow with project instructions and programmatic runs. Codex CLI: a local coding agent with an interactive terminal and a non-interactive execution mode. Aider: a t...",
+   "[Aider] ... Claude Code vs Codex vs Aider vs OpenCode vs Pi (2026) Digital Thoughts Subscribe Sign in Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor: Which AI Coding Harness Actually Works Without You? April usage notes and a documented October update to six coding ...",
+   "[Aider] ... Claude Code vs Codex vs Aider vs OpenCode vs Pi (2026) Digital Thoughts Subscribe Sign in Claude Code vs Codex CLI vs Aider vs OpenCode vs Pi vs Cursor: Which AI Coding Harness Actually Works Without You? April usage notes and a documented October update to six coding workflows. Pawel Jozefiak Apr 15, 2026 26 11 2 Share Updated 3 October 2026. This article star..."
+  ]
+ },
+ {
+  "idx": 16,
+  "tier": "X",
+  "name": "Polish (POLPROG, PL+EN) — Claude Code vs Codex vs Gemini CLI survey and DeepSeek Harness analysis (no own run; Terminal-Bench 2.1 re-statement)",
+  "url": "https://polprog.pl/en/learning/claude-code-vs-openai-codex-vs-gemini-cli",
+  "lanes": "d6-nonenglish-b.md",
+  "meta": "__HTTP__200 309307 https://polprog.pl/en/learning/claude-code-vs-openai-codex-vs-gemini-cli",
+  "err": "",
+  "bytes": 308911,
+  "text_len": 39242,
+  "text_head": " Claude Code vs Codex vs Gemini CLI: best coding agent 2026 | POLPROG Skip to content ⚠ JavaScript is disabled. Some features like dark mode, animations and dynamic filtering are unavailable. All content remains fully accessible. contact@polprog.pl Warsaw, Poland EN PL DE FR ES IT NL CS SK UK Solutions submenu SOLUTIONS We build software that solves real problems. Software development Custom Software Software built precisely for your needs Web Applications Fast, accessible web applications that users love Mobile Apps Native-feel apps on both platforms from a single codebase Technology and support Browser Extensions Extend the browser. Empower your users. IT Consulting Architecture decisions that pay dividends for years All services Products submenu PRODUCTS Our own apps and tools. Apps Mobile Apps (7) Browser Extensions (10) Release Center Web and tools Websites & web apps (26) Integrations & tools (119) Online Games (48) All Products Knowledge submenu KNOWLEDGE We share knowledge, experience and tools. Knowledge & learning Learning (237) Learning Roadmaps Developer Challenges Visualizations Technology Glossary Developer Reference Architecture Atlas Blog (56) Go to the knowledge ba",
+  "agent_hits": {
+   "Claude Code": 64,
+   "Codex": 73,
+   "Cursor": 4,
+   "Gemini": 77,
+   "Pi": 48,
+   "Copilot": 1,
+   "Windsurf": 1,
+   "Hermes": 1,
+   "Antigravity": 10,
+   "Roo": 1,
+   "Amp": 2,
+   "DeepSeek Harness": 1,
+   "OMP": 47,
+   "Crush": 1
+  },
+  "quote_check": [],
+  "contexts": [
+   "[Claude Code] ... Claude Code vs Codex vs Gemini CLI: best coding agent 2026 | POLPROG Skip to content ⚠ JavaScript is disabled. Some features like dark mode, animations and dynamic filtering are unavailable. All content remains fully accessible. contact@polprog.pl War...",
+   "[Claude Code] ...h Search suggestions css tailwind css bootstrap seo react Popular topics CSS Tailwind Bootstrap SEO Frontend Performance React Next.js Contact Home Learning AI Claude Code vs OpenAI Codex vs Gemini CLI: the best AI coding agent in 2026 Claude Code vs OpenAI Codex vs Gemini CLI: the best AI coding agent in 2026 Claude Code, OpenAI Codex, and Gemini CLI can read repositories, edit files, and run tests, but the...",
+   "[Codex] ... Claude Code vs Codex vs Gemini CLI: best coding agent 2026 | POLPROG Skip to content ⚠ JavaScript is disabled. Some features like dark mode, animations and dynamic filtering are unavailable. All content remains fully accessible. contact@polprog.pl Warsaw, Pola...",
+   "[Codex] ...ss tailwind css bootstrap seo react Popular topics CSS Tailwind Bootstrap SEO Frontend Performance React Next.js Contact Home Learning AI Claude Code vs OpenAI Codex vs Gemini CLI: the best AI coding agent in 2026 Claude Code vs OpenAI Codex vs Gemini CLI: the best AI coding agent in 2026 Claude Code, OpenAI Codex, and Gemini CLI can read repositories, edit files, and run tests, but they were designed ...",
+   "[Cursor] ...rect changes, supervision time, retries, and cost per accepted result. That will reveal the right tool faster than any public ranking. Read next Claude Code vs Cursor: Which AI Coding Tool Is Better? Cursor vs GitHub Copilot: Best AI Coding Assistant? Cursor vs Windsurf: Which AI Code Editor Should You Choose? Tools for this topic MCP Tool Schema Builder Model Context Protocol tool definitions: paramete...",
+   "[Cursor] ... and cost per accepted result. That will reveal the right tool faster than any public ranking. Read next Claude Code vs Cursor: Which AI Coding Tool Is Better? Cursor vs GitHub Copilot: Best AI Coding Assistant? Cursor vs Windsurf: Which AI Code Editor Should You Choose? Tools for this topic MCP Tool Schema Builder Model Context Protocol tool definitions: parameters, a result schema and annotations chec...",
+   "[Gemini] ... Claude Code vs Codex vs Gemini CLI: best coding agent 2026 | POLPROG Skip to content ⚠ JavaScript is disabled. Some features like dark mode, animations and dynamic filtering are unavailable. All content remains fully accessible. contact@polprog.pl Warsaw, Poland EN PL D...",
+   "[Gemini] ...nd css bootstrap seo react Popular topics CSS Tailwind Bootstrap SEO Frontend Performance React Next.js Contact Home Learning AI Claude Code vs OpenAI Codex vs Gemini CLI: the best AI coding agent in 2026 Claude Code vs OpenAI Codex vs Gemini CLI: the best AI coding agent in 2026 Claude Code, OpenAI Codex, and Gemini CLI can read repositories, edit files, and run tests, but they were designed for differ...",
+   "[Pi] ... Numbers and calculations (16) Documents and presentation (12) AI and language models (11) Stack Builder Compatibility Center Templates Developer Cheat Sheets API Explorer All tools (107) Weekly briefing The week's top 10 in tech. Archive of editions Company submenu COMPANY Get to know us. Who we are About POLPROG Activity Arke AI model Information How we work Contact Get to know us Contact Contact ...",
+   "[Pi] ... Numbers and calculations (16) Documents and presentation (12) AI and language models (11) Stack Builder Compatibility Center Templates Developer Cheat Sheets API Explorer Company About POLPROG Activity Arke AI model How we work Contact Email contact@polprog.pl Location Warsaw, Poland Sign in Sign up EN PL DE FR ES IT NL CS SK UK Light Dark System Esc Close Search Articles, tools, solutions and know..."
+  ]
+ },
+ {
+  "idx": 17,
+  "tier": "X",
+  "name": "Qiita — SWE Atlas / Terminal-Bench evaluation-infrastructure explainer (no new run)",
+  "url": "https://qiita.com/0h-n0/items/9e306e3b4fc659951b47",
+  "lanes": "d6-nonenglish.md",
+  "meta": "__HTTP__200 246856 https://qiita.com/0h-n0/items/9e306e3b4fc659951b47",
+  "err": "",
+  "bytes": 222645,
+  "text_len": 14835,
+  "text_head": " SWE Atlas・Terminal-Benchで構築するコーディングエージェント評価基盤 #Docker - Qiita Go to Qiita Advent Calendar Top search search Search Login Signup search Trend Advent Calendar Stock List Question Official Event Qiita Zine open_in_new Organization Qiita Careers open_in_new AI x Dev x Team open_in_new 0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark more_horiz Delete article close Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Cancel Delete delete @ 0h-n0 SWE Atlas・Terminal-Benchで構築するコーディングエージェント評価基盤 AIエージェント ベンチマーク CI Docker ソフトウェア開発 0 Last updated at 2026-08-04 Posted at 2026-08-04 SWE Atlas・Terminal-Benchで構築するコーディングエージェント評価基盤：データ汚染耐性とCI自動化の実践 コーディングエージェントの性能をベンチマークで測定する際、「そのスコアは本物か？」という問いが2026年の最重要課題になっています。SWE-bench Verifiedでは成功パッチの32.67%が解答漏洩に依存し、モデルがファイルパスを学習データから76%の精度で再現できることが報告されています（ Aleithan et al., 2024 ）。OpenAIのFrontier Evalsチームは2026年初頭にSWE-bench Verifiedの報告を停止しました。 この記事では、データ汚染耐性を設計の中心に据えた SWE Atlas と Terminal-Bench という2つの新世代ベンチマークを使い、信頼性の高いコーディングエージェント評価基盤をCI/CDパイプライン上に構築する方法を解説します。 この記事でわかること SWE-benchのデータ汚染問題の具体的メカニズムと、なぜスコアが過大評価されるか SWE Atlasの3カテゴリ（QnA・Test ",
+  "agent_hits": {
+   "Claude Code": 5,
+   "Codex": 2,
+   "Gemini": 2,
+   "Pi": 25,
+   "SWE-agent": 1,
+   "OMP": 4
+  },
+  "quote_check": [],
+  "contexts": [
+   "[Claude Code] ...手順 自チームのコーディングエージェントを定量評価するための実践的ワークフロー 対象読者 想定読者 : 中級〜上級のソフトウェアエンジニア・MLエンジニア 必要な前提知識 : Docker・docker-composeの基本操作 GitHub ActionsなどのCI/CDパイプラインの基礎 コーディングエージェント（Claude Code、Codex CLI等）の利用経験 Pythonの基礎文法（pytestの基本を含む） 結論・成果 SWE Atlas・Terminal-Benchベースの評価基盤をCIに組み込むことで、以下の効果が期待できます。 汚染耐性 : ネットワーク隔離＋canary stringにより、SWE-benchで報告された32.67%の解答漏洩問題を構造的に回避 評価範囲の拡大 : Issue解決だけでなく、コード理解・テスト作成・リファクタリングの3軸で包括評価（SWE Atlas 2...",
+   "[Claude Code] ...ale Labs公式リーダーボード の結果から、フロンティアモデルでもSWE Atlasでは50%を超えないことがわかります。 モデル QnA Test Writing Refactoring GPT-5.4 xHigh 約35% 約45%（1位） - Claude Opus 4.6 約35% - - Fable-5（Claude Code）xHigh - - 54.8%（1位） Claude Opus 4.7（Adaptive） - - 48.6% GLM-5（オープンモデル最上位） QnA上位 - - 注意点: SWE-bench Verifiedでは80%以上を報告するモデルが、SWE Atlas QnAでは35%程度にとどまります。これは汚染フリーな評価がいかにモデルの実力を正確に測定するかを示しています。ただし、タスクの難易度設計が異なるため、単純比較には注意が必要です。 Terminal-Bench...",
+   "[Codex] ...ングエージェントを定量評価するための実践的ワークフロー 対象読者 想定読者 : 中級〜上級のソフトウェアエンジニア・MLエンジニア 必要な前提知識 : Docker・docker-composeの基本操作 GitHub ActionsなどのCI/CDパイプラインの基礎 コーディングエージェント（Claude Code、Codex CLI等）の利用経験 Pythonの基礎文法（pytestの基本を含む） 結論・成果 SWE Atlas・Terminal-Benchベースの評価基盤をCIに組み込むことで、以下の効果が期待できます。 汚染耐性 : ネットワーク隔離＋canary stringにより、SWE-benchで報告された32.67%の解答漏洩問題を構造的に回避 評価範囲の拡大 : Issue解決だけでなく、コード理解・テスト作成・リファクタリングの3軸で包括評価（SWE Atlas 284タスク）...",
+   "[Codex] ...Mの学習コーパスに混入した場合に検出するためのマーカーです。モデルがcanary stringを出力した場合、そのモデルはベンチマークデータを学習している可能性が高いと判断できます。 2026年のリーダーボード Terminal-Bench 2.1リーダーボード （2026年7月時点）： エージェント モデル スコア Codex CLI GPT-5.5 83.4% SWE-1.7（Cognition） - 81.5% Claude Code Opus 4.8 78.9% Gemini CLI Gemini 3.1 Pro 70.7% Harborフレームワークで評価基盤を構築する Harbor はTerminal-Benchの開発チーム（Laude Institute）が公開したエージェント評価フレームワークです。SWE Atlas・Terminal-Benchの両方をサポートし、ローカルDocke...",
+   "[Gemini] ...能性が高いと判断できます。 2026年のリーダーボード Terminal-Bench 2.1リーダーボード （2026年7月時点）： エージェント モデル スコア Codex CLI GPT-5.5 83.4% SWE-1.7（Cognition） - 81.5% Claude Code Opus 4.8 78.9% Gemini CLI Gemini 3.1 Pro 70.7% Harborフレームワークで評価基盤を構築する Harbor はTerminal-Benchの開発チーム（Laude Institute）が公開したエージェント評価フレームワークです。SWE Atlas・Terminal-Benchの両方をサポートし、ローカルDocker・クラウド（Modal/Daytona）の両環境で実行できます。 セットアップ手順 Harborの導入は uv を使えば1コマンドです。 # Harbor ...",
+   "[Gemini] ...す。 2026年のリーダーボード Terminal-Bench 2.1リーダーボード （2026年7月時点）： エージェント モデル スコア Codex CLI GPT-5.5 83.4% SWE-1.7（Cognition） - 81.5% Claude Code Opus 4.8 78.9% Gemini CLI Gemini 3.1 Pro 70.7% Harborフレームワークで評価基盤を構築する Harbor はTerminal-Benchの開発チーム（Laude Institute）が公開したエージェント評価フレームワークです。SWE Atlas・Terminal-Benchの両方をサポートし、ローカルDocker・クラウド（Modal/Daytona）の両環境で実行できます。 セットアップ手順 Harborの導入は uv を使えば1コマンドです。 # Harbor のインストール uv ...",
+   "[Pi] ...enchと根本的に異なるのは、「Issueを解決できるか」という単一軸ではなく、ソフトウェアエンジニアリングの日常業務を3つの独立したカテゴリに分解している点です。 カテゴリ タスク数 評価対象 主要サブカテゴリ Codebase QnA 124 コード理解・推論 アーキテクチャ設計、根本原因分析、セキュリティ特性、API統合 Test Writing 90 テスト作成能力 単体テスト、統合テスト、受け入れテスト Refactoring 70 コード改善能力 分解、インターフェース進化、抽出、配置変更 なぜこの3軸か： 実際のソフトウェア開発では、Issue解決よりもコードベースの理解（オンボーディング時の質問）、テスト追加（カバレッジ向上）、リファクタリング（技術的負債の返済）に多くの時間を費やします。SWE Atlasはこの現実を反映した設計です。 評価プロトコル SWE Atlasの評価...",
+   "[Pi] ...う場合、Pass³を基準にすることで安定性を担保できます。 汚染防止メカニズム SWE Atlasには2つの汚染防止策が組み込まれています。 1. ネットワークアクセス制限 QnAとTest Writingのタスクでは、エージェント実行中のインターネットアクセスを禁止しています。許可されるのはパッケージレジストリ（PyPI、npm等）と言語ツールチェーンのみです。実行設定で disallowed_tools=WebSearch,WebFetch を明示的に指定します。 2. ドメイン許可リスト 接続先を明示的に許可リストで制御し、エージェントが外部の解答リソース（Stack Overflow、GitHub Issue等）にアクセスすることを防ぎます。 # SWE Atlas 実行設定の概念例 agent : name : claude-code model : anthropic/claude...",
+   "[SWE-agent] ... al. ）。 2. 解答漏洩 （Solution Leakage） Issue本文やコメントにパッチの情報が含まれているケースがあります。Aleithanらの分析では、成功パッチの32.67%がこの解答漏洩を利用しており、さらに31.08%がテストケースの不備により誤って「成功」と判定されていました。厳密な再検証後、SWE-Agent+GPT-4の成功率は12.47%から 3.97%に低下 しました。 3. ファイルパスの暗記 （Path Memorization） モデルにIssue説明のみを与えてファイルパスを予測させると、SWE-benchのリポジトリでは最大76%の精度で正しいパスを特定できました。一方、学習データに含まれない外部リポジトリでは最大53%にとどまります。この23ポイントの差が「推論」ではなく「暗記」によるスコア膨張を示しています。 業界の対応 この問題への対応として、OpenAIの...",
+   "[OMP] ...・canary stringによる汚染検出の仕組み Harborフレームワークを使ったCI自動化パイプラインの構築手順 自チームのコーディングエージェントを定量評価するための実践的ワークフロー 対象読者 想定読者 : 中級〜上級のソフトウェアエンジニア・MLエンジニア 必要な前提知識 : Docker・docker-composeの基本操作 GitHub ActionsなどのCI/CDパイプラインの基礎 コーディングエージェント（Claude Code、Codex CLI等）の利用経験 Pythonの基礎文法（pytestの基本を含む） 結論・成果 SWE Atlas・Terminal-Benchベースの評価基盤をCIに組み込むことで、以下の効果が期待できます。 汚染耐性 : ネットワーク隔離＋canary stringにより、SWE-benchで報告された32.67%の解答漏洩問題を構造的に回..."
+  ]
+ }
+]

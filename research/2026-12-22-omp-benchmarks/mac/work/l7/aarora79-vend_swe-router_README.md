@@ -1,0 +1,230 @@
+# SWE Router
+
+A skill that tells you which model to switch your coding assistant to, based on measured scores and cost rather than vendor claims.
+
+It recommends and stops. It does not run your task, change a setting, or write code.
+
+## Why it exists
+
+Most developers pick the strongest model and leave it there. That is a defensible default and an expensive one. On the benchmark behind this skill, `claude-sonnet-5` lands within 5 points of `claude-opus-5` on **10 of 21 tasks** at **61% lower cost per task**, and matches or beats it outright on 5 of them.
+
+Knowing which tasks those are needs measurement. This skill carries the measurements.
+
+## Install
+
+```bash
+curl -sL https://raw.githubusercontent.com/aarora79/agentic-coding-harness-benchmarks/main/vend/swe-router/install.sh | bash
+```
+
+That writes the skill to `.claude/skills/swe-router` in the current directory. To install it once for every repository you work in, point it at your home directory instead:
+
+```bash
+curl -sL https://raw.githubusercontent.com/aarora79/agentic-coding-harness-benchmarks/main/vend/swe-router/install.sh | bash -s -- --dir ~/.claude/skills
+```
+
+`--ref` pins a tag or commit, and `--force` replaces an `allowed-models.txt` or `routing-policy.json` you have already edited. Pinning is also the supply-chain answer: `--ref <commit-sha>` installs a fixed revision you can read on GitHub first, rather than whatever `main` holds on the day you run it. Run `install.sh --help` for the rest. Re-running the installer upgrades the skill and keeps your edited `allowed-models.txt` and `routing-policy.json`, so an upgrade never silently replaces your policy.
+
+If you would rather read a script than pipe it into a shell, download it first:
+
+```bash
+curl -sL -O https://raw.githubusercontent.com/aarora79/agentic-coding-harness-benchmarks/main/vend/swe-router/install.sh
+less install.sh && bash install.sh
+```
+
+Seven files land in the skill directory:
+
+| File | |
+|---|---|
+| `SKILL.md` | the skill itself |
+| `rubric.md` | the six questions the skill answers about a task |
+| `route.py` | the selection, as code. Standard library only, no install step |
+| `routing-policy.json` | how answers become a bucket and a required quality. **Yours to edit.** |
+| `models.json` | the measurements: 24 models, scores and cost per bucket |
+| `model-aliases.json` | model names as different assistants spell them |
+| `allowed-models.txt` | which models your organisation permits. **Edit this one.** |
+
+**It needs `python3`, 3.8 or later, on PATH, and no Python packages.** `route.py` uses only the standard library. The installer checks for it before downloading anything and stops with instructions if it is missing; `route.py` itself reports a too-old Python as an error rather than a traceback.
+
+The path differs by assistant, which is what `--dir` is for. The skill has no other dependencies and imports nothing outside the standard library, so a directory of files is the whole install, and copying that directory by hand works just as well as the installer.
+
+### Restricting it to models your organisation allows
+
+`allowed-models.txt` ships with the skill, allowing the five models on the measured frontier. **Edit it.** As written it is a starting point, not a policy: one of those five, `qwen3.8-27b`, is self-hosted, and if you do not serve it the skill will recommend a model nobody can select. The file says so at the top and lists what to add.
+
+The file is also the candidate set, not just a filter. The skill treats every entry as a model the developer can actually select, and does not inspect the agent's model picker or provider config to check — a model reached through a proxy or driven by a second agent is invisible to that kind of check, so second-guessing the list mostly costs developers the cheaper option. That puts the whole promise on whoever maintains the file: **list a model and a developer can select it; if they cannot reach it, it does not belong on the list.**
+
+Put your own copy beside the skill, at your repository root, or in `.claude/`; the one nearest the developer's repository wins. The format is one model per line, with `#` starting a comment — so a model you are not ready to enable is commented out rather than described as forbidden somewhere a parser might read it.
+
+The list is a hard constraint. The skill intersects it with what the benchmark measured **before** it ranks anything, so it never recommends a model you are not permitted to use. When the intersection comes out empty it says which test emptied it — nothing allowed was measured, or nothing measured is allowed — and tells the developer to stay put rather than inventing a recommendation.
+
+Delete the file and every model is permitted.
+
+It fires on its own before a substantial coding task — a feature, a bug fix, a refactor, a migration — and stays quiet for typos, questions, and work already under way. You can also ask it directly: *"which model should I use for this?"*
+
+If it is firing when you do not want it, narrow the `Run it BEFORE…` sentence in `SKILL.md`; that one sentence is the whole trigger.
+
+## What the numbers mean
+
+`models.json` holds 24 models measured on **21 software-engineering tasks** drawn from real closed issues in one open-source repository. Each task asks the model to take a problem from description to a working patch, producing six artifacts: a GitHub issue spec, a low-level design, an expert review, a testing plan, the patch, and an implementation summary. An LLM judge with access to the repository scores each artifact.
+
+| Field | Meaning |
+|---|---|
+| `score` | Mean 0-100 across the tasks the model completed. Context; the skill selects on `score_by_difficulty` |
+| `cost_per_task_usd` | Mean cost of one task |
+| `hosting` | `Bedrock` or `self-hosted`. Reported, never used to rank |
+| `tasks_completed` / `tasks_total` | Three models did not finish all 21 |
+| `on_combined_frontier` | Nothing beats it on both axes across all 24 models. Context, not a selection key: it comes from overall means and can disagree with the per-bucket ranking |
+| `on_hosting_frontier` | The same, computed within one hosting basis, which is the apples-to-apples version |
+| `score_by_difficulty` | Mean score per difficulty bucket: the number the required quality is compared against |
+| `completion_by_difficulty` | How many tasks it finished per bucket, where failure shows |
+| `score_by_complexity` / `completion_by_complexity` | The same per hand-set dataset tier, for the legacy `--tier` path |
+
+### Read these caveats before you trust a number
+
+**One repository.** Every task comes from a Python/FastAPI and React service with nginx, Terraform, Helm and bash around it. Rankings travel better than absolute scores. If you write Rust game engines, treat the ordering as a starting point and the numbers as indicative.
+
+**One run per model per task, 2 to 10 per bucket.** Small differences are noise. In the earlier per-tier analysis, dropping a single task from a tier of five or six reversed the order of two models 82% of the time when they sat within 1 point of each other, 53% within 2, and 47% within 3, but only 5% past 5 points and never past 8. The skill treats anything under 3 points as a tie and takes the cheaper model. The moderate bucket holds only 2 tasks; read its column as a rough guide.
+
+**Self-hosted costs are measured under load.** Hosted figures come from a metered bill. Self-hosted figures come from the server's hourly price divided by throughput measured at a stated concurrency — a platform team serving a group of developers, not one person with an idle GPU. Both are a cost per task, and the skill ranks them together.
+
+**These numbers move.** A fix to token accounting once changed `claude-opus-5` from $7.63 to $11.95 per task while every score stayed identical. Check `provenance.measured_on`, the date of the newest run in the file, and refetch if it looks old. `provenance.source_sha256` identifies the exact data: it is the first 12 hex digits of the SHA-256 of the frontier file it was built from, so two copies with the same value hold the same numbers.
+
+## How it decides
+
+The skill asks your assistant's model six questions about the task, from [`rubric.md`](rubric.md), and `route.py` turns the answers into a model. The full walk-through, with diagrams, is [docs/swe-router-how-it-works.md](../../docs/swe-router-how-it-works.md).
+
+```
+   the task + the repository (AGENTS.md / CLAUDE.md / README.md first)
+                     │
+                     ▼
+        six rubric answers, 0-2 each, with evidence
+                     │
+       ┌─────────────┴──────────────┐
+       ▼                            ▼
+  hidden_contract              verification
+  silent_invariant             blast_radius
+  coordinated_surfaces              │
+  ambiguity                         ▼
+       │                   REQUIRED QUALITY
+       ▼                   60 / 70 / 75 by blast radius,
+  sum 0-8 ──▶ BUCKET       +5 when nothing would catch a mistake
+  easy / moderate /                 │
+  hard / very hard                  │
+       │                            │
+       ▼                            │
+  each model's mean score           │
+  on benchmark tasks in ◀── compare ┘
+  that bucket (models.json)
+       │
+       ▼
+  allowed-models.txt ── keep permitted, measured models
+       │
+       ▼
+  skip any that failed a benchmark task in the bucket
+       │
+       ▼
+  cheapest at or above the required quality
+  (gaps under 3 points count as ties)
+```
+
+A **bucket** is the task's difficulty level. The four difficulty answers add up to a sum from 0 to 8: 0-1 is easy, 2-3 moderate, 4-5 hard, 6-8 very hard. The two consequence answers set the **required quality**, the benchmark score a model must reach. Your platform team owns both mappings in [`routing-policy.json`](routing-policy.json).
+
+### Why two separate numbers
+
+How hard a task is and how bad a mistake would be are different questions. A one-line change to a password check is easy and dangerous. A twenty-file refactor of an internal dashboard is hard and harmless. Difficulty picks which column of measured scores to read; consequence sets the bar that column has to clear. Mixing them is how a team ends up paying for the top model to write a docs page.
+
+### Why difficulty picks the column
+
+Models lose points at different rates as tasks get harder, and some start failing them. On the benchmark, `claude-haiku-5-5` scores 83.2 on moderate tasks and 65.3 on very hard ones, with one very hard task unfinished. `claude-sonnet-5-5` drops from 86.5 to 77.2 and finishes all of them. An overall mean hides both facts.
+
+Each benchmark task got its bucket from the same six questions, answered three times by Claude Opus 5.5, so "hard" means the same thing in the column and in your request. The rubric scores live in the benchmark repository, in `docs/metrics/swe-router-rubric-<dataset>-<judge>.json`; the skill never reads them, only the columns built from them.
+
+### Why a failure skips a model
+
+A column mean leaves out the tasks a model failed, so a model that finished 8 of 9 very hard tasks looks as good as one that finished 9 of 9. The policy's `min_completion_in_bucket` (default 1.0) skips any model that failed a benchmark task in the task's bucket. `route.py` names what it skipped.
+
+### The columns
+
+Every measured model, cheapest first. A fraction marks a bucket where the model failed some tasks; with the default policy it is skipped there. The benchmark has no task in the easy bucket, so an easy task reads the moderate column, which can only understate a model.
+
+| Model | $/task | moderate (2 tasks) | hard (10) | very hard (9) |
+|---|---:|---:|---:|---:|
+| `claude-haiku-5-5` | 0.14 | 83.2 | 76.5 | 65.3 (8/9) |
+| `qwen3.6-35b` | 0.26 | 62.6 | 62.3 | 55.1 |
+| `minicpm5-2b` | 0.40 | 42.6 | 47.2 (9/10) | 37.4 (8/9) |
+| `qwen3-coder-30b` | 0.47 | 52.4 | 45.4 | 37.2 |
+| `minimax-m2.5` | 0.48 | 58.9 | 58.2 | 52.7 |
+| `claude-haiku-4-5` | 0.76 | 62.7 | 57.0 | 53.8 |
+| `devstral-2-123b` | 0.79 | 65.7 | 55.2 (6/10) | 44.5 (8/9) |
+| `gemma-4-31b` | 0.87 | 68.6 | 63.0 | 54.2 |
+| `qwen3.8-27b` | 1.47 | 83.6 | 81.3 | 73.6 (8/9) |
+| `deepseek-v3.2` | 2.15 | 66.7 | 64.9 | 56.9 |
+| `kimi-k2.7-code` | 2.47 | 79.9 | 71.9 | 62.1 (7/9) |
+| `claude-sonnet-5-5` | 2.62 | 86.5 | 80.1 | 77.2 |
+| `ergo-1.0` | 2.66 | 83.2 | 81.9 | 75.1 (8/9) |
+| `minimax-m3` | 3.51 | 74.3 | 60.9 | 57.0 |
+| `kimi-k3-bedrock` | 3.87 | 83.6 | 73.1 | 70.2 |
+| `claude-opus-4-5` | 4.18 | 68.0 | 70.9 | 60.9 |
+| `kimi-k3` | 4.33 | 84.8 | 81.0 | 75.9 |
+| `claude-opus-5-5` | 4.44 | 89.7 | 80.4 | 80.2 |
+| `claude-sonnet-5` | 4.67 | 81.8 | 78.1 | 74.6 |
+| `claude-opus-4-6-v1` | 4.95 | 78.8 | 73.8 | 65.3 |
+| `claude-opus-4-8` | 5.32 | 81.1 | 74.9 | 73.0 |
+| `glm-5.3` | 7.04 | 86.8 | 81.0 | 77.7 |
+| `claude-opus-4-7` | 7.35 | 81.0 | 76.5 | 73.4 |
+| `claude-opus-5` | 11.95 | 87.4 | 84.3 | 80.2 |
+
+### Where the numbers stop
+
+The hardest tasks measured are bounded changes inside one repository: a rate-limiting subsystem, server-side OAuth token storage. Nothing here is a rewrite, a language port, or a change spanning several services. Asked about work beyond that range, the skill recommends the strongest permitted model and says the measurements do not reach that far.
+
+## Running the selection directly
+
+`route.py` is the whole decision procedure, and it works without the skill:
+
+```bash
+python3 route.py --confidence high --rubric '{"hidden_contract": 1, "silent_invariant": 0, "coordinated_surfaces": 2, "ambiguity": 1, "verification": 1, "blast_radius": 1}'
+```
+
+It prints JSON with the bucket, the required quality, the pick, the runners-up cheapest first, how far above the bar the pick sits and whether that beats the noise, and what was excluded or skipped. `--confidence low` returns `status: unsure` and keeps the developer on their model. `--policy` points at another policy file, `--allowed-file` at another allow-list, and `--no-allow-list` ignores it.
+
+The old interface, `python3 route.py --tier high --floor 70`, still works for one release. It reads the dataset's hand-set tiers (`score_by_complexity`) and does not skip models for failures.
+
+### What it delivers, measured
+
+Replaying the router over the 21 benchmark tasks, each routed from columns that leave that task out, then looking up the chosen model's **actual score and cost on that task**, against running `claude-opus-5` on everything ($251.04 for the 21 tasks, mean score 82.83):
+
+| Router | Cost saved | Quality change | Tasks below the required quality |
+|---|---:|---:|---:|
+| Previous skill (floor and tier judged in prose) | 70.5% | −5.06 | 9 |
+| Rubric | 75.3% | −3.75 | 4 |
+| **Rubric with the failure rule (this version)** | **74.7%** | **−3.22** | **4** |
+
+On a second repository, cli/cli in Go, columns built from this benchmark alone routed the tasks with no adjustment and erred towards the stronger model. The failure rule cannot foresee a failure the benchmark never recorded: `claude-haiku-5-5` finished all 10 hard tasks here and then failed a hard cli/cli task by writing its output to the wrong folder.
+
+Sources: [docs/swe-router-rubric-evaluation.md](../../docs/swe-router-rubric-evaluation.md), [docs/results-cli-cli-v1.md](../../docs/results-cli-cli-v1.md), and `docs/metrics/swe-router-rubric-replays/` in the benchmark repository.
+
+## Regenerating the data
+
+Inside the benchmark repository:
+
+```bash
+cd benchmarks
+uv run scripts/build_vended_models.py           # rewrite models.json
+uv run scripts/build_vended_models.py --check   # CI: fail if out of date
+```
+
+`models.json` is generated and never edited by hand. Scores and costs come from `docs/metrics/pareto-frontier-omp-swe3.json` and the run summaries behind it. Each benchmark task's bucket comes from the dataset's rubric pass, `docs/metrics/swe-router-rubric-<dataset>-claude-opus-5-5.json`, recomputed from its stored answers with `routing-policy.json`. A new model needs only a rebuild; a new dataset, or a change to `rubric.md`, needs a new rubric pass first:
+
+```bash
+uv run scripts/run-swe-router-headless.py --mode rubric --agent omp --provider bedrock \
+    --model us.anthropic.claude-opus-5-5 --dataset dataset/<dataset>.yaml --repeats 3
+```
+
+## Source
+
+Measurements, harness and methodology: [aarora79/agentic-coding-harness-benchmarks](https://github.com/aarora79/agentic-coding-harness-benchmarks).
+
+- How the router picks a model, with diagrams: [docs/swe-router-how-it-works.md](../../docs/swe-router-how-it-works.md).
+- Why it routes on a rubric, and the replays behind that choice: [docs/swe-router-rubric-design.md](../../docs/swe-router-rubric-design.md) and [docs/swe-router-rubric-evaluation.md](../../docs/swe-router-rubric-evaluation.md).
+- Whether the measurements carry over to another repository: [docs/results-cli-cli-v1.md](../../docs/results-cli-cli-v1.md) and [issue #221](https://github.com/aarora79/agentic-coding-harness-benchmarks/issues/221), still open.

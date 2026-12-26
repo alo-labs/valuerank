@@ -1,0 +1,8 @@
+== systematic: extract numeric tokens from report lines 15-28, 40-54, 58-78, 82-94, 98-116, 120-124 and search allowed sources ==
+L42: missing ['0.007371', '0.01167', '0.0331'] | Performance groups put Pi and Claude Code at =7 and oh-my-pi and Codex at =14. A group is formed against its first harness, so oh-my-pi sits in a lower group than Pi. No direct OMP against Pi pairwise
+L48: missing ['0.4238', '0.4700', '0.5139', '0.5162', '0.5637', '0.6036', '0.6099', '0.6109', '0.6581'] | | GLM-5.3-Flash | 0.5619 [0.5139, 0.6099] | 0.6109 [0.5637, 0.6581] | 0.6036 [0.556, 0.6512] | 0.4700 [0.4238, 0.5162] |
+L49: missing ['0.5651', '0.6522', '0.6529', '0.6797', '0.6968', '0.6976', '0.7251', '0.7414', '0.7423'] | | DeepSeek-V4.1-Flash | 0.6125 [0.5651, 0.6598] | 0.6797 [0.6344, 0.7251] | 0.6976 [0.6529, 0.7423] | 0.6968 [0.6522, 0.7414] |
+L51: missing ['0.4150'] | | Inkling-2-Mini | 0.4439 [0.3755, 0.5123] | 0.4377 [0.3695, 0.5059] | 0.4150 [0.3473, 0.4826] | 0.4426 [0.3746, 0.5107] |
+L52: missing ['0.5360', '0.5670'] | | Qwen4-35B-A3B-FP8 | 0.5763 [0.5079, 0.6446] | 0.5360 [0.4681, 0.6039] | 0.6186 [0.5513, 0.6858] | 0.5670 [0.5006, 0.6335] |
+L88: missing ['0.7648', '4.6715', '5.21'] | AWS fork, Bedrock metered rows only (hardware derived dollars are not comparable across rows): per task cost 11.95 dollars for OMP against 5.83 dollars for Pi on Opus 5, 4.6715 against 2.31 dollars on
+L90: missing ['17.912'] | SoL-Pi (GPT-5.6 Sol): OMP uses 2.2235B tokens at 1.3347 dollars per point, Pi 2.1538B at 0.5855 dollars, Codex 3.0537B at 1.0086 dollars. Pi leads by 17.912 points (my arithmetic) with runs per task u

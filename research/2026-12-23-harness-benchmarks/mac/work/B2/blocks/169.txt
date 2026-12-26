@@ -1,0 +1,26 @@
+# row 169 | inv lines 7825-7849
+### RevEval / AIMultiple AI Code Review Tools Benchmark — 309 PRs, four review tools
+- Primary URL: https://www.aimultiple.com/ai-code-review-tools
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: AIMultiple (authors named on page; updated Sep 22, 2026 per page line "updated on Sep 22, 2026"; "November 2025 versions of all products" in methodology). Read 2026-12-23 via curl raw HTML.
+- Harnesses / models (lane line): Tools compared: CodeRabbit, Greptile, GitHub Copilot, Cursor Bugbot (Graphite intended but dropped — see below). Same-model? no — default configurations as installed ("Each tool was evaluated using its default configuration, exactly as installed").
+- Task set / size / metric (lane line): Task set and size: "benchmarks the top four AI code review tools across 309 pull requests" = 289 PRs across 7 medium-large repositories + 20 PRs on 8 official MCP-server repositories (3-5 PRs of each small/new repo). Metric: LLM-as-judge average score + share ranked #1 per PR, plus manual evaluations by 10 developers; three categories weighted equally.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted (page text): "CodeRabbit ranked as the most successful code review tool across 51% of 309 PRs" (table: "CodeRabbit All PRs 50.8", "Greptile All PRs 22.33", "GitHub Copilot All PRs 17.79", "Cursor Bugbot All PRs 9.06" ranked-#1 %); average scores: "CodeRabbit Average Score 80.3", "Greptile Average Score 69.5", "GitHub Copilot Average Score 69.1", "Cursor Bugbot Average Score 62.3"; developer evaluations "CodeRabbit Developer Evaluations 93.8". Exclusion raw line: "We also intended to benchmark Graphite; however, due to a bug in their dashboard, we were unable to enable automated code reviews for new repositories."
+- Tier: B — Tier: B (product pairs, default settings, LLM-judge + developer scores)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (AIMultiple is a review/benchmark publisher; none of the four tools is its product per page)
+- Status: new | Lane status line: Status: new; how read: curl raw HTML; confidence high. CONFLICT with Greptile's own bench above (different winner/scale/method) and with Martian below — record all three, do not reconcile. Not in d7-dimensions.md.
+- Source lane file(s): d7-dimensions-b.md (blocks: 504)
+- How read: curl raw HTML; confidence high. CONFLICT with Greptile's own bench above (different winner/scale/method) and with Martia | Confidence (lane): high
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d7-dimensions-b.md :: RevEval / AIMultiple AI Code Review Tools Benchmark — 309 PRs, four review tools -->
+
+  - URL (primary): https://www.aimultiple.com/ai-code-review-tools
+  - Publisher / who ran it; date: AIMultiple (authors named on page; updated Sep 22, 2026 per page line "updated on Sep 22, 2026"; "November 2025 versions of all products" in methodology). Read 2026-12-23 via curl raw HTML.
+  - Tools compared: CodeRabbit, Greptile, GitHub Copilot, Cursor Bugbot (Graphite intended but dropped — see below). Same-model? no — default configurations as installed ("Each tool was evaluated using its default configuration, exactly as installed").
+  - Task set and size: "benchmarks the top four AI code review tools across 309 pull requests" = 289 PRs across 7 medium-large repositories + 20 PRs on 8 official MCP-server repositories (3-5 PRs of each small/new repo). Metric: LLM-as-judge average score + share ranked #1 per PR, plus manual evaluations by 10 developers; three categories weighted equally.
+  - Headline result, raw source lines quoted (page text): "CodeRabbit ranked as the most successful code review tool across 51% of 309 PRs" (table: "CodeRabbit All PRs 50.8", "Greptile All PRs 22.33", "GitHub Copilot All PRs 17.79", "Cursor Bugbot All PRs 9.06" ranked-#1 %); average scores: "CodeRabbit Average Score 80.3", "Greptile Average Score 69.5", "GitHub Copilot Average Score 69.1", "Cursor Bugbot Average Score 62.3"; developer evaluations "CodeRabbit Developer Evaluations 93.8". Exclusion raw line: "We also intended to benchmark Graphite; however, due to a bug in their dashboard, we were unable to enable automated code reviews for new repositories."
+  - Tier: B (product pairs, default settings, LLM-judge + developer scores)
+  - Publisher sells a contestant: no (AIMultiple is a review/benchmark publisher; none of the four tools is its product per page)
+  - Status: new; how read: curl raw HTML; confidence high. CONFLICT with Greptile's own bench above (different winner/scale/method) and with Martian below — record all three, do not reconcile. Not in d7-dimensions.md.
+

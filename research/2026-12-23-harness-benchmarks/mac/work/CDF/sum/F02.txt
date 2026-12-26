@@ -1,0 +1,13 @@
+### Scale SWE-Bench Pro
+- Primary URL: https://labs.scale.com/leaderboard/swe_bench_pro
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: Scale AI. Verbatim: "SWE-Bench Pro is a large-scale benchmark containing 1865 total tasks across 41 professional repositories." Subsets: "The Public Set: This set contains 731 instances"; "The Private Set: ... 276 instances sourced from 18 private, proprietary codebases"; "The Held-out Set: ... this private set contains 858 instances." Metric: "Primary Metric: Resolve Rate".
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result (raw quoted line(s) from lane file): Headline (public, verbatim extracted): "the best-performing models, OpenAI GPT-5 and Claude Opus 4.1, score only 23.3% and 23.1% respectively on SWE-Bench Pro." Current board top (newer runs, asterisk mini-swe-agent): "1 Muse Spark 1.1* NEW 61.50 ± 3.10", "2 gpt-5.4 (xHigh)* 59.10 ± 3.56", "4 claude-opus-4-6 (thinking)* 51.90 ± 3.61". Conflict: prose 23% era vs current board 61.5% — different run dates/configs; both quoted, not reconciled.
+- Tier: F — SCOPE: scope unclear leaning OUT for harness comparison on public board — verbatim legend: "*Run with mini-swe-agent harness" and "We ran frontier models on Pro using the SWE-Agent scaffold". So public/private boards rank MODELS in one scaffold (mini-swe-agent / SWE-agent), not harnesses. Commercial vs public agents: no Claude Code/Codex CLI/OpenHands agent column found on page (counts: "Claude Code" 0 in raw HTML; "Codex" only as model name GPT 5.2 Codex). Include as known-negative/trace.
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: new. How read: curl raw HTML. Confidence: high (single-harness claim), medium (current top rows may update).
+- Source lane file(s): d1-boards.md (blocks: 3)
+- How read: curl raw HTML. Confidence: high (single-harness claim), medium (current top rows may update). | Confidence (lane): high (single-harness claim), medium (current top rows may up
+- VERIFY PRIORITY: 2

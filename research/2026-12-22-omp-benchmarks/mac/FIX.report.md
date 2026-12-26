@@ -1,0 +1,7 @@
+Fixed `report.md` in place (original copied to `work/fix/report.before-fix.md`); no other existing file changed. Full per-item record in `work/fix/fix-log.md` (12 lines: 7 mismatches + 5 Could-not-verify).
+
+Kept+sourced from `work/report/*.json` the checker missed: the oh-my-pi `vs_head` diff -0.01167 CI [-0.0331, 0.007371] (`hl-api-index-live.json:1`, `hl-public-live.json:98261`) and the GLM/DeepSeek combined macros/CIs (`hl-public-live.json:14595,14847,16351,16966,35874,36126,37633,38228`), now cited at report.md:42,44 as curl 2026-12-22. Corrected the board-rule quote to the verbatim built-in browser capture wording (`captures/harness-leaderboard.txt:1341`), the MiniMax quote to two separate verbatim intervals (`discovery.md:60-61`), and kept AWS 4.6715/0.7648 as printed `mean_cost_per_task` from a fresh gh read (`work/fix/aws-pareto-omp-fresh.json:241,366`, removing the unmarked score-gap arithmetic). Strands 7-vs-6 is recorded as a conflict; `open` dropped; FP8 labelled only `Tokens/task` per fresh gh header (`work/fix/fp8-readme-fresh.md:28`); DuckDuckGo codes given per query (4458 lite, 4a8a html); unclear closing phrase replaced with the 3-attempts fact.
+
+Final counts: `wc -w report.md` = **3602**; prose-only (lines not starting with `|`) = **1776 words** (≤1800), table lines 1826 words. Table A = 14 rows (11 OMP+Pi, 3 OMP-only), sections 1–7, 0 em-dashes.
+
+<!-- tool calls: {"bash": 23} -->

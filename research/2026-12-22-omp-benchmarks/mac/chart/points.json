@@ -1,0 +1,856 @@
+{
+  "method": {
+    "command": "python3 -I chart/compute.py (reads chart/data.json, writes chart/points.json; standard library only; fixed seed 1; 20000 bootstrap resamples)",
+    "overview": "Six tests, four agents (OMP, Pi, Claude Code, Codex), 24 records from chart/data.json. Tests count equally in the base case. Everything below is computed from those 24 records only, plus the five Harness Leaderboard per-model cost_per_pass values copied from work/adv2/sens.py for one variant (see variants).",
+    "cost_per_test": "For each test, every agent's cost per pass is divided by the geometric mean of the four agents' cost per pass in that test. The result is a unit-free ratio: 1.0 is the typical agent in that test. A ratio above 1 means dearer than typical in that test, below 1 means cheaper.",
+    "minimax_cost": "MiniMax Table 15 gives tokens, not dollars, and chart/data.json stores its dollar fields as null. Exactly which field is used: the weighted token cost tau per task, in million tokens (Table 15 column 'tau per task (M)', where cache reads are weighted 0.2 and output 4), divided by the agent's Score (pass_rate, e.g. OMP tau 6.14 / 0.5764). The tau value is parsed from the record's cost_covers text ('Weighted cost tau per assigned task: X million tokens'). Units for MiniMax are therefore million weighted tau tokens per unit Score, never dollars. Pi's MiniMax Score is kept at 54.19 as in the table (0.5419), even though the paper appendix reports a finished value of 53.99.",
+    "frontierharness_v10_cost": "FrontierHarness v1.0 publishes a median cost per pass. That median, as stored in cost_per_pass in chart/data.json, is used as the cost for that test. It is a ratio of medians within the test only; it is never compared in dollars with the v1.1 mean cost per pass.",
+    "combined_cost_index": "Geometric mean of an agent's six per-test cost ratios. 1.0 is the geometric-mean agent across the same six tests. Lower is cheaper.",
+    "combined_pass_rate": "Plain arithmetic mean of the agent's six pass rates, shown in percent. MiniMax Score is taken as a percent. This is a mean of six rates from tests of different difficulty, so its level (about 60) is not the pass rate of any single benchmark; only differences between agents carry meaning.",
+    "frontier": "Pareto frontier: an agent is on it if no other agent has both a lower-or-equal cost index and a higher-or-equal pass rate, with at least one of the two strict. Frontier agents are listed in order of cost (cheapest first). The same rule is applied per test in the test's own units.",
+    "intervals": "95% intervals from the bootstrap described next. For pass rate, each drawn test's rate is resampled binomially: passes ~ Binomial(trials, pass_rate), rate = passes/trials, using each record's trials count (HL 4095 scored trials with its macro rate as p, which is an approximation because the HL rate is a macro mean, not passes/trials; FH11 1240; MM 230 assigned tasks with Score as p; FH10 30; CK 25; CD 30). For cost, the six tests are resampled with replacement, so the interval reflects how much the answer moves when tests are reweighted. Interval ends are the 2.5th and 97.5th percentiles of the 20000 resampled combined values (sorted index int(q*N)).",
+    "bootstrap": "Joint bootstrap, 20000 resamples, seed 1 (random.Random(1).binomialvariate). Each resample: (1) draw six tests with replacement, the same draw for all four agents; (2) for each drawn test and agent, draw a binomial pass count and recompute that test's pass rate; (3) recompute the combined pass rate (mean of the six drawn, resampled rates, percent) and combined cost index (geometric mean of ratios of the six drawn tests); (4) record whether each agent is on the frontier of that resample. frontier_share is the fraction of resamples on the frontier. Because this joint method also resamples tasks, its shares differ slightly from a tests-only bootstrap; test_only_frontier_share repeats the same draws without binomial resampling (original pass rates, resampled tests only) to replicate the Advisor's boot.py method (20000 draws, seed 1, over tests) for comparison.",
+    "variants": "Sixteen variants as listed in chart/ADVISOR.md section 5 and coded in work/adv2/sens.py: base; HL normalised within each model first; leave out each test in turn (6); weight by attempts (HL 585, FH11 1240, MM 230, FH10 30, CK 25, CD 30); weight by tasks (195, 62, 230, 30, 25, 30); three large tests only; FH v1.0+v1.1 as one (half weight each); one vote per publisher (Runta and Composio halves); arithmetic mean of normalised cost ratios; coding tests only; dollar tests only. Leave-out-MiniMax and dollar-tests-only are numerically identical (both drop MiniMax entirely) but are listed as separate rows as in the Advisor table. variant_tally counts, over the 16 variants, how often each agent is on the frontier.",
+    "per_test": "Each test shown in its own units: dollars per pass for HL, FH11 (mean), FH10 (median) and both Composio tests (per success); million weighted tau tokens per unit Score for MiniMax. n_tasks is the number of tasks in the test (HL 195 per setup, FH11 62, MM 230, FH10 30, CK 25, CD 30) from chart/data-notes.md, not the trial count. models and source_url are copied from the first agent's record for that test in chart/data.json.",
+    "rounding": "Points in the output are rounded for reading: cost_index and cost intervals to 3 decimals, pass_rate and pass intervals to 2 decimals (percent), per-test cost to 4 decimals. Frontier decisions are always made on unrounded values."
+  },
+  "combined": [
+    {
+      "agent": "OMP",
+      "cost_index": 0.932,
+      "cost_ci95": [
+        0.794,
+        1.081
+      ],
+      "pass_rate": 60.76,
+      "pass_ci95": [
+        51.29,
+        73.37
+      ],
+      "on_frontier": true
+    },
+    {
+      "agent": "Pi",
+      "cost_index": 0.641,
+      "cost_ci95": [
+        0.477,
+        0.84
+      ],
+      "pass_rate": 60.16,
+      "pass_ci95": [
+        53.17,
+        68.54
+      ],
+      "on_frontier": true
+    },
+    {
+      "agent": "Claude Code",
+      "cost_index": 1.961,
+      "cost_ci95": [
+        1.446,
+        2.64
+      ],
+      "pass_rate": 60.19,
+      "pass_ci95": [
+        52.68,
+        68.86
+      ],
+      "on_frontier": false
+    },
+    {
+      "agent": "Codex",
+      "cost_index": 0.853,
+      "cost_ci95": [
+        0.764,
+        0.943
+      ],
+      "pass_rate": 59.09,
+      "pass_ci95": [
+        51.76,
+        67.08
+      ],
+      "on_frontier": false
+    }
+  ],
+  "frontier": [
+    "Pi",
+    "OMP"
+  ],
+  "variants": [
+    {
+      "name": "base",
+      "description": "All six tests equally weighted; arithmetic mean pass rate; geometric mean of within-test cost ratios.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 60.76,
+          "cost_index": 0.932,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 60.16,
+          "cost_index": 0.641,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 60.19,
+          "cost_index": 1.961,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 59.09,
+          "cost_index": 0.853,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "OMP"
+      ]
+    },
+    {
+      "name": "hl_within_model",
+      "description": "Base, except the Harness Leaderboard cost ratio is built by normalising within each of its 5 models first, then taking the geometric mean over models (Advisor scratch values from the board API; data.json holds only the all-models view).",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 60.76,
+          "cost_index": 0.949,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 60.16,
+          "cost_index": 0.624,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 60.19,
+          "cost_index": 1.972,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 59.09,
+          "cost_index": 0.856,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "OMP"
+      ]
+    },
+    {
+      "name": "leave_out_harness_leaderboard",
+      "description": "Base with the Harness Leaderboard test left out entirely.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 63.25,
+          "cost_index": 0.923,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 62.11,
+          "cost_index": 0.594,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 61.95,
+          "cost_index": 2.208,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 61.2,
+          "cost_index": 0.827,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "OMP"
+      ]
+    },
+    {
+      "name": "leave_out_frontierharness_v11",
+      "description": "Base with FrontierHarness v1.1 left out entirely.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 61.45,
+          "cost_index": 0.938,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 60.65,
+          "cost_index": 0.599,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 60.44,
+          "cost_index": 2.089,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 58.69,
+          "cost_index": 0.852,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "OMP"
+      ]
+    },
+    {
+      "name": "leave_out_minimax",
+      "description": "Base with the MiniMax test left out entirely (pass and cost).",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 61.38,
+          "cost_index": 0.923,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 61.35,
+          "cost_index": 0.627,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 60.59,
+          "cost_index": 2.003,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 59.53,
+          "cost_index": 0.862,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "OMP"
+      ]
+    },
+    {
+      "name": "leave_out_frontierharness_v10",
+      "description": "Base with FrontierHarness v1.0 left out entirely.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 61.58,
+          "cost_index": 0.936,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 60.19,
+          "cost_index": 0.683,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 59.56,
+          "cost_index": 1.744,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 57.57,
+          "cost_index": 0.897,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "OMP"
+      ]
+    },
+    {
+      "name": "leave_out_composio_kimi",
+      "description": "Base with Composio Kimi K3 left out entirely.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 55.31,
+          "cost_index": 0.999,
+          "on_frontier": false
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 57.79,
+          "cost_index": 0.625,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 57.02,
+          "cost_index": 1.869,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 57.31,
+          "cost_index": 0.856,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi"
+      ]
+    },
+    {
+      "name": "leave_out_composio_deepseek",
+      "description": "Base with Composio DeepSeek left out entirely.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 61.58,
+          "cost_index": 0.879,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 58.85,
+          "cost_index": 0.727,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 61.56,
+          "cost_index": 1.887,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 60.24,
+          "cost_index": 0.829,
+          "on_frontier": true
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "Codex",
+        "OMP"
+      ]
+    },
+    {
+      "name": "weight_by_attempts",
+      "description": "Weights proportional to attempts: HL 585 (195 tasks x 3 attempts), FH11 1240, MM 230, FH10 30, CK 25, CD 30 (Advisor NT weights).",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 55.21,
+          "cost_index": 0.934,
+          "on_frontier": false
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 55.65,
+          "cost_index": 0.864,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 56.95,
+          "cost_index": 1.391,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 57.26,
+          "cost_index": 0.89,
+          "on_frontier": true
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "Codex"
+      ]
+    },
+    {
+      "name": "weight_by_tasks",
+      "description": "Weights proportional to tasks: HL 195, FH11 62, MM 230, FH10 30, CK 25, CD 30.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 55.64,
+          "cost_index": 0.964,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 55.01,
+          "cost_index": 0.756,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 56.73,
+          "cost_index": 1.56,
+          "on_frontier": true
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 55.31,
+          "cost_index": 0.879,
+          "on_frontier": true
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "Codex",
+        "OMP",
+        "Claude Code"
+      ]
+    },
+    {
+      "name": "three_large_tests_only",
+      "description": "Only the three large tests: Harness Leaderboard, FrontierHarness v1.1 and MiniMax, equally weighted.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 54.41,
+          "cost_index": 0.954,
+          "on_frontier": false
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 54.09,
+          "cost_index": 0.844,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 56.15,
+          "cost_index": 1.397,
+          "on_frontier": true
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 55.51,
+          "cost_index": 0.888,
+          "on_frontier": true
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "Codex",
+        "Claude Code"
+      ]
+    },
+    {
+      "name": "frontierharness_as_one",
+      "description": "FrontierHarness v1.0 and v1.1 share one vote (weight 0.5 each); the other four tests weight 1.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 61.52,
+          "cost_index": 0.937,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 60.42,
+          "cost_index": 0.64,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 60.0,
+          "cost_index": 1.908,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 58.13,
+          "cost_index": 0.874,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "OMP"
+      ]
+    },
+    {
+      "name": "one_vote_per_publisher",
+      "description": "One vote per publisher: Runta tests (FH11, FH10) weight 0.5 each and Composio tests (CK, CD) weight 0.5 each; HL and MM weight 1.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 58.81,
+          "cost_index": 0.944,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 58.19,
+          "cost_index": 0.681,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 58.83,
+          "cost_index": 1.796,
+          "on_frontier": true
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 57.49,
+          "cost_index": 0.865,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "OMP",
+        "Claude Code"
+      ]
+    },
+    {
+      "name": "arithmetic_mean_cost",
+      "description": "Base pass rates, but the cost index is the arithmetic mean of the six within-test cost ratios instead of their geometric mean.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 60.76,
+          "cost_index": 0.949,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 60.16,
+          "cost_index": 0.68,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 60.19,
+          "cost_index": 2.11,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 59.09,
+          "cost_index": 0.861,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "OMP"
+      ]
+    },
+    {
+      "name": "coding_tests_only",
+      "description": "Only the four coding tests (HL, FH11, MM, FH10); both Composio tool-use tests left out.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 54.97,
+          "cost_index": 0.944,
+          "on_frontier": false
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 55.57,
+          "cost_index": 0.728,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 57.95,
+          "cost_index": 1.761,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 58.3,
+          "cost_index": 0.827,
+          "on_frontier": true
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "Codex"
+      ]
+    },
+    {
+      "name": "dollar_tests_only",
+      "description": "Only the five dollar tests (MiniMax left out, as it reports tokens not dollars). Numerically identical to leave_out_minimax, listed separately as in the Advisor table.",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 61.38,
+          "cost_index": 0.923,
+          "on_frontier": true
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 61.35,
+          "cost_index": 0.627,
+          "on_frontier": true
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 60.59,
+          "cost_index": 2.003,
+          "on_frontier": false
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 59.53,
+          "cost_index": 0.862,
+          "on_frontier": false
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "OMP"
+      ]
+    }
+  ],
+  "variant_tally": {
+    "OMP": 12,
+    "Pi": 16,
+    "Claude Code": 3,
+    "Codex": 5
+  },
+  "bootstrap": {
+    "resamples": 20000,
+    "seed": 1,
+    "frontier_share": {
+      "OMP": 0.4388,
+      "Pi": 0.988,
+      "Claude Code": 0.2286,
+      "Codex": 0.3825
+    },
+    "method": "Joint bootstrap: resample the six tests with replacement and binomially resample pass counts within each drawn test (see method.bootstrap).",
+    "test_only_frontier_share": {
+      "OMP": 0.4806,
+      "Pi": 0.9877,
+      "Claude Code": 0.1331,
+      "Codex": 0.3474
+    }
+  },
+  "per_test": [
+    {
+      "test": "Harness Leaderboard (board v0.1.20, all-models _all view)",
+      "units": "USD per pass (board cost_per_pass, all-models _all view)",
+      "n_tasks": 195,
+      "models": "5 counted models, all efforts combined (_all view): zai-org/GLM-5.3-Flash, deepseek-ai/DeepSeek-V4.1-Flash, RecursiveSI/flint, thinkingmachines/Inkling-2-Mini, Qwen/Qwen4-35B-A3B-FP8 (ricursiveAI/Ripple-65B-Preview excluded as deprecated)",
+      "source_url": "https://harness-hub-harness-leaderboard.hf.space/api/index",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 48.29,
+          "cost": 0.3362
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 50.38,
+          "cost": 0.3213
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 51.37,
+          "cost": 0.3706
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 48.53,
+          "cost": 0.343
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "Claude Code"
+      ]
+    },
+    {
+      "test": "FrontierHarness Eval v1.1 (all models)",
+      "units": "USD per pass (mean cost per task divided by pass rate)",
+      "n_tasks": 62,
+      "models": "5 models on Baseten at maximum effort: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, Muse Spark Open, Kimi-K3",
+      "source_url": "https://runta.com/blog/introducing-frontierharness-eval-v1-1/",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 57.3,
+          "cost": 0.983
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 57.7,
+          "cost": 0.976
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 58.9,
+          "cost": 1.555
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 61.1,
+          "cost": 0.937
+        }
+      ],
+      "frontier": [
+        "Codex"
+      ]
+    },
+    {
+      "test": "MiniMax Code paper Table 15 (arXiv:2612.13801)",
+      "units": "million weighted tau tokens per unit Score (tau per task divided by Score); tokens, not dollars",
+      "n_tasks": 230,
+      "models": "one M4 checkpoint (single model)",
+      "source_url": "https://arxiv.org/html/2612.13801",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 57.64,
+          "cost": 10.6523
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 54.19,
+          "cost": 7.769
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 58.18,
+          "cost": 19.1818
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 56.9,
+          "cost": 8.8401
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "Codex",
+        "OMP",
+        "Claude Code"
+      ]
+    },
+    {
+      "test": "FrontierHarness Eval v1.0 (Kimi K3)",
+      "units": "USD per pass, median",
+      "n_tasks": 30,
+      "models": "Kimi K3 via Fireworks (single model)",
+      "source_url": "https://runta.com/blog/introducing-frontierharness-eval/",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 56.67,
+          "cost": 4.75
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 60.0,
+          "cost": 2.43
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 63.33,
+          "cost": 18.34
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 66.67,
+          "cost": 3.47
+        }
+      ],
+      "frontier": [
+        "Pi",
+        "Codex"
+      ]
+    },
+    {
+      "test": "Composio Kimi K3 (best-ai-agent-harnesses)",
+      "units": "USD per success (cost per pass); cost covers a shared 24-task slice while pass rate covers 25 tasks",
+      "n_tasks": 25,
+      "models": "Kimi K3 via OpenRouter (moonshotai/kimi-k3), maximum reasoning (single model)",
+      "source_url": "https://composio.dev/content/best-ai-agent-harnesses",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 88.0,
+          "cost": 0.52
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 72.0,
+          "cost": 0.57
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 76.0,
+          "cost": 1.96
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 68.0,
+          "cost": 0.66
+        }
+      ],
+      "frontier": [
+        "OMP"
+      ]
+    },
+    {
+      "test": "Composio DeepSeek V4 Flash (best-agent-harness-deepseek-v4-flash and pi-vs-omp)",
+      "units": "USD per success (cost per pass)",
+      "n_tasks": 30,
+      "models": "DeepSeek V4 Flash (single model)",
+      "source_url": "https://composio.dev/content/best-agent-harness-deepseek-v4-flash",
+      "points": [
+        {
+          "agent": "OMP",
+          "pass_rate": 56.67,
+          "cost": 0.103
+        },
+        {
+          "agent": "Pi",
+          "pass_rate": 66.67,
+          "cost": 0.028
+        },
+        {
+          "agent": "Claude Code",
+          "pass_rate": 53.33,
+          "cost": 0.195
+        },
+        {
+          "agent": "Codex",
+          "pass_rate": 53.33,
+          "cost": 0.081
+        }
+      ],
+      "frontier": [
+        "Pi"
+      ]
+    }
+  ],
+  "without_composio_kimi": {
+    "frontier": [
+      "Pi"
+    ]
+  }
+}

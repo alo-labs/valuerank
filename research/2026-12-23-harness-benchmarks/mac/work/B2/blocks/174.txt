@@ -1,0 +1,25 @@
+# row 174 | inv lines 7945-7968
+### SecureVibeBench (arXiv:2509.22097) — secure vibe coding, C/C++ OSS-Fuzz scenarios
+- Primary URL: https://arxiv.org/abs/2509.22097
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher sells a contestant: no
+- Harnesses / models (lane line): Harnesses compared: "5 popular code agents like OpenHands, supported by 5 LLMs (e.g., Claude sonnet 4.5)" — exact pairing grid not in abstract.
+- Task set / size / metric (lane line): Task set and size: "105 C/C++ secure coding tasks sourced from 41 projects in OSS-Fuzz"; multi-file edits in large repos; evaluation combines functionality testing + security checking with static and dynamic oracles. Metric: correct-and-secure solution rate (Func ∧ Sec analogue).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source line quoted: "even the best-performing one, produces merely 23.8% correct and secure solutions on SecureVibeBench"
+- Tier: B — Tier: B (agent+LLM pairs)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: curl arXiv abs + HF papers API; confidence high. Distinct from SusVibes/Endor/LSCBench in d7-dimensions.md (C/C++, OSS-Fuzz, vulnerability-introduction points).
+- Source lane file(s): d7-dimensions-b.md (blocks: 530)
+- How read: curl arXiv abs + HF papers API; confidence high. Distinct from SusVibes/Endor/LSCBench in d7-dimensions.md (C/C++, OSS-F | Confidence (lane): high
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d7-dimensions-b.md :: SecureVibeBench (arXiv:2509.22097) — secure vibe coding, C/C++ OSS-Fuzz scenarios -->
+
+  - URL (primary): https://arxiv.org/abs/2509.22097 (abs-page title: "SecureVibeBench: Benchmarking Secure Vibe Coding of AI Agents via Reconstructing Vulnerability-Introducing Scenarios"; HF listing title spells SecureAgentBench — same ID, title variant recorded)
+  - Harnesses compared: "5 popular code agents like OpenHands, supported by 5 LLMs (e.g., Claude sonnet 4.5)" — exact pairing grid not in abstract.
+  - Task set and size: "105 C/C++ secure coding tasks sourced from 41 projects in OSS-Fuzz"; multi-file edits in large repos; evaluation combines functionality testing + security checking with static and dynamic oracles. Metric: correct-and-secure solution rate (Func ∧ Sec analogue).
+  - Headline result, raw source line quoted: "even the best-performing one, produces merely 23.8% correct and secure solutions on SecureVibeBench"
+  - Tier: B (agent+LLM pairs)
+  - Publisher sells a contestant: no
+  - Status: new; how read: curl arXiv abs + HF papers API; confidence high. Distinct from SusVibes/Endor/LSCBench in d7-dimensions.md (C/C++, OSS-Fuzz, vulnerability-introduction points).
+

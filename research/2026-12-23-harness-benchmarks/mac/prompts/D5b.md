@@ -1,0 +1,7 @@
+ROLE: You are a Pi Executor (Pi --freehand, model omniroute/ember-1.1-free = Ember 1.1, thinking max pinned; Claude ladder medium tier, rung 1). Read-only research. Work limit about 50 minutes; use it.
+LANE D5b (continuation). Output file: d5-social-b.md (ADDITIONS ONLY; do not rewrite d5-social.md).
+An earlier run of lane D5 may have stopped early because skill/researcher.md capped it at about 15 tool calls. That cap does NOT apply to you. First read d5-social.md (its results and its "queries used" and "could not open" lists), ADVISOR.md and prompts/D5.md (its scope). Then:
+1. Advisor notes: https://api.bsky.app/xrpc/app.bsky.feed.searchPosts works (the public.api host returned 403); lobste.rs/t/ai.json and lemmy.world/api/v3/search work; Reddit JSON gave 403, Arctic Shift 500, PullPush no response: retry those two once each after a wait.
+2. Read every Reddit, X, Lobsters and other social capture in captures/ (see captures/INDEX.txt; q19-q22, the Reddit/X/Lobsters pages, p*-* post captures) and trace every post that reports numbers to its primary source. Check captures/ again before you finish; more arrive while you work.
+3. Keep discovering with new queries and sources not in d5-social.md's query list (more subreddits, Bluesky queries, Lemmy communities, Hacker News comments that link tests).
+Use the same entry format and tiers as prompts/common.md. Mark each entry new / update to known / already in d5-social.md (add only new facts for those).

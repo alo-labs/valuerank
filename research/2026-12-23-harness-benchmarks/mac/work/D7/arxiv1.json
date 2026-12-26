@@ -1,0 +1,303 @@
+[
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2612.30302v1",
+  "title": "Patch-Bench: Evaluating Data and Privilege Minimization in Skill-Using Agents",
+  "pub": "2026-12-18",
+  "summary": "Agent skills encode vital domain knowledge and procedures to help agents generalize to unfamiliar tasks. As agents execute skills in real environments, these agents may access sensitive data or invoke system privileges that are unnecessary for the given task. Existing coding-agent benchmarks primarily evaluate whether an agent completes a task succ"
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2612.28153v1",
+  "title": "LLM-Based Automated Penetration Testing",
+  "pub": "2026-12-17",
+  "summary": "Large Language Model (LLM)-based Automated Penetration Testing (AutoPT) is growing rapidly, but its progress cannot be assessed: frameworks are architecturally heterogeneous and evaluated on incompatible testbeds, so their end-to-end capability claims are not comparable. This paper presents the systematization of knowledge of the AutoPT field. Firs"
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2612.25269v1",
+  "title": "Legate: Trust-Boundary Conformance Testing for AI-Integrated Software",
+  "pub": "2026-12-15",
+  "summary": "AI is being integrated into high-stakes, citizen-facing software faster than it can be assured, and the governments regulating it write policy they can neither implement nor verify at scale. We present Legate, an expert-driven, report-only harness that assesses an AI-integrated system -- from a single model call to an autonomous agent -- by reconst"
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2612.22551v1",
+  "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+  "pub": "2026-12-14",
+  "summary": "An AI agent that works on a task for hours reads far more than it was asked, and compressing that material decides what evidence it can still see. Tokens removed against a task score, the usual evaluation, does not say which evidence was lost or on what material. Each case carries a gold set naming the evidence an answer must rest on; cases range f"
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2612.13899v1",
+  "title": "CaP-Safe: Benchmarking Adversarial Robustness of Agent-Generated Robot Programs",
+  "pub": "2026-12-08",
+  "summary": "Coding agents can now program robots by iteratively developing code in simulation and delivering a standalone program that runs without the agent in the loop. However, this emerging programming paradigm introduces a new security risk: attacks against a temporary software-development agent can produce persistent, safety-critical defects in autonomou"
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2612.09169v1",
+  "title": "Towards Reliable Evaluation of AI Systems for Code",
+  "pub": "2026-12-05",
+  "summary": "AI systems for code, from large language models (LLMs) to autonomous agents, are increasingly used in software development. As these systems take on more software engineering tasks, evaluation becomes essential to assess their reliability and robustness. Without proper evaluation, incorrect code or patches may introduce defects, security vulnerabil"
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2612.06798v1",
+  "title": "Correct but Unsafe: Memory- and Thread-Safety Violations in LLM-Generated CUDA Kernels",
+  "pub": "2026-12-04",
+  "summary": "LLM-based coding agents now write GPU kernels in minutes. Agentic optimization loops and kernel benchmark leaderboards accept these kernels once they pass a handful of tests. Yet passing those tests says nothing about their memory or thread safety. We present the first large-scale empirical study of this gap, spanning eight frontier and open-weight"
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2612.03557v1",
+  "title": "Living-off-the-Agent: Enforcing MCP-to-Kernel Capability Boundaries",
+  "pub": "2026-12-02",
+  "summary": "Autonomous coding agents connected via the Model Context Protocol (MCP) routinely spawn shells, run test suites, edit configuration files, and open network sockets, making normal software engineering look like post-exploitation activity to Endpoint Detection and Response (EDR) tools. We formalize Living-off-the-Agent (LotA) compromises and establis"
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2612.03088v1",
+  "title": "PQCImplement-Bench: Evaluating LLMs on Implementing NIST Post-Quantum Standards in Production Cryptographic Libraries",
+  "pub": "2026-12-02",
+  "summary": "A large-scale quantum computer would break the public-key cryptography that protects today's communications, and NIST has standardized ML-KEM, ML-DSA, and SLH-DSA (FIPS 203-205) as replacements that cryptographic libraries must implement. It remains unexplored whether coding agents can turn such a standard into a working and conforming patch for an"
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2611.39420v2",
+  "title": "Explicit authorization scope improves LLM-based permission checking in coding agents",
+  "pub": "2026-11-29",
+  "summary": "Coding agents use auto mode to delegate some approval decisions to permission checkers, reducing the need for repeated user confirmation. Permission checkers determine whether actions are authorized based on user requests and context. However, natural language requests often do not fully specify the scope of authorization. We evaluate three widely "
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2611.38125v1",
+  "title": "Red-Teaming the Reward: A Verifier and Benchmark for Triton Kernel Optimization Agents",
+  "pub": "2026-11-27",
+  "summary": "Benchmarks for coding agents increasingly reward execution speed, but reported speedups may arise from invalid shortcuts or altered program behavior rather than genuine optimization. This problem is especially acute in GPU kernel optimization, where reduced numerical precision or CUDA Graph replay can produce apparent speedups without improving the"
+ },
+ {
+  "q": "all:\"coding agent\" AND all:benchmark AND all:security",
+  "id": "http://arxiv.org/abs/2611.33486v1",
+  "title": "Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries",
+  "pub": "2026-11-24",
+  "summary": "Frontier models are increasingly used to discover real-world security vulnerabilities, making it critical to systematically evaluate their cybersecurity capabilities. However, existing security benchmarks primarily focus on known vulnerabilities in open-source projects, largely overlooking closed-source binaries, which underpin much of the software"
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.07307v6",
+  "title": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
+  "pub": "2026-12-04",
+  "summary": "LLMs increasingly write production code, yet most benchmarks only check expected test outputs. Selected on test pass rates, models grow strong at passing tests while code maintainability goes unmeasured. In real pull requests, reviewers ask authors to decouple modules, clean up APIs, simplify logic, or remove duplicate code on branches where tests "
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.05271v1",
+  "title": "VeilPRBench: Can Code Review Agents Catch Vulnerabilities in Pull Requests That Resolve Real Issues?",
+  "pub": "2026-12-03",
+  "summary": "Code review is a critical line of defense for software security. As the volume of pull requests (PRs) grows, automated review agents increasingly support review and merge decisions. However, a PR can genuinely resolve its reported issue while introducing logic vulnerabilities. To quantify this risk in automated code review, we introduce VeilPRBench"
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.02506v1",
+  "title": "MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing",
+  "pub": "2026-11-30",
+  "summary": "Coding agents now open pull requests, yet are judged almost entirely by whether their changes pass the tests. Passing tests is necessary but not sufficient for a merge: a maintainer also asks whether the change stays within the request, fits the codebase and comes with adequate tests, and whether its author's report can be trusted. We introduce Mer"
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.38759v1",
+  "title": "SWE-Team-Bench: Benchmarking Coding-Agent Teams over Personal Workspaces",
+  "pub": "2026-11-28",
+  "summary": "Coding-agent benchmarks score a single agent's patch, yet in software organizations a change ships only after the right people review, approve, and test it, and each of them holds facts and constraints that the implementer cannot see. We introduce SWE-Team-Bench, a benchmark of 250 scenarios that recast SWE-bench issues as team tasks over personal "
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.31927v1",
+  "title": "(No) Separation of Concerns: Philosophical Concerns about Agent Ethics and Implications for SE Practitioners",
+  "pub": "2026-11-24",
+  "summary": "The use of AI agents in software engineering (SE) are commonplace, with differing levels of autonomy, a myriad of capabilities, and ability to perform a variety of tasks. Philosophers have begun to examine the ethics of such agents, and SE researchers or practitioners could benefit from them; on the other hand, SE practitioners currently explore mo"
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.26942v1",
+  "title": "CodeReviewBench: An Automated Benchmark for Evaluating the Software Factory",
+  "pub": "2026-11-20",
+  "summary": "As AI agents ship more code with minimal human oversight, code review becomes the critical quality-control checkpoint -- but one without a reliable, objective verifier: review quality is nuanced and ultimately a judgment call by the PR author. Existing benchmarks are structurally misaligned with this: annotators are third-party reviewers, like the "
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.19086v1",
+  "title": "Beyond Benchmarks: Evaluating Large Language Models and Agentic Patterns for Static Code Analysis Warning Classification",
+  "pub": "2026-11-14",
+  "summary": "Context: Static Code Analysis (SCA) tools support software verification and validation, reducing the time and cost of code reviews. However, the best SCA tools in the practitioner community generate a high volume of false positives, which developers tend to ignore, leading to genuine warnings being overlooked. Accordingly, studies increasingly adop"
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.18293v1",
+  "title": "PrivacyPR: A Dataset of Real-World Privacy Fixes for Benchmarking Privacy-Aware Code Review",
+  "pub": "2026-11-13",
+  "summary": "Coding agents increasingly review code, yet whether they catch the privacy defects that laws such as the GDPR require software to avoid remains largely untested, partly because few datasets connect real privacy defects to their accepted fixes and review context. We present PrivacyPR, a dataset of 4,131 merged GitHub pull requests (PRs) from 1,469 r"
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.10620v1",
+  "title": "What Do Collusion Probes Read? Three Pitfalls in Evaluating Multi-Agent Collusion Monitors",
+  "pub": "2026-11-07",
+  "summary": "Activation probes look like near-perfect monitors for secret collusion among large language model (LLM) agents. We show that they mostly detect that an agent was told to collude, not that it decided to. Our benchmark (2,500 committee and 1,476 code-review episodes) adds agents who receive the collusion instruction and refuse it, separating instruct"
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.10098v1",
+  "title": "Autonomous Code Review: Hidden-Test Results on GitHub Issues",
+  "pub": "2026-11-06",
+  "summary": "Can an autonomous cross-provider review step change whether code written for a real issue passes hidden tests? We report a retrospective benchmark of 12 historical GitHub issues (five C#, five JavaScript, and two Python) from five repositories. Two directed author--reviewer pairs, OpenAI GPT-6.1-Sol and Anthropic Claude Sonnet 5.5, each ran twice p"
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.02566v2",
+  "title": "CR-Bench-v2: Evaluating the Real-World Utility of AI Code Review Agents",
+  "pub": "2026-11-02",
+  "summary": "The rapid growth of automated code generation has created a pressing need for automated code review. Yet code review resists full automation: it depends on context beyond the \\textit{diff}, on the author's intent, and on judgments about design and maintainability on which even expert reviewers disagree. Existing code review benchmarks lack standard"
+ },
+ {
+  "q": "all:\"code review\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.01181v1",
+  "title": "Do Coding Agents Catch Their Own Bugs? (They Don't.)",
+  "pub": "2026-10-31",
+  "summary": "In software development, engineers need to foresee and fix potential problems with their code that are not explicitly specified in requirements---such as pre-emptively considering vulnerabilities or other bugs from a code change. But current benchmarks often do not measure these future-looking consequences. We introduce $\\textbf{Foresight-SWE}$, a "
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.35114v1",
+  "title": "CLS-RSI: Complementary Learning Systems for Recursive Self-Improving Agents",
+  "pub": "2026-12-21",
+  "summary": "Recursive self-improving (RSI) agents learn from their own experience by updating either their model weights or, with the model frozen, the prompts, skills and code of their harness. Most harness-level methods keep an edit whenever it raises the benchmark mean, yet an edit learned from a few failures acts on every later input, so it can break answe"
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.34655v1",
+  "title": "Beyond Code Generation: Evaluating LLM Agents' Software Engineering Capabilities via Board Game Digitization",
+  "pub": "2026-12-21",
+  "summary": "Evaluating whether LLM coding agents can build complete, stateful software systems from dense written specifications remains a critical challenge in software engineering. Existing coding benchmarks primarily focus on short-program synthesis or repository repair, leaving open how faithfully agents implement interdependent rules that only interact ov"
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.26821v1",
+  "title": "Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli",
+  "pub": "2026-12-16",
+  "summary": "Deploying LLM agents for RTL debugging and verification requires diagnosing which reasoning steps succeed and which fail. However, existing benchmarks typically evaluate a single end-to-end outcome per bug, such as patch pass rate, obscuring whether failures stem from fault localization, invariant specification, or test generation. We introduce Tri"
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.25628v2",
+  "title": "FEAL: The First Exam for Agentic Laboratories",
+  "pub": "2026-12-15",
+  "summary": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a b"
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.23632v1",
+  "title": "Studying and Benchmarking Automated Test Generation for SQL",
+  "pub": "2026-12-15",
+  "summary": "SQL routines implement data retrieval, business logic, and persistent state changes, but unit testing them is labor-intensive because tests must recreate schema context, database state, dependencies, side effects, and execution assumptions. While LLMs show promise for automated test generation, most evidence focuses on conventional programming lang"
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.22161v1",
+  "title": "Requirements as Oracle: Agentic Exploration over Simulated Software for Acceptance Test Generation",
+  "pub": "2026-12-14",
+  "summary": "Acceptance testing checks whether software behaves as its stakeholders intended and, like any testing, needs an oracle: a trustworthy reference for correct behaviour. For acceptance testing, this oracle is the requirements and design, not the implementation, because the implementation is the artifact under test, and consulting its behaviour during "
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.19752v1",
+  "title": "ChemVerse: Benchmarking Scientific Discovery within Random Worlds",
+  "pub": "2026-12-12",
+  "summary": "Benchmarking scientific discovery is unusually difficult: discovery concerns knowledge beyond the current frontier, whereas objectively scored benchmarks require known ground truth. Replaying historical breakthroughs does not resolve this tension because the discoveries and their consequences may already be encoded in an agent's foundation model; a"
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.03336v1",
+  "title": "ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents",
+  "pub": "2026-12-02",
+  "summary": "Coding agents are moving from issue-level fixes to long-horizon development, but training environments with real-project complexity, clear goals, runnable workspaces, and reliable evaluation remain scarce. We introduce ProgramGen, a scalable and efficient pipeline that turns real repositories into such environments, where coding agents learn forwar"
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.03329v1",
+  "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+  "pub": "2026-12-02",
+  "summary": "Large language models (LLMs) now make superhuman progress in fields with reliable verification, like mathematics and theoretical computer science. In empirical machine learning (ML), LLMs have not yet made such a breakthrough, because the field lacks trustworthy verification of progress. Benchmarks for AI-driven ML research have proliferated, but m"
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.32973v1",
+  "title": "SpecEngineeringBench: Evaluating Coding Agents as Autonomous Specification Engineers",
+  "pub": "2026-11-24",
+  "summary": "Autonomous specification engineering requires coding agents to translate functional requirements into executable tests and use the results to discover and validate defects. However, existing benchmarks evaluate coding agents on explicitly specified test generation tasks, commonly providing an issue description, a designated test entry point, or fil"
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2611.32649v1",
+  "title": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
+  "pub": "2026-11-24",
+  "summary": "In-context learning (ICL) lets agents acquire new rules from context and adapt to user-specific requirements at inference time. The same frontier agents now operate both computers and robots, yet their ICL remains insufficiently assessed: existing benchmarks are largely offline, rely on text or static images, and risk training-data contamination, w"
+ },
+ {
+  "q": "all:\"test generation\" AND all:agent AND all:benchmark",
+  "id": "http://arxiv.org/abs/2610.36947v1",
+  "title": "Beyond QASecClaw: Agent Scaling, Verifier Feedback, and Evidence Reliability in Software Assurance",
+  "pub": "2026-10-27",
+  "summary": "Can additional specialist language-model contexts improve software assurance when deterministic tool evidence is already available? We study this question through five experiments spanning authored Java warning controls, OWASP Benchmark assessment, Defects4J test generation, SV-COMP assertion verdicts, and deliberately misleading evidence packages."
+ },
+ {
+  "q": "all:\"code quality\" AND all:\"coding agent\" AND all:benchmark",
+  "id": "http://arxiv.org/abs/2612.35119v1",
+  "title": "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
+  "pub": "2026-12-21",
+  "summary": "Coding agents are expected to perform like senior engineers: they are tasked with building features from underspecified requirements, investigating and fixing bugs from user-reported symptoms, and writing high-quality code that meets broader codebase standards. However, popular benchmarks evaluate agents like \"junior\" software engineers, with highl"
+ },
+ {
+  "q": "all:\"code quality\" AND all:\"coding agent\" AND all:benchmark",
+  "id": "http://arxiv.org/abs/2610.06193v1",
+  "title": "Correct Code, Broken Contributions? SWE-CC: Benchmarking Repository Policy Compliance for Coding Agents",
+  "pub": "2026-10-05",
+  "summary": "Autonomous coding agents now resolve a substantial share of real-world GitHub issues. However, passing functional tests differs fundamentally from producing a high-quality contribution acceptable for merging. Mature open-source projects publish repository-specific contribution policies, spanning style, git, testing workflows, to ensure code quality"
+ },
+ {
+  "q": "all:\"code quality\" AND all:\"coding agent\" AND all:benchmark",
+  "id": "http://arxiv.org/abs/2607.02703v1",
+  "title": "LLMoxie: Exploring Agentic AI for Scientific Software Development",
+  "pub": "2026-07-02",
+  "summary": "In this paper, we describe LLMoxie, an institutional AI platform whose three-tiered architecture supports multi-cloud and on-premise inference, a LiteLLM/MLflow control plane for authentication, budgeting, PII masking, and observability, and an application augmentation layer for AI coding agents. Layered on top, an open-source RSE-Plugins ecosystem"
+ },
+ {
+  "q": "all:\"code quality\" AND all:\"coding agent\" AND all:benchmark",
+  "id": "http://arxiv.org/abs/2606.03618v2",
+  "title": "Cross-Lingual Token Arbitrage: Optimizing Code Agent Context Windows via Local LLM Preprocessing",
+  "pub": "2026-06-02",
+  "summary": "AI-assisted coding agents are bottlenecked by input-token cost. Two pathologies of raw human input drive much of this overhead: tokenization inefficiency for non-English text and structural entropy in conversational prompts. Existing approaches act reactively by compressing already-bloated contexts or intervening after failures occur. We introduce "
+ },
+ {
+  "q": "all:\"code quality\" AND all:\"coding agent\" AND all:benchmark",
+  "id": "http://arxiv.org/abs/2605.13139v1",
+  "title": "SWE-Cycle: Benchmarking Code Agents across the Complete Issue Resolution Cycle",
+  "pub": "2026-05-13",
+  "summary": "As autonomous code agents move toward end-to-end software development, evaluating their practical autonomy becomes critical. Current benchmarks hide friction by testing agents in pre-configured environments, and their static evaluation pipelines frequently fail when parsing fully autonomous trajectories. We address these limitations with SWE-Cycle,"
+ },
+ {
+  "q": "all:\"code quality\" AND all:\"coding agent\" AND all:benchmark",
+  "id": "http://arxiv.org/abs/2603.15976v2",
+  "title": "An Agentic Evaluation Framework for AI-Generated Scientific Code in PETSc",
+  "pub": "2026-03-16",
+  "summary": "While LLMs have accelerated scientific code generation, comprehensively evaluating generated code remains challenging. Many benchmarks emphasize functional correctness or task completion, which is insufficient for code built on production HPC libraries, where solver selection, API conventions, memory management, parallel awareness, and performance "
+ },
+ {
+  "q": "all:\"code quality\" AND all:\"coding agent\" AND all:benchmark",
+  "id": "http://arxiv.org/abs/2601.20109v1",
+  "title": "Beyond Bug Fixes: An Empirical Investigation of Post-Merge Code Quality Issues in Agent-Generated Pull Requests",
+  "pub": "2026-01-27",
+  "summary": "The increasing adoption of AI coding agents has increased the number of agent-generated pull requests (PRs) merged with little or no human intervention. Although such PRs promise productivity gains, their post-merge code quality remains underexplored, as prior work has largely relied on benchmarks and controlled tasks rather than large-scale post-m"
+ }
+]

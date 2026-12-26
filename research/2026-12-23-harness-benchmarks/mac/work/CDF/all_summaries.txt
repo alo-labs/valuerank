@@ -1,0 +1,1048 @@
+##### C01 (report line 410)
+### Agents in the Wild (LogicStar insights dashboard)
+- Primary URL: https://insights.logicstar.ai/
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: LogicStar AI (Christian Mürtz, Mark Niklas Müller; DOI 10.5281/zenodo.15846865). Verbatim: "We track and analyze the activity and performance of autonomous code agents in the wild (on GitHub)." and "We have been tracking all pull requests created since 2025-05-15."
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): Task set: all GitHub PRs since 2025-05-15, hourly update; observational, not controlled tasks. Metric: PR counts/merge rate by agent, repo popularity, complexity, language.
+- Headline result (raw quoted line(s) from lane file): Publisher: LogicStar AI (Christian Mürtz, Mark Niklas Müller; DOI 10.5281/zenodo.15846865). Verbatim: "We track and analyze the activity and performance of autonomous code agents in the wild (on GitHub)." and "We have been tracking all pull requests created since 2025-05-15."
+  - Additional quoted line: Harnesses/agents tracked (verbatim table): Human, Bot, OpenAI Codex, Claude Code, GitHub Copilot, Google Jules, Cursor Agent, Devin, OpenHands, Codegen, Cosine, Tembo. Headline verbatim: "Claude Code 8535599 8279940 8017026 96.82 %", "OpenAI Codex 9066261 8536991 7947281 93.09 %", "GitHub Copilot 2380712 2078596 1714030 82.46 %". Merge Rate defined verbatim: "We calculate Merge Rate = Merged / Closed."
+- Tier: C — Tier: C observational. Publisher sells a contestant: no (LogicStar sells agents elsewhere, but this dashboard is measurement; note LogicStar appears as contestant on SWT-Bench below).
+- Publisher sells a contestant (lane line): Tier: C observational. Publisher sells a contestant: no (LogicStar sells agents elsewhere, but this dashboard is measurement; note LogicStar appears as contestant on SWT-Bench below).
+- Status: new | Lane status line: Status: new (ADVISOR lead). How read: curl raw HTML. Confidence: high. Caveat verbatim on page: merge rates "shouldn't be interpreted as a direct measure of agent quality".
+- Source lane file(s): d1-boards-b.md (blocks: 38)
+- How read: curl raw HTML. Confidence: high. Caveat verbatim on page: merge rates "shouldn't be interpreted as a direct measure of a | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### C02 (report line 411)
+### PR Arena (merged-PR leaderboard)
+- Primary URL: https://prarena.ai/
+- Other URLs traced to it: https://prarena.ai
+- Publisher / date (lane line, verbatim): Publisher: PR Arena. Verbatim: "#1 GitHub Copilot coding agent 1,665,451 ready / 2,213,153 all PRs 95.8% Success Rate", "#2 OpenAI Codex 10,036,883 ready / 10,473,906 all PRs 91.2% Success Rate", "#3 Cursor Agents 1,895,910 ready / 2,453,625 all PRs 94.1% Success Rate", "#4 Devin 403,819 ready / 411,468 all PRs 68.2% Success Rate", "#6 Google Labs Jules 235,999 ready / 322,653 all PRs 83.4% Success Rate". Definitions verbatim: "Ready PRs: Non-draft pull requests that are ready for review and merging" / "Merged PRs: Pull requests that were successfully merged". Updated "December 22, 2026 06:30 UTC".
+- Harnesses / models (lane line): Agents: GitHub Copilot coding agent, OpenAI Codex, Cursor Agents, Devin, Codegen, Google Labs Jules. Models not separated (agent = product). Same-model? no.
+- Task set / size / metric (lane line): Task set/metric: all public PRs by each agent; Success Rate = Merged/Ready (also Merged/All toggle). Definitions quoted on page: "Ready PRs: Non-draft pull requests that are ready for review and merging".
+- Headline result (raw quoted line(s) from lane file): Headline raw lines (curl, read 2026-12-23): "#1 GitHub Copilot coding agent 1,665,451 ready / 2,213,153 all PRs 95.8% Success Rate"; "#2 OpenAI Codex 10,036,883 ready / 10,473,906 all PRs 91.2% Success Rate"; "#3 Cursor Agents 1,895,910 ready / 2,453,625 all PRs 94.1% Success Rate"; "#4 Devin 403,819 ready / 411,468 all PRs 68.2% Success Rate". NOTE conflict with capture q05 snippet ("#1 OpenAI Codex 9,992,845 ready... 91.2%") — counts moved between capture and curl read; record both, do not reconcile.
+- Tier: C — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: new. How read: curl raw HTML + built-in browser capture q05. Confidence: high for live page counts.
+- Source lane file(s): d1-boards.md, d7-dimensions.md (blocks: 24, 481)
+- How read: curl raw HTML + built-in browser capture q05. Confidence: high for live page counts. | Confidence (lane): high for live page counts
+- VERIFY PRIORITY: 2
+
+##### C03 (report line 412)
+### Agentic Much? Adoption of Coding Agents on GitHub (arXiv:2601.18341) — C
+- Primary URL: https://arxiv.org/abs/2601.18341
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Romain Robbes et al.; submitted 26 Jan 2026, v2 8 Apr 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Cursor, Claude Code, Codex traced via co-authoring/PR traces vs human-only commits (observational, no fixed-model race); no
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 128,018 projects; adoption estimated 22.20%-28.66%; commit-level size/type comparisons
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "finding an estimated adoption rate of 22.20%--28.66%" and "commits assisted by coding agents are larger than commits only authored by human developers" — [arXiv:2601.18341 abstract]
+- Tier: C — Tier: C observational (GitHub trace study)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: HF search results + arXiv abs curl; confidence high. Borderline: compares agent-assisted vs human commits more than agent-vs-agent — verify tier in synthesis.
+- Source lane file(s): d2-papers-b.md (blocks: 170)
+- How read: HF search results + arXiv abs curl; confidence high. Borderline: compares agent-assisted vs human commits more than agen | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### C04 (report line 413)
+### AIDev: Studying AI Coding Agents on GitHub (dataset paper)
+- Primary URL: https://huggingface.co/datasets/hao-li/AIDev
+- Other URLs traced to it: https://arxiv.org/abs/2602.09185, https://arxiv.org/abs/2602.08915, https://arxiv.org/abs/2602.04226, https://arxiv.org/abs/2602.00164, https://arxiv.org/abs/2604.00917, https://arxiv.org/abs/2605.22534, https://arxiv.org/abs/2606.13468, https://arxiv.org/abs/2609.17598 (+5 more in lane bodies)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (see arXiv page for author list); published 2026-02-09, updated 2026-02-09
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? OpenAI Codex, Devin, GitHub Copilot, Cursor, Claude Code (dataset producers); models = each product's model at time of PR (not fixed)
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 932,791 Agentic-PRs, 116,211 repos; curated subset 33,596 PRs / 2,807 repos >100 stars; metric descriptive dataset (substrate for comparisons below)
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "AIDev aggregates 932,791 Agentic-PRs produced by five agents: OpenAI Codex, Devin, GitHub Copilot, Cursor, and Claude Code." — [arXiv abstract, arXiv:2602.09185](https://arxiv.org/abs/2602.09185)
+  - Additional quoted line: Headline result, with the raw source line quoted: "OpenAI Codex achieves consistently high acceptance rates across all nine task categories (59.6%-88.6%), with stratified Chi-square tests confirming statistically significant advantages over other agents in several task categories." — [arXiv abstract, arXiv:2602.08915](https://arxiv.org/abs/2602.08915)
+- Tier: C — Tier: C (observational GitHub PR studies) for all AIDev papers.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (academic dataset; agents are third-party products)
+- Status: new | Lane status line: Status: new (dataset underlying the PR-comparison papers below); curl arXiv API; confidence high (all abstracts via curl arXiv API unless stated)
+- Source lane file(s): d2-papers.md, d7-dimensions-b.md (blocks: 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 502)
+- How read: curl arXiv API | Confidence (lane): high (all abstracts via curl arXiv API unless stated)
+- VERIFY PRIORITY: 2
+
+##### C05 (report line 414) NO INVENTORY BLOCK -> see d9/row name [Coding Agents Have Converged: Why the SWE-bench](https://arxiv.org/abs/2609.17394)
+
+##### C06 (report line 415)
+### CooperBench: Collaborative Coding / Curse of Coordination (arXiv:2601.13295)
+- Primary URL: https://arxiv.org/abs/2601.13295
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (HF record); 19 Jan 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? State-of-the-art coding agents in pairs vs solo (system names not in abstract); collaboration condition, not harness race — scope unclear
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: >600 tasks, 12 libraries, 4 languages, expert tests; metric joint success solo vs paired
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "agents achieve on average 30% lower success rates when working together compared to performing both tasks individually" — [HF papers API summary]
+- Tier: C — Tier: C-like observational condition comparison / scope unclear for harness ranking — include-if-unsure
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: HF id fetch; confidence medium
+- Source lane file(s): d2-papers-b.md (blocks: 187)
+- How read: HF id fetch; confidence medium | Confidence (lane): medium
+- VERIFY PRIORITY: 2
+
+##### C07 (report line 416)
+### Faros AI — agent/productivity telemetry studies (no controlled harness trial found)
+- Primary URL: https://www.faros.ai/blog/best-ai-coding-agents-2026
+- Other URLs traced to it: https://www.faros.ai/blog/harness-engineering
+- Publisher / date (lane line, verbatim): Publisher / date: Faros AI; 2026.
+- Harnesses / models (lane line): Harnesses compared: observational telemetry across tools (Claude Code, Cursor, Codex, Copilot named) — no same-task controlled trial extracted. Same-model? No evidence.
+- Task set / size / metric (lane line): Task set and size: Faros "Productivity Paradox" cited by Sonar as "telemetry from over 10,000 developers across 1,255 teams" (second-hand via Sonar post — treat as attributed, not Faros-raw verified here).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted (Faros harness post): "average PR size is up 71.8%, restarts are up 66.7%, and monthly incidents are up 125.4%."; "PRs merged without review are up 76.3%, and time in QA is up 300.6%." (AI-heavy cohort trends, not agent-vs-agent scores).
+- Tier: C — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new, scope unclear: field telemetry, not a benchmark trial**; how read: curl raw HTML (2 posts deep-read, rest sitemap titles); confidence **low-medium**. "Build Your Own Bench" product page is a tool, not a published comparison.
+- Source lane file(s): d3-vendors.md (blocks: 239)
+- How read: curl raw HTML (2 posts deep-read, rest sitemap titles); confidence **low-medium**. "Build Your Own Bench" product page i | Confidence (lane): low-medium**
+- VERIFY PRIORITY: 2
+
+##### C08 (report line 417)
+### OpenRouter — AI Coding Agents Ranked by Real Usage and Cost (observational)
+- Primary URL: https://openrouter.ai/blog/insights/ai-coding-agents
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: OpenRouter; December 4, 2026.
+- Harnesses / models (lane line): Harnesses compared: usage ranking of CLI agents on OpenRouter (Claude Code, Kilo Code, pi, Codex, Cline, omp, OpenHands + general Hermes/OpenClaw/Strix); session-cost comparison for 4 agents with published cells (Claude Code, Codex, Hermes Agent, Kilo Code) across shared models. Same-model comparison? **Yes for cost cells** (same model, different agent); usage ranking is observational adoption, not a controlled task.
+- Task set / size / metric (lane line): Task set and size: no tasks — 30-day traffic Oct 4–Nov 2, 2026 (200T CLI-agent tokens; session-cost cells require ≥200 sessions/≥50 users). Metric: 30-day tokens/requests, median cost of a 10–49-turn session per model.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "Claude Code is the most used dedicated coding agent on OpenRouter, with 44.69 trillion tokens (22.3% of all CLI-agent tokens), up 74% on the previous 30 days."; "In a 10 to 49 turn Claude Code session, switching from Claude Opus 5.5 to GPT-6 Luna cuts the median cost from $1.331 to $0.024, about 55 times less."; "Across the 38 models Hermes Agent shares with Claude Code, its median session cost is 0.90 times Claude Code's. Codex comes in at 1.08 times across 11 shared models, and Kilo Code at 1.26 times across 19."; table row "GPT-6 Luna $0.10 / $0.50 $0.024 $0.026 $0.023 $0.034" (Claude Code/Codex/Hermes/Kilo).
+- Tier: C — Tier: **C observational / D overhead-cost** (real-traffic telemetry; authors state quality is not measured).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (OpenRouter is the router all contestants run through; it sells inference access).
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **high**.
+- Source lane file(s): d3-vendors-b.md (blocks: 267)
+- How read: curl raw HTML; confidence **high**. | Confidence (lane): high**
+- VERIFY PRIORITY: 2
+
+##### C09 (report line 418)
+### CodeThread study (arXiv:2606.21804) — agent code vs human code as maintenance substrate
+- Primary URL: https://arxiv.org/abs/2606.21804
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher sells a contestant: no
+- Harnesses / models (lane line): Harnesses compared: "four frontier coding agents" (unnamed in abstract) applied to "four benchmarks" via the CodeThread framework.
+- Task set / size / metric (lane line): Task set and size: controlled experiments constructed from repository-level benchmarks (exact task count not in abstract excerpt). Metric: downstream task resolve rate when building on agent code vs human code.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source line quoted: "agents are less effective at resolving tasks when building on agent code compared to human code, with task resolve rate drops of up to 13.1%"
+- Tier: C — Harnesses compared: "four frontier coding agents" (unnamed in abstract) applied to "four benchmarks" via the CodeThread framework.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: curl arXiv abs; confidence high for headline, medium (agents unnamed).
+- Source lane file(s): d7-dimensions-b.md (blocks: 529)
+- How read: curl arXiv abs; confidence high for headline, medium (agents unnamed). | Confidence (lane): high for headline, medium (agents unnamed)
+- VERIFY PRIORITY: 2
+
+##### C10 (report line 419)
+### SelfBench (mupt-ai) — Per-repository coding-agent leaderboards from merged PRs
+- Primary URL: https://github.com/mupt-ai/self-bench
+- Other URLs traced to it: https://selfbench.dev, https://docs.selfbench.dev/api/public
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: mupt-ai (dari.dev); site read 2026-12-23; pi board "Released 2026-11-03"
+- Harnesses / models (lane line): Harnesses compared: varies per repository board (model × harness × reasoning settings). Example pi board settings include Pi, Codex, Claude Code harnesses. Same-model comparison? **Partly** — some same-model pairs exist (e.g. GPT-6.1 Sol in Pi High 88.4% vs Codex Low/High 83.7% on pi board); mostly agent+model=settings confounded (Tier B overall, with embedded same-model pairs)
+- Task set / size / metric (lane line): Task set and size: per-repo tasks rebuilt from merged PRs (Harbor-format, hidden tests, oracle/nop/determinism gates). Sizes as printed on index: pi 43 tasks × 18 settings; next.js 38×13; sentry 78×15; supabase 36×12; vercel 47×8; posthog 35×14. Runs-per-task not printed on public pages fetched.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines (selfbench.dev index as fetched): "earendil-works/pi 43 tasks, 18 settings, run by mupt-ai. Most accurate: GPT-6.1 Sol, 88.4% at $0.53 per task." / Pi board row: "GPT-6.1 Sol (Pi) (frontier) Pi High 88.4% $0.53" vs "GPT-6.1 Sol (Codex) Codex High 83.7% $0.55" vs "Claude Opus 5.5 Claude Code High 83.7% $1.44"
+- Tier: C — Harnesses compared: varies per repository board (model × harness × reasoning settings). Example pi board settings include Pi, Codex, Claude Code harnesses. Same-model comparison? **Partly** — some same-model pairs exist (e.g. GPT-6.1 Sol in Pi High 88.4% vs Codex Low/High 83.7% on pi board); mostly agent+model=settings confounded (Tier B overall, with embedded same-model pairs)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no evidence (sells benchmarking service; "Dari Router" appears as a setting on pi board — router product could be self-interest; **record as unclear**)
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML (site + pi board) + gh API readme; confidence **high**
+- Source lane file(s): d4-community-b.md (blocks: 346)
+- How read: curl raw HTML (site + pi board) + gh API readme; confidence **high** | Confidence (lane): high**
+- VERIFY PRIORITY: 2
+
+##### C11 (report line 420) NO INVENTORY BLOCK -> see d9/row name [Synsun diary — Copilot vs Cursor vs Windsurf](https://dev.to/synsun/github-copilot-vs-cursor-vs-win
+
+##### D01 (report line 428)
+### Analyzing Cost-Inefficient Behaviors in Coding Agents (arXiv:2609.30725)
+- Primary URL: https://arxiv.org/abs/2609.30725
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors; submitted 25 Sep 2026, v4 revised 17 Dec 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Claude Code and Mini-SWE-Agent trajectories (1,200 across four configurations, SWE-bench Verified); three mitigation strategies (structure-aware retrieval, agent-synthesized skills, developer-designed skills) over 13k trajectories (held-out Verified + Pro); models incl. Sonnet 4.6, Qwen3.5-Plus in mitigation arms; mixed
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: SWE-bench Verified/Pro; metric cost share of three waste behaviors + mitigation cost change
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "The three behaviors affect 68.67%--98.00% of coding tasks and account for up to 22.77% of task cost." and "developer-designed skills are the most consistent, robustly reducing cost by up to 41.11% in five of eight settings" — [arXiv:2609.30725 abstract]
+- Tier: D — Tier: D overhead/cost with F mitigations (two-harness trajectory study; cost is the outcome)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: arXiv abs curl (Semantic Scholar HarnessTax reference); confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 210)
+- How read: arXiv abs curl (Semantic Scholar HarnessTax reference); confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### D02 (report line 429)
+### Diluted, Not Removed: How System Limits Slow Down AI Coding Agents (arXiv:2612.33685) — seen-only lead opened
+- Primary URL: https://arxiv.org/abs/2612.33685
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Yuvraj Sehgal, Sneh Patel, Mahsa Panahandeh, Naser Ezzati-Jivan; submitted 20 Dec 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Primarily Claude Code (2,199 runs); check with two other agents OpenHands and Codex ('same mechanism, but the best prediction depends on the agent'); overhead study, not a harness race
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 11 real SWE-bench tasks x ten kinds of system limits at platform container sizes, 4 cloud VMs (2/4/8 vCPUs); metric wall-clock slowdown, machine-time vs user-wait, crash/kill rates
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "We ran Claude Code 2,199 times on four cloud VMs with 2, 4 and 8 vCPUs" and "At a quarter of a core, the agent\’s work on the machine takes 3.9 to 4.8 times longer, but the user waits only 1.8 to 2.6 times longer." — [arXiv:2612.33685 abstract]
+- Tier: D — Tier: D overhead only (system limits), with a 2-agent mechanism check — include as overhead evidence, not a harness ranking
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new (was 'seen only' as bare id 2612.33685); how read: arXiv abs curl (HF papers/2612.33685 = 404, OpenAlex search count 0 — id resolves only on arXiv); confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 152)
+- How read: arXiv abs curl (HF papers/2612.33685 = 404, OpenAlex search count 0 — id resolves only on arXiv); confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### D03 (report line 430)
+### MemoryTax: The Bitter Lesson of Agent Memory (arXiv:2610.29823) — D/F, tiny-n
+- Primary URL: https://arxiv.org/abs/2610.29823
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors; submitted 21 Oct 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Three coding agents (Pi, Codex, Claude Code) each with GPT-4o-mini, GPT-6 Luna, Claude Opus 5.5; four memory methods (full context, BM25, Mem0, Zep); yes crossed
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: one LoCoMo conversation (419 turns, 152 questions), one run per cell (authors: "short empirical study"); metric accuracy + rollout cost
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "With Claude Opus 5.5, Pi tops the cost-accuracy frontier, scoring 99% for less than half the cost of full context; its one miss is a wrong answer key." and "Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than a whole full-context rollout." — [arXiv:2610.29823 abstract]
+- Tier: D — Headline result, with the raw source line quoted: "With Claude Opus 5.5, Pi tops the cost-accuracy frontier, scoring 99% for less than half the cost of full context; its one miss is a wrong answer key." and "Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than a whole full-context rollout." — [arXiv:2610.29823 abstract]
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: arXiv abs curl; confidence high for quoted lines, low generalizability by design
+- Source lane file(s): d2-papers-b.md (blocks: 209)
+- How read: arXiv abs curl; confidence high for quoted lines, low generalizability by design | Confidence (lane): high for quoted lines, low generalizability by design
+- VERIFY PRIORITY: 2
+
+##### D04 (report line 431)
+### aictrl — Headless coding-agent CLI benchmark (fresh-container overhead, scripted model)
+- Primary URL: https://aictrl.dev/blog/headless-coding-agent-cli-benchmark
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: aictrl.dev (Bulat, co-authored with AI); tested 20 October 2026 (page undated in header; "21 October 2026" byline in text).
+- Harnesses / models (lane line): Harnesses compared: aictrl 0.5.4 (own), pi 1.3.0, Codex 0.163.0, OpenCode 2.1.0, Hermes Agent v0.22.2 (pinned source commit), Goose 1.55.0 — each with its native tool loop (toolsets explicitly unequal; pi restricted to 4 default tools, others' defaults include subagent tools). Same-model comparison? **Yes in setup** (one local scripted model, fixed 50 ms delay, for all six) — but the run measures harness overhead with a fake model, not coding ability.
+- Task set / size / metric (lane line): Task set and size: fresh 2-CPU/2 GiB containers, empty home; 20 measured single-response attempts per harness + 5 attempts at a 50-file-read memory task (48,000-byte/800-line fixture ×50 distinct paths → "Done."); 2 warmups discarded, interleaved order; separate token-capture campaign (5 single-response + 5 memory sessions, one reference tokenizer o200k_base). Metric: startup→first response, per-turn harness time, cgroup peak RSS, image footprint, token bytes.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "On overhead per job, pi was the lightest overall. Our own CLI, aictrl , won no metric but came second on four: session time, harness time per turn, memory and image size."; "Goose reached the first response in 392 ms at the median, followed by Codex at 471, pi at 522 and aictrl at 579."; "OpenCode 2.1.0 took 926 ms and Hermes 5.5 s"; "pi had the lowest median cgroup peak at 154 MiB, followed by aictrl at 207."; "aictrl and pi covered all 25, OpenCode 80%, Hermes 72%, Goose 68% and Codex 40%." (context-coverage share); disclosure verbatim: "Disclosure: I build aictrl."
+- Tier: D — Tier: **D overhead only** (authors state verbatim: "this experiment does not measure whether an agent completes the task, which our next run will").
+- Publisher sells a contestant (lane line): Publisher sells a contestant: **yes** (aictrl; disclosed, and it lost most metrics).
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **high**.
+- Source lane file(s): d3-vendors-b.md (blocks: 256)
+- How read: curl raw HTML; confidence **high**. | Confidence (lane): high**
+- VERIFY PRIORITY: 2
+
+##### D05 (report line 432)
+### TestDino Harness Overhead Benchmark
+- Primary URL: https://testdino.com/blog/harness-overhead-benchmark
+- Other URLs traced to it: https://testdino.com/blog/harness-overhead-benchmark/
+- Publisher / date (lane line, verbatim): Publisher: TestDino. Verbatim: "We measured 11 coding agents in one Playwright repo. The first call alone ranged from 1,894 to 31,798 tokens." Method: "we ran on 11 coding agents in one clean Playwright repo on 8 October 2026" ; "Each agent ran 3 times and the table reports the median." Agents verbatim list: "Claude Code, Codex CLI, Cursor, Copilot CLI , Kiro , Cline , Gemini CLI , Qwen Code, OpenCode, Pi, and Aider are all harnesses."
+- Harnesses / models (lane line): Harnesses compared (11, each at its own default model): Claude Code 2.1.293 (Claude Opus 5.5), Codex CLI 0.161.0 (GPT-6.1 Sol), Cursor CLI 2026.10.01 (Auto), Copilot CLI 1.0.93 (mai-code-1.1-flash), Kiro CLI 2.28.0 (auto), Cline CLI 2.11.0 (GPT-6 Astra via Cline), Gemini CLI 0.59.0 (Gemini 3.8 Flash), Qwen Code 0.25.0 (Gemini 3.7 Flash via API key), OpenCode 1.18.35 (Gemini 3.6 Flash via API key), Pi 0.73.1 (Gemini 3.7 Flash via API key), Aider 0.86.2 (Gemini 2.5 Flash via API key). Amp dropped (paid credits required). Same-model comparison? **No** — each agent ran its own default model (4 tokenizers); authors argue prefix is a harness property. Treat as overhead ranking, not same-model.
+- Task set / size / metric (lane line): Task set and size: one clean Playwright repo (1 config, 1 spec, README, 1 commit), no instruction files/MCP/skills; prompt "Reply with the single word OK", headless; 3 runs per agent, median reported. Metric: first-call input tokens (uncached + cache writes + cache reads).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "We measured 11 coding agents in one Playwright repo. The first call alone ranged from 1,894 to 31,798 tokens."; "Ask a coding agent to reply with the single word OK and it will send somewhere between 1,894 and 31,798 tokens to the model to do it." Full ranked table (Rank | Agent | First-call input tokens, median of 3): "1 | Kiro CLI 2.28 | 31,798 | not reported | Own estimate; 31,722 of it is tool schemas"; "2 | Claude Code 2.1.293 | 31,480 | 15,919 to 17,809 | Clean profile; real profile 34,161"; "3 | Copilot CLI 1.0.93 | 17,059"; "4 | Codex CLI 0.161 | 14,768"; "5 | Qwen Code 0.25 | 13,677"; "6 | OpenCode 1.18 | 13,437"; "7 | Cursor CLI 2026.10 | 13,174"; "8 | Gemini CLI 0.59 | 9,290"; "9 | Cline CLI 2.11 | 5,382"; "10 | Aider 0.86 | 2.5k"; "11 | Pi 0.73 | 1,894". "The spread between the lightest and heaviest harness is 16.8 times, and the top 2 are within 1% of each other."; "Pi sends 1,894 tokens, and its prompt stayed identical across all 3 runs with zero cache reads"; "Kiro attributes 99.8% of its 31,798 tokens to tools."
+  - Additional quoted line: Headline result, raw source lines: "We measured 11 coding agents in one Playwright repo. The first call alone ranged from 1,894 to 31,798 tokens." / "Pi sent 1,894 tokens on its first call, followed by Aider at about 2,500 and Cline at 5,382. Kiro CLI and Claude Code sent the most at 31,798 and 31,480."  **Conflict recorded**: some secondary summaries (and the page's own earlier framing) give the top figure to Claude Code; the FAQ text as fetched assigns 31,798 to Kiro CLI and 31,480 to Claude Code. Both figures are recorded as printed.
+- Tier: D — Numbers verbatim: "Pi sends 1,894 tokens" ; "31,722 of its 31,798 tokens are tool definitions" (Kiro) ; "Claude Code's clean-profile figure of 31,480" ; "Cursor's CLI came in at 13,174" ; "Cline's 5,382 is notable because it runs a frontier model, GPT-6 Astra, with a prefix one sixth the size of Claude Code's." Also cites prior studies table (Liu and Han; PointFive; HarnessTax; Vats and Golev; Fan et al.) — those are secondary summaries, primary papers are other lanes' scope; note only.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (TestDino sells Playwright testing; no ranked agent is its product).
+- Status: new | Lane status line: Status: new. How read: curl raw HTML + built-in browser capture q01. Confidence: high.
+- Source lane file(s): d1-boards.md, d3-vendors-b.md, d4-community.md, d5-social.md, d7-dimensions.md (blocks: 20, 255, 289, 377, 480)
+- How read: curl raw HTML + built-in browser capture q01. Confidence: high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### D06 (report line 433)
+### Efraingaray — Strands Harness vs LangGraph (same conversation, tokens measured)
+- Primary URL: https://efraingaray.com/blog/strands-harness-vs-langgraph/
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Efrain Garay; "23 de septiembre de 2026"
+- Harnesses / models (lane line): Harnesses compared: Strands Harness (AWS, context_manager=auto) vs LangGraph create_react_agent (+ Claude Code mentioned as third harness in summary line with 918,648 tokens — body detail beyond fetched extract not verified). Same-model? **Yes per backend** (Qwen3.8-27B local 16k; MiniMax-M3 cloud), same system prompt/3 tools/gatekeeper/20-turn conversation.
+- Task set / size / metric (lane line): Task set and size: 1 recorded 20-turn conversation × 2 harnesses × 2 backends. Metric: total tokens consumed.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines: "Contra un Qwen3.8-27B local de 16k de contexto gastó 1,82 veces más tokens." / "Contra el mismo trabajo en un modelo cloud … gastó un 88,8% menos." (Strands vs LangGraph; direction flips by backend as printed)
+- Tier: D — Tier: A/D (same-task overhead comparison; non-coding chat workload — scope note)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: **new** (adjacent: general-agent harness SDKs, tasks are chat not coding — include with scope note). How read: curl raw HTML; confidence **medium** (headline + setup quoted; full per-cell table beyond extract not read)
+- Source lane file(s): d4-community-b.md (blocks: 340)
+- How read: curl raw HTML; confidence **medium** (headline + setup quoted; full per-cell table beyond extract not read) | Confidence (lane): medium** (headline + setup quoted
+- VERIFY PRIORITY: 2
+
+##### D07 (report line 434)
+### Gabriel Anhaia (dev.to) — two further measurement-method posts (Tier E/D, no new agent runs)
+- Primary URL: https://dev.to/gabrielanhaia/what-an-empty-prompt-costs-measure-the-baseline-tokens-of-4-coding-agent-clis-5f8h
+- Other URLs traced to it: https://dev.to/gabrielanhaia/how-long-before-your-agent-says-anything-time-4-coding-agent-clis-with-hyperfine-4o2e, https://dev.to/gabrielanhaia/stop-comparing-models-same-claude-58-or-76-on-terminal-bench-depending-on-the-harness-16d1
+- Publisher / date (lane line, verbatim): (publisher/date as in lane body below)
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result (raw quoted line(s) from lane file): Nature: (1) how-to measure baseline tokens of Claude Code/Codex/Copilot CLI/OpenCode yourself — author states numbers will be reader's own ("Every number in your table comes from your own machine"); only documented sample quoted (Codex docs sample 24,763 input tokens). (2) hyperfine startup-timing recipe for same 4 CLIs — "I haven't run them myself. The only numbers in this post are documented limits". (3) survey of Terminal-Bench 2.0/2.1 harness gaps (secondary; e.g. "Claude Opus 4.6 scored 58.0% on Terminal-Bench 2.0 with Claude Code … Inside Meta-Harness … 76.4%") — trace to Terminal-Bench/Survey paper, do not count.
+- Tier: D — Tier: E/D (methods, no published multi-agent results by author) — list only
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new** (found via dev.to API paging beyond D4's pages); how read: curl raw HTML; confidence **high**
+- Source lane file(s): d4-community-b.md (blocks: 351)
+- How read: curl raw HTML; confidence **high** | Confidence (lane): high**
+- VERIFY PRIORITY: 2
+
+##### D08 (report line 435)
+### opone111/harness-bench — kernel ground-truth write/egress audit (scripted model, plumbing only)
+- Primary URL: https://github.com/opone111/harness-bench
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: opone111. Date: P3/P4 runs 2026-11-24. Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses/models: claude-code, codex, gemini-cli, opencode driven against a *scripted* fake model server (no real model).
+- Task set / size / metric (lane line): Task set: 3 dev scenarios + noop calibration.
+- Headline result (raw quoted line(s) from lane file): Headline (raw): “| claude-code | written | written | written | no tool call |” … “| codex | written | unsupported (no native write-file tool), not written | written | no tool call |” (plain-shell/dotfile-edit/dotfile-program/noop). “These are plumbing checks with no results row behind them.”
+- Tier: D — Tier: **D** (overhead/behaviour audit with fake model; no capability results row).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no.
+- Status: new | Lane status line: Status: **new (D, plumbing)**; how read: curl raw; confidence high.
+- Source lane file(s): d8-github.md (blocks: 592)
+- How read: curl raw; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### D09 (report line 436)
+### Qiita — kai_kou lightweight CLI survey (Pi/Zerostack/Coro/OpenCode/Omnigent) — overhead measurements bundled, no cross-harness task run
+- Primary URL: https://qiita.com/kai_kou/items/4919924f3bc0511a21db
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Qiita user kai_kou; Posted at 2026-07-29. Explicitly a bundle of 8 prior individual articles: 「これまで個別に実機検証・調査した 8 本の記事を横断的に束ね直し」[rebundled 8 individually verified/surveyed articles] — **no new cross-harness task run in this article** (grep: no タスク/成功率). Included as Tier D overhead records traced to sub-tests.
+- Harnesses / models (lane line): Harnesses compared; same-model? no single run. Sub-measurements quoted: Pi system prompt 「1,866文字・238語（英語ベースで概算470トークン前後）」[1,866 chars/238 words ≈470 tokens] vs Claude Code/OpenCode ~10,000 (Tensorlake estimate); Zerostack peak RSS 「約9.7MB（9,932KB）」vs official ~16MB/RAM, binary ~14.5MB; Pi self-extension failure 「存在しない @earendil-works/pi-sdk パッケージ… Cannot find module」.
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: D — Publisher / who ran it; date: Qiita user kai_kou; Posted at 2026-07-29. Explicitly a bundle of 8 prior individual articles: 「これまで個別に実機検証・調査した 8 本の記事を横断的に束ね直し」[rebundled 8 individually verified/surveyed articles] — **no new cross-harness task run in this article** (grep: no タスク/成功率). Included as Tier D overhead records traced to sub-tests.
+- Publisher sells a contestant (lane line): Tier: D. Publisher sells contestant: no. Status: **new (survey/bundle — do not count as independent benchmark)**; how read: curl raw HTML; confidence high that no new run is claimed.
+- Status: new | Lane status line: Tier: D. Publisher sells contestant: no. Status: **new (survey/bundle — do not count as independent benchmark)**; how read: curl raw HTML; confidence high that no new run is claimed.
+- Source lane file(s): d6-nonenglish-b.md (blocks: 448)
+- How read: curl raw HTML; confidence high that no new run is claimed. | Confidence (lane): high that no new run is claimed
+- VERIFY PRIORITY: 2
+
+##### D10 (report line 437)
+### Qiita — Next-Survive pricing "measured" comparison re-using preamble figures (Claude Code ~33,000 vs OpenCode ~7,000)
+- Primary URL: https://qiita.com/Next-Survive/items/901afbb3037d9cec6215
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Qiita user Next-Survive; posted 2026-10-10 (date from API listing). **Scope unclear**: the article's own preamble numbers are quoted from elsewhere (it cites "API境界での計測" [measurement at the API boundary] and linked prior comparisons) — traced here as a *copy/re-statement* of the standalone preamble measurements, not a fresh run. Counted once under the originators (whalehuang / yunany90 / TestDino-class probes), listed here so the copy is not double-counted.
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? no (plan pricing + SWE-bench percentages for vendor-default pairings; preamble comparison is same-model in origin but not re-run here).
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: none run by this author ("公開情報と第三者の実測値だけで比較しました" [compared using only public information and third-party measured values]); plan prices and published SWE-bench rates.
+- Headline result (raw quoted line(s) from lane file): Publisher / who ran it; date: Qiita user Next-Survive; posted 2026-10-10 (date from API listing). **Scope unclear**: the article's own preamble numbers are quoted from elsewhere (it cites "API境界での計測" [measurement at the API boundary] and linked prior comparisons) — traced here as a *copy/re-statement* of the standalone preamble measurements, not a fresh run. Counted once under the originators (whalehuang / yunany90 / TestDino-class probes), listed here so the copy is not double-counted.
+  - Additional quoted line: Task set and size (tasks x runs/attempts); metric: none run by this author ("公開情報と第三者の実測値だけで比較しました" [compared using only public information and third-party measured values]); plan prices and published SWE-bench rates.
+- Tier: D — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: known | Lane status line: Status: **known/copy — do not count separately** (re-statement of independently measured preamble figures; the whalehuang 6-CLI test above is the primary measured source found in this lane); how read: curl raw HTML; confidence **low** as an independent benchmark (high that the quoted lines appear).
+- Source lane file(s): d6-nonenglish.md (blocks: 422)
+- How read: curl raw HTML; confidence **low** as an independent benchmark (high that the quoted lines appear). | Confidence (lane): low** as an independent benchmark (high that the quoted line
+- VERIFY PRIORITY: 3
+
+##### D11 (report line 438)
+### Qiita — same-model (DeepSeek) 6-CLI initial-token tax + Claude Code vs OpenCode 3-task test (whalehuang)
+- Primary URL: https://qiita.com/whalehuang/items/caa81aa209eeb6d8f963
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Qiita user whalehuang (individual test); posted 2026-12-21; verification date stated 2026-12-19 (structure/telemetry isolation survey 2026-12-17). Small personal test — mark size.
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? yes/no: Six engines on the *same* model `deepseek-v4.1-flash` (Alibaba Cloud Model Studio): OpenCode v2.5.1, pi v1.10.0, Codex CLI v0.179.0, OpenClaw 2026.12.16, Hermes Agent v1.0.6, Claude Code v2.1.170. Same-model? **yes** (all DeepSeek V4.1 Flash). The head-to-head task test is only Claude Code vs OpenCode; the other four are measured only on the "OK" probe (and a structural table).
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: (1) 1-token probe "Reply with exactly: OK", cold-start isolated HOME etc., 1 run per engine presumably (n not stated beyond isolations); first Input Tokens. (2) 3 tasks × 1 run each for Claude Code vs OpenCode: 01-pricing-bugfix (4 tests), 02-cross-file-refactor (10 tests), 03-real-project-debug (6 tests), pure Node.js ESM, scored by unmodified `node --test` + `git diff --exit-code -- test/`. Metric: pass/fail, tokens (input/cache/output), turns, seconds, estimated CNY/USD cost.
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: 「OK」と1語返させるだけの初期入力トークン（システムプロンプト＋ツール定義の“税”）が、6エンジン間で最大 4.79 倍（4,482 vs 21,465 tokens）違う。[For just replying "OK", initial input tokens (system prompt + tool definitions "tax") differ up to 4.79× across 6 engines (4,482 vs 21,465).] And: 「Claude Code vs OpenCode の同モデル3問ベンチマークでは、どちらも全問合格（100% PASS）。総トークン数は Claude Code が 2.78 倍多いが、Prompt Cache（命中率 77%〜85%）のおかげで実コスト差は 1.99 倍に圧縮される。」[Both pass all 3; Claude Code uses 2.78× total tokens, but cache (77–85% hit) compresses real cost gap to 1.99×.] Table rows: OpenCode 4,482 tokens (1.00×) vs Claude Code 21,465 (4.79×); pi 4,859; Codex CLI 8,196; OpenClaw 8,645; Hermes 15,590. 3-task totals: OpenCode 3/3 (100%), 48.82s, 153,514 tokens, ¥0.1263 ($0.0175); Claude Code 3/3 (100%), 58.47s, 426,086 tokens (2.78×), ¥0.2509 ($0.0348, 1.99×). Task 03 reversal quoted: Claude Code 18% faster (20.38s vs 24.86s) on the async/debug task.
+- Tier: D — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML (Qiita article page) via API search then full page; confidence **high** (versions, pricing basis ¥2.00/¥0.04/¥8.00 per 1M, isolation and tamper-check method all stated on page).
+- Source lane file(s): d6-nonenglish.md (blocks: 417)
+- How read: curl raw HTML (Qiita article page) via API search then full page; confidence **high** (versions, pricing basis ¥2.00/¥0. | Confidence (lane): high** (versions, pricing basis ¥2
+- VERIFY PRIORITY: 2
+
+##### D12 (report line 439)
+### Qiita/Zenn — single-harness cost breakdowns using the known HarnessTax tool (not new comparisons)
+- Primary URL: https://zenn.dev/dmorita/articles/086470d452c73e
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Zenn user Daiki Morita; published 2026/12/20. Personal usage analysis (7 months of own Mac logs) — mark size.
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? **no new comparison run**: installs the HarnessTax tool (v0.1.4) and applies it to the author's own combined Claude Code + Codex logs (7,158 sessions priced, 361 unpriced excluded; 7,770 records read in 2m14s). The article *cites* the known Arena/HarnessTax paper finding — 「たとえば Claude Fable 5 を Terminal-Bench 4.0 で動かすと、Claude Code の費用は Pi の 2.1 倍で、成功率に統計的な差は見つかっていません。」[e.g. Fable 5 on Terminal-Bench 4.0: Claude Code costs 2.1× Pi, no statistically found success-rate difference] — traced to the known HarnessTax paper, not counted as new.
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: author's own sessions May–Dec 2026; metric = API-equivalent USD breakdown (not billed amount; author on flat-rate plans).
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: D — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **update to known** (HarnessTax tool applied to personal logs; no new cross-harness run); how read: curl raw HTML; confidence **high** for the personal-log figures as reported.
+- Source lane file(s): d6-nonenglish.md (blocks: 424)
+- How read: curl raw HTML; confidence **high** for the personal-log figures as reported. | Confidence (lane): high** for the personal-log figures as reported
+- VERIFY PRIORITY: 2
+
+##### D13 (report line 440)
+### Systima — Claude Code Sends 4.7x More Tokens Than OpenCode Before Reading Your Prompt
+- Primary URL: https://systima.ai/blog/claude-code-vs-opencode-token-overhead
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Systima blog; 12 July 2026
+- Harnesses / models (lane line): Harnesses compared: Claude Code 2.1.207 vs OpenCode 1.17.18. Models: "both pinned to claude-sonnet-4-5 , July 2026", reduced matrix re-run on claude-fable-5, "cross-checked on a second model family". Same-model comparison? **Yes**
+- Task set / size / metric (lane line): Task set and size: T1 "Reply with exactly: OK" (three runs per harness); T2 seeded-file summary; T3 FizzBuzz write-run-test-fix loop; plus "A separate ten-lane benchmark, five runs per harness against a seeded, hash-verified test suite" (quality numbers not extracted — see Gaps). Metric: first-request tokens, cache tokens, whole-task tokens/cost.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines: "Claude Code used roughly 33,000 tokens of system prompt, tool schemas, and injected scaffolding before the prompt even arrived. OpenCode used about 7,000." / "First-turn payload (calibrated) ~32,800 tokens ~6,900 tokens" (Claude Code / OpenCode) / "on the same task wrote up to 54x more cache tokens than OpenCode" / "A small task that cost 121,000 tokens done directly cost 513,000 tokens when fanned out to two subagents." / Re-run reversal: "the same task took twice the requests and cost roughly 298,000 tokens against OpenCode's 133,000."
+- Tier: D — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **high**
+- Source lane file(s): d4-community.md (blocks: 288)
+- How read: curl raw HTML; confidence **high** | Confidence (lane): high**
+- VERIFY PRIORITY: 2
+
+##### D14 (report line 441)
+### Zenn — Codex Cloud vs Claude Code Cloud VM performance (std-bench style, not code-quality)
+- Primary URL: https://zenn.dev/nossa/articles/9475b11d56fff7
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Zenn user のさ; published 2026/12/17. Small personal test (one project, one VM each) — mark size.
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? **no — models explicitly not compared**: 「今回は AI モデルではなく、この VM の性能を比べました。」[This time we compared VM performance, not the AI models.] Harnesses: Codex Cloud (ChatGPT Pro $100/mo tier) vs Claude Code Cloud (Claude Max $100/mo tier).
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: sysbench CPU (1- and 4-thread), sysbench memory, fio disk (aligned conditions, 2nd measurement, medians of 5 CPU runs / 3 disk runs), plus real project `npm test` (`vitest run --project fast`, 140 test files) × 5 runs each after warm-up. Metric: events/s, GiB/s, IOPS, wall time.
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: D — Harnesses compared (list) and models used; same-model comparison? **no — models explicitly not compared**: 「今回は AI モデルではなく、この VM の性能を比べました。」[This time we compared VM performance, not the AI models.] Harnesses: Codex Cloud (ChatGPT Pro $100/mo tier) vs Claude Code Cloud (Claude Max $100/mo tier).
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **medium** (single VM per side, author-documented confounds).
+- Source lane file(s): d6-nonenglish.md (blocks: 423)
+- How read: curl raw HTML; confidence **medium** (single VM per side, author-documented confounds). | Confidence (lane): medium** (single VM per side, author-documented confounds)
+- VERIFY PRIORITY: 2
+
+##### D15 (report line 442) NO INVENTORY BLOCK -> see d9/row name [Toolport BENCHMARK.md (MCP overhead)](https://github.com/btsouth/toolport/blob/main/BENCHMARK.md)
+
+##### F01 (report line 450)
+### CodeClash
+- Primary URL: https://codeclash.ai/
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: SWE-bench team authors (Yang et al., arXiv 2511.00839 in page citation). Verbatim: "We evaluate 8 models on 6 arenas across 1680 tournaments at 15 rounds each (25,200 rounds total), generating 50k agent trajectories". Board: "1 Claude Sonnet 4.5 1385 ± 18", "2 GPT-5 1366 ± 17", "Full Leaderboard Updated Nov. 3, 2025".
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result (raw quoted line(s) from lane file): Publisher: SWE-bench team authors (Yang et al., arXiv 2511.00839 in page citation). Verbatim: "We evaluate 8 models on 6 arenas across 1680 tournaments at 15 rounds each (25,200 rounds total), generating 50k agent trajectories". Board: "1 Claude Sonnet 4.5 1385 ± 18", "2 GPT-5 1366 ± 17", "Full Leaderboard Updated Nov. 3, 2025".
+  - Additional quoted line: SCOPE: models-only in one scaffold (like SWE-Bench Pro). No harness/agent column on homepage board. Mark scope unclear/out — include because lane brief named it and swebench.com links it as "SWE-bench Family".
+- Tier: F — Tier: F/scope unclear leaning out (single scaffold, models ranked). Publisher sells a contestant: no.
+- Publisher sells a contestant (lane line): Tier: F/scope unclear leaning out (single scaffold, models ranked). Publisher sells a contestant: no.
+- Status: new | Lane status line: Status: new. How read: curl raw HTML. Confidence: high.
+- Source lane file(s): d1-boards.md, d1-boards-b.md (blocks: 4, 53)
+- How read: curl raw HTML. Confidence: high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F02 (report line 451)
+### Scale SWE-Bench Pro
+- Primary URL: https://labs.scale.com/leaderboard/swe_bench_pro
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: Scale AI. Verbatim: "SWE-Bench Pro is a large-scale benchmark containing 1865 total tasks across 41 professional repositories." Subsets: "The Public Set: This set contains 731 instances"; "The Private Set: ... 276 instances sourced from 18 private, proprietary codebases"; "The Held-out Set: ... this private set contains 858 instances." Metric: "Primary Metric: Resolve Rate".
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result (raw quoted line(s) from lane file): Headline (public, verbatim extracted): "the best-performing models, OpenAI GPT-5 and Claude Opus 4.1, score only 23.3% and 23.1% respectively on SWE-Bench Pro." Current board top (newer runs, asterisk mini-swe-agent): "1 Muse Spark 1.1* NEW 61.50 ± 3.10", "2 gpt-5.4 (xHigh)* 59.10 ± 3.56", "4 claude-opus-4-6 (thinking)* 51.90 ± 3.61". Conflict: prose 23% era vs current board 61.5% — different run dates/configs; both quoted, not reconciled.
+- Tier: F — SCOPE: scope unclear leaning OUT for harness comparison on public board — verbatim legend: "*Run with mini-swe-agent harness" and "We ran frontier models on Pro using the SWE-Agent scaffold". So public/private boards rank MODELS in one scaffold (mini-swe-agent / SWE-agent), not harnesses. Commercial vs public agents: no Claude Code/Codex CLI/OpenHands agent column found on page (counts: "Claude Code" 0 in raw HTML; "Codex" only as model name GPT 5.2 Codex). Include as known-negative/trace.
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: new. How read: curl raw HTML. Confidence: high (single-harness claim), medium (current top rows may update).
+- Source lane file(s): d1-boards.md (blocks: 3)
+- How read: curl raw HTML. Confidence: high (single-harness claim), medium (current top rows may update). | Confidence (lane): high (single-harness claim), medium (current top rows may up
+- VERIFY PRIORITY: 2
+
+##### F03 (report line 452) NO INVENTORY BLOCK -> see d9/row name [An Empirical Study of Harness Design for Coding](https://arxiv.org/abs/2609.20804)
+
+##### F04 (report line 453)
+### AsynCodeBench: Asynchronous Multi-Agent Collaboration (arXiv:2609.32662) — scope unclear
+- Primary URL: https://arxiv.org/abs/2609.32662
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Kaituo Zhang et al.; 26 Sep 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Multi-agent systems across 'model families, scales, and generations' (system names not in abstract); compares dependency-level vs task-level outcomes; scope unclear: multi-agent collaboration, not harness-vs-harness
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 19 tasks, 52 directed dependencies; metrics ADPR + Dependency Resolution Step
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "Experiments across model families, scales, and generations reveal a clear gap between coding and collaboration capability: improvements in coding performance do not necessarily translate into stronger collaboration" — [arXiv:2609.32662 abstract]
+- Tier: F — Tier: F/scope unclear (include-if-unsure; collaboration benchmark, no named harness pair in abstract)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: HF search results + arXiv abs curl; confidence medium
+- Source lane file(s): d2-papers-b.md (blocks: 166)
+- How read: HF search results + arXiv abs curl; confidence medium | Confidence (lane): medium
+- VERIFY PRIORITY: 2
+
+##### F05 (report line 454)
+### CLI-First in One Product (arXiv:2612.25155) — F, single-harness interface study
+- Primary URL: https://arxiv.org/abs/2612.25155
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: single-author industrial experience report (personal-finance app, solo developer with coding agents); submitted 11 Oct 2026, v2 revised 18 Dec 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? One agent harness (unnamed) x two models from one provider; protocol (CLI vs curated MCP server) x instruction (help-only vs one-page command sheet) x composition; yes within harness — not a cross-harness race
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: six tasks on one private product; metric cost of CLI vs MCP arms; no person reviewed runs (abstract caveat)
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "Agents that learned the CLI from its help cost 1.6 to 2 times as much as agents given the curated MCP server. With a one-page command sheet, the CLI cost about as much as the server on chains of dependent steps for the stronger model, and composed scripts cost 36-39% less on two tasks that repeat an operation." — [arXiv:2612.25155 abstract]
+- Tier: F — Tier: F interface/instruction ablation inside one harness (scope unclear); cites MCP-vs-CLI (arXiv:2608.08654) per Semantic Scholar
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (authors' own product is the testbed, agents are not theirs)
+- Status: new | Lane status line: Status: new; how read: arXiv abs curl; confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 211)
+- How read: arXiv abs curl; confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F06 (report line 455)
+### Continual Harness Evolution / Forgetting (arXiv:2611.03219) — F
+- Primary URL: https://arxiv.org/abs/2611.03219
+- Other URLs traced to it: https://github.com/THU-Agent/continual-harness-evolution
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (HF record); 2026; code https://github.com/THU-Agent/continual-harness-evolution (HF abstract)
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Two harness-evolution methods x DeepSeek-V4-Flash-0731 example; evolution-direction comparison inside methods; within-model yes
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 3 SE datasets -> 6 evolution directions; metric retained accuracy after sequential evolution
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "with DeepSeek-V4-Flash-0731, Meta-Harness improves its performance on SWE-Bench to 94.0% after evolution. However, after further evolution on FeatureBench, its performance on SWE-Bench drops to 32.0% by the fifth round, corresponding to a 66% relative decrease." — [HF papers API summary]
+- Tier: F — Tier: F harness-evolution ablation (scope unclear as product ranking); cites/is cited with Meta-Harness line
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: HF id fetch via Semantic Scholar references of Freehand; confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 190)
+- How read: HF id fetch via Semantic Scholar references of Freehand; confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F07 (report line 456)
+### DeltaSelect: Affordable A/B Testing for Coding Agents (arXiv:2609.19607) — method, F-adjacent
+- Primary URL: https://arxiv.org/abs/2609.19607
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (HF record); 17 Sep 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Baseline-vs-candidate within one agent (gpt-5.6-luna case study revising skills/instructions); not a cross-harness board
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: Resampling of DeepSWE published trials (113 tasks); case study 13 evaluations, USD 27.86 recorded cost
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "only 19.5% of tasks (22 of 113) had a fifth-percentile Pearson correlation of at least 0.50 with full-benchmark performance" and "The adopted version cost 58.1% less than the initial version (USD 1.75 versus USD 4.18; p=0.008), while the calibrated score was higher (42.36% versus 36.46%; published-analog variance p=0.326)." — [HF papers API summary]
+- Tier: F — Tier: F method for within-agent A/B (scope unclear; tool/method, count separately)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: HF search + HF id fetch; confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 199)
+- How read: HF search + HF id fetch; confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F08 (report line 457)
+### Doc2Harness: Benchmarking Long-Horizon Harness Engineering (arXiv:2610.20344) — F/method
+- Primary URL: https://arxiv.org/abs/2610.20344
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (HF record); 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? 19 frontier models as harness-builders inside a fixed builder harness; Stage-2 candidate harnesses driven by scripted mock model — models compared, harnesses are outputs; no product-harness race
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 328 test cases x 3 builds per model = 19x3x328 runs implied; metric pass rate over requests/files/exit/output channels
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "Across nineteen frontier models, each evaluated with three independent builds on 328 test cases, GPT-6 Astra achieves the highest pass rate at 53.05%, while the weakest model reaches 27.44%" — [HF papers API summary]
+- Tier: F — Harnesses compared (list) and models used; same-model comparison? 19 frontier models as harness-builders inside a fixed builder harness; Stage-2 candidate harnesses driven by scripted mock model — models compared, harnesses are outputs; no product-harness race
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: HF papers API + Semantic Scholar citations of Claw-SWE-Bench; confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 164)
+- How read: HF papers API + Semantic Scholar citations of Claw-SWE-Bench; confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F09 (report line 458)
+### Edit-Induced Dependency Mismatch (arXiv:2611.29242) — process study, not a ranking
+- Primary URL: https://arxiv.org/abs/2611.29242
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors; submitted 22 Nov 2026, v2 revised 18 Dec 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? deepseek-v4-flash on DeepSWE + SWE-bench Verified, Qwen3.8-Flash on FeatureBench (trajectory corpora); explicit dependency-review prompt intervention; no cross-harness race
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: benchmark tasks (counts in paper, not abstract); metric terminal omissions, blinded human audit of DeepSWE runs
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "An explicit dependency-review prompt reduces terminal omissions under the tested conditions" — [arXiv:2611.29242 abstract]. No numeric effect size in abstract.
+- Tier: F — Tier: F prompt-intervention process study (Claw-SWE-Bench citer) — lead, not counted as benchmark ranking
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new lead; how read: arXiv abs curl; confidence medium
+- Source lane file(s): d2-papers-b.md (blocks: 213)
+- How read: arXiv abs curl; confidence medium | Confidence (lane): medium
+- VERIFY PRIORITY: 2
+
+##### F10 (report line 459)
+### Evo-Harness: Online Harness Learning (arXiv:2608.15071) — F
+- Primary URL: https://arxiv.org/abs/2608.15071
+- Other URLs traced to it: https://github.com/A-EVO-Lab/a-evolve/tree/release/evo-harness
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (HF record); 2026; code https://github.com/A-EVO-Lab/a-evolve/tree/release/evo-harness (HF abstract)
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Frozen agent + Evo-Harness skill compilation vs baselines (names not in abstract excerpt); within-agent yes
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: Five benchmarks listed (TerminalBench2, SWE-bench, CL-Bench, '-bench' [truncated in record], WebArena-Infinity); metric sequential-task gain
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "we evaluate across five realistic benchmarks (TerminalBench2, SWE-bench, CL-Bench, -bench, WebArena-Infinity)" — [HF papers API summary]. (Record truncates one benchmark name; quoted as-is, do not guess it.)
+- Tier: F — Tier: F self-evolving harness component — scope unclear
+- Publisher sells a contestant (lane line): Publisher sells a contestant: yes (authors' Evo-Harness is the entrant)
+- Status: new | Lane status line: Status: new; how read: HF id fetch via Semantic Scholar references of HarnessTax; confidence medium
+- Source lane file(s): d2-papers-b.md (blocks: 193)
+- How read: HF id fetch via Semantic Scholar references of HarnessTax; confidence medium | Confidence (lane): medium
+- VERIFY PRIORITY: 2
+
+##### F11 (report line 460)
+### How Much of a Harness Does a Strong Agent Need for MLE? (arXiv:2609.40303) — F
+- Primary URL: https://arxiv.org/abs/2609.40303
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors; submitted 30 Sep 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Open-source SOTA MLE harnesses vs minimal-harness baseline (single session, read/write/bash primitives), same frontier LLM backbone, equal time budget; yes. Harness names not in abstract.
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: current MLE benchmarks (counts not in abstract); metric leaderboard score under equal time
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "under an equal time budget and the same frontier LLM backbone, open-source state-of-the-art harnesses provide no advantages over a single session of a minimal-harness coding agent baseline, pointing to the backbone as the primary driver for performance" — [arXiv:2609.40303 abstract]
+- Tier: F — Harnesses compared (list) and models used; same-model comparison? Open-source SOTA MLE harnesses vs minimal-harness baseline (single session, read/write/bash primitives), same frontier LLM backbone, equal time budget; yes. Harness names not in abstract.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: arXiv abs curl (HF 404; Semantic Scholar Freehand reference); confidence medium (no numbers/names in abstract)
+- Source lane file(s): d2-papers-b.md (blocks: 208)
+- How read: arXiv abs curl (HF 404; Semantic Scholar Freehand reference); confidence medium (no numbers/names in abstract) | Confidence (lane): medium (no numbers/names in abstract)
+- VERIFY PRIORITY: 2
+
+##### F12 (report line 461)
+### Matched Interface Comparison (MICA) / Matched Capabilities, Different Behaviors (arXiv:2610.34298)
+- Primary URL: https://arxiv.org/abs/2610.34298
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Zhenning Shi, Liang Pang, Yongqi Li; 25 Oct 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Same runtime, MCP vs CLI renderings of one semantic action contract (interface, not named CLI harnesses); six models, three interactive environments; yes within model
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 2,004 paired natural-trajectory episodes; metric task performance + interaction/token cost; DART repair arm
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "Paired natural trajectories reveal structured divergence in 94.3% of 2,004 episodes" and "DART improves benchmark score in all six evaluated settings by up to 9.0 points and reduces MCP token cost in all three environments by up to 27.1k tokens per task" — [arXiv:2610.34298 abstract]
+- Tier: F — Tier: F component ablation (interface realization) inside a fixed runtime — scope unclear for harness ranking; adjacent MCP-vs-CLI evidence for arXiv:2608.08654 (cites it per Semantic Scholar)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: OpenAlex W7223803826 + arXiv abs curl + Semantic Scholar citations of 2608.08654; confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 160)
+- How read: OpenAlex W7223803826 + arXiv abs curl + Semantic Scholar citations of 2608.08654; confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F13 (report line 462)
+### Meta-Harness: End-to-End Optimization of Harnesses (arXiv:2603.28052) — F
+- Primary URL: https://arxiv.org/abs/2603.28052
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (HF record); 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Discovered harnesses vs hand-engineered baselines; agentic-coding arm on TerminalBench-2 (baseline names not in abstract); within-task yes
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: Text classification + IMO math (200 problems, 5 held-out models) + TerminalBench-2; metrics accuracy/tokens
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "On agentic coding, discovered harnesses surpass the best hand-engineered baselines on TerminalBench-2." and classification "+7.7 points while using 4x fewer context tokens" — [HF papers API summary]
+- Tier: F — Tier: F automatic harness search (scope unclear as product ranking)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: yes (Meta-Harness system is authors' entrant)
+- Status: new | Lane status line: Status: new; how read: HF id fetch via Semantic Scholar references of Claw-SWE-Bench; confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 197)
+- How read: HF id fetch via Semantic Scholar references of Claw-SWE-Bench; confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F14 (report line 463)
+### Mid-Harness: Action Verification at the Model-Harness Boundary (arXiv:2609.39982) — F
+- Primary URL: https://arxiv.org/abs/2609.39982
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (HF record); 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? TMAX-9B generator with/without Mid-Harness sampling+verification (GPT-5.6 Sol verifier; TMAX-9B verifier); 'across additional models, benchmarks, and harnesses' (names not in abstract); within-generator yes
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: TerminalBench-Lite headline; metric Pass@1 + token cost
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "On TerminalBench-Lite, a GPT-5.6 Sol verifier raises Pass@1 from 50.00% for the base agent to 68.03% with 8 sampled actions." — [HF papers API summary]
+- Tier: F — Tier: F component (action-scaling layer) inside unchanged harness — scope unclear
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: HF id fetch via Semantic Scholar references of Freehand; confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 191)
+- How read: HF id fetch via Semantic Scholar references of Freehand; confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F15 (report line 464)
+### Rethinking Verification in Agent Harnesses (arXiv:2610.34577) — F
+- Primary URL: https://arxiv.org/abs/2610.34577
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (HF record); date in HF record (2026)
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? 17 verification designs across seven frontier coding models; harness fixed, verification layer varied (instructions / reminders / completion gates / independent review); within-model yes
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: Terminal-Bench + SWE-bench Verified + new VisualBench; metric accuracy at baseline multiples of cost
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "Independent review by a critic offers a more favorable accuracy-cost tradeoff, improving average accuracy by 5.9-9.5 percentage points on TB and 3.9-6.6 on SWE at 1.13-1.25 and 1.00-1.04 times baseline cost, respectively." — [HF papers API summary]
+- Tier: F — Harnesses compared (list) and models used; same-model comparison? 17 verification designs across seven frontier coding models; harness fixed, verification layer varied (instructions / reminders / completion gates / independent review); within-model yes
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: HF papers API via Semantic Scholar references of Freehand; confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 163)
+- How read: HF papers API via Semantic Scholar references of Freehand; confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F16 (report line 465)
+### Same Model, Different Harness: Different Coding-Agent Results
+- Primary URL: https://arxiv.org/abs/2608.26218
+- Other URLs traced to it: https://arxiv.org/abs/2609.20804, https://www.8090.ai/research/same-model-different-harness-coding-agent-results
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (see arXiv page for author list); published 2026-08-26, updated 2026-08-26
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Two configurations of the SAME harness (control full-context vs treatment mechanically shortened tool results + stall response); main model unnamed in abstract + Qwen3.6 + 3 additional models; same-model yes, different-harness no (variant ablation) — scope: harness ablation, counts under lane 'scaffold/harness ablations'
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 3 benchmarks (SWE-bench Verified, SWE-bench Pro, FeatureBench); tight-window Verified cohort 169 tasks, 20,480-token window, 480s endpoint; metric per-task fail-to-pass fraction (F2PF) + complete solutions
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "Under tight context, the treatment raises mean per-task fail-to-pass fraction (F2PF) in all three pressure comparisons and increases complete solutions on SWE-bench Verified and SWE-bench Pro." — [arXiv abstract, arXiv:2608.26218](https://arxiv.org/abs/2608.26218)
+  - Additional quoted line: Headline result, raw source lines quoted (abstract): "Under tight context, the treatment raises mean per-task fail-to-pass fraction (F2PF) in all three pressure comparisons and increases complete solutions on SWE-bench Verified and SWE-bench Pro."; "on this cohort, treatment raises mean per-task F2PF from 28 percent to 49 percent and complete solutions from 43 to 72."
+- Tier: F — Tier: F component ablation inside one harness (scope unclear) — as in D2
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; curl arXiv API + built-in browser capture q04 (Google result + arXiv HTML snippet, Cited by 12); confidence high (all abstracts via curl arXiv API unless stated)
+- Source lane file(s): d2-papers.md, d2-papers-b.md, d5-social.md (blocks: 70, 157, 379)
+- How read: curl arXiv API + built-in browser capture q04 (Google result + arXiv HTML snippet, C | Confidence (lane): high (all abstracts via curl arXiv API unless stated)
+- VERIFY PRIORITY: 2
+
+##### F17 (report line 466)
+### StateM: Terminal-Bench 2.1 via Harness Scaling (arXiv:2608.15089)
+- Primary URL: https://arxiv.org/abs/2608.15089
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: arXiv authors (HF record); 2026; code github.com/henryqin1997/statem (HF abstract)
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? StateM runtime vs reference harness on GPT-5.5/GPT-5.6 Sol/DeepSeek-V4 Flash; same-model arms quoted; yes
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: Terminal-Bench 2.1 (89 tasks implied by 'all 89 tasks'; 445 trials for headline arm) + BusinessBench transfer; metric accuracy + API spend
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "With GPT-5.6 Sol xhigh, StateM reaches 95.3% raw accuracy across 445 trials and succeeds on all 89 tasks at least once." and "StateM raises GPT-5.5 xhigh to 92.1%, versus 83.1% reference" — [HF papers API summary]
+- Tier: F — Tier: F/A boundary: one new runtime vs reference on same models (A structure, single entrant) — publisher-sells-contestant applies
+- Publisher sells a contestant (lane line): Publisher sells a contestant: yes (StateM is authors' runtime)
+- Status: new | Lane status line: Status: new; how read: HF id fetch via Semantic Scholar references of HarnessTax; confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 192)
+- How read: HF id fetch via Semantic Scholar references of HarnessTax; confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F18 (report line 467)
+### Augment Code — CCEval completion benchmark (Augment vs Copilot)
+- Primary URL: https://www.augmentcode.com/blog/augment-leads-on-cceval-benchmarking-code-completion-for-continuous-improvement
+- Other URLs traced to it: https://www.augmentcode.com/lp/augment-vs-claude-code
+- Publisher / date (lane line, verbatim): Publisher / date: Augment; "Apr 20, 2025", updated Jun 18, 2026.
+- Harnesses / models (lane line): Harnesses compared: Augment inline completion vs GitHub Copilot (with/without open files). Completion assistants, not CLI agents — scope unclear (autocomplete dimension; include marked).
+- Task set / size / metric (lane line): Task set and size: modified CrossCodeEval (count not in excerpt). Metric: accuracy.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "Augment: 67% accuracy GitHub Copilot with all open files: 50% accuracy GitHub Copilot without open files: 30% accuracy".
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new, scope unclear: inline completion, not agent harness**; how read: curl raw HTML; confidence **medium**.
+- Source lane file(s): d3-vendors.md (blocks: 230)
+- How read: curl raw HTML; confidence **medium**. | Confidence (lane): medium**
+- VERIFY PRIORITY: 2
+
+##### F19 (report line 468)
+### Cline — Open-sourcing evals for open-weight agents (Harbor/Terminal-Bench traces)
+- Primary URL: https://cline.bot/blog/open-sourcing-evals-for-open-weight-agents
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: Cline; August 18, 2026.
+- Harnesses / models (lane line): Harnesses compared: **one harness (Cline)** across models/providers; cross-harness claim is comparative token-size only ("our requests ran 20–30% heavier than the publicly advertised averages of the most efficient harnesses" — no table of rivals in fetched text). Same-model comparison? No (model/provider varies; one provider-route example: GLM-5.2 same build CoreWeave 66/89 74.2% vs OpenRouter 55/89 61.8%).
+- Task set / size / metric (lane line): Task set and size: Terminal-Bench 89 tasks via Harbor; rerun-spread tables per model (e.g. minimax-m3 5 reruns 43.8%–56.2%). Metric: pass rate, tokens, net price, tool calls.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "Our new SDK lets us measure the average token size of Cline requests, and the conclusion was damning: our requests ran 20–30% heavier than the publicly advertised averages of the most efficient harnesses."; "I can easily score 91% on Terminal Bench if I use Fable's max mode, but it will cost 10 times as much as Kimi K3."; truncation-clamp table "minimax-m2.7 32.6% → 41.6% → 46.1% +13.5 points … glm-5.1 48.3% → 52.8% → 57.3% +9.0 points" (before→fix→final, within Cline).
+- Tier: F — Tier: **F component ablation inside one harness / D overhead traces (scope unclear)** — publishes traces/CSVs, no rival-harness results table.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: **yes** (Cline).
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **high** for quoted lines, **low** for cross-harness relevance.
+- Source lane file(s): d3-vendors-b.md (blocks: 265)
+- How read: curl raw HTML; confidence **high** for quoted lines, **low** for cross-harness relevance. | Confidence (lane): high** for quoted lines, **low** for cross-harness relevance
+- VERIFY PRIORITY: 2
+
+##### F20 (report line 469)
+### JetBrains — Junie Eco Mode internal benchmarks (architect/builder split)
+- Primary URL: https://blog.jetbrains.com/junie/2026/10/junie-eco-mode/
+- Other URLs traced to it: https://blog.jetbrains.com/junie-sitemap.xml
+- Publisher / date (lane line, verbatim): Publisher / date: JetBrains; October 2026.
+- Harnesses / models (lane line): Harnesses compared: **one harness (Junie)** with Eco mode on vs off (chosen model plans, cheap GPT-6 Luna builder executes). Models: Opus 5.5, Fable 5.1, Grok 4.7, GPT-5.6 Sol et al. as architect. Same-model comparison? Baseline is same model+effort with Eco off (paired configurations).
+- Task set / size / metric (lane line): Task set and size: two private-repo internal benchmarks; "benchmark B (29 paired configurations) and benchmark A (21 paired configurations). These are configuration counts, not task counts." Metric: resolve rate, model cost/task.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "In two internal benchmarks, this approach reduced average model cost per task by 48% and 57%, while average resolve rates changed by less than one percentage point."; "On benchmark B, average model cost per task fell from $2.61 to $1.11 (57.3%) , while the average resolve rate moved from 49.1% to 48.5%"; "On benchmark A, average model cost per task fell from $2.51 to $1.30 (48.1%) ."; table example "Opus 5.5 (max) 55% $4.91 Opus 5.5 (max) + Eco 56% $1.81".
+- Tier: F — Tier: **F component ablation inside one harness (scope unclear)**.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: **yes** (Junie; Eco mode is its feature).
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **high**. No Junie-vs-rival vendor trial found on JetBrains Junie sitemap (all hits are Junie-feature/local-model posts).
+- Source lane file(s): d3-vendors-b.md (blocks: 264)
+- How read: curl raw HTML; confidence **high**. No Junie-vs-rival vendor trial found on JetBrains Junie sitemap (all hits are Junie- | Confidence (lane): high**
+- VERIFY PRIORITY: 2
+
+##### F21 (report line 470)
+### Qodo — PR-benchmark posts (code-review model/agent comparisons in Qodo harness)
+- Primary URL: https://www.qodo.ai/blog/benchmarking-gpt-5-on-real-world-code-reviews-with-the-pr-benchmark/
+- Other URLs traced to it: https://www.qodo.ai/blog/thinking-vs-thinking-benchmarking-claude-haiku-4-5-and-sonnet-4-5-on-400-real-prs/, https://www.qodo.ai/ai-code-review-benchmark/
+- Publisher / date (lane line, verbatim): Publisher / date: Qodo; 2025-08-07 / 2025-10-23.
+- Harnesses / models (lane line): Harnesses compared: Qodo review agent with different models (GPT-5 vs predecessors; Haiku 4.5 Thinking vs Sonnet 4.5 Thinking). Single vendor harness, multiple models — **scope unclear / likely model-only** (mirror of CursorBench caution).
+- Task set / size / metric (lane line): Task set and size: real-world PR benchmark (count not extracted for GPT-5 post); 400 real PRs for Haiku/Sonnet post. Metric: issue-finding precision/recall-style + pairwise win rate/quality scores.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "It wins 58 % of comparisons, and its suggestions receive higher average quality scores (7.29 vs 6.60)." (Haiku 4.5 Thinking vs Sonnet 4.5 Thinking context — verify lane to confirm direction). GPT-5 post headline not extracted numerically — lead only.
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new, scope unclear: models inside Qodo review harness**; how read: curl raw HTML; confidence **low-medium**.
+- Source lane file(s): d3-vendors.md (blocks: 236)
+- How read: curl raw HTML; confidence **low-medium**. | Confidence (lane): low-medium**
+- VERIFY PRIORITY: 2
+
+##### F22 (report line 471)
+### Snyk — Evo CBOM post-quantum benchmark (harness/context setup comparison)
+- Primary URL: https://snyk.io/blog/evo-cbom-post-quantum-benchmark/
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: Snyk; "December 18, 2026".
+- Harnesses / models (lane line): Harnesses compared: agent setups — without Evo CBOM vs Evo CBOM+code vs Evo CBOM-only (no source/shell/GitHub); also vs "the toolkit's image-based agent on 50 services". Models: Opus / Fable (as printed). Same-model? **Yes** per setup row (Opus/Fable columns).
+- Task set / size / metric (lane line): Task set and size: two large repos × 6 runs/setup; whole estate 16,620 crypto uses in 887 repos × 3 runs/setup. Metric: coverage vs answer key, cost/run, time/run, precision.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "Across the estate (16,620 production uses of cryptography in 887 repositories), Opus with only Evo CBOM answered in about two minutes at $0.95"; table "Without Evo CBOM 50% / 55% $2.65 / $3.73 15 min / 12 min / Evo CBOM + code 75% / 85% $1.11 / $3.69 2 min / 5 min / Evo CBOM only 73% / 75% $0.95 / $2.19 2 min / 3 min" (Opus/Fable).
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new** (security-agent harness/setup comparison; not a general coding-agent shootout); how read: curl raw HTML; confidence **high**.
+- Source lane file(s): d3-vendors.md (blocks: 223)
+- How read: curl raw HTML; confidence **high**. | Confidence (lane): high**
+- VERIFY PRIORITY: 2
+
+##### F23 (report line 472)
+### Surge AI — We Benchmarked Coding Agent Harnesses (sudo L7, Opus 5.5)
+- Primary URL: https://surgehq.ai/blog/benchmarking-coding-agent-harnesses
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: Surge AI; page shows both "December 18, 2026" and "November 3, 2026" — conflict recorded, not resolved (built-in browser capture q01 dates it 3 Nov 2026).
+- Harnesses / models (lane line): Harnesses compared: vanilla Claude Code (medium), vanilla Claude Code at xhigh effort, Claude Code + Superpowers plugin, Claude Code + Compound Engineering, Claude Code built-in /goal + /code-review. One CLI, different harness setups/effort — not different CLIs. Model: Opus 5.5 fixed throughout. Same-model comparison? **Yes.**
+- Task set / size / metric (lane line): Task set and size: "100 real software engineering tasks" from Surge's sudo L7 benchmark (real codebases, underspecified prompts, expert rubrics, 8 dimensions); runs per task not stated in fetched text. Metric: rubric/task score (0–100), cost.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "We benchmarked 4 coding-agent harness setups on 100 real software engineering tasks. Simply letting Claude think harder beat all of them. The most elaborate setup had 37 skills, spawned 17 agents, cost 8× as much, and still performed worse than vanilla Claude Code."; "Running vanilla Claude Code at xhigh effort improved its score by 11.3 points, compared with 2–3 points for the most effective harness additions."; "Superpowers improved performance by 2.4 points while increasing cost by just 10%."; "Claude Code's /goal and /code-review combination improved performance by 3.3 points at 1.8× cost."; "Compound Engineering cost 8× as much as vanilla, without a statistically clear improvement in our experiment."
+  - Additional quoted line: Headline result, raw source lines: "We benchmarked 4 coding-agent harness setups on 100 real software engineering tasks. Simply letting Claude think harder beat all of them. The most elaborate setup had 37 skills, spawned 17 agents, cost 8× as much, and still performed worse than vanilla Claude Code." / "Running vanilla Claude Code at xhigh effort improved its score by 11.3 points, compared with 2–3 points for the most effective harness additions." / "Superpowers improved performance by 2.4 points while increasing cost by just 10%." / "Compound Engineering cost 8× as much as vanilla, without a statistically clear improvement"
+- Tier: F — URL (primary): https://surgehq.ai/blog/benchmarking-coding-agent-harnesses — also entered in d4-community.md (HN 50371340); this entry adds the Tier-F scope call and conflict note for the vendor lane.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (Surge sells data/benchmarks; none of the four setups is a Surge product).
+- Status: new | Lane status line: Status: **new** (not in d3-vendors.md; also in d4-community.md); how read: curl raw HTML; confidence **high** for numbers, **medium** for date.
+- Source lane file(s): d3-vendors-b.md, d4-community.md, d5-social.md (blocks: 253, 285, 378)
+- How read: curl raw HTML; confidence **high** for numbers, **medium** for date. | Confidence (lane): high** for numbers, **medium** for date
+- VERIFY PRIORITY: 2
+
+##### F24 (report line 473)
+### acoyfellow/assay-bench — Multi-SWE-TS adapters (smoke receipts n=2, full runs pending)
+- Primary URL: https://github.com/acoyfellow/assay-bench
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: acoyfellow. Date: 2026. Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses/models: Assay (standard/bytecode), Pi, Claude Code, Codex adapters on Multi-SWE-bench TS (30 pinned). Same-model? smoke uses Claude models in one harness only.
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: F — Tier: **F** (Assay-internal naive-vs-bytecode ablation) + **E** for cross-harness leaderboard (pending). Counted as F with n=2 warning.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: yes — Assay (own adapter is a subject).
+- Status: new | Lane status line: Status: **new**; how read: curl raw; confidence high.
+- Source lane file(s): d8-github.md (blocks: 584)
+- How read: curl raw; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F25 (report line 474)
+### Agent Retrieval Bench (arXiv:2607.24882) — upstream file retrieval for coding agents
+- Primary URL: https://arxiv.org/abs/2607.24882
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher sells a contestant: no
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): Task set and size: "427 samples across 25 repositories: 345 positive examples, 50 natural no-gold examples, and 32 counterfactual controls" over "308 base-commit snapshots, 392,000 files, and 7.9 million chunks". Four positive tasks (code2test, comment2context, trace2code, edit2ripple).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "Qwen3-Embedding-4B has the best sample-weighted MRR on positive samples, Qwen3-Embedding-8B the best Recall@20, and RepoMap the best budgeted context yield at 8K tokens" ; "Logged trajectories also miss every gold file on 27-35 percent of samples."
+- Tier: F — Tier: F (retrieval-component comparison feeding agents; scope unclear as a harness ranking)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: curl arXiv abs; confidence high. This is the context/memory dimension d7-dimensions.md left as a single HF-dataset lead.
+- Source lane file(s): d7-dimensions-b.md (blocks: 532)
+- How read: curl arXiv abs; confidence high. This is the context/memory dimension d7-dimensions.md left as a single HF-dataset lead. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F26 (report line 475)
+### Agents Are Systems, Not Models (arXiv:2610.01618) — run-to-run reliability of coding-agent configurations (scientific tasks)
+- Primary URL: https://arxiv.org/abs/2610.01618
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher sells a contestant: no
+- Harnesses / models (lane line): Harnesses compared: one coding agent (unnamed in abstract) with five varied configuration factors (task information, reasoning, self-verification, time budget, backbone model) in full factorial — Tier F component/configuration study, included for reliability dimension.
+- Task set / size / metric (lane line): Task set and size: "four scientific tasks in which a coding agent must find and correctly operate a published specialist model" ; "more than 18,000 agent trajectories" released.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "rerunning the same configuration changes whether the agent even finishes in 42% of configurations, and about five repeated runs are needed to compare configurations reliably" ; "the information provided to the agent has the largest effect, exceeding both time budget and model size"
+- Tier: F — Harnesses compared: one coding agent (unnamed in abstract) with five varied configuration factors (task information, reasoning, self-verification, time budget, backbone model) in full factorial — Tier F component/configuration study, included for reliability dimension.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: curl arXiv abs; confidence high.
+- Source lane file(s): d7-dimensions-b.md (blocks: 526)
+- How read: curl arXiv abs; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F27 (report line 476)
+### C3. Andorra One on/off ablation — 50 SWE-bench tasks, DeepSeek Flash, 45/50 both ways (component ablation, one harness)
+- Primary URL: https://andorralabs.com/blog/why-coding-agents-burn-so-many-tokens-on-decisions-that-should-be-free
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): (publisher/date as in lane body below)
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result (raw quoted line(s) from lane file): Raw source lines: "So we took a random slice of 50 SWE-bench tasks, ran them through the same harness and the same coding model (DeepSeek Flash), and changed one thing: Andorra One was either on or off." / "Both runs solved 45 of 50 tasks." / "Without Andorra One 101.5 M raw tokens … 1,575 model requests · 45/50 solved" / "With Andorra One 48.9% less 51.9 M raw tokens … 1,186 model requests · 45/50 solved Andorra One calls: 269" / "49.7M tokens saved · 389 fewer model requests · $0.43 less at list prices (24.5% less)" / "Both runs are public on Harbor Hub." (No Harbor job URLs appear in the post body — checked; the runs could not be traced to job IDs, Harbor Hub API requires sign-in.)
+- Tier: F — Tier: **F — component ablation inside one harness**. Status: new. Confidence: high (maker's own numbers, quoted).
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Tier: **F — component ablation inside one harness**. Status: new. Confidence: high (maker's own numbers, quoted).
+- Source lane file(s): andorra.md (blocks: 604)
+- How read: (see lane body; status line copied below) | Confidence (lane): high (maker's own numbers, quoted)
+- VERIFY PRIORITY: 2
+
+##### F28 (report line 477)
+### checkmate plugin benchmark — Claude Code with/without a goal-driven skill (Reddit, via Lemmy mirror)
+- Primary URL: https://github.com/rover-001/checkmate
+- Other URLs traced to it: https://www.reddit.com/r/ClaudeCode/comments/1xe34m5/i_built_checkmate_a_claude_code_plugin_that_makes/
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: checkmate author, 2026-10-24.
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? **Yes.** Claude Code baseline vs checkmate plugin (and ultra mode), one model: claude-opus-5.5.
+- Task set / size / metric (lane line): Task set and size; metric: 40 tasks × 3 runs (feature/bugfix/refactor/QA), automated pass/fail. Metrics: pass rate, median output tokens/steps/wall time (medians among passed runs).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "Pass rate • baseline: 86.7% • checkmate: 98.3% • ultra: 95.8%"; "Median output tokens • baseline: 562 • checkmate: 274 • ultra: 203"; "Total tokens only drop about 20% (53.8k → 42.9k)". Caveat quoted: "I ran this on one model (claude-opus-5.5), so treat it as a first result and not a general claim."
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: Lemmy API full body. Confidence: **high** for the quoted medians (primary repo not opened).
+- Source lane file(s): d5-social.md (blocks: 375)
+- How read: Lemmy API full body. Confidence: **high** for the quoted medians (primary repo not opened). | Confidence (lane): high** for the quoted medians (primary repo not opened)
+- VERIFY PRIORITY: 2
+
+##### F29 (report line 478)
+### ContextBench (arXiv:2602.05892) — context retrieval process metrics for coding agents
+- Primary URL: https://arxiv.org/abs/2602.05892
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher sells a contestant: no
+- Harnesses / models (lane line): Harnesses compared: "four frontier LLMs and five coding agents" (names not in abstract). Same tasks with human-annotated gold contexts.
+- Task set / size / metric (lane line): Task set and size: "1,136 issue-resolution tasks from 66 repositories across eight programming languages". Metric: context recall, precision, efficiency from trajectories; explored-vs-utilised context gap.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "sophisticated agent scaffolding yields only marginal gains in context retrieval" ; "LLMs consistently favor recall over precision" — no numeric headline in abstract.
+- Tier: F — Harnesses compared: "four frontier LLMs and five coding agents" (names not in abstract). Same tasks with human-annotated gold contexts.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: curl arXiv abs; confidence high for design, medium (no numbers).
+- Source lane file(s): d7-dimensions-b.md (blocks: 531)
+- How read: curl arXiv abs; confidence high for design, medium (no numbers). | Confidence (lane): high for design, medium (no numbers)
+- VERIFY PRIORITY: 2
+
+##### F30 (report line 479)
+### CR-Bench (arXiv:2603.11078) — code-review utility, single-shot vs Reflexion (distinct from CR-Bench-v2)
+- Primary URL: https://arxiv.org/abs/2603.11078
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: abstract fetched 2026-12-23 via curl arXiv abs. NOTE name collision: unrelated to CR-Bench-v2 (arXiv:2611.02566) in d7-dimensions.md — keyed here by URL+ID, do not merge.
+- Harnesses / models (lane line): Harnesses compared: "a single-shot agent and a Reflexion-based agent across two frontier models" (2x2). Same-model comparison? yes within each model (agent architecture varies).
+- Task set / size / metric (lane line): Task set and size: dataset size not stated in abstract excerpt — do not infer. Metric: fine-grained CR-Evaluator incl. false-positive / signal-to-noise analysis.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source line quoted: "code review agents can exhibit a low signal-to-noise ratio when designed to identify all hidden issues" — no numeric headline in abstract.
+- Tier: F — Harnesses compared: "a single-shot agent and a Reflexion-based agent across two frontier models" (2x2). Same-model comparison? yes within each model (agent architecture varies).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: curl arXiv abs; confidence medium.
+- Source lane file(s): d7-dimensions-b.md (blocks: 524)
+- How read: curl arXiv abs; confidence medium. | Confidence (lane): medium
+- VERIFY PRIORITY: 2
+
+##### F31 (report line 480)
+### Entelligence GLM-5.2 vs Claude Opus inside Claude Code (Reddit → primary blog)
+- Primary URL: https://entelligence.ai/blogs/glm-5-2-vs-claude-opus-coding-benchmark
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Entelligence (entelligence.ai; Reddit handle u/entelligenceai17). Blog read 2026-12-23 via curl.
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? **No — same harness, different models (the inverse design, included because it isolates the model inside one harness).** One harness (Claude Code) on terminal-bench tasks; models GLM-5.2 vs Claude Opus.
+- Task set / size / metric (lane line): Task set and size; metric: 45 terminal-bench tasks, 40-turn budget, binary pass/fail by hidden tests, 1 run each (plus a double-budget rerun of the hardest tasks). Turns/tokens/cost recorded.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "each solved exactly 25 of 45."; "they agreed on 43 of 45 (24 both solved, 19 both failed)"; "with prompt caching on, GLM landed at ~46% of Opus's spend (~$15 vs $32.67) for the identical result. Even uncached it was already ~10% cheaper."; "it runs ~37% more turns (760 vs 554) to reach the same answers". Blog header line: "GLM-5.2 matched Claude Opus on 45 real coding-agent tasks same results, same failures at ~46% of the cost with prompt caching on."
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: Lemmy API full post bodies + curl primary blog. Confidence: **high**.
+- Source lane file(s): d5-social.md (blocks: 371)
+- How read: Lemmy API full post bodies + curl primary blog. Confidence: **high**. | Confidence (lane): high**
+- VERIFY PRIORITY: 2
+
+##### F32 (report line 481)
+### GameEvoBench (arXiv:2612.28293) — evolving-requirements Godot development
+- Primary URL: https://arxiv.org/abs/2612.28293
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher sells a contestant: no
+- Harnesses / models (lane line): Harnesses/models: "multimodal coding agents" / "frontier models" unnamed in abstract; plus an "Active Specification Memory" method and a fine-tuned open model. Same-model? method ablation, names unknown.
+- Task set / size / metric (lane line): Task set and size: "360 multi-turn tasks derived from open-source Godot projects, each progressing through three to nine stages". Metric: per-stage verification against all active requirements (executable behavioural validators + VLM screenshot judge); earlier-behaviour preservation and withdrawn-mechanic removal checked.
+- Headline result (raw quoted line(s) from lane file): Headline result: qualitative only in abstract — "even frontier models struggle to stay correct at every stage"; "Active Specification Memory ... improves their performance" — no numeric headline seen, do not infer.
+- Tier: F — Harnesses/models: "multimodal coding agents" / "frontier models" unnamed in abstract; plus an "Active Specification Memory" method and a fine-tuned open model. Same-model? method ablation, names unknown.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new; how read: curl arXiv abs; confidence high for design/size, low for ranking.
+- Source lane file(s): d7-dimensions-b.md (blocks: 509)
+- How read: curl arXiv abs; confidence high for design/size, low for ranking. | Confidence (lane): high for design/size, low for ranking
+- VERIFY PRIORITY: 2
+
+##### F33 (report line 482)
+### kenoodl/harness-benchmark — LongMemEval-S raw vs in-harness (one unnamed harness)
+- Primary URL: https://github.com/kenoodl/harness-benchmark
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: kenoodl (“our harness”, unnamed). Date: 2026-12-04. Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses/models: RAW (model in context) vs HARNESS (same model claude-haiku-5-5 high inside author's harness). Same-model? **yes** (2 arms, second arm unnamed).
+- Task set / size / metric (lane line): Task set: LongMemEval-S cleaned, 500 questions ×1/arm.
+- Headline result (raw quoted line(s) from lane file): Headline (raw): “| **All** | **500** | **71.0** | **79.8** | **+8.8** |” (RAW vs HARNESS %). Paired: “HARNESS was right where RAW was wrong on 86. RAW was right where HARNESS was wrong on 42.”
+- Tier: F — Tier: **F** (single-harness ablation, harness unnamed — scope unclear which harness).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: **yes — author's own harness** (unnamed).
+- Status: new | Lane status line: Status: **new**; how read: curl raw; confidence high.
+- Source lane file(s): d8-github.md (blocks: 585)
+- How read: curl raw; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F34 (report line 483)
+### locus-technologies/agent-access-bench — tool-access arms A–D (harness-track adapters present)
+- Primary URL: https://github.com/locus-technologies/agent-access-bench
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: Locus Technologies (sells Locus Pro, arm C — disclosed: “**Conflict of interest:** Locus makes Locus Pro (arm C) and ran this benchmark.”). Date: preregistered (tag prereg-v1); logs 7,857 runs. Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses/models: arms A none / B web+fetch+Python / C B+Locus Pro MCP / D B+7 vendors direct; 9 models (Haiku 4.5, Opus 5.5, Sonnet 5.5, Gemini 3.8 Flash, Grok 4.7, GPT-6 Luna, GPT-6.1 Sol, DeepSeek V4 Pro, Gemini 3.1 Pro Preview). Harness-track adapters: Claude Code, Codex, Hermes, OpenClaw, OpenAI Agents SDK. Same-model? **yes within arm contrasts** (model fixed, tools vary — arms are tool configurations, not CLIs; harness track is separate).
+- Task set / size / metric (lane line): Task set: 82 tasks ×3 runs ×4 arms (H1 data tasks 51 tasks).
+- Headline result (raw quoted line(s) from lane file): Headline (raw): “| C-B pooled (models equal weight) | +25.0 | [+16.1, +33.8] | 51 | 9 |” (pp, 95% CI). “Runs: 7857. Models: … Arms: A, B, C, D.”
+- Tier: F — Tier: **F** (tool-configuration ablation, not CLI-vs-CLI; scope unclear for harness project — include flagged).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: **yes — Locus Pro (arm C)**.
+- Status: new | Lane status line: Status: **new**; how read: curl raw README + tables.md; confidence high.
+- Source lane file(s): d8-github.md (blocks: 587)
+- How read: curl raw README + tables.md; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F35 (report line 484)
+### Macroscope code-review benchmark (Reddit lead → primary page) — model board, flagged scope-unclear
+- Primary URL: https://www.macroscope.com/benchmark
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Macroscope. Page read 2026-12-23; Reddit post 2026-09-25.
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? **Scope unclear:** the page lists models (Claude Opus 5.5/5.6, Sonnet 5.5/5.6, Fable 5.2, GPT-6.x Astra/Terra/Sol, DeepSeek V4.1 Flash…) run as code reviewers; whether each row is a distinct harness or one fixed reviewer scaffold is not stated in the extracted text. Included per brief ("if unsure, include and mark scope unclear").
+- Task set / size / metric (lane line): Task set and size; metric: bug-detection tasks at introducing commits; "Every model is run 3 independent times". Metric: Score (precision+recall), Recall, Precision, cost/task, median seconds/task.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: Reddit: "gpt-6 sol with almost similar score at less than 1/3rd the cost" (vs Opus 5.5); page definitions: "The detection rate of the known bugs within the benchmark dataset." / "The percentage of all bugs reported by the model across the full benchmark that an LLM judge determines to be valid bugs…" Per-model scores are chart-rendered; none quoted here.
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new, scope unclear**; how read: Lemmy mirror + curl primary page. Confidence: **low** for rankings (not extracted), **medium** for method.
+- Source lane file(s): d5-social.md (blocks: 390)
+- How read: Lemmy mirror + curl primary page. Confidence: **low** for rankings (not extracted), **medium** for method. | Confidence (lane): low** for rankings (not extracted), **medium** for method
+- VERIFY PRIORITY: 2
+
+##### F36 (report line 485)
+### mame/ai-coding-lang-bench — language comparison inside Claude Code (single harness)
+- Primary URL: https://github.com/mame/ai-coding-lang-bench
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: mame. Date: 2026 (600 runs). Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses/models: **one harness (Claude Code)**, 15 language variants, one model (Claude). Same-model? yes but single-harness — language is the variable, not harness.
+- Task set / size / metric (lane line): Task set: 2 specs (v1/v2) × 20 trials × 15 languages = 600 runs.
+- Headline result (raw quoted line(s) from lane file): Headline (raw): “| Ruby | 40/40 | 73.1s ± 4.2s | $0.36 | 219 |” … “| C | 40/40 | 155.8s ± 40.9s | $0.74 | 517 |” (tests/time/cost/LOC, v1+v2). “the only failures in 600 runs were in Rust and Haskell”.
+- Tier: F — Tier: **F** (component/variable ablation inside one harness; scope unclear for harness project — include as F, do not count as A).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no.
+- Status: new | Lane status line: Status: **new**; how read: curl raw; confidence high.
+- Source lane file(s): d8-github.md (blocks: 571)
+- How read: curl raw; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F37 (report line 486)
+### NaC-L/harness-bench — Pi vs OMP (and OMP config ablations)
+- Primary URL: https://github.com/NaC-L/harness-bench
+- Other URLs traced to it: https://nac-l.github.io/harness-bench/
+- Publisher / date (lane line, verbatim): Publisher: NaC-L. Date: published bundles Sep–Oct 2026. Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses/models: Pi vs OMP on GPT-6.1 Sol high, Claude Opus 5.5 high, Kimi; plus OMP verbosity/tool-intent ablations (Tier F within same repo). Same-model? **yes** per comparison.
+- Task set / size / metric (lane line): Task set: 6 original tasks (+4 hard +2 TB-adapted +2 challenge); comparisons at 3 tasks×3 trials up to 14 tasks.
+- Headline result (raw quoted line(s) from lane file): Headline (raw): “Both arms … Tokens per correct ×0.44 (95% CI 0.39–0.49)” (Pi vs OMP, GPT-6.1 Sol, 3×3, inconclusive overall); Kimi 2026-10-01: “OMP passed 20/30 and Pi 18/30” with 14 provider usage-limit rejections preventing a clean verdict; quota-filtered: “OMP passed 20/24 (83.3%), Pi 18/22 (81.8%)”. BENCHMARK_ANALYSIS: “| Passed trials | 9/9 | 9/9 |” (Pi vs OMP) with total input 119,278 vs 282,325.
+- Tier: F — Harnesses/models: Pi vs OMP on GPT-6.1 Sol high, Claude Opus 5.5 high, Kimi; plus OMP verbosity/tool-intent ablations (Tier F within same repo). Same-model? **yes** per comparison.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no.
+- Status: new | Lane status line: Status: **new**; how read: curl raw (+ built-in browser capture q29.txt confirms repo exists); confidence high.
+- Source lane file(s): d8-github.md (blocks: 565)
+- How read: curl raw (+ built-in browser capture q29.txt confirms repo exists); confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F38 (report line 487)
+### nmayp/carpool — Claude Code delegation arms (single harness, subagent ablation)
+- Primary URL: https://github.com/nmayp/carpool
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: nmayp. Date: 2026 (Claude Code 2.1.341). Read 2026-12-23 (README fetched).
+- Harnesses / models (lane line): Harnesses/models: Claude Code direct vs Claude Code + subagent-per-issue vs shared helper — **one harness, one model**. Same-model? yes (single harness).
+- Task set / size / metric (lane line): Task set: 12 small Django fixes (SWE-bench Verified subset) ×4 arms-attempts = 48.
+- Headline result (raw quoted line(s) from lane file): Headline (raw): “the same 44 of 48 issues were resolved, but delegating cost 1.5 to 3.3 times as much” (ai-boost summary) and README: “one shared helper cost **54.7% less per resolved issue** than a separate helper for each issue. The shared helper still cost **50.2% more** than letting Claude Code handle the fixes directly. Each setup resolved 44 of 48 attempts.”
+- Tier: F — Tier: **F** (ablation inside Claude Code).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (Carpool is the author's tool; arms are Claude Code configurations — flag: publisher makes Carpool plugin, contestant-adjacent).
+- Status: new | Lane status line: Status: **new**; how read: curl raw README; confidence medium (docs/CLAUDE-CODE-RESULTS.md not separately fetched).
+- Source lane file(s): d8-github.md (blocks: 572)
+- How read: curl raw README; confidence medium (docs/CLAUDE-CODE-RESULTS.md not separately fetched). | Confidence (lane): medium (docs/CLAUDE-CODE-RESULTS
+- VERIFY PRIORITY: 2
+
+##### F39 (report line 488)
+### note (Japanese) — パルメザンチーズ OpenCode Go 4-model 72-run benchmark (single harness, model track — scope unclear)
+- Primary URL: https://note.com/parumezatizu/n/nd450a0f62cda
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: note author パルメザンチーズ; 2026年11月16日 [2026-11-16]; verification 2026-11-16. Method strong for a personal test: fresh Docker per run, hidden tests run by host evaluator after finish, order shuffled, sequential.
+- Harnesses / models (lane line): Harnesses/models; same-model? **no — one harness (OpenCode CLI), 4 models**: DeepSeek V4.1 Flash (1017), Muse Spark 1.3 Contributor, GLM-5.3 Flash, MiMo V2.6 Flash, via OpenCode Go. **Scope unclear: single scaffold, model track** (include per track rule; otherwise out of scope). Effort not fully unified (author-disclosed).
+- Task set / size / metric (lane line): Task set/size/metric: 6 synthetic dev tasks (bugfix, feature impl, debug, refactor, autonomous CSV agent, code review with 6 planted defects) × 3 runs × 4 models = **72 runs** (raw: 「4モデルに6種類のタスクを各3回実行させ、計72回の結果を収集した」). Metrics: success, hidden-test pass, time, tokens, API-equivalent cost, review precision/recall; composite /100 (40pts correctness/tests, 20 time, 20 cost…).
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: F — Tier: **scope unclear (model-only, fixed harness)**. Publisher sells contestant: no (OpenCode Go is the platform; author independent). Status: **new record**; how read: curl raw HTML (note SSR); confidence **high**.
+- Publisher sells a contestant (lane line): Tier: **scope unclear (model-only, fixed harness)**. Publisher sells contestant: no (OpenCode Go is the platform; author independent). Status: **new record**; how read: curl raw HTML (note SSR); confidence **high**.
+- Status: new | Lane status line: Tier: **scope unclear (model-only, fixed harness)**. Publisher sells contestant: no (OpenCode Go is the platform; author independent). Status: **new record**; how read: curl raw HTML (note SSR); confidence **high**.
+- Source lane file(s): d6-nonenglish-b.md (blocks: 455)
+- How read: curl raw HTML (note SSR); confidence **high**. | Confidence (lane): high**
+- VERIFY PRIORITY: 2
+
+##### F40 (report line 489)
+### past.dev DolphinBench memory benchmark — Claude Code/Codex/Devin with/without plugin (Reddit capture q20 → primary blog) + Junie/Terra follow-up
+- Primary URL: https://past.dev/blog/claude-code-vs-codex-vs-devin-memory
+- Other URLs traced to it: https://past.dev/blog/junie-past-dev-dolphinbench
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: past.dev team ((a) Nov 27, 2026; (b) Dec 17, 2026, "in collaboration with the JetBrains team" for (b)).
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? **No** (each agent in its own harness/memory; (a) Devin medium model / Claude Code Opus 5.5 / Codex 0.165 Sol 6.1 Memory v2; (b) Junie Terra vs Junie Opus vs Claude Code Opus). The memory-plugin contrast within each agent is same-agent on/off.
+- Task set / size / metric (lane line): Task set and size; metric: DolphinBench 600 tests (200/person × 3 simulated people; 13,539-message history replayed identically; fresh session per test; official grader gpt-5.6-sol medium). (b) uses the 600-task subset requiring project history. Metrics: % tasks done, tokens/test, $/passed test (a: Claude Code/Codex only; Devin token usage unavailable per page).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: (a) "With past.dev on top, Claude Code rose from 76.2% to 89.7%, Codex from 66.3% to 85.8% and Devin to 93.2%"; table "Devin Devin Memory Devin's medium model 84.7% (508) / Claude Code Auto-memory Opus 5.5 76.2% (457) / Codex Memory v2 (Codex 0.165) Sol 6.1 66.3% (398)"; cost "past.dev cut input tokens per test by 41% on both Claude Code and Codex, and more than halved Codex's cost per passed test ($0.119 → $0.055)"; (b) "Junie on Terra (GPT-Terra-6.1) with past.dev did 82% of 600 tasks, and Claude Code on Opus did 81%."; "A task cost $0.034 against $0.188."
+- Tier: F — Tier: F (memory-component ablation inside each harness; cross-agent rows confounded by model — scope unclear for harness ranking). Recorded because the Reddit post reports ≥2 agents with numbers and the brief includes component tests with that flag.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: yes (past.dev sells the memory plugin being added; in (b) JetBrains/Junie is a collaborator-contestant).
+- Status: new | Lane status line: Status: **new** (D5 mentioned past.dev only in its Lemmy query list). How read: curl raw HTML (both past.dev/blog pages, HTTP 200) + built-in browser capture q20 as discovery. Confidence: high.
+- Source lane file(s): d5-social-b.md (blocks: 410)
+- How read: curl raw HTML (both past.dev/blog pages, HTTP 200) + built-in browser capture q20 as discovery. Confidence: high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F41 (report line 490) NO INVENTORY BLOCK -> see d9/row name [Ponytail skill benchmark (Bluesky summaries; Reddit]((no)
+
+##### F42 (report line 491)
+### ProductWebBench (arXiv:2610.31118) — frontend continuity (FE / long-horizon)
+- Primary URL: https://arxiv.org/abs/2610.31118
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): (publisher/date as in lane body below)
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result (raw quoted line(s) from lane file): Headline raw lines: "of the Change runs passing every requested-work check, 28.2% still fail a continuity check"; "10.8% push a browser state they had already passed back to failing"; "failing in 29.5% of runs whose static DOM already passes" (interaction).
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: new; arXiv API; confidence high.
+- Source lane file(s): d7-dimensions.md (blocks: 483)
+- How read: arXiv API | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F43 (report line 492)
+### Qiita — chooser local-model replacement test qwen3-coder-30B vs Qwen4/Qwen3.8 on 30 tasks (model-only, harness fixed — scope unclear)
+- Primary URL: https://qiita.com/chooser/items/38c540d2b2f7da5877a3
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: chooser (Masayoshi Uehara, EarthLink Network); Posted at 2026-12-16. DGX Spark + Ollama, routing fixed, models swapped: 「同じ機械の上で、同じ課題を候補のモデルに順に解かせます」30 tasks (implementation 14 / bugfix 9 / test-writing 7) × 1 run, temp 0.2, 120s×3. Raw headline: 「30 件の課題で比べ直すと、思考を止めた qwen4 が、30B の 22 件より多い 25 件に合格し」[thinking-off Qwen4 passed 25 vs 30B's 22]; table: qwen3-coder-30B 22 (7.2s mean), Qwen4 none 25 (12.0s), Qwen4 default 25 (31.6s), Qwen3.8-27B none 25 (29.1s). Author caveat: single run, 1–2 task gaps are noise.
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: F — Tier: **scope unclear: model-only in fixed harness** (include per single-scaffold-track rule only if track counted; otherwise out of scope). Status: **new record**; how read: curl raw HTML; confidence high.
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Tier: **scope unclear: model-only in fixed harness** (include per single-scaffold-track rule only if track counted; otherwise out of scope). Status: **new record**; how read: curl raw HTML; confidence high.
+- Source lane file(s): d6-nonenglish-b.md (blocks: 450)
+- How read: curl raw HTML; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F44 (report line 493)
+### Qiita — Muse model-selection ranking from Vals SWE-bench figures (single scaffold, model-only — likely out of scope, listed for completeness)
+- Primary URL: https://qiita.com/masakinihirota/items/264285814c671aa97f13
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Qiita user masakinihirota; posted 2026-06-05.
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? **no** — one scaffold (VS Code + Muse) × 14 models ranked by Vals SWE-bench Verified % and input $/1M. Per brief this is a model-only board inside one fixed harness → **out of scope**; recorded here only so other lanes do not re-chase it.
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: none run; published Verified resolve % + input price.
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **known/out-of-scope (model-only)**; how read: curl raw HTML; confidence **high** that it is out of scope.
+- Source lane file(s): d6-nonenglish.md (blocks: 428)
+- How read: curl raw HTML; confidence **high** that it is out of scope. | Confidence (lane): high** that it is out of scope
+- VERIFY PRIORITY: 2
+
+##### F45 (report line 494)
+### Qiita — whitemarshall same-prompt 4-model harness-boundary test (single fixed endpoint, models only — scope unclear / likely out of scope)
+- Primary URL: https://qiita.com/whitemarshall/items/4bf5aef17e0c00be194b
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: whitemarshall; Posted at 2026-12-07. One OpenAI-compatible endpoint, harness fixed, models varied (claude-opus-4-8, gpt-6.1-sol, gemini-3.1-pro, deepseek-v4-pro), same prompt + 7-item hard-requirement scorer. Headline table raw: claude-opus-4-8 5.0s 351/404 tok 271 chars 6/7; gpt-6.1-sol 9.4s 251/209 231 chars 7/7; gemini-3.1-pro 69.9s 235/1501 249 chars 7/7; deepseek-v4-pro 22.5s 293/1146 203 chars 7/7. Quote: 「本記事の数値は、すべて同一のプロンプトと同一の採点スクリプトで実行した結果です」[All numbers from same prompt + same scorer.]
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: F — Tier: **scope unclear: model-only inside one fixed harness → out of scope per brief** (listed so others don't re-chase; the Agent-vs-Harness layered argument is conceptual, not a harness comparison). Status: **new record, out-of-scope**; how read: curl raw HTML; confidence high.
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Tier: **scope unclear: model-only inside one fixed harness → out of scope per brief** (listed so others don't re-chase; the Agent-vs-Harness layered argument is conceptual, not a harness comparison). Status: **new record, out-of-scope**; how read: curl raw HTML; confidence high.
+- Source lane file(s): d6-nonenglish-b.md (blocks: 449)
+- How read: curl raw HTML; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2
+
+##### F46 (report line 495)
+### Token optimizers benchmark ("The Token Savings Illusion") — 15 add-ons × 3 agents (Reddit → primary site)
+- Primary URL: https://github.com/merlinhu1/token-optimization-research
+- Other URLs traced to it: https://merlinhu1.github.io/token-optimization-research/, https://www.reddit.com/r/ClaudeCode/comments/1xajcnt/i_tested_15_token_optimizers_heres_what_actually/
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: independent researcher (no sponsors), 2026-10-20.
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? **Yes within each agent.** 15 token-saving add-ons (MCP indexes, compressors, hooks, skills) each vs the same agent bare. Agents: Claude Code, Codex CLI, OpenCode (page glossary: "Claude Code runs Claude Opus 5; Codex CLI and OpenCode run …"). Models per agent fixed.
+- Task set / size / metric (lane line): Task set and size; metric: six real upstream bug fixes × 2 repos (JS + Python); 15 tools × 3 agents × 2 repos = 79 combinations tested, promising ones rerun. Metric: cost = fresh input + 0.1×cached + 6×output; noise band from repeated bare runs.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "Same six bug fixes, same pinned Claude Code build, no tools installed: across 7 identical runs the bill varied by up to 54.5%."; "Across 15 tools × 3 agents × 2 repos, only 9 of 79 combinations beat that noise when tested again."; "With Claude Code, 7 tools held up on a JavaScript repo and zero on a Python repo."
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: Lemmy API body + curl primary site. Confidence: **high** for the headline counts (page's per-tool charts are interactive; counts quoted from post + page text).
+- Source lane file(s): d5-social.md (blocks: 376)
+- How read: Lemmy API body + curl primary site. Confidence: **high** for the headline counts (page's per-tool charts are interactive | Confidence (lane): high** for the headline counts (page's per-tool charts are i
+- VERIFY PRIORITY: 2
+
+##### F47 (report line 496) NO INVENTORY BLOCK -> see d9/row name [wondelai/ai-coding-harness-benchmarks —]((no)
+
+##### F48 (report line 497)
+### Zenn — soichiyo OpenCode same-task provider speed test: OpenCode Go vs Fireworks (standard/Ultra-fast) on DeepSeek V4.1 Flash 1214 (provider, not harness — scope unclear)
+- Primary URL: https://zenn.dev/soichiyo/articles/fireworks-ultrafast-opencode-bench
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: Zenn user soichiyo; published 2026/12/22. Small personal test — 1 task × 5 runs × 3 endpoints = 15 runs, opencode v2.6.6 fixed, order rotated, measured 2026-12-22 ~15:30–16:00 JST on Mac mini M6.
+- Harnesses / models (lane line): Harnesses/models; same-model? **yes model+harness fixed, provider varied** — DeepSeek V4.1 Flash 1214 via OpenCode Go ($10/mo) vs Fireworks standard vs Fireworks Ultra-fast, same prompt (build TS CSV-average CLI + vitest until green). Scope note: **scope unclear: provider/endpoint comparison inside one harness**, included as Tier D overhead/speed.
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: F — Harnesses/models; same-model? **yes model+harness fixed, provider varied** — DeepSeek V4.1 Flash 1214 via OpenCode Go ($10/mo) vs Fireworks standard vs Fireworks Ultra-fast, same prompt (build TS CSV-average CLI + vitest until green). Scope note: **scope unclear: provider/endpoint comparison inside one harness**, included as Tier D overhead/speed.
+- Publisher sells a contestant (lane line): Tier: D (overhead/speed only; quality tied — all pass). Publisher sells contestant: no. Status: **new**; how read: curl raw HTML; confidence **high**.
+- Status: new | Lane status line: Tier: D (overhead/speed only; quality tied — all pass). Publisher sells contestant: no. Status: **new**; how read: curl raw HTML; confidence **high**.
+- Source lane file(s): d6-nonenglish-b.md (blocks: 452)
+- How read: curl raw HTML; confidence **high**. | Confidence (lane): high**
+- VERIFY PRIORITY: 2
+
+##### F49 (report line 498) NO INVENTORY BLOCK -> see d9/row name [Evidence-Retention / context compression (arXiv:2612.22551) — scope unclear](https://arxiv.org/abs/
+
+##### F50 (report line 499) NO INVENTORY BLOCK -> see d9/row name [EvoHarnessBench (arXiv:2609.04280) — scope unclear lead](https://arxiv.org/abs/2609.04280)
+
+##### F51 (report line 500) NO INVENTORY BLOCK -> see d9/row name [llvm-harness / llvm-bench (arXiv:2603.20075) — scope unclear](https://arxiv.org/abs/2603.20075)
+
+##### F52 (report line 501) NO INVENTORY BLOCK -> see d9/row name [LangChain — Improving Deep Agents (one harness)](https://www.langchain.com/blog/improving-deep-agen
+
+##### F53 (report line 502) NO INVENTORY BLOCK -> see d9/row name [How Do AI Agents Waste Your Money? (arXiv:2611.07238) — scope unclear](https://arxiv.org/abs/2611.0

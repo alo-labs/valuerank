@@ -1,0 +1,24 @@
+# row 190 | inv lines 8331-8353
+### Trent AI — Claude Code, Codex, Semgrep, CodeQL & Trent vs 28 CWE-Bench CVEs
+- Primary URL: https://trent.ai/blog/claude-code-codex-semgrep-codeql-trent-vs-cwe-bench-cve/
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Trent AI (Brammert Ottens); May 25, 2026; "Update, November 2026: in part two we ran Cursor with Grok 4.7 on the same CVEs" (part-two numbers not seen)
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): Task set and size: "28 production vulnerabilities from CWE-Bench" across "21 repositories and 4 vulnerability classes"; "Each tool ran three times." Metric: Detection Rate (right bug type in right file), Category Detection Rate (right type anywhere).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines: "Right bug type in the right file (Detection Rate): Trent 25%, Claude Code 8.7%, CodeQL 3.7%, Semgrep 3.6%, Codex 1.8%." / "Right bug type anywhere in the repo (Category Detection Rate): Claude Code 65%, Trent 64.3%, Semgrep 42.9%, Codex 17.9%, CodeQL 11.1%."
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **high**
+- Source lane file(s): d4-community.md (blocks: 290)
+- How read: curl raw HTML; confidence **high** | Confidence (lane): high**
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d4-community.md :: Trent AI — Claude Code, Codex, Semgrep, CodeQL & Trent vs 28 CWE-Bench CVEs -->
+
+  - URL: https://trent.ai/blog/claude-code-codex-semgrep-codeql-trent-vs-cwe-bench-cve/ (HN 48308084, 2026-05-28)
+  - Publisher / who ran it; date: Trent AI (Brammert Ottens); May 25, 2026; "Update, November 2026: in part two we ran Cursor with Grok 4.7 on the same CVEs" (part-two numbers not seen)
+  - Harnesses/tools compared: Semgrep, CodeQL, Claude Code Opus 4.7, OpenAI Codex GPT-5.3, Trent agent. Same-model comparison? **No**
+  - Task set and size: "28 production vulnerabilities from CWE-Bench" across "21 repositories and 4 vulnerability classes"; "Each tool ran three times." Metric: Detection Rate (right bug type in right file), Category Detection Rate (right type anywhere).
+  - Headline result, raw source lines: "Right bug type in the right file (Detection Rate): Trent 25%, Claude Code 8.7%, CodeQL 3.7%, Semgrep 3.6%, Codex 1.8%." / "Right bug type anywhere in the repo (Category Detection Rate): Claude Code 65%, Trent 64.3%, Semgrep 42.9%, Codex 17.9%, CodeQL 11.1%."
+  - Status: **new**; how read: curl raw HTML; confidence **high**
+

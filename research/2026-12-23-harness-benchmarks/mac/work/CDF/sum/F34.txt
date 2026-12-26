@@ -1,0 +1,13 @@
+### locus-technologies/agent-access-bench — tool-access arms A–D (harness-track adapters present)
+- Primary URL: https://github.com/locus-technologies/agent-access-bench
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: Locus Technologies (sells Locus Pro, arm C — disclosed: “**Conflict of interest:** Locus makes Locus Pro (arm C) and ran this benchmark.”). Date: preregistered (tag prereg-v1); logs 7,857 runs. Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses/models: arms A none / B web+fetch+Python / C B+Locus Pro MCP / D B+7 vendors direct; 9 models (Haiku 4.5, Opus 5.5, Sonnet 5.5, Gemini 3.8 Flash, Grok 4.7, GPT-6 Luna, GPT-6.1 Sol, DeepSeek V4 Pro, Gemini 3.1 Pro Preview). Harness-track adapters: Claude Code, Codex, Hermes, OpenClaw, OpenAI Agents SDK. Same-model? **yes within arm contrasts** (model fixed, tools vary — arms are tool configurations, not CLIs; harness track is separate).
+- Task set / size / metric (lane line): Task set: 82 tasks ×3 runs ×4 arms (H1 data tasks 51 tasks).
+- Headline result (raw quoted line(s) from lane file): Headline (raw): “| C-B pooled (models equal weight) | +25.0 | [+16.1, +33.8] | 51 | 9 |” (pp, 95% CI). “Runs: 7857. Models: … Arms: A, B, C, D.”
+- Tier: F — Tier: **F** (tool-configuration ablation, not CLI-vs-CLI; scope unclear for harness project — include flagged).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: **yes — Locus Pro (arm C)**.
+- Status: new | Lane status line: Status: **new**; how read: curl raw README + tables.md; confidence high.
+- Source lane file(s): d8-github.md (blocks: 587)
+- How read: curl raw README + tables.md; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2

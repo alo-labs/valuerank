@@ -1,0 +1,10 @@
+# CDF lane working notes (tables-CDF.md)
+- Slice: report.md Tier C (lines 410-420, 11 rows), Tier D (428-442, 15 rows), Tier F (450-502, 53 rows). 79 rows total.
+- Parsed rows: work/CDF/rows.json ; block map: work/CDF/blocks.json ; summaries: work/CDF/sum/<ID>.txt (inventory.md block up to "Verbatim lane body")
+- Verify verdicts map: work/CDF/verify_hits.json (verify-*.md blocks by URL)
+- Not in inventory.md (use d9-gaps.md): C11 Synsun (d9-gaps.md:201), D15 Toolport (d9-gaps.md:131), F49 arXiv 2612.22551 (d9-gaps.md:66), F50 arXiv 2609.04280 (d9-gaps.md:94), F51 arXiv 2603.20075 (d9-gaps.md:104), F52 LangChain Deep Agents (d9-gaps.md:151), F53 arXiv 2611.07238 (d9-gaps.md:76)
+- Ambiguous block matches: C05 -> block 8721 (own primary 2609.17394; block 4896 is a different paper 2611.41619); F03 -> block 9376 (primary 2609.20804)
+- No URL in entry (name unlinked): F41 Ponytail (inventory primary "(no URL)"), F47 wondelai/ai-coding-harness-benchmarks (no URL printed)
+- CORRECTED verdicts carried: C07 Faros (size 22,000 developers across 4,000 teams; verify-vendors.md:299, R2 keeps it); F18 Augment (sells: yes (Augment completion); verify-vendors.md:283, R2 keeps); F22 Snyk (sells: yes (Evo CBOM); verify-vendors.md:325 / vendors-2 keeps); F28 checkmate (verify-community.md:630 numbers updated: baseline 86.8% (125/144), checkmate(full) 97.2% (140/144), ultra 95.1%)
+- UNREADABLE: F41 Ponytail (verify-community.md:697)
+- Conflicts to list: F24 assay-bench sells yes (inventory) vs verify 'sells: no' (CONFIRMED verdict); F47 wondelai sells 'not stated' (inventory) vs verify 'sells: yes (audit tool)'; F35 Macroscope sells (verify says 'Macroscope sells review tool (flag)')

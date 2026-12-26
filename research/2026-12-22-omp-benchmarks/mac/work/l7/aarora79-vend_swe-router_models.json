@@ -1,0 +1,849 @@
+{
+  "schema_version": "2.0",
+  "generated_by": "benchmarks/scripts/build_vended_models.py",
+  "provenance": {
+    "measured_on": "2026-12-02",
+    "source_file": "docs/metrics/pareto-frontier-omp-swe3.json",
+    "source_sha256": "65332a683ad1",
+    "harness": "omp",
+    "skill": "swe3",
+    "dataset": "mcp-gateway-registry-v2",
+    "judge": {
+      "model": "openai.gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "repo_grounded": true
+    },
+    "rubric_scores": {
+      "file": "docs/metrics/swe-router-rubric-mcp-gateway-registry-v2-claude-opus-5-5.json",
+      "sha256": "72ef0449b746",
+      "judge": "us.anthropic.claude-opus-5-5",
+      "repeats": 3,
+      "buckets_recomputed_with": "vend/swe-router/routing-policy.json"
+    },
+    "repository": "https://github.com/aarora79/agentic-coding-harness-benchmarks"
+  },
+  "measurement_basis": {
+    "what_the_score_is": "Mean 0-100 score over the dataset's tasks. Each task is judged on six artifacts: a GitHub issue spec, a low-level design, an expert review, a testing plan, a patch, and an implementation summary.",
+    "single_repository_warning": "Every task comes from one repository -- a Python/FastAPI and React service with nginx, Terraform, Helm and bash around it. Rankings are more portable than absolute scores, but applying these to a very different codebase is extrapolation.",
+    "runs_per_task": 1,
+    "frontier_flags": "on_combined_frontier and on_hosting_frontier mark models that nothing else beats on both score and cost across the WHOLE dataset. They are context for a reader, not a selection key: they come from overall means, so they can disagree with the per-bucket ranking. Select on score_by_difficulty at the task's bucket. on_hosting_frontier is computed within one hosting basis (Bedrock or self-hosted), which is the apples-to-apples comparison; on_combined_frontier mixes the two and is directional.",
+    "difficulty_buckets": "easy / moderate / hard / very_hard: each benchmark task's difficulty level, from four rubric scores (hidden contract, silent invariant, coordinated surfaces, ambiguity) summed and bucketed by routing-policy.json. score_by_difficulty is a model's mean over the tasks in a bucket, failures excluded; completion_by_difficulty is where failures show. A bucket with no benchmark task has no entry.",
+    "complexity_tiers": "trivial / low / medium / high, set by hand in the dataset from the scope of the change; score_by_complexity serves the legacy --tier path only. The hardest tasks measured are bounded single-repo changes -- a rate-limiting subsystem, server-side OAuth token storage. Nothing here approaches a rewrite or a language port, so a task far beyond that range is outside what these numbers cover.",
+    "cost_basis": {
+      "Bedrock": "Metered Amazon Bedrock token pricing -- what the invoice says.",
+      "self-hosted": "The server's hourly price divided by throughput measured at a stated concurrency -- a shared server under load, which is how a platform team runs one for a group of developers. A cost per task on the same footing as a metered bill."
+    }
+  },
+  "models": [
+    {
+      "model": "claude-opus-5",
+      "score": 82.83,
+      "cost_per_task_usd": 11.9543,
+      "hosting": "Bedrock",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": true,
+      "on_hosting_frontier": true,
+      "score_by_difficulty": {
+        "moderate": 87.4,
+        "hard": 84.26,
+        "very_hard": 80.22
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 83.8,
+        "low": 86.2,
+        "medium": 81.77,
+        "high": 79.76
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "claude-opus-5-5",
+      "score": 81.16,
+      "cost_per_task_usd": 4.44,
+      "hosting": "Bedrock",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": true,
+      "on_hosting_frontier": true,
+      "score_by_difficulty": {
+        "moderate": 89.7,
+        "hard": 80.36,
+        "very_hard": 80.16
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 81.52,
+        "low": 83.16,
+        "medium": 79.97,
+        "high": 80.24
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "glm-5.3",
+      "score": 80.11,
+      "cost_per_task_usd": 7.0397,
+      "hosting": "self-hosted",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": true,
+      "score_by_difficulty": {
+        "moderate": 86.8,
+        "hard": 80.98,
+        "very_hard": 77.67
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 84.96,
+        "low": 82.64,
+        "medium": 78.5,
+        "high": 74.68
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "score": 79.49,
+      "cost_per_task_usd": 2.62,
+      "hosting": "Bedrock",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": true,
+      "on_hosting_frontier": true,
+      "score_by_difficulty": {
+        "moderate": 86.5,
+        "hard": 80.12,
+        "very_hard": 77.22
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 77.36,
+        "low": 83.76,
+        "medium": 82.9,
+        "high": 73.24
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "ergo-1.0",
+      "score": 79.31,
+      "cost_per_task_usd": 2.66,
+      "hosting": "Bedrock",
+      "tasks_completed": 20,
+      "tasks_total": 21,
+      "excluded_tasks": [
+        "build-docker-images-from-uv-lock"
+      ],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 83.2,
+        "hard": 81.9,
+        "very_hard": 75.1
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "8/9"
+      },
+      "score_by_complexity": {
+        "trivial": 78.76,
+        "low": 82.28,
+        "medium": 82.6,
+        "high": 73.6
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "5/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "score": 79.17,
+      "cost_per_task_usd": 4.331,
+      "hosting": "self-hosted",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": true,
+      "score_by_difficulty": {
+        "moderate": 84.8,
+        "hard": 81.02,
+        "very_hard": 75.87
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 81.8,
+        "low": 84.24,
+        "medium": 76.83,
+        "high": 74.28
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "qwen3.8-27b",
+      "score": 78.48,
+      "cost_per_task_usd": 1.4738,
+      "hosting": "self-hosted",
+      "tasks_completed": 20,
+      "tasks_total": 21,
+      "excluded_tasks": [
+        "lifecycle-workflow-webhooks"
+      ],
+      "on_combined_frontier": true,
+      "on_hosting_frontier": true,
+      "score_by_difficulty": {
+        "moderate": 83.6,
+        "hard": 81.34,
+        "very_hard": 73.62
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "8/9"
+      },
+      "score_by_complexity": {
+        "trivial": 81.4,
+        "low": 80.92,
+        "medium": 78.7,
+        "high": 71.45
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "4/5"
+      }
+    },
+    {
+      "model": "claude-sonnet-5",
+      "score": 76.97,
+      "cost_per_task_usd": 4.6715,
+      "hosting": "Bedrock",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 81.8,
+        "hard": 78.1,
+        "very_hard": 74.64
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 76.12,
+        "low": 80.48,
+        "medium": 77.5,
+        "high": 73.68
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "claude-opus-4-7",
+      "score": 75.6,
+      "cost_per_task_usd": 7.3514,
+      "hosting": "Bedrock",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 81.0,
+        "hard": 76.5,
+        "very_hard": 73.4
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 77.76,
+        "low": 77.0,
+        "medium": 73.6,
+        "high": 74.44
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "claude-opus-4-8",
+      "score": 74.69,
+      "cost_per_task_usd": 5.32,
+      "hosting": "Bedrock",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 81.1,
+        "hard": 74.9,
+        "very_hard": 73.02
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 73.84,
+        "low": 81.08,
+        "medium": 73.33,
+        "high": 70.76
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "kimi-k3-bedrock",
+      "score": 72.87,
+      "cost_per_task_usd": 3.87,
+      "hosting": "Bedrock",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 83.6,
+        "hard": 73.08,
+        "very_hard": 70.24
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 73.6,
+        "low": 80.08,
+        "medium": 66.03,
+        "high": 73.12
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "score": 72.69,
+      "cost_per_task_usd": 0.14,
+      "hosting": "Bedrock",
+      "tasks_completed": 20,
+      "tasks_total": 21,
+      "excluded_tasks": [
+        "registration-admission-control-gate"
+      ],
+      "on_combined_frontier": true,
+      "on_hosting_frontier": true,
+      "score_by_difficulty": {
+        "moderate": 83.2,
+        "hard": 76.52,
+        "very_hard": 65.28
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "8/9"
+      },
+      "score_by_complexity": {
+        "trivial": 74.92,
+        "low": 79.16,
+        "medium": 73.9,
+        "high": 60.0
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "4/5"
+      }
+    },
+    {
+      "model": "claude-opus-4-6-v1",
+      "score": 70.64,
+      "cost_per_task_usd": 4.95,
+      "hosting": "Bedrock",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 78.8,
+        "hard": 73.84,
+        "very_hard": 65.27
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 74.2,
+        "low": 75.4,
+        "medium": 68.33,
+        "high": 65.08
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "kimi-k2.7-code",
+      "score": 69.13,
+      "cost_per_task_usd": 2.4709,
+      "hosting": "self-hosted",
+      "tasks_completed": 19,
+      "tasks_total": 21,
+      "excluded_tasks": [
+        "idp-authenticated-embedding-endpoint",
+        "server-side-oauth-token-storage"
+      ],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 79.9,
+        "hard": 71.9,
+        "very_hard": 62.09
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "7/9"
+      },
+      "score_by_complexity": {
+        "trivial": 72.36,
+        "low": 71.68,
+        "medium": 69.6,
+        "high": 58.53
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "3/5"
+      }
+    },
+    {
+      "model": "claude-opus-4-5",
+      "score": 66.32,
+      "cost_per_task_usd": 4.18,
+      "hosting": "Bedrock",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 68.0,
+        "hard": 70.86,
+        "very_hard": 60.91
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 68.8,
+        "low": 66.24,
+        "medium": 67.93,
+        "high": 62.0
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "deepseek-v3.2",
+      "score": 61.66,
+      "cost_per_task_usd": 2.1485,
+      "hosting": "self-hosted",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 66.7,
+        "hard": 64.94,
+        "very_hard": 56.89
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 64.44,
+        "low": 63.92,
+        "medium": 62.13,
+        "high": 56.04
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "minimax-m3",
+      "score": 60.51,
+      "cost_per_task_usd": 3.5108,
+      "hosting": "self-hosted",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 74.3,
+        "hard": 60.9,
+        "very_hard": 57.02
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 65.72,
+        "low": 60.64,
+        "medium": 56.77,
+        "high": 59.68
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "gemma-4-31b",
+      "score": 59.74,
+      "cost_per_task_usd": 0.8708,
+      "hosting": "self-hosted",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": true,
+      "score_by_difficulty": {
+        "moderate": 68.6,
+        "hard": 63.0,
+        "very_hard": 54.16
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 66.52,
+        "low": 63.28,
+        "medium": 59.3,
+        "high": 49.96
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "qwen3.6-35b",
+      "score": 59.24,
+      "cost_per_task_usd": 0.2594,
+      "hosting": "self-hosted",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": true,
+      "score_by_difficulty": {
+        "moderate": 62.6,
+        "hard": 62.28,
+        "very_hard": 55.11
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 58.44,
+        "low": 62.48,
+        "medium": 59.9,
+        "high": 56.0
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "claude-haiku-4-5",
+      "score": 56.18,
+      "cost_per_task_usd": 0.7648,
+      "hosting": "Bedrock",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 62.7,
+        "hard": 57.04,
+        "very_hard": 53.78
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 55.4,
+        "low": 57.8,
+        "medium": 57.8,
+        "high": 53.4
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "minimax-m2.5",
+      "score": 55.94,
+      "cost_per_task_usd": 0.4765,
+      "hosting": "self-hosted",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 58.9,
+        "hard": 58.24,
+        "very_hard": 52.73
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 54.72,
+        "low": 60.2,
+        "medium": 57.2,
+        "high": 51.4
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "devstral-2-123b",
+      "score": 51.15,
+      "cost_per_task_usd": 0.7862,
+      "hosting": "self-hosted",
+      "tasks_completed": 16,
+      "tasks_total": 21,
+      "excluded_tasks": [
+        "configurable-ui-title",
+        "default-create-in-idp-checkbox-unchecked",
+        "derive-repo-url-from-skill-md",
+        "logout-id-token-hint-out-of-browser-url",
+        "pass-ssrf-allowlist-env-to-registry-container"
+      ],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 65.7,
+        "hard": 55.2,
+        "very_hard": 44.48
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "6/10",
+        "very_hard": "8/9"
+      },
+      "score_by_complexity": {
+        "trivial": 56.5,
+        "low": 61.33,
+        "medium": 51.05,
+        "high": 40.84
+      },
+      "completion_by_complexity": {
+        "trivial": "4/5",
+        "low": "3/5",
+        "medium": "4/6",
+        "high": "5/5"
+      }
+    },
+    {
+      "model": "minicpm5-2b",
+      "score": 42.59,
+      "cost_per_task_usd": 0.3993,
+      "hosting": "self-hosted",
+      "tasks_completed": 19,
+      "tasks_total": 21,
+      "excluded_tasks": [
+        "derive-repo-url-from-skill-md",
+        "registration-admission-control-gate"
+      ],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 42.6,
+        "hard": 47.2,
+        "very_hard": 37.4
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "9/10",
+        "very_hard": "8/9"
+      },
+      "score_by_complexity": {
+        "trivial": 43.76,
+        "low": 50.96,
+        "medium": 40.36,
+        "high": 33.45
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "5/6",
+        "high": "4/5"
+      }
+    },
+    {
+      "model": "qwen3-coder-30b",
+      "score": 42.58,
+      "cost_per_task_usd": 0.4733,
+      "hosting": "self-hosted",
+      "tasks_completed": 21,
+      "tasks_total": 21,
+      "excluded_tasks": [],
+      "on_combined_frontier": false,
+      "on_hosting_frontier": false,
+      "score_by_difficulty": {
+        "moderate": 52.4,
+        "hard": 45.44,
+        "very_hard": 37.22
+      },
+      "completion_by_difficulty": {
+        "moderate": "2/2",
+        "hard": "10/10",
+        "very_hard": "9/9"
+      },
+      "score_by_complexity": {
+        "trivial": 45.6,
+        "low": 48.4,
+        "medium": 40.83,
+        "high": 35.84
+      },
+      "completion_by_complexity": {
+        "trivial": "5/5",
+        "low": "5/5",
+        "medium": "6/6",
+        "high": "5/5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "2607.22585": {
+    "title": "The Scaffold Effect in Coding Agents: Harness Choice as a Hidden Variable in Coding-Agent Evaluation",
+    "q": "same model different harness",
+    "summary": "Public leaderboards for coding agents typically rank systems by model name and pass rate, while the surrounding harness (the scaffold that issues tools, manages context, and decides when to stop) is often under-specified. Model-to-model comparison is valid when the harness is fixed; when it varies, performance and efficiency conflate model and scaffold effects. We evaluate Qwen 3.6 Plus and MiniMa"
+  },
+  "2608.26218": {
+    "title": "Same Model, Different Harness: Different Coding-Agent Results",
+    "q": "same model different harness",
+    "summary": "A coding agent combines a model with a harness, which decides what the model sees, which tools it can use, and how the work continues. We ask whether changing the harness changes the result when the model and task stay fixed. We compare two configurations of the same harness on three coding benchmarks. The control supplies the full conversation in time order, while the treatment keeps the same rec"
+  },
+  "2607.10569": {
+    "title": "When Does Restricting a Coding Agent to execute_code Help? A Regime times Agent-Design Ablation",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "Modern coding agents expose multiple tool surfaces -- IDE primitives, bash, and Model Context Protocol (MCP) code-execution -- and the field has shipped three contradictory claims about which one matters. We run the missing crossed comparison: an integrity-clean three-arm ablation (baseline / bash_only / code_only) on synthetic computation tasks and SWE-bench Mini modification tasks, holding model"
+  },
+  "2606.12344": {
+    "title": "Claw-SWE-Bench: A Benchmark for Evaluating OpenClaw-style Agent Harnesses on Coding Tasks",
+    "q": "coding agent harness comparison",
+    "summary": "General-purpose agents such as OpenClaw are increasingly used as autonomous tool users, but their coding ability is difficult to measure under SWE-bench: a generic agent does not by itself satisfy the clean Docker workspace, patch, and prediction contract required for scoring. We introduce Claw-SWE-Bench, a multilingual SWE-bench-style benchmark and adapter protocol that makes heterogeneous agent "
+  },
+  "2609.20804": {
+    "title": "An Empirical Study of Harness Design for Coding Agents",
+    "q": "coding agent harness comparison",
+    "summary": "Coding harnesses shape how autonomous coding agents translate model capabilities into long-horizon software-engineering performance, yet existing work typically evaluates harnesses as monolithic systems, leaving the effectiveness of individual components unclear. To enable component-level comparisons, we study this question with a lightweight coding harness whose execution loop is fixed while thre"
+  },
+  "2611.38385": {
+    "title": "What Compact MoE Models Reveal About Coding Harnesses",
+    "q": "same model different harness",
+    "summary": "Why does the same compact model solve a repository issue in one coding harness but fail in another? Similar scores can conceal different solved issues for the same coding model. We study model-harness cooperation by evaluating four compact open-weight mixture-of-experts models (Qwen3-Coder-30B-A3B, Nemotron-Nano-3-30B, gpt-oss-20b and Gemma-4-26B-A4B) on 413 SWE-bench-Live MultiLang issues using C"
+  },
+  "2610.04433": {
+    "title": "What Does a Harness Buy? Tokens, Mostly",
+    "q": "coding agent harness comparison",
+    "summary": "A coding agent is a language model wrapped in a harness: the system prompt, the tool set, and the context management that turn a chat model into something that can work inside a repository. Production harnesses ship releases daily, vendors advertise pass-rate gains from harness changes, and leaderboards mix harnesses freely. What is rarely measured is how much the harness itself moves the score wh"
+  },
+  "2606.17799": {
+    "title": "Position: Coding Benchmarks Are Misaligned with Agentic Software Engineering",
+    "q": "coding agent scaffold benchmark",
+    "summary": "Coding agents have become a major mode of software engineering, but the benchmarks we use to compare them were designed in a pre-agent era: they collapse model, harness, and environment into a single end-to-end score, typically computed against one reference solution, with no component-level signal for iteration. We argue that current coding benchmarks are misaligned with agentic software engineer"
+  },
+  "2609.01481": {
+    "title": "Harness-of-Harness: Multi-Day Autonomous Software Development with Continual Improvement",
+    "q": "coding agent harness comparison",
+    "summary": "This paper studies autonomous software development, in which LLM-based coding agents transform high-level requirements into complete, functional, and usable software systems without human intervention. We introduce Harness-of-Harness (HoH), a framework that enables coding agents to continually improve software during autonomous development. HoH operates on existing coding-agent harnesses, and orga"
+  },
+  "2610.07639": {
+    "title": "HarnessSecurity-Bench: Do Security Mechanisms Really Protect Coding Agent Harnesses?",
+    "q": "coding agent harness comparison",
+    "summary": "Coding agent harnesses mediate tool use and authorize actions, yet their security mechanisms and runtime effects remain incompletely characterized. We present HarnessSecurity, the first systematic empirical study and benchmark of open- and closed-source coding agent harnesses. First, we derive a ten-mechanism taxonomy and then assess 400 harness-mechanism cells using independent ratings by researc"
+  },
+  "2611.20688": {
+    "title": "VIVID: A Visual Harness for Agentic Video Editing",
+    "q": "coding agent harness comparison",
+    "summary": "Video editing requires agents to make editing decisions grounded in audiovisual observations and precise temporal localization, and to evaluate their effects in rendered outputs. General-purpose coding agents possess strong comprehension, reasoning, and code execution capabilities, while media interaction and evidence management mechanisms tailored to video tasks can further unlock their editing p"
+  },
+  "2605.18747": {
+    "title": "Code as Agent Harness",
+    "q": "coding agent harness comparison",
+    "summary": "Recent large language models (LLMs) have demonstrated strong capabilities in understanding and generating code, from competitive programming to repository-level software engineering. In emerging agentic systems, code is no longer only a target output. It increasingly serves as an operational substrate for agent reasoning, acting, environment modeling, and execution-based verification. We frame thi"
+  },
+  "2609.32459": {
+    "title": "Beyond the Model: Demystifying Harness Effects in Software Engineering Agents",
+    "q": "coding agent harness comparison",
+    "summary": "Large Language Model (LLM)-based agents are increasingly used for software engineering tasks, yet their performance is not determined by the base model alone. The agent harness substantially shapes how SE agents interact with repositories, execute actions, and validate solutions. However, the role of harness design remains insufficiently understood, especially across different models, tasks, and h"
+  },
+  "2603.25723": {
+    "title": "Natural-Language Agent Harnesses",
+    "q": "coding agent harness comparison",
+    "summary": "Agent performance increasingly depends on harness engineering, yet harness design is usually buried in controller code and runtime-specific conventions, making it hard to transfer, compare, and study as a scientific object. We ask whether the high-level control logic of an agent harness can instead be externalized as a portable executable artifact. We introduce Natural-Language Agent Harnesses (NL"
+  },
+  "2609.39304": {
+    "title": "Scale and Selection: What Makes Automatic Harness Evolution Work for Visual-Interface Robot Agents",
+    "q": "coding agent harness comparison",
+    "summary": "When an off-the-shelf coding agent is used directly as a robot policy, observing a browser-based 3D interface through screenshots and acting by posing a virtual target gripper through a few tools, the agent's harness, its prompts, tools, and control rules, largely determines success, and until now it has been written by hand. We show that this harness can be improved automatically by another codin"
+  },
+  "2611.07238": {
+    "title": "How Do AI Agents Waste Your Money?",
+    "q": "same model different harness",
+    "summary": "AI agents may consume massive tokens across a wide range of tasks, but how many of those tokens are really necessary? Although prior work has shown that agents can incur unexpectedly high token costs, we still lack a systematic way to identify and measure token waste. In this work, we introduce a unified framework for measuring token waste across heterogeneous agent systems. Our framework records "
+  },
+  "2609.38137": {
+    "title": "LongHarness Bench: Stress-Testing Language Model Harnesses for Long-Context Reasoning",
+    "q": "same model different harness",
+    "summary": "Language-model (LM) harnesses enable LMs to operate effectively over long contexts using additional compute. However, existing long-context evaluations are insufficient for distinguishing modern harnesses, reflected by saturated accuracy across harnesses and largely similar evaluation costs. In this paper, we introduce a benchmark for evaluating both the effectiveness and efficiency of long-contex"
+  },
+  "2607.08124": {
+    "title": "TTHE: Test-Time Harness Evolution",
+    "q": "same model different harness",
+    "summary": "The behavior of an LLM agent is determined not only by the underlying model, but also by its harness: the executable program that constructs context, invokes tools, verifies intermediate results, and recovers from failures. Existing approaches optimize such harnesses before deployment, searching training or development data for a fixed agent workflow that is then frozen at test time. This limits a"
+  },
+  "2605.06177": {
+    "title": "BioMedArena: An Open-source Toolkit for Building and Evaluating Biomedical Deep Research Agents",
+    "q": "same model different harness",
+    "summary": "Building a deep research agent today is an exercise in glue code: the same backbone evaluated on the same benchmark can report different accuracies in different papers because harness and tool registry all differ, and integrating a new foundation model into a comparable evaluation surface costs weeks of model-specific engineering. We call this the per-paper engineering tax and release BioMedArena,"
+  },
+  "2608.05013": {
+    "title": "OneDayAgent: Towards a Long-Horizon Harness for Autonomous Agents",
+    "q": "same model different harness",
+    "summary": "LLM agents are increasingly applied to open-ended everyday requests that span work, study, and life. These tasks are long-horizon, cross-environment, and multimodal, forcing the agent to preserve goals and constraints across many steps while navigating heterogeneous tools and attachments. While prior work has addressed individual failure modes such as goals drift, states loss, and context overflow"
+  },
+  "2605.22537": {
+    "title": "F-TIS: Harnessing Diverse Models in Collaborative GRPO",
+    "q": "same model different harness",
+    "summary": "Reinforcement learning methods such as GRPO have seen great popularity in LLM post-training. In GRPO, models produce completions to a set of prompts, which are rewarded, and the policy is updated towards the relatively high reward completions. Due to the auto-regressive nature of models, the generation phase of such style of training can be extremely time consuming. As a solution, prior work has s"
+  },
+  "2610.26836": {
+    "title": "Same Simulation, Different Evidence: Where Retrieved Tool Output Costs LLM Agents Accuracy",
+    "q": "same model different harness",
+    "summary": "LLM agents that compute the right answer can still answer wrongly. Agent harnesses increasingly keep long tool outputs out of the context window, saving them to files that the agent searches or reads on demand. We ask where this costs accuracy with a real scientific tool: PHREEQC, a widely used geochemistry simulator from the USGS, whose reports reach 846.8k characters and whose determinism lets e"
+  },
+  "2609.32616": {
+    "title": "\"You're Right, Let Me Fix It\": How LLM Agents Damage Correct Work When Falsely Accused",
+    "q": "same model different harness",
+    "summary": "LLM agents increasingly keep working after a task succeeds as they resume after compaction or take over handoffs. Their finished work keeps receiving follow-up input that sometimes falsely accuses it for later failures. We call an agent's acceptance of such a false accusation gaslight sycophancy, and destructive over-correction when acting on it damages previously correct work. We introduce CAVE-B"
+  },
+  "2610.35773": {
+    "title": "A Unified Arena for LLM Agents across Diverse Eurogame",
+    "q": "same model different harness",
+    "summary": "Interactive environments offer a practical way to evaluate large language model (LLM) agents, and competitive games extend this evaluation to decisions shaped by competing goals and other agents' choices. Yet existing evaluations confined to individual games or execution frameworks leave unclear which competitive advantages persist across settings. We introduce DECE (Diverse Eurogame Competitive E"
+  },
+  "2611.16009": {
+    "title": "JustRUA: A Controlled Study of GPT-6 Robot-Use Agents",
+    "q": "same model different harness",
+    "summary": "GPT-6 Astra can drive a robot arm directly through a fixed harness, and scores of such robot-use agents on RoboDojo have risen quickly since. Reported systems differ in harness and test subset and often change several designs at once, so it is hard to tell which choices produce the gains. We take these designs apart and test them in one framework, along the harness around the model, the action int"
+  },
+  "2610.00917": {
+    "title": "Finding the Right Fit: Model-Harness Interactions across Agent Tasks",
+    "q": "same model different harness",
+    "summary": "Choosing an agent system means choosing both a language model and the harness through which it acts. We ask whether a strong model, harness, or pairing stays strong when the setting changes. We evaluate 66 configurations: four configurable harnesses (OpenHands, DeepSeek Harness, PI, and openJiuwen) paired with five models on TUA-Bench, ALE-CLI, and Terminal-Bench 4, plus the native Codex-GPT and C"
+  },
+  "2609.09134": {
+    "title": "Co-Evolving Harnesses and Models: On-Policy Correction Helps Weaker Models Catch Up Where Imitation Fails",
+    "q": "same model different harness",
+    "summary": "Agent harnesses (the system prompt, tool set, execution hooks, and context-management scaffolding around a model) are a critical determinant of agentic task success. Automated harness evolution can enable smaller models to perform well on domain-specific tasks at a fraction of frontier-model cost. Since both the harness and model weights shape behavior, we ask how harness evolution and lightweight"
+  },
+  "2511.21654": {
+    "title": "EvilGenie: A Reward Hacking Benchmark",
+    "q": "coding agent scaffold benchmark",
+    "summary": "We introduce EvilGenie, a benchmark for reward hacking in programming settings. We source problems from LiveCodeBench and create an environment in which agents can easily reward hack, such as by hardcoding test cases or editing the testing files. We measure reward hacking in three ways: held out unit tests, LLM judges, and test file edit detection. We verify these methods against human review and "
+  },
+  "2604.00594": {
+    "title": "Agent psychometrics: Task-level performance prediction in agentic coding benchmarks",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "As the focus in LLM-based coding shifts from static single-step code generation to multi-step agentic interaction with tools and environments, understanding which tasks will challenge agents and why becomes increasingly difficult. This is compounded by current practice: agent performance is typically measured by aggregate pass rates on benchmarks, but single-number metrics obscure the diversity of"
+  },
+  "2608.09802": {
+    "title": "SWE-Bench ProMax: Benchmarking Agents on Large-Scale Multilingual Code Refactoring",
+    "q": "coding agent scaffold benchmark",
+    "summary": "As AI coding agents take on increasingly complex, long-horizon software engineering tasks, existing benchmarks are rapidly saturating and their evaluation quality has come under serious scrutiny: a recent audit found that nearly 60% of unsolved SWE-bench Verified instances contain flawed tests -- either overly narrow tests that reject correct solutions or overly broad tests that check unstated req"
+  },
+  "2606.00579": {
+    "title": "Sandboxed Coding Agents are Competitive Omni-modal Task Solvers",
+    "q": "coding agent scaffold benchmark",
+    "summary": "As multimodal LLMs increasingly target video and audio, it is often assumed that such tasks require native omnimodal models. We show that this is not always the case: coding agents with only text+image access and a sandboxed tool-use interface can match, and in several settings outperform, SOTA native omnimodal models and predefined multimodal agent scaffolds across multiple audio-video benchmarks"
+  },
+  "2605.15766": {
+    "title": "BioXArena: Benchmarking LLM Agents on Multi-Modal Biomedical Machine Learning Tasks",
+    "q": "coding agent scaffold benchmark",
+    "summary": "Large language model (LLM) agents are increasingly capable of automating components of machine learning development, yet existing biomedical benchmarks mainly focus on question answering, reasoning, and tool usage, or evaluate only narrow aspects of biomedical ML coding. We present BioXArena, a biomedical machine learning benchmark designed to evaluate whether agents can generate task-specific mod"
+  },
+  "2601.10343": {
+    "title": "OctoBench: Benchmarking Scaffold-Aware Instruction Following in Repository-Grounded Agentic Coding",
+    "q": "coding agent scaffold benchmark",
+    "summary": "Modern coding scaffolds turn LLMs into capable software agents, but their ability to follow scaffold-specified instructions remains under-examined, especially when constraints are heterogeneous and persist across interactions. To fill this gap, we introduce OctoBench, which benchmarks scaffold-aware instruction following in repository-grounded agentic coding. OctoBench includes 34 environments and"
+  },
+  "2607.13085": {
+    "title": "Baselines Before Architecture: Evaluating Coding Agents for Autonomous Penetration Testing",
+    "q": "coding agent scaffold benchmark",
+    "summary": "Recent autonomous penetration testing papers report high benchmark scores while adding multi-component security harnesses around frontier LLMs. Because these systems often change both architecture and backbone model, it is difficult to tell how much performance comes from the harness rather than from the underlying model.\n  This paper presents a controlled study on the 104-task XBOW benchmark usin"
+  },
+  "2602.19594": {
+    "title": "ISO-Bench: Can Coding Agents Optimize Real-World Inference Workloads?",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "We introduce ISO-Bench, a benchmark for coding agents to test their capabilities on real-world inference optimization tasks. These tasks were taken from vLLM and SGLang, two of the most popular LLM serving frameworks. Each task provides an agent with a codebase and bottleneck description, whereby the agent must produce an optimization patch evaluated against expert human solutions. We curated 54 t"
+  },
+  "2605.24110": {
+    "title": "EvoCode-Bench: Evaluating Coding Agents in Multi-Turn Iterative Interactions",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "Coding agents are increasingly used as iterative development partners, but most benchmarks still evaluate one specification followed by one final assessment. This leaves out a basic question: can an agent keep its own codebase working as requirements change? We introduce EvoCode-Bench, a benchmark of 26 stateful coding tasks and 227 evaluated rounds. Each task preserves the agent's workspace for 5"
+  },
+  "2606.29957": {
+    "title": "SWE-Together: Evaluating Coding Agents in Interactive User Sessions",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "Most coding-agent benchmarks are static: an agent receives a complete task description up front and is judged only by its final code. Real coding assistance is interactive, with users clarifying goals, adding constraints, and correcting mistakes over multiple turns. We introduce SWE-Together, a multi-turn benchmark reconstructed from real user-agent coding sessions. To make real interactions verif"
+  },
+  "2602.01655": {
+    "title": "ProjDevBench: Benchmarking AI Coding Agents on End-to-End Project Development",
+    "q": "frontend coding agents benchmark",
+    "summary": "Recent coding agents can generate complete codebases from simple prompts, yet existing evaluations focus on issue-level bug fixing and lag behind end-to-end development. We introduce ProjDevBench, an end-to-end benchmark that provides project requirements to coding agents and evaluates the resulting repositories. Combining Online Judge (OJ) testing with LLM-assisted code review, the benchmark eval"
+  },
+  "2607.07744": {
+    "title": "PERFOPT-Bench: Evaluating Coding Agents on Software Performance Optimization",
+    "q": "frontend coding agents benchmark",
+    "summary": "Coding-agent benchmarks have largely measured whether agents can produce functionally correct patches, but production software also demands measurable speedups on real execution targets. Performance optimization is a distinct agentic task: agents must profile executions, diagnose cross-layer bottlenecks, edit code without breaking correctness, and verify that gains are reproducible rather than mea"
+  },
+  "2611.17440": {
+    "title": "Interpreting Coding Agents Through Their Behavioral Trajectories",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "Standard coding-agent benchmarks primarily evaluate binary task success, treating execution as a black box and obscuring the behaviors that produce those outcomes. We analyze a large corpus of 143,209 execution trajectories from 125 agent configurations spanning 117 unique models. To enable comparisons across heterogeneous agent interfaces, we develop a rule-based parser that maps raw execution tr"
+  },
+  "2605.15846": {
+    "title": "RoadmapBench: Evaluating Long-Horizon Agentic Software Development Across Version Upgrades",
+    "q": "coding agent scaffold benchmark",
+    "summary": "Coding agents are increasingly deployed in real software development, where a single version iteration requires months of coordinated work across many files. However, most existing benchmarks focus predominantly on single-issue bug fixes from Python repositories, with coarse pass/fail evaluation outcomes, and thus fail to capture long-horizon, multi-target development at real engineering scale. To"
+  },
+  "2611.20535": {
+    "title": "VAHBench: A Harness Benchmark for Agentic Long-Video Generation",
+    "q": "harness benchmark agents",
+    "summary": "AI agents are commonly used for everyday information retrieval and coding. We ask whether they can also interpret human requests and turn them into complete videos. We introduce VAHBench, a benchmark that tests this ability through five short-drama briefs specifying story, characters, dialogue and duration. Agents plan and carry out production using shared generation tools. Evaluation combines vid"
+  },
+  "2603.19708": {
+    "title": "WorldAgents: Can Foundation Image Models be Agents for 3D World Models?",
+    "q": "harness benchmark agents",
+    "summary": "Given the remarkable ability of 2D foundation image models to generate high-fidelity outputs, we investigate a fundamental question: do 2D foundation image models inherently possess 3D world model capabilities? To answer this, we systematically evaluate multiple state-of-the-art image generation models and Vision-Language Models (VLMs) on the task of 3D world synthesis. To harness and benchmark th"
+  },
+  "2603.20075": {
+    "title": "Agentic Harness for Real-World Compilers",
+    "q": "harness benchmark agents",
+    "summary": "Compilers are critical to modern computing, yet fixing compiler bugs is difficult. While recent large language model (LLM) advancements enable automated bug repair, compiler bugs pose unique challenges due to their complexity, deep cross-domain expertise requirements, and sparse, non-descriptive bug reports, necessitating compiler-specific harnesses. To bridge the gap, we introduce llvm-harness, t"
+  },
+  "2609.19607": {
+    "title": "DeltaSelect: Affordable A/B Testing for Coding Agents",
+    "q": "harness benchmark agents",
+    "summary": "Coding-agent benchmarks are built for broad and comprehensive comparisons, not frequent development decisions. Individual runs vary, full suites are expensive, and the benchmark harness may differ from the harness used in practice. In a resampling analysis of DeepSWE's published trials, only 19.5% of tasks (22 of 113) had a fifth-percentile Pearson correlation of at least 0.50 with full-benchmark "
+  },
+  "2508.18993": {
+    "title": "GitTaskBench: A Benchmark for Code Agents Solving Real-World Tasks\n  Through Code Repository Leveraging",
+    "q": "harness benchmark agents",
+    "summary": "Beyond scratch coding, exploiting large-scale code repositories (e.g.,\nGitHub) for practical tasks is vital in real-world software development, yet\ncurrent benchmarks rarely evaluate code agents in such authentic,\nworkflow-driven scenarios. To bridge this gap, we introduce GitTaskBench, a\nbenchmark designed to systematically assess this capability via 54 realistic\ntasks across 7 modalities and 7 d"
+  },
+  "2609.04280": {
+    "title": "EVOHARNESSBENCH: Can Your Agents Keep Pace with an Evolving Harness?",
+    "q": "harness benchmark agents",
+    "summary": "Modern LLM-based agents operate through a harness of tools, reusable skills, and specialist agents that shapes what they observe and what they can do. In practice, this harness continually evolves as new capabilities are added. We introduce EVOHARNESSBENCH, a benchmark for evaluating agents under controlled harness evolution across three axes (tools, skills, and agents). Unlike existing continual-"
+  },
+  "2607.10079": {
+    "title": "MAG: A Web-Agent Benchmark and Harness for Multimodal Action and Guide Generation",
+    "q": "harness benchmark agents",
+    "summary": "Digital Adoption Platforms (DAPs) are embedded overlays widely used on web systems to guide users through operations inside a page, helping them get started with unfamiliar interfaces quickly. Completing a real task, however, rarely means clicking a few buttons on a single page: it takes a sequence of actions that unfolds across changing page states. Prior studies have also treated automated web a"
+  },
+  "2611.32946": {
+    "title": "ShellBench: What Matters More for AI Agents, Models, or Harness for Everyday Tasks",
+    "q": "harness benchmark agents",
+    "summary": "The use of AI agents among the general public has been increasing exponentially throughout 2026, though it is often hard for users to determine which configuration is most effective for their personal use. To help provide clarity here we introduce ShellBench, 100 day-to-day tasks based on more than 10 million user requests, each set in a realistic workspace with messy files and competing data sour"
+  },
+  "2611.33757": {
+    "title": "TransHarness: From Benchmark Overfitting to Transferable Harness Evolution",
+    "q": "harness benchmark agents",
+    "summary": "Harness evolution offers a path to improving coding agents without updating model weights. However, existing methods can overfit their evolution benchmarks, producing gains that fail to carry over to new tasks. To address this challenge, we introduce Transferable Harness Evolution (TransHarness), which evolves harness intervention policies from same-task success-failure contrasts. These policies c"
+  },
+  "2611.10063": {
+    "title": "Done Is Not Correct: Measuring Silent Failures and Self-Verification Calibration When LLM Agents Take CAD Actions",
+    "q": "harness benchmark agents",
+    "summary": "When a large language model (LLM) agent writes parametric CAD code from a natural-language specification, syntactic success decouples from semantic correctness. We release a benchmark and harness that measure this gap directly: 13 specification tasks whose every requirement maps to machine-checkable properties of the produced B-rep, measured by the kernel against published tolerance bands, with re"
+  },
+  "2606.14832": {
+    "title": "PhoneHarness: Harnessing Phone-Use Agents through Mixed GUI, CLI, and Tool Actions",
+    "q": "harness benchmark agents",
+    "summary": "Phone agents are increasingly expected to complete real mobile workflows rather than merely predict the next screen action. However, much of the current mobile-agent literature still evaluates agents primarily as GUI controllers that observe a screen, emit taps and swipes, and are scored by target app state. Real phone-use tasks are broader: they require deciding when to use app GUIs, device-side "
+  },
+  "2610.17331": {
+    "title": "Do Theorem Provers Need Theorem-Proving Agents? mini-Lean-agent: A Coding-Agent Baseline for Lean",
+    "q": "harness benchmark agents",
+    "summary": "General-purpose coding agents use standard shell and file interactions, yet formal theorem-proving agents often rely on specialized, ad-hoc tooling. This makes it difficult to determine which components of theorem-proving agents provide benchmark gains: an improved base model, a specialized harness, a specific tool, or a combination of any of them. We introduce mini-Lean-agent, a deliberately mini"
+  },
+  "2607.28033": {
+    "title": "DataClawEval: A Benchmark for Data Engineering Agents in Real Industrial Harness",
+    "q": "harness benchmark agents",
+    "summary": "Large language models (LLMs) and LLM-based agents are increasingly being deployed to automate complex workflows, promising to revolutionize data management and processing. However, existing benchmarks predominantly focus on simplified Text-to-SQL translation or data analysis, leaving the critical and complex domain of end-to-end data engineering largely unexplored. To bridge this gap, we introduce"
+  },
+  "2610.32483": {
+    "title": "When Agents Fail: Model or Harness--Who's to Blame?",
+    "q": "harness benchmark agents",
+    "summary": "LLM agents combine models with execution harnesses, so agentic benchmark performance reflects their joint behavior. We argue that harnesses should therefore be evaluated through their interactions with underlying models. We develop a framework combining five complementary measures: (i) Valid Completion Rate (VCR), how reliably agents finish normally and deliver evaluable results, irrespective of t"
+  },
+  "2402.17553": {
+    "title": "OmniACT: A Dataset and Benchmark for Enabling Multimodal Generalist\n  Autonomous Agents for Desktop and Web",
+    "q": "harness benchmark agents",
+    "summary": "For decades, human-computer interaction has fundamentally been manual. Even\ntoday, almost all productive work done on the computer necessitates human input\nat every step. Autonomous virtual agents represent an exciting step in\nautomating many of these menial tasks. Virtual agents would empower users with\nlimited technical proficiency to harness the full possibilities of computer\nsystems. They coul"
+  },
+  "2409.13773": {
+    "title": "A Case Study of Web App Coding with OpenAI Reasoning Models",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "This paper presents a case study of coding tasks by the latest reasoning\nmodels of OpenAI, i.e. o1-preview and o1-mini, in comparison with other\nfrontier models. The o1 models deliver SOTA results for WebApp1K, a single-task\nbenchmark. To this end, we introduce WebApp1K-Duo, a harder benchmark doubling\nnumber of tasks and test cases. The new benchmark causes the o1 model\nperformances to decline si"
+  },
+  "2603.17104": {
+    "title": "When the Specification Emerges: Benchmarking Faithfulness Loss in Long-Horizon Coding Agents",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "Current coding-agent benchmarks usually pro- vide the full task specification upfront. Real research coding often does not: the intended system is progressively disclosed through in- teraction, requiring the agent to track durable design commitments across a long session. We introduce a benchmark for this setting and study faithfulne Ss Loss U nder eM ergent s Pecification (SLUMP), defined as the "
+  },
+  "2612.02506": {
+    "title": "MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "Coding agents now open pull requests, yet are judged almost entirely by whether their changes pass the tests. Passing tests is necessary but not sufficient for a merge: a maintainer also asks whether the change stays within the request, fits the codebase and comes with adequate tests, and whether its author's report can be trusted. We introduce MergeReady-Bench, a benchmark of 50 tasks built from "
+  },
+  "2604.14228": {
+    "title": "Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "Claude Code is an agentic coding tool that can run shell commands, edit files, and call external services on behalf of the user. This study describes its comprehensive architecture by analyzing the publicly available TypeScript source code and further comparing it with OpenClaw, an independent open-source AI agent system that answers many of the same design questions from a different deployment co"
+  },
+  "2502.00226": {
+    "title": "HackerRank-ASTRA: Evaluating Correctness & Consistency of Large Language\n  Models on cross-domain multi-file project problems",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "Evaluating the real-world applicability of large language models (LLMs)\nprovides valuable insights for their development and use in software\ndevelopment tasks. Existing benchmarks often focus on standalone coding\nproblems or specific libraries, overlooking multi-file, project-based scenarios\nand lacking a rigorous evaluation of consistency. The HackerRank-ASTRA\nBenchmark introduces project-based c"
+  },
+  "2607.16617": {
+    "title": "DataFlow-Harness: A Grounded Code-Agent Platform for Constructing Editable LLM Data Pipelines",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "Large language models (LLMs) are increasingly used to automate data-processing workflows, yet coding agents typically produce scripts that are not automatically materialized as persistent, editable platform artifacts. We call this disconnect the NL2Pipeline gap. To bridge it, we introduce DataFlow-Harness, a platform that guides an LLM agent to construct platform-native directed acyclic graphs (DA"
+  },
+  "2603.16011": {
+    "title": "Evaluating Agentic Optimization on Large Codebases",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "Large language model (LLM) coding agents increasingly operate at the repository level, motivating benchmarks that evaluate their ability to optimize entire codebases under realistic constraints. Existing code benchmarks largely rely on synthetic tasks, binary correctness signals, or single-objective evaluation, limiting their ability to assess holistic optimization behavior. We introduce FormulaCo"
+  },
+  "2501.01257": {
+    "title": "CodeElo: Benchmarking Competition-level Code Generation of LLMs with\n  Human-comparable Elo Ratings",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "With the increasing code reasoning capabilities of existing large language\nmodels (LLMs) and breakthroughs in reasoning models like OpenAI o1 and o3,\nthere is a growing need to develop more challenging and comprehensive\nbenchmarks that effectively test their sophisticated competition-level coding\nabilities. Existing benchmarks, like LiveCodeBench and USACO, fall short due to\nthe unavailability of "
+  },
+  "2609.21562": {
+    "title": "GameLogicBench: Evaluating Coding Agents on Runtime Game Logic with Tick-Level State Assertions",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "Coding agents can modify and test code across large software projects. Game development is a domain where agents must implement gameplay rules. A game can end in a valid state even after violating its rules during the run. Current game-development benchmarks replay fixed examples, score videos, or ask another model to judge the result. However, no existing benchmark checks game rules throughout ex"
+  },
+  "2607.02931": {
+    "title": "VERITAS: Towards a General-Purpose Replication Tool for Scientific Research",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "AI tools are accelerating scientific publication while the systems that review it struggle to keep up, and independent verification of published research has become both harder and more important. As manual replication is slow and expensive, a growing line of work uses coding agents to automate parts of the process. Existing efforts are largely packaged as benchmarks with companion agents that onl"
+  },
+  "2611.17955": {
+    "title": "WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "Web agents powered by large language and vision-language models are increasingly applied to realistic browser work that spans heterogeneous applications, multimodal content, and stateful workflows. However, existing reproducible web-agent benchmarks cover only a small number of web applications drawn from a few software categories, and restrict modality to text and vision. Live benchmarks broaden "
+  },
+  "2505.07473": {
+    "title": "Web-Bench: A LLM Code Benchmark Based on Web Standards and Frameworks",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "The application of large language models (LLMs) in the field of coding is\nevolving rapidly: from code assistants, to autonomous coding agents, and then\nto generating complete projects through natural language. Early LLM code\nbenchmarks primarily focused on code generation accuracy, but these benchmarks\nhave gradually become saturated. Benchmark saturation weakens their guiding\nrole for LLMs. For e"
+  },
+  "2608.09072": {
+    "title": "A Unified Issue Resolution Benchmark for Requirement Clarification, Planning, and Code Generation for Coding Agents",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "Large language model-powered coding agents are increasingly used to modify existing code repositories, for example, by adding features or fixing bugs. Yet existing repository-level benchmarks typically evaluate only whether the final patch passes tests. Satisfying a user request requires a long chain of interdependent reasoning and decisions: an agent must recover explicit and implicit requirement"
+  },
+  "2608.00267": {
+    "title": "LoopsBench: From Harness Engineering to Loop Engineering in Coding Agent Evaluation",
+    "q": "Claude Code OpenCode comparison benchmark",
+    "summary": "Coding agent infrastructure is shifting from harness engineering toward loop engineering as coding agents are deployed for sustained long-horizon software development. Existing benchmarks often center on localized tasks or end-state outcomes, offering limited insight into sustained execution. We introduce LOOPSBENCH, a long-horizon benchmark for loop engineering in coding agent evaluation. Each ta"
+  },
+  "2608.03474": {
+    "title": "MT-Web2Code: Benchmarking Coding Agents on Multi-Turn Regional Reconstruction and Localized Modification",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "Recent advances in Large Vision-Language Models (LVLMs) have demonstrated impressive capabilities in web UI generation. However, existing benchmarks predominantly focus on single-turn full-page generation from scratch, overlooking the iterative workflow of real-world frontend engineering, where developers repeatedly reconstruct missing regions and modify localized elements within existing codebase"
+  },
+  "2603.26648": {
+    "title": "Vision2Web: A Hierarchical Benchmark for Visual Website Development with Agent Verification",
+    "q": "frontend coding agents benchmark",
+    "summary": "Recent advances in large language models have improved the capabilities of coding agents, yet systematic evaluation of complex, end-to-end website development remains limited. To address this gap, we introduce Vision2Web, a hierarchical benchmark for visual website development, spanning from static UI-to-code generation, interactive multi-page frontend reproduction, to long-horizon full-stack webs"
+  },
+  "2612.33947": {
+    "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
+    "q": "frontend coding agents benchmark",
+    "summary": "Coding agents have made substantial progress in bug fixing and feature development, yet their ability to independently build complete, real-world software remains insufficiently evaluated. Existing benchmarks either rely on predefined codebases and specifications, restrict black-box reconstruction to CLI tools, or evaluate isolated UI rendering rather than complete end-to-end workflows. To close t"
+  },
+  "2602.03798": {
+    "title": "FullStack-Agent: Enhancing Agentic Full-Stack Web Coding via Development-Oriented Testing and Repository Back-Translation",
+    "q": "frontend coding agents benchmark",
+    "summary": "Assisting non-expert users to develop complex interactive websites has become a popular task for LLM-powered code agents. However, existing code agents tend to only generate frontend web pages, masking the lack of real full-stack data processing and storage with fancy visual effects. Notably, constructing production-level full-stack web applications is far more challenging than only generating fro"
+  },
+  "2607.20911": {
+    "title": "Tencent WorkBuddy Bench: A Multi-Domain Coding-Agent Benchmark with Contamination-Resistant Task Construction",
+    "q": "frontend coding agents benchmark",
+    "summary": "We introduce Tencent WorkBuddy Bench, a multi-domain evaluation suite for coding agents; this report documents its construction methodology, scoring protocol, and a cross-model leaderboard. At its core is a unified evaluation framework for constructing and running distribution-informed coding-agent tasks across four work domains - Code, Web, Office, and Security. Rather than adapting public issue "
+  },
+  "2611.20882": {
+    "title": "Accelerate Bench: Evaluating Agents for Application-Level Program Optimization",
+    "q": "frontend coding agents benchmark",
+    "summary": "Application optimization requires coding agents to discover useful changes and coordinate them across a complete program while preserving the required computation. We introduce Accelerate Bench, a benchmark of 32 CPU optimization tasks adapted from scientific applications and supercomputing competitions. Each task provides a working program and specifies the workload, correctness requirements, tim"
+  },
+  "2609.04611": {
+    "title": "\u03c4^\u03c4-Bench: An Environment for End-To-End, Realistic Agent Construction",
+    "q": "frontend coding agents benchmark",
+    "summary": "LLM agents are rapidly becoming production software, deployed to handle customer service, adjudicate disputes, and operate internal systems. Notably, the work of building them is increasingly handed to coding agents, yet existing benchmarks say little about whether an AI system can deliver one under the conditions of a real client engagement. We introduce \u03c4^\u03c4-bench (pronounced hyper-tau-bench), a "
+  },
+  "2612.16984": {
+    "title": "Can Coding Agents Build Search Engines?",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "Can coding agents autonomously build effective and efficient search engines in real-world scenarios? To systematically investigate this question, we introduce Search-Engine Bench, the first benchmark for evaluating coding agents' capabilities in search engine development and optimization. Search-Engine Bench comprises 47 realistic tasks spanning the modern search stack, including building and opti"
+  },
+  "2610.13361": {
+    "title": "AgentSWE: Can Coding Agents Build the Agent You Actually Want?",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "As the production of software passes into the hands of software itself, coding agents are increasingly commissioned to build agents fitted to their users' own workflows. This delegation carries a quiet assumption, that the delivered agent will faithfully serve the requirement it was built for, rather than merely appear to. No existing benchmark tests that assumption. We introduce AgentSWE, a bench"
+  },
+  "2410.16946": {
+    "title": "Self-Evolving Multi-Agent Collaboration Networks for Software\n  Development",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "LLM-driven multi-agent collaboration (MAC) systems have demonstrated\nimpressive capabilities in automatic software development at the function\nlevel. However, their heavy reliance on human design limits their adaptability\nto the diverse demands of real-world software development. To address this\nlimitation, we introduce EvoMAC, a novel self-evolving paradigm for MAC\nnetworks. Inspired by tradition"
+  },
+  "2609.38345": {
+    "title": "OpenCollab: A Multi-Agent Coding Framework with Programmable Collaboration and Controllable Runtime",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "Multi-agent coding systems are designed to tackle complex software engineering tasks through collaboration. However, existing evaluations typically assume configured organizations are followed faithfully, whereas reality differs. This behavioral gap, combined with differences in underlying system components, prevents clear attribution of observed gains. To this end, we introduce OpenCollab, a mult"
+  },
+  "2601.13295": {
+    "title": "CooperBench: Why Coding Agents Cannot be Your Teammates Yet",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "Resolving team conflicts requires not only task-specific competence, but also social intelligence to find common ground and build consensus. As AI agents increasingly collaborate on complex work, they must develop coordination capabilities to function as effective teammates. Yet we hypothesize that current agents lack these capabilities. To test this, we introduce CooperBench, a benchmark of over "
+  },
+  "2609.32662": {
+    "title": "AsynCodeBench: Benchmarking Collaboration of Asynchronous Multi-Agent Systems in Software Engineering",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "Multi-agent coding has emerged as an increasingly active direction in software engineering, where complex development tasks are decomposed across multiple specialized agents working on different parts of the problem. Despite the shift from individual problem solving to distributed collaboration, multi-agent systems still lack a direct measure of collaboration and are largely evaluated through task"
+  },
+  "2602.10975": {
+    "title": "FeatureBench: Benchmarking Agentic Coding for Complex Feature Development",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "Agents powered by large language models (LLMs) are increasingly adopted in the software industry, contributing code as collaborators or even autonomous developers. As their presence grows, it becomes important to assess the current boundaries of their coding abilities. Existing agentic coding benchmarks, however, cover a limited task scope, e.g., bug fixing within a single pull request (PR), and o"
+  },
+  "2611.01728": {
+    "title": "MAC-Bench: Benchmarking Multi-Agent Collaboration via Interconnected Tasks",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "Large language model (LLM)-based multi-agent systems (MAS) tackle challenging tasks by dividing work among agents and coordinating their contributions toward shared objectives. Evaluating these systems therefore requires benchmarks that assess not only task-solving performance but also the ability to handle interdependent work. However, existing benchmarks often emphasize task difficulty without s"
+  },
+  "2604.13946": {
+    "title": "CollabCoder: Plan-Code Co-Evolution via Collaborative Decision-Making for Efficient Code Generation",
+    "q": "multi-agent coding benchmark collaboration",
+    "summary": "Automated code generation remains a persistent challenge in software engineering, as conventional multi-agent frameworks are often constrained by static planning, isolated execution, high computational overhead, and limited adaptability to complex tasks. This paper introduces CollabCoder, a novel Plan-Code Co-Evolution framework that improves code generation through dynamic multi-agent collaborati"
+  },
+  "2606.19613": {
+    "title": "StaminaBench: Stress-Testing Coding Agents over 100 Interaction Turns",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "We introduce StaminaBench, a benchmark that measures the stamina of coding agents: how many consecutive interaction turns (change requests) they can handle before failing. Unlike the prevailing fraction-of-tasks-solved metric, this matches real vibe-coding where sessions run dozens or hundreds of turns. In StaminaBench, agents implement a REST API server and modify it across a tunable number of pr"
+  },
+  "2509.00629": {
+    "title": "Can Multi-turn Self-refined Single Agent LMs with Retrieval Solve Hard\n  Coding Problems?",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "Among the hardest tasks for humans are those found in competitive programming\nwhere problems require sophisticated algorithmic thinking, puzzle solving, and\nthe creation of effective code. As a domain to assess language models (LMs), it\nhas not received enough attention, though. This study presents the ICPC\nbenchmark, which consists of 254 international collegiate programming contest\n(ICPC) tasks."
+  },
+  "2511.13998": {
+    "title": "LoCoBench-Agent: An Interactive Benchmark for LLM Agents in Long-Context Software Engineering",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "As large language models (LLMs) evolve into sophisticated autonomous agents capable of complex software development tasks, evaluating their real-world capabilities becomes critical. While existing benchmarks like LoCoBench~qiu2025locobench assess long-context code understanding, they focus on single-turn evaluation and cannot capture the multi-turn interactive nature, tool usage patterns, and adap"
+  },
+  "2609.35357": {
+    "title": "Do Coding Agents Reuse Existing Code or Reinvent the Wheel?",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "Coding agents are increasingly deployed for iterative development on real repositories, yet existing evaluation barely answers a basic question: do coding agents reuse existing code or reinvent the wheel? The question matters: every duplicated implementation is a fix applied twice and agents produce code far faster than humans can audit, so redundancy accumulates unsupervised. Thus, we present Rep"
+  },
+  "2605.15315": {
+    "title": "Context Pruning for Coding Agents via Multi-Rubric Latent Reasoning",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "LLM-powered coding agents spend the majority of their token budget reading repository files, yet much of the retrieved code is irrelevant to the task at hand. Existing learned pruners compress this context with a single-objective sequence labeler, collapsing all facets of code relevance into one score and one transition matrix. We show that this formulation creates a modeling bottleneck: a single "
+  },
+  "2606.30573": {
+    "title": "SWE-INTERACT: Reimagining SWE Benchmarks as User-Driven Long-Horizon Coding Sessions",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "We introduce SWE-Interact, a new testbed for evaluating coding agents on multi-turn, interactive, user-driven software engineering tasks. Existing frontier SWE benchmarks typically provide complete requirements upfront and evaluate agents on autonomous implementation. In contrast, SWE-Interact places agents in a realistic developer workflow: a carefully designed user simulator starts with vague or"
+  },
+  "2609.14992": {
+    "title": "MTAC-IFBench: Benchmarking Instruction-Following in Multi-Turn Agentic Coding",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "Recently, the rapid development of large language models (LLMs) has reshaped software engineering by enabling autonomous code agents that plan, execute, and utilize external tools iteratively to tackle complex tasks. Beyond achieving functional correctness, these agents must faithfully follow process instructions and constraints throughout the development lifecycle. However, existing benchmarks ty"
+  },
+  "2603.22435": {
+    "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "\"Code-as-Policy\" considers how executable code can complement data-intensive Vision-Language-Action (VLA) methods, yet their effectiveness as autonomous controllers for embodied manipulation remains underexplored. We present CaP-X, an open-access framework for systematically studying Code-as-Policy agents in robot manipulation. At its core is CaP-Gym, an interactive environment in which agents con"
+  },
+  "2612.17181": {
+    "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with "
+  },
+  "2610.06910": {
+    "title": "GAMEGO: Training Game-Dev Agents with Synthetic Trajectories Anchored in Real-World Assets",
+    "q": "coding agent multi-turn benchmark",
+    "summary": "Recent advances in Large Language Models (LLMs) have demonstrated remarkable capabilities in web front-end execution, with browser-based game generation emerging as a particularly prominent frontier. While previous efforts frequently rely on complex multi-turn workflows or focus on static game evaluation benchmarks, this work targets direct end-to-end real-world game synthesis driven by coding age"
+  }
+}

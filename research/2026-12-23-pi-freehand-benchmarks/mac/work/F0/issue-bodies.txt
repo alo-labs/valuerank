@@ -1,0 +1,235 @@
+--- #6 ---
+Freehand mode leaks into every child process, not just pi runs started from bash
+### Problem
+
+`--freehand` passes the mode down by writing to the parent's own environment (`src/index.ts`, around lines 102–120):
+
+```ts
+process.env.PI_FREEHAND = "1"; // children inherit the mode
+process.env.PI_FREEHAND_DEPTH = String(depth + 1);
+// ...plus PI_FREEHAND_BUDGET_USD / _TOKENS in updateChildEnv()
+```
+
+The intent (README, "Nested runs") is that `pi -p` runs the model starts **through bash** inherit the mode. But because `process.env` itself is changed, *every* process the parent spawns after that point inherits it: subagent extensions, helpers spawned by other extensions, and any MCP stdio server started later in the session.
+
+The case that hit me: a subagent extension (in the style of pi's `examples/extensions/subagent`) spawns `pi --mode json -p --tools read,grep,find,ls,bash --append-system-prompt <agent.md> ...` with the default inherited env. Under a `--freehand` parent, each subagent then:
+
+- has its `--tools` list masked down to `bash` (+ MCP), so `read`/`grep`/`write` disappear even though the agent definition asks for them;
+- gets Freehand's prompt in place of pi's preamble;
+- runs on whatever model the agent specifies. Often that is a Sonnet/Haiku-class model, which the README itself advises against using with Freehand.
+
+It also gains nothing from the roll-up: the child runs in `--mode json`, not print mode, so no `[freehand:usage]` marker is written, and its output does not pass through the parent's bash tool anyway.
+
+### Reproduce
+
+1. Have any extension that spawns `pi` as a child process without setting `env` (e.g. the subagent example).
+2. `pi --freehand` (with that tool kept in the mask, e.g. `PI_FREEHAND_TOOLS=+subagent`).
+3. Have a subagent run `env | grep PI_FREEHAND`. It shows `PI_FREEHAND=1` and `PI_FREEHAND_DEPTH=1`, and the subagent's declared tools other than `bash` are gone.
+
+### Proposal
+
+Scope the inheritance to the bash tool instead of `process.env`. pi's bash tool supports a `spawnHook` that can set the env per command (`docs/extensions.md`, "spawn hook"; `examples/extensions/bash-spawn-hook.ts`):
+
+```ts
+const bash = createBashTool(cwd, {
+  spawnHook: ({ command, cwd, env }) => ({
+    command,
+    cwd,
+    env: { ...env, ...freehandChildEnv() }, // PI_FREEHAND, _DEPTH, remaining budgets
+  }),
+});
+```
+
+This keeps the documented behaviour (bash → `pi -p` children inherit mode, depth and budget, and roll-up works) while leaving other extensions' children alone. Computing the budget in the hook would also replace the `updateChildEnv()` call before each bash tool call.
+
+Trade-offs I can see:
+
+- Registering a `bash` override may conflict with other extensions that also override `bash` (e.g. the ssh example).
+- A user who starts with `PI_FREEHAND=1 pi` has the variable in their shell, so everything inherits it regardless; this only fixes the `--freehand` path.
+
+If the override is unattractive, a fallback would be an opt-out such as `PI_FREEHAND_INHERIT=bash|all` (default `all` to preserve current behaviour). But that can't be implemented without some per-spawn hook either, so the `spawnHook` route seems like the real fix.
+
+### Current workaround
+
+Strip `PI_FREEHAND*` from the env in the consuming extension before `spawn()`. That works, but every extension that spawns `pi` would need the same patch.
+
+---
+*Drafted with Claude Code.*
+
+
+--- #5 ---
+Build(deps-dev): Bump the dev group with 4 updates
+Bumps the dev group with 4 updates: [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome), [@earendil-works/pi-ai](https://github.com/earendil-works/pi/tree/HEAD/packages/ai), [@earendil-works/pi-coding-agent](https://github.com/earendil-works/pi/tree/HEAD/packages/coding-agent) and [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node).
+
+Updates `@biomejs/biome` from 2.6.10 to 2.6.11
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a href="https://github.com/biomejs/biome/releases">@​biomejs/biome's releases</a>.</em></p>
+<blockquote>
+<h2>Biome CLI v2.6.11</h2>
+<h2>2.6.11</h2>
+<h3>Patch Changes</h3>
+<ul>
+<li>
+<p><a href="https://redirect.github.com/biomejs/biome/pull/13537">#13537</a> <a href="https://github.com/biomejs/biome/commit/751a1277c174883757bc3473d157658baad842bd"><code>751a127</code></a> Thanks <a href="https://github.com/dyc3"><code>@​dyc3</code></a>! - Added the nursery rule <a href="https://biomejs.dev/linter/rules/no-unsafe-member-access/"><code>noUnsafeMemberAccess</code></a>, which reports property accesses on values typed as <code>any</code>, and computed accesses whose key is typed as <code>any</code>.</p>
+<pre lang="ts"><code>declare const value: any;
+value.name;
+</code></pre>
+</li>
+<li>
+<p><a href="https://redirect.github.com/biomejs/biome/pull/13532">#13532</a> <a href="https://github.com/biomejs/biome/commit/f626d120d87e7ebeef05dc8d1ab30ea0deb2df6b"><code>f626d12</code></a> Thanks <a href="https://github.com/dyc3"><code>@​dyc3</code></a>! - Added the nursery rule <a href="https://biomejs.dev/linter/rules/use-await-instead-of-then/"><code>useAwaitInsteadOfThen</code></a>, which reports <code>.then()</code>, <code>.catch()</code>, and <code>.finally()</code> calls inside functions and suggests using <code>await</code> instead.</p>
+<pre lang="js"><code>function example() {
+    return myPromise.then(doSomethingSync);
+}
+</code></pre>
+</li>
+<li>
+<p><a href="https://redirect.github.com/biomejs/biome/pull/13604">#13604</a> <a href="https://github.com/biomejs/biome/commit/b0cba6cddb50d9aa9ad6f9c8678a7cad21fa6ab3"><code>b0cba6c</code></a> Thanks <a href="https://github.com/dyc3"><code>@​dyc3</code></a>! - Added the nursery rule <a href="https://biomejs.dev/linter/rules/use-consistent-generic-constructors/"><code>useConsistentGenericConstructors</code></a>, which requires the type arguments of a constructor call to be written in one place: on the constructor call (default) or on the type annotation.</p>
+<pre lang="ts"><code>const map: Map&lt;string, number&gt; = new Map();
+</code></pre>
+</li>
+<li>
+<p><a href="https://redirect.github.com/biomejs/biome/pull/13529">#13529</a> <a href="https://github.com/biomejs/biome/commit/ec307b134490f76eee55974f140fe10895a933c3"><code>ec307b1</code></a> Thanks <a href="https://github.com/dyc3"><code>@​dyc3</code></a>! - Added the new nursery rule <a href="https://biomejs.dev/linter/rules/use-package-json-valid-os/"><code>usePackageJsonValidOs</code></a>, which reports an <code>os</code> field in <code>package.json</code> that isn't an array of known operating systems. The <code>os</code> field lists the operating systems that the package supports.</p>
+<p>For example, the rule reports the following <code>package.json</code> file because <code>windows</code> isn't an operating system that package managers recognize. Package managers use <code>win32</code> instead:</p>
+<pre lang="json"><code>{
+  &quot;name&quot;: &quot;my-package&quot;,
+  &quot;os&quot;: [&quot;windows&quot;]
+}
+</code></pre>
+</li>
+<li>
+<p><a href="https://redirect.github.com/biomejs/biome/pull/13531">#13531</a> <a href="https://github.com/biomejs/biome/commit/1a974931747f6bb98b1555f4888f1ed77719f5cf"><code>1a97493</code></a> Thanks <a href="https://github.com/dyc3"><code>@​dyc3</code></a>! - Added the new nursery rule <a href="https://biomejs.dev/linter/rules/use-promise-param-names/"><code>usePromiseParamNames</code></a>. It requires the parameters of the function passed to <code>new Promise()</code> to be named <code>resolve</code> and <code>reject</code>, in this order. A leading underscore, such as <code>_reject</code>, is allowed. The <code>resolveNames</code> and <code>rejectNames</code> options set other allowed names.</p>
+<pre lang="js"><code>new Promise((reject, resolve) =&gt; {});
+</code></pre>
+</li>
+<li>
+<p><a href="https://redirect.github.com/biomejs/biome/pull/13605">#13605</a> <a href="https://github.com/biomejs/biome/commit/e4f87bcb512719a836562e04da4be6c0f1e540f0"><code>e4f87bc</code></a> Thanks <a href="https://github.com/dyc3"><code>@​dyc3</code></a>! - Added the nursery rule <a href="https://biomejs.dev/linter/rules/use-set-has/"><code>useSetHas</code></a>, which reports arrays that can become a <code>Set</code> when <code>includes()</code> is called on them repeatedly.</p>
+<pre lang="js"><code>const allowed = [&quot;read&quot;, &quot;write&quot;];
+const isAllowed = (permission) =&gt; allowed.includes(permission);
+</code></pre>
+</li>
+</ul>
+<!-- raw HTML omitted -->
+</blockquote>
+<p>... (truncated)</p>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a href="https://github.com/biomejs/biome/commit/522d2c6b2754ca231033724e250a231de2c1bd87"><code>522d2c6</code></a> ci: release (<a href="https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome/issues/13642">#13642</a>)</li>
+<li><a href="https://github.com/biomejs/biome/commit/751a1277c174883757bc3473d157658baad842bd"><code>751a127</code></a> feat(lint): add noUnsafeMemberAccess (<a href="https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome/issues/13537">#13537</a>)</li>
+<li><a href="https://github.com/biomejs/biome/commit/f626d120d87e7ebeef05dc8d1ab30ea0deb2df6b"><code>f626d12</code></a> feat(lint): add useAwaitInsteadOfThen (<a href="https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome/issues/13532">#13532</a>)</li>
+<li><a href="https://github.com/biomejs/biome/commit/ec307b134490f76eee55974f140fe10895a933c3"><code>ec307b1</code></a> feat(lint): add usePackageJsonValidOs (<a href="https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome/issues/13529">#13529</a>)</li>
+<li><a href="https://github.com/biomejs/biome/commit/1a974931747f6bb98b1555f4888f1ed77719f5cf"><code>1a97493</code></a> feat(lint): add usePromiseParamNames (<a href="https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome/issues/13531">#13531</a>)</li>
+<li><a href="https://github.com/biomejs/biome/commit/56facc80b6cfe418ea81c72c71048c93228d53f2"><code>56facc8</code></a> feat(lint): add useRegexIgnoreCase (<a href="https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome/issues/13606">#13606</a>)</li>
+<li><a href="https://github.com/biomejs/biome/commit/e4f87bcb512719a836562e04da4be6c0f1e540f0"><code>e4f87bc</code></a> feat(lint): add useSetHas (<a href="https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome/issues/13605">#13605</a>)</li>
+<li><a href="https://github.com/biomejs/biome/commit/b0cba6cddb50d9aa9ad6f9c8678a7cad21fa6ab3"><code>b0cba6c</code></a> feat(lint): add useConsistentGenericConstructors (<a href="https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome/issues/13604">#13604</a>)</li>
+<li><a href="https://github.com/biomejs/biome/commit/ee49057d0fd397a8b10727707dd43ab910e86c47"><code>ee49057</code></a> feat(noUnknownAtRuleDescriptor): add <code>allow</code> option as an escape hatch (<a href="https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome/issues/13719">#13719</a>)</li>
+<li><a href="https://github.com/biomejs/biome/commit/6b67f606877684d32eb9ef5e955989e32fc38cbc"><code>6b67f60</code></a> feat(lint/css): add noUnknownAtRuleDescriptor (<a href="https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome/issues/13068">#13068</a>)</li>
+<li>Additional commits viewable in <a href="https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.11/packages/@biomejs/biome">compare view</a></li>
+</ul>
+</details>
+<br />
+
+Updates `@earendil-works/pi-ai` from 1.8.0 to 1.10.0
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a href="https://github.com/earendil-works/pi/releases">@​earendil-works/pi-ai's releases</a>.</em></p>
+<blockquote>
+<h2>v1.10.0</h2>
+<h3>New Features</h3>
+<ul>
+<li><strong>GPT-6.3 Astra</strong>: available on the <code>openai</code> and <code>openai-codex</code> providers. See <a href="https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/providers.md">Providers</a>.</li>
+<li><strong>llama.cpp thinking levels from the chat template</strong>: models whose template reports effort levels offer exactly those in <code>/thinking</code> (Qwen3.8: <code>low</code>, <code>medium</code>, <code>xhigh</code>), and a level turns thinking on even where the server sets <code>reasoning = off</code>. See <a href="https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/llama-cpp.md#thinking-levels">Thinking levels</a>.</li>
+<li><strong>Faster rendering of long transcripts</strong>: regular mode reuses unchanged rows above the screen, so a frame of a 50,000-line transcript takes about 8 ms instead of 57 ms, and wrapping non-ASCII text such as Cyrillic is about 8 times faster.</li>
+</ul>
+<h3>Breaking Changes</h3>
+<ul>
+<li>The <code>codemode</code> tool's <code>reachesTools</code> returns no tools: its scripts wait for tools that are still coming through pending namespaces, so an extension that registers tools late from its <code>tool_call</code> handler no longer learns which tools a script names. Declare such tools' namespace with <code>pi.registerPendingNamespace()</code> instead</li>
+</ul>
+<h3>Added</h3>
+<ul>
+<li>Added GPT-6.3 Astra (<code>gpt-6.3-astra</code>) to the <code>openai</code> and <code>openai-codex</code> providers. It rejects reasoning effort <code>none</code> and <code>minimal</code>, so thinking level <code>off</code> is unavailable</li>
+<li>Added <code>pi.registerPendingNamespace(namespace, ready)</code> and <code>pi.getPendingNamespaces()</code> to declare a tool namespace whose tools are still coming, named <code>&lt;namespace&gt;__&lt;tool&gt;</code>; <code>ready</code> resolves once they are registered or rejects with why they will not come. The <code>codemode</code> section lists it as connecting while none of its tools are there, and a codemode script may call its tools before they are registered, spelled in any case: the call shows as running and waits for them, a minute at most, then fails saying whether the namespace failed, is still connecting, or has no such tool. A lookup (<code>api()</code> and the others) that names a pending namespace waits for it the same way; a search across namespaces answers right away and lists the namespaces still connecting</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Codemode scripts no longer wait for MCP servers they might reach before they start. A server with <code>codemode</code> or <code>deferred</code> tools is a pending namespace while it connects without tools registered (its first connection, and a reconnect or sign-in after a failure): the <code>codemode</code> section lists it as connecting instead of the <code>mcp_servers</code> section, and only the calls and lookups that name it wait for it, so a slow server such as one that launches an application first holds up only the scripts that use it</li>
+<li>The one-time Pi to Radius intro no longer plays on startup.</li>
+<li>Made regular-mode rendering of long transcripts faster: rows above the screen whose line did not change reuse the last frame's result. A frame of a 50,000-line transcript takes about 8 ms instead of 57 ms, and the renderer holds about 40 MB less (<a href="https://redirect.github.com/earendil-works/pi/issues/6665">#6665</a>, <a href="https://redirect.github.com/earendil-works/pi/pull/12991">#12991</a> by <a href="https://github.com/petrroll"><code>@​petrroll</code></a>)</li>
+<li>Made wrapping, truncation and overlay compositing of non-ASCII text faster by skipping <code>Intl.Segmenter</code> for characters that always stand alone, including Greek and Cyrillic (<a href="https://redirect.github.com/earendil-works/pi/issues/6665">#6665</a>, <a href="https://redirect.github.com/earendil-works/pi/pull/12990">#12990</a> by <a href="https://github.com/petrroll"><code>@​petrroll</code></a>)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed the system prompt's <code>model</code> section naming the previous model after a model switch for extensions: <code>before_agent_start</code> (<code>event.systemPrompt</code>, <code>systemPromptOptions</code>, <code>ctx.getSystemPrompt()</code>) and <code>ctx.getSystemPromptOptions()</code> showed the model of the last reload, and an extension returning a <code>systemPrompt</code> built from it sent that model to the new one</li>
+<li>Fixed llama.cpp thinking levels: models whose chat template reports reasoning effort levels (llama.cpp's <code>chat_template_caps.reasoning_effort_levels</code>, such as Qwen3.8 with <code>low</code>, <code>medium</code>, <code>xhigh</code>) now offer exactly those levels and send them as <code>reasoning_effort</code> with <code>enable_thinking: true</code> in <code>chat_template_kwargs</code>, so a level also turns thinking on where the server or preset sets <code>reasoning = off</code>, instead of only off and medium with the template's default effort; sleeping models keep their thinking levels, and unloaded models keep the levels a refresh found while they ran (<a href="https://redirect.github.com/earendil-works/pi/issues/10702">#10702</a>, <a href="https://redirect.github.com/earendil-works/pi/pull/12992">#12992</a> by <a href="https://github.com/petrroll"><code>@​petrroll</code></a>, <a href="https://redirect.github.com/earendil-works/pi/pull/12994">#12994</a> by <a href="https://github.com/petrroll"><code>@​petrroll</code></a>)</li>
+<li>Fixed the cache miss notice blaming a model switch after cache warming on providers whose returned model ID differs from the configured one (e.g. GitHub Copilot <code>claude-opus-5.5</code> served as <code>claude-opus-5-5</code>) (<a href="https://redirect.github.com/earendil-works/pi/issues/13009">#13009</a>, <a href="https://redirect.github.com/earendil-works/pi/pull/13024">#13024</a> by <a href="https://github.com/petrroll"><code>@​petrroll</code></a>)</li>
+<li>Fixed the same <code>AGENTS.md</code> being added to the system prompt twice when the agent dir and an ancestor directory reach it through a symlink or, on Windows, in different casing (<code>PI_CODING_AGENT_DIR=C:\Temp\demo</code> for <code>C:\Temp\Demo</code>). Extension discovery now also loads a symlinked extension file once, and file edits now share one queue for a new file named in different casing on Windows (<a href="https://redirect.github.com/earendil-works/pi/issues/13004">#13004</a>, <a href="https://redirect.github.com/earendil-works/pi/issues/12534">#12534</a>, <a href="https://redirect.github.com/earendil-works/pi/issues/8116">#8116</a>, <a href="https://redirect.github.com/earendil-works/pi/pull/13027">#13027</a> by <a href="https://github.com/petrroll"><code>@​petrroll</code></a>)</li>
+<li>Fixed Qwen Token Plan models with a thinking toggle (qwen3.8, DeepSeek V4, Kimi K3.1) turning thinking level <code>off</code> into <code>low</code>, and capped thinking on toggle-only qwen3.6/qwen3.7 models with <code>thinking_budget</code> (<a href="https://redirect.github.com/earendil-works/pi/issues/12996">#12996</a>, <a href="https://redirect.github.com/earendil-works/pi/pull/13023">#13023</a> by <a href="https://github.com/petrroll"><code>@​petrroll</code></a>)</li>
+</ul>
+<h2>v1.9.1</h2>
+<h3>New Features</h3>
+<ul>
+<li>Shipped Radius memberships. Radius extends Pi, starting with Inference. Read more <a href="https://earendil.com/posts/radius/">here</a>.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The system prompt now names the model it is sent to in a <code>model</code> section, which follows model switches. Without it, Qwen4 35B A3B skipped reasoning on about half of its agent turns.</li>
+<li>Radius now defaults to <code>deepseek-v4.1-flash</code>; the <code>balanced</code> virtual model was retired.</li>
+</ul>
+<h3>Fixed</h3>
+
+--- #4 ---
+Count codemode usage and keep child markers out of codemode scripts
+## Problem
+
+Freehand mode keeps `codemode`, the default way pi reaches MCP servers, but two things went wrong inside codemode scripts:
+
+1. **A raw child marker leaked through.** Scripts read bash's `structuredContent.output`, which the `tool_result` handler passed through unchanged. A script that ran `pi -p` and returned an object passed the JSON-escaped `[freehand:usage]` line to the model and on to the parent's stdout, where a grandparent could count the child twice. This was seen in a live run.
+2. **Tool-reported usage was not counted.** Codemode reports the usage of `models.classify()` and `models.generateImages()` on its tool result, which the meter and budgets ignored.
+
+## Changes
+
+- `src/index.ts`: rewrite markers in a string `structuredContent.output` the same way as `content`, and add each tool result's own `usage` to the tally. pi reports a nested call's usage on its own event and merges it into the caller's message later, so each call is counted once.
+- `src/pricing.ts`: `tallyToolUsage()`. Tool usage names no model, so tokens with no cost make the cost unknown, as `tallyMessage` does.
+- `scripts/smoke-codemode.sh` / `just smoke-codemode [provider/model]`: a live check that a codemode script sees the `[child run]` summary, not the raw marker, and that `PI_FREEHAND_TOOLS=bash` uses bash alone. It runs `-ne -e builtin:codemode`, so an installed pi-freehand does not load twice.
+- Both smoke scripts: the optional model argument now expands safely under `set -u` on macOS's bash 3.2.
+- README/CHANGELOG/AGENTS: how scripts are checked, `--no-mcp` for bash-only runs (otherwise a late-connecting MCP server can offer `codemode` on turn 1, and that call is refused), `codemode.mode: "only"`, and the limit that a hard budget cannot stop `models.*` calls while a script runs.
+
+## Evidence
+
+- `just check`: typecheck, lint, 46 tests. The 3 new integration tests fail on `main` and pass here, and a unit test covers `tallyToolUsage`.
+- `scripts/smoke-codemode.sh`: **fails on `main`** ("a child marker leaked into the final answer") and **passes on this branch** with `azure-gw/gpt-6.2-sol` (cost n/a provider), with `google/gemini-flash-latest` (meter `$0.03 (self $0.02, 1 child run)`), and under `/bin/bash` 3.2 with no model argument.
+- Not verified live: the `models.*` cost path. No priced classifier or image model was reachable, so it is covered by unit and integration tests only.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01LwxK2Eoc6R2CfwAwseVwF1
+
+
+--- #3 ---
+Mask pi's tool selection instead of replacing it; keep MCP by default (0.2.0)
+## What
+
+Freehand mode becomes a mask over pi's tool selection instead of a replacement for it.
+
+- **Default:** keeps `bash`, `mcp__*` tools, the MCP resource tools, and `codemode` / `tool_search` (how pi reaches MCP servers that are not declared directly). Without MCP servers the model still gets `bash` alone.
+- **`PI_FREEHAND_TOOLS`:** names or `*` patterns. `+read,+edit` adds to the default, `bash` (or any plain list) replaces it, `*` leaves pi's selection alone. Children inherit it.
+- **Only narrows:** it never activates a tool, so `--tools`, `--exclude-tools`, `--no-mcp`, `defaultTools` and MCP `exposure` keep working.
+- **Prompt:** sets `customPrompt` (the preamble) instead of returning `systemPrompt`. pi renders `AGENTS.md`, skills and cwd itself; `APPEND_SYSTEM.md` and other extensions' sections (the `mcp_servers` list) are no longer dropped.
+
+## Behavior change
+
+Anyone with MCP servers in `mcp.json` now gets them in Freehand mode. `PI_FREEHAND_TOOLS=bash` or `--no-mcp` restores bash-only. Hence 0.2.0.
+
+## One limit, by pi's event order
+
+pi's MCP extension runs its `before_agent_start` handler after this one, and that is where it waits for `direct` servers. With a mask that excludes MCP tools (for example `PI_FREEHAND_TOOLS=bash`) and a `direct` server, the first request of a session still declares that server's tools. They are removed from the next turn and a call in between is refused (`tool_call` re-runs the mask and blocks). Documented in the README.
+
+## Checked
+
+- `just check`: 42 tests pass.
+- Live against pi 1.8.0 with a stdio MCP server, reading the provider payload: default (`bash`, `codemode`, `mcp_servers` section present), `PI_FREEHAND_TOOLS=bash`, `+read`, `*`, `--no-mcp`, `--tools bash,read`, `+grep` with `--tools +grep`, and `exposure: direct` (default, strict, and a refused call).
+- A codemode script in Freehand mode can call `bash` and MCP tools; `tools.read` does not exist.
+- `scripts/smoke.sh`: parent → child roll-up still works.
+

@@ -1,0 +1,36 @@
+# row 177 | inv lines 8017-8051
+### Ship Harness Bench (grigio) — Same prompt, same model, different harnesses
+- Primary URL: https://github.com/grigio/ship-harness-bench
+- Other URLs traced to it: https://grigio.github.io/ship-harness-bench/, https://www.youtube.com/watch?v=tvr_Ii88e_w
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Luigi (grigio.org / Luigi Tech); HN 2026-09-06; video 2026-08-21
+- Harnesses / models (lane line): Harnesses compared: site lists agents incl. Codex, DSH, Jcode and others ("26 agents"); video title: "Ship benchmark with codex, jcode, pi, opencode, dsh". Model: DeepSeek V4 Flash 0731 (site header). Same-model comparison? **Yes** ("Same model, same prompt, different tools")
+- Task set / size / metric (lane line): Task set and size: 1 prompt (3D ship simulator) × 1 run per agent as presented. Metric: qualitative (live simulators judged in video/site).
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines: "26 agents · same prompt · different results" / Prompt: "Create a beautiful, relaxing, 3D ship simulator for the browser with the sun in the horizon alternating day and night and when you click on the sea the water makes a wave" / Takeaway as printed: "Browser-use is key — A good browser-use tool is one of the most useful skills."
+  - Additional quoted line: Headline (raw): “Each agent received the **same prompt** and produced a browser-based 3D ship simulator” and “The same model can produce vastly different results depending on the tooling around it.”
+- Tier: B — Tier: **B** (pairs confounded, n=1, no score — count as published comparison gallery, low weight).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no.
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML (site) + YouTube watch-page meta (title/author/date/description); confidence **medium** (no numeric scores seen)
+- Source lane file(s): d4-community.md, d8-github.md (blocks: 300, 581)
+- How read: curl raw HTML (site) + YouTube watch-page meta (title/author/date/description); confidence **medium** (no numeric scores | Confidence (lane): medium** (no numeric scores seen)
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d4-community.md :: Ship Harness Bench (grigio) — Same prompt, same model, different harnesses -->
+
+  - URL: https://grigio.github.io/ship-harness-bench/ (+ YouTube https://www.youtube.com/watch?v=tvr_Ii88e_w)
+  - Publisher / who ran it; date: Luigi (grigio.org / Luigi Tech); HN 2026-09-06; video 2026-08-21
+  - Harnesses compared: site lists agents incl. Codex, DSH, Jcode and others ("26 agents"); video title: "Ship benchmark with codex, jcode, pi, opencode, dsh". Model: DeepSeek V4 Flash 0731 (site header). Same-model comparison? **Yes** ("Same model, same prompt, different tools")
+  - Task set and size: 1 prompt (3D ship simulator) × 1 run per agent as presented. Metric: qualitative (live simulators judged in video/site).
+  - Headline result, raw source lines: "26 agents · same prompt · different results" / Prompt: "Create a beautiful, relaxing, 3D ship simulator for the browser with the sun in the horizon alternating day and night and when you click on the sea the water makes a wave" / Takeaway as printed: "Browser-use is key — A good browser-use tool is one of the most useful skills."
+  - Status: **new**; how read: curl raw HTML (site) + YouTube watch-page meta (title/author/date/description); confidence **medium** (no numeric scores seen)
+
+  <!-- d8-github.md :: grigio/ship-harness-bench — one prompt, many model×harness builds (qualitative gallery) -->
+
+  - URL: https://github.com/grigio/ship-harness-bench (README.md) — D4 lane also covers grigio posts; this is the repo.
+  - Publisher: grigio. Date: 2026-12-18 (gh). Read 2026-12-23.
+  - Harnesses/models: Codex, DSH, Jcode variants, O-0x, Muse, OpenCode, Pi, etc. across 9 models (GLM-5.3, MiMo v2.5, DeepSeek V4 Flash 0731, Hy4 flash, Qwen3.6/4, Qwen3.8-27B, Inkling-2-Mini, Muse Spark 1.3) — each cell one build of a 3D ship simulator from the same prompt.
+  - Task set: 1 task, ~17 builds, 1 run each; no numeric verifier (visual gallery + author notes).
+  - Headline (raw): “Each agent received the **same prompt** and produced a browser-based 3D ship simulator” and “The same model can produce vastly different results depending on the tooling around it.”
+  - Tier: **B** (pairs confounded, n=1, no score — count as published comparison gallery, low weight).
+  - Publisher sells a contestant: no.
+  - Status: **new** (repo form of D4's grigio.github.io lead); how read: curl raw; confidence high for existence, low for ranking value.
+

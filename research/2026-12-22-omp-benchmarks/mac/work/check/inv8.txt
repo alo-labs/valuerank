@@ -1,0 +1,44 @@
+== Curl HEAD check for all report URLs (record HTTP code) ==
+200 https://aitechinsights.net/posts/benchmarking-agentic-coding-harnesses-a-comparative-analysis/  <- https://aitechinsights.net/posts/benchmarking-agentic-coding-harnesses-a-comparative-analysis/  err=
+200 https://arena.ai/blog/coding-agents-harness-tax  <- https://arena.ai/blog/coding-agents-harness-tax  err=
+200 https://artificialanalysis.ai/agents/coding-agents  <- https://artificialanalysis.ai/agents/coding-agents  err=
+200 https://arxiv.org/abs/2609.20519  <- https://arxiv.org/abs/2609.20519  err=
+200 https://arxiv.org/abs/2612.13801  <- https://arxiv.org/abs/2612.13801  err=
+200 https://arxiv.org/pdf/2612.05657  <- https://arxiv.org/pdf/2612.05657  err=
+200 https://composio.dev/bench/compare/harnesses  <- https://composio.dev/bench/compare/harnesses  err=
+200 https://composio.dev/content/best-ai-agent-harnesses  <- https://composio.dev/content/best-ai-agent-harnesses  err=
+200 https://composio.dev/content/pi-agent-vs-codex  <- https://composio.dev/content/pi-agent-vs-codex  err=
+200 https://composio.dev/content/pi-vs-omp  <- https://composio.dev/content/pi-vs-omp  err=
+200 https://www.databricks.com/blog/benchmarking-coding-agents-databricks-multi-million-line-codebase  <- https://databricks.com/blog/benchmarking-coding-agents-databricks-multi-million-line-codebase  err=
+200 https://github.com/MoRiv447/Firment/blob/main/BENCHMARK.md  <- https://github.com/MoRiv447/Firment/blob/main/BENCHMARK.md  err=
+200 https://github.com/YuGiMob/pi-edit-benchmark  <- https://github.com/YuGiMob/pi-edit-benchmark  err=
+200 https://github.com/aarora79/agentic-coding-harness-benchmarks  <- https://github.com/aarora79/agentic-coding-harness-benchmarks  err=
+200 https://github.com/d1-m4ss/harness-benchmark  <- https://github.com/d1-m4ss/harness-benchmark  err=
+200 https://habr.com/ru/articles/1119324/  <- https://habr.com/ru/articles/1119324  err=
+200 https://huggingface.co/blog/harness-adapters-for-all  <- https://huggingface.co/blog/harness-adapters-for-all  err=
+200 https://huggingface.co/spaces/harness-hub/harness-leaderboard  <- https://huggingface.co/spaces/harness-hub/harness-leaderboard  err=
+200 https://openbench.run/openbench/  <- https://openbench.run/openbench/  err=
+200 https://orbi.build/zh/blog/pi-vs-oh-my-pi/  <- https://orbi.build/zh/blog/pi-vs-oh-my-pi/  err=
+200 https://www.productcompass.pm/p/deepseek-harness-vs-claude-code  <- https://productcompass.pm/p/deepseek-harness-vs-claude-code  err=
+200 https://runta.com/blog/introducing-frontierharness-eval-v1-1/  <- https://runta.com/blog/introducing-frontierharness-eval-v1-1/  err=
+200 https://runta.com/blog/introducing-frontierharness-eval/  <- https://runta.com/blog/introducing-frontierharness-eval/  err=
+200 https://stencil.so/blog/the-harness-problem  <- https://stencil.so/blog/the-harness-problem  err=
+200 https://strandsagents.com/blog/we-ran-94000-trials-to-measure-the-cost-of-harness-choice/  <- https://strandsagents.com/blog/we-ran-94000-trials-to-measure-the-cost-of-harness-choice  err=
+200 https://www.vals.ai/benchmarks/harness-benchmark  <- https://vals.ai/benchmarks/harness-benchmark  err=
+200 https://www.youtube.com/watch?v=aDHajKImwEw  <- https://www.youtube.com/watch?v=aDHajKImwEw  err=
+== L124 HF single effort wording re-read ==
+For single run tests of 25 or 30 tasks, the closing caution applies throughout: a gap of a few tasks in one run is too small to settle the order. That caution covers both Composio tests, FrontierHarness v1.0, the first Hugging Face per model cells at a single effort, and the 21 task AWS runs.
+HF per-effort cells are 3 attempts (harness-leaderboard:140-141,149) and per-model _all combines efforts. Report phrase 'first Hugging Face per model cells at a single effort' - ambiguous. Compare brief requirement was only to say single-run 25/30 too small. Report does say that in L92, L84 etc. L124 extends to HF - not a number mismatch, maybe brief-rule? Decide later.
+== Check L22 CC/Codex 16/30 format: report gives 16/30 without % - source verify:39-40 confirms 16 of 30. ok
+== Check L23 '9 in plotted subset' models: discovery2-code:225 yes 9 models plotted subset. Report TableA says '12 models claimed, 9 in plotted subset' correct
+== Check L15 versions: OMP18.18.3 Pi1.2.0 CC2.1.300 Codex0.162.1 harness-leaderboard:162-166 yes
+== Check L16 versions Frontier v1.1: frontierharness:81-102,226-227 yes OMP18.12.6 Pi1.4.0 CC2.1.308 Codex0.164.0
+== Check L19 v1.0 versions OMP17.4.0 Pi0.84.2 CC2.1.237 Codex0.148.0 frontierharness:368-371 yes
+== Check L32 AWS verification details vs aws-check.txt ==
+AWS verification (gh raw content at ref abdc7c80f5af, this report): I opened both headline tables, six run-summary.json files, both FP8 summaries, the do-not-include README and eight metrics.json samples. Dataset, skill, judge and per task ref are the same on both sides: scope "mcp-gateway-registry-v2", skill "swe3", judge model "openai.gpt-5.6-sol" via "codex-exec" at high effort with repo ref "1.23.0", and identical per task ref maps for all three models (and the FP8 pair). The 76.97 Sonnet figure is a printed row in docs/harness-omp-swe3.md ("| claude-sonnet-5 | 76.97 | 21/21 |") and its run-summary mean, not derived. Serving instance and context window differ, and Pi and Codex versions are unstated. The repo still warns, in docs/results-swe3-v2.md: "Different task sets and harnesses, so the scores here do not compare with it." Because the data match, the pair stays in the count with the warning disclosed. Full record: work/report/aws-check.txt.
+aws-check: scope mcp...v2 L15, skill swe3 L16, judge openai.gpt-5.6-sol via codex-exec high repo_ref1.23.0 L17, identical per-task maps L18, serving/context differ L26, versions unstated L28, warning L31. Report L32 matches all. One nuance: report says 'six run-summary.json files, both FP8 summaries, do-not-include README and eight metrics.json samples' aws-check L8-10: 6 files +2 FP8 +README +8 metrics (sample for each of 6 + both FP8 =8) correct. 'I opened both headline tables' aws-check L6-7 docs/harness-omp + results-swe3-v2 correct.
+== Check L32 '76.97 ... printed row ... and its run-summary mean, not derived' aws-check L23 yes
+== Word count brief: About 1200-1800 words plus tables (prompts:29). Report non-table 1853 words >1800 by 53, total 3670. Tables account excess? Brief in task statement: 'length 1200-1800 words (report measured count and say whether tables appear to account for excess)' So mismatch = brief-rule if non-table exceeds? 1853 is slightly over 1800. Need decide: count method wc -w includes headings etc. Non-table 1853 >1800. Tables 1817 cannot account because brief says plus tables excluded. So report exceeds by 53 words in prose. Is that a mismatch? Task says: 'Brief rules: plain English, no em-dashes, length 1200-1800 (report measured count and say whether tables appear to account for excess)' - So we must report it. Whether count as mismatch depends interpretation: 'plus tables' means allowed total = prose 1200-1800 + tables unlimited. Prose 1853 >1800 by 53 = brief-rule mismatch (minor). Also check if table header/separator words counted? Our non-table excludes all | lines. Good.
+== Section order brief prompts:11-18: 1 Short,2 TableA,3 Per-model,4 Cost,5 OMP edit,6 TableB,7 Boards/unreadable. Report headings L5,9,36,80,96,102,118 matches order. Subsections in 3: HL, Frontier v1.1, Strands matches brief 'HL and Frontier v1.1 plus Strands'.
+== Short answer max 120 words prompts:12: report L7 =73 words (wc) / split. Under 120 ok. Must state how many OMP, how many both, what show - L7 does: Fourteen, Eleven also Pi, three only others, Pi usually ahead etc.
+== Plain English no em-dashes: 0 emdash confirmed. No slogans - subjective, not mismatch.

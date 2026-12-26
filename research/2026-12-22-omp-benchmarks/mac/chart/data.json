@@ -1,0 +1,533 @@
+[
+  {
+    "test": "Harness Leaderboard (board v0.1.20, all-models _all view)",
+    "agent": "OMP",
+    "models": "5 counted models, all efforts combined (_all view): zai-org/GLM-5.3-Flash, deepseek-ai/DeepSeek-V4.1-Flash, RecursiveSI/flint, thinkingmachines/Inkling-2-Mini, Qwen/Qwen4-35B-A3B-FP8 (ricursiveAI/Ripple-65B-Preview excluded as deprecated)",
+    "passes": 2072,
+    "trials": 4095,
+    "pass_rate": 0.4829,
+    "cost_per_task": 0.1158,
+    "cost_per_pass": 0.3362,
+    "stated": [
+      "passes (n_pass)",
+      "trials (n_scored)",
+      "pass_rate (macro)",
+      "cost_per_task (cost_per_trial)",
+      "cost_per_pass"
+    ],
+    "calculated": [],
+    "source_url": "https://harness-hub-harness-leaderboard.hf.space/api/index",
+    "quote_or_field": "curl raw JSON API https://harness-hub-harness-leaderboard.hf.space/api/index (HTTP 200, generated_at 2026-12-22T15:32:09Z, version 0.1.20), field leaderboard._all.stages.full.efforts._all.harnesses.oh-my-pi: macro 0.4829, cost_per_trial 0.1158, cost_per_pass 0.3362, cost_usd see notes, n_pass 2072, n_scored 4095. Same values in curl https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/index/public.json (HTTP 200, generated_at 2026-12-22T11:59:46Z, version 0.1.20). Built-in browser capture captures/harness-leaderboard.txt (v0.1.20) agrees on rounded cost per trial.",
+    "cost_covers": "USD. cost_per_task field holds the board field cost_per_trial (cost per scored trial; 1 trial is 1 attempt on 1 task, 3 attempts per task, 195 tasks per setup: Terminal-Bench 2.1 87 tasks plus DeepSWE v1.1 108 tasks). All-models _all value: equal-weight mean over the 5 counted models and all efforts. cost_per_pass is the board field of the same name in the _all view; my check shows the _all cost_per_pass equals the mean over the 5 models of the per-model cost_per_pass, and each per-model cost_per_pass equals that setup cost_per_trial divided by its macro (see data-notes.md), so it is NOT _all cost_per_trial divided by _all macro. Pass rate is macro (mean over tasks of each task share of passed attempts, averaged over the 2 benchmarks), NOT passes/trials in this record; passes and trials are the raw n_pass and n_scored counts. Infra-excluded trials are not scored: n_trials including infra 4564, n_infra excluded 469. Cost is metered tokens times the board price (cheapest checked provider list price; dedicated endpoints priced per token from GPU-hour and load test): board method text in built-in browser capture: \"Cost is the tokens a trial used, as the provider reports them, times the cheapest checked provider's list price.\" Tokens per trial in this view: 13330000."
+  },
+  {
+    "test": "Harness Leaderboard (board v0.1.20, all-models _all view)",
+    "agent": "Pi",
+    "models": "5 counted models, all efforts combined (_all view): zai-org/GLM-5.3-Flash, deepseek-ai/DeepSeek-V4.1-Flash, RecursiveSI/flint, thinkingmachines/Inkling-2-Mini, Qwen/Qwen4-35B-A3B-FP8 (ricursiveAI/Ripple-65B-Preview excluded as deprecated)",
+    "passes": 2195,
+    "trials": 4095,
+    "pass_rate": 0.5038,
+    "cost_per_task": 0.1089,
+    "cost_per_pass": 0.3213,
+    "stated": [
+      "passes (n_pass)",
+      "trials (n_scored)",
+      "pass_rate (macro)",
+      "cost_per_task (cost_per_trial)",
+      "cost_per_pass"
+    ],
+    "calculated": [],
+    "source_url": "https://harness-hub-harness-leaderboard.hf.space/api/index",
+    "quote_or_field": "curl raw JSON API https://harness-hub-harness-leaderboard.hf.space/api/index (HTTP 200, generated_at 2026-12-22T15:32:09Z, version 0.1.20), field leaderboard._all.stages.full.efforts._all.harnesses.pi: macro 0.5038, cost_per_trial 0.1089, cost_per_pass 0.3213, cost_usd see notes, n_pass 2195, n_scored 4095. Same values in curl https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/index/public.json (HTTP 200, generated_at 2026-12-22T11:59:46Z, version 0.1.20). Built-in browser capture captures/harness-leaderboard.txt (v0.1.20) agrees on rounded cost per trial.",
+    "cost_covers": "USD. cost_per_task field holds the board field cost_per_trial (cost per scored trial; 1 trial is 1 attempt on 1 task, 3 attempts per task, 195 tasks per setup: Terminal-Bench 2.1 87 tasks plus DeepSWE v1.1 108 tasks). All-models _all value: equal-weight mean over the 5 counted models and all efforts. cost_per_pass is the board field of the same name in the _all view; my check shows the _all cost_per_pass equals the mean over the 5 models of the per-model cost_per_pass, and each per-model cost_per_pass equals that setup cost_per_trial divided by its macro (see data-notes.md), so it is NOT _all cost_per_trial divided by _all macro. Pass rate is macro (mean over tasks of each task share of passed attempts, averaged over the 2 benchmarks), NOT passes/trials in this record; passes and trials are the raw n_pass and n_scored counts. Infra-excluded trials are not scored: n_trials including infra 5634, n_infra excluded 1539. Cost is metered tokens times the board price (cheapest checked provider list price; dedicated endpoints priced per token from GPU-hour and load test): board method text in built-in browser capture: \"Cost is the tokens a trial used, as the provider reports them, times the cheapest checked provider's list price.\" Tokens per trial in this view: 8634000."
+  },
+  {
+    "test": "Harness Leaderboard (board v0.1.20, all-models _all view)",
+    "agent": "Claude Code",
+    "models": "5 counted models, all efforts combined (_all view): zai-org/GLM-5.3-Flash, deepseek-ai/DeepSeek-V4.1-Flash, RecursiveSI/flint, thinkingmachines/Inkling-2-Mini, Qwen/Qwen4-35B-A3B-FP8 (ricursiveAI/Ripple-65B-Preview excluded as deprecated)",
+    "passes": 2233,
+    "trials": 4095,
+    "pass_rate": 0.5137,
+    "cost_per_task": 0.1263,
+    "cost_per_pass": 0.3706,
+    "stated": [
+      "passes (n_pass)",
+      "trials (n_scored)",
+      "pass_rate (macro)",
+      "cost_per_task (cost_per_trial)",
+      "cost_per_pass"
+    ],
+    "calculated": [],
+    "source_url": "https://harness-hub-harness-leaderboard.hf.space/api/index",
+    "quote_or_field": "curl raw JSON API https://harness-hub-harness-leaderboard.hf.space/api/index (HTTP 200, generated_at 2026-12-22T15:32:09Z, version 0.1.20), field leaderboard._all.stages.full.efforts._all.harnesses.claude-code: macro 0.5137, cost_per_trial 0.1263, cost_per_pass 0.3706, cost_usd see notes, n_pass 2233, n_scored 4095. Same values in curl https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/index/public.json (HTTP 200, generated_at 2026-12-22T11:59:46Z, version 0.1.20). Built-in browser capture captures/harness-leaderboard.txt (v0.1.20) agrees on rounded cost per trial.",
+    "cost_covers": "USD. cost_per_task field holds the board field cost_per_trial (cost per scored trial; 1 trial is 1 attempt on 1 task, 3 attempts per task, 195 tasks per setup: Terminal-Bench 2.1 87 tasks plus DeepSWE v1.1 108 tasks). All-models _all value: equal-weight mean over the 5 counted models and all efforts. cost_per_pass is the board field of the same name in the _all view; my check shows the _all cost_per_pass equals the mean over the 5 models of the per-model cost_per_pass, and each per-model cost_per_pass equals that setup cost_per_trial divided by its macro (see data-notes.md), so it is NOT _all cost_per_trial divided by _all macro. Pass rate is macro (mean over tasks of each task share of passed attempts, averaged over the 2 benchmarks), NOT passes/trials in this record; passes and trials are the raw n_pass and n_scored counts. Infra-excluded trials are not scored: n_trials including infra 5654, n_infra excluded 1559. Cost is metered tokens times the board price (cheapest checked provider list price; dedicated endpoints priced per token from GPU-hour and load test): board method text in built-in browser capture: \"Cost is the tokens a trial used, as the provider reports them, times the cheapest checked provider's list price.\" Tokens per trial in this view: 10780000."
+  },
+  {
+    "test": "Harness Leaderboard (board v0.1.20, all-models _all view)",
+    "agent": "Codex",
+    "models": "5 counted models, all efforts combined (_all view): zai-org/GLM-5.3-Flash, deepseek-ai/DeepSeek-V4.1-Flash, RecursiveSI/flint, thinkingmachines/Inkling-2-Mini, Qwen/Qwen4-35B-A3B-FP8 (ricursiveAI/Ripple-65B-Preview excluded as deprecated)",
+    "passes": 2047,
+    "trials": 4095,
+    "pass_rate": 0.4853,
+    "cost_per_task": 0.1141,
+    "cost_per_pass": 0.343,
+    "stated": [
+      "passes (n_pass)",
+      "trials (n_scored)",
+      "pass_rate (macro)",
+      "cost_per_task (cost_per_trial)",
+      "cost_per_pass"
+    ],
+    "calculated": [],
+    "source_url": "https://harness-hub-harness-leaderboard.hf.space/api/index",
+    "quote_or_field": "curl raw JSON API https://harness-hub-harness-leaderboard.hf.space/api/index (HTTP 200, generated_at 2026-12-22T15:32:09Z, version 0.1.20), field leaderboard._all.stages.full.efforts._all.harnesses.codex: macro 0.4853, cost_per_trial 0.1141, cost_per_pass 0.343, cost_usd see notes, n_pass 2047, n_scored 4095. Same values in curl https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/index/public.json (HTTP 200, generated_at 2026-12-22T11:59:46Z, version 0.1.20). Built-in browser capture captures/harness-leaderboard.txt (v0.1.20) agrees on rounded cost per trial.",
+    "cost_covers": "USD. cost_per_task field holds the board field cost_per_trial (cost per scored trial; 1 trial is 1 attempt on 1 task, 3 attempts per task, 195 tasks per setup: Terminal-Bench 2.1 87 tasks plus DeepSWE v1.1 108 tasks). All-models _all value: equal-weight mean over the 5 counted models and all efforts. cost_per_pass is the board field of the same name in the _all view; my check shows the _all cost_per_pass equals the mean over the 5 models of the per-model cost_per_pass, and each per-model cost_per_pass equals that setup cost_per_trial divided by its macro (see data-notes.md), so it is NOT _all cost_per_trial divided by _all macro. Pass rate is macro (mean over tasks of each task share of passed attempts, averaged over the 2 benchmarks), NOT passes/trials in this record; passes and trials are the raw n_pass and n_scored counts. Infra-excluded trials are not scored: n_trials including infra 5122, n_infra excluded 1027. Cost is metered tokens times the board price (cheapest checked provider list price; dedicated endpoints priced per token from GPU-hour and load test): board method text in built-in browser capture: \"Cost is the tokens a trial used, as the provider reports them, times the cheapest checked provider's list price.\" Tokens per trial in this view: 10600000."
+  },
+  {
+    "test": "FrontierHarness Eval v1.1 (all models)",
+    "agent": "OMP",
+    "models": "5 models on Baseten at maximum effort: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, Muse Spark Open, Kimi-K3",
+    "passes": 711,
+    "trials": 1240,
+    "pass_rate": 0.573,
+    "cost_per_task": 0.564,
+    "cost_per_pass": 0.983,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_task",
+      "cost_per_pass"
+    ],
+    "calculated": [],
+    "source_url": "https://runta.com/blog/introducing-frontierharness-eval-v1-1/",
+    "quote_or_field": "curl raw HTML of the Runta v1.1 post (HTTP 200) gives the definitions quoted in cost_covers. gh raw GitHub README at release/v1.1 (frontier-harness-eval/eval) row: \"| Oh My Pi | $0.983 | 57.3% | 93.1% | 59m 13s | `18.12.6` |\" curl raw HTML https://mer.vin/news/frontierharness-eval-v1-1-the-best-coding-agent-harness-per-model/ (HTTP 200) row: \"<tr><td>4</td><td>Oh My Pi</td><td>18.12.6</td><td>57.3%</td><td>$0.564</td><td>$0.983</td><td>711 / 1240</td><td>34.0 min</td></tr>\" Built-in browser capture captures/frontierharness.txt (all-models view) agrees on pass rate and cost per task.",
+    "cost_covers": "USD, mean (average). Runta definition, curl raw HTML v1.1 post: \"Average cost per task: the mean cost of the priced trials of each task, then the mean over the tasks\" and \"Cost per pass: the average cost per task divided by the pass rate.\" 62 tasks, 4 attempts per task, 5 models, 1240 scored trials per harness; reward-hacking trials score 0 and stay in the denominator. Cost is list price times reported tokens (GitHub README release/v1.1 Methodology: \"Cost: list price x reported tokens\"; dashboard summary: \"Cost uses Harbor-reported cost, or tokens x models.dev list prices when Harbor has none\"). cost_per_task is not in the GitHub README table; it is stated in the mer.vin table and in the built-in browser capture, and cost_per_pass is stated in the README. Dividing the rounded cost_per_task by the rounded pass rate reproduces cost_per_pass only to rounding (see data-notes.md)."
+  },
+  {
+    "test": "FrontierHarness Eval v1.1 (all models)",
+    "agent": "Pi",
+    "models": "5 models on Baseten at maximum effort: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, Muse Spark Open, Kimi-K3",
+    "passes": 716,
+    "trials": 1240,
+    "pass_rate": 0.577,
+    "cost_per_task": 0.563,
+    "cost_per_pass": 0.976,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_task",
+      "cost_per_pass"
+    ],
+    "calculated": [],
+    "source_url": "https://runta.com/blog/introducing-frontierharness-eval-v1-1/",
+    "quote_or_field": "curl raw HTML of the Runta v1.1 post (HTTP 200) gives the definitions quoted in cost_covers. gh raw GitHub README at release/v1.1 (frontier-harness-eval/eval) row: \"| Pi | $0.976 | 57.7% | 94.5% | 54m 01s | `1.4.0` |\" curl raw HTML https://mer.vin/news/frontierharness-eval-v1-1-the-best-coding-agent-harness-per-model/ (HTTP 200) row: \"<tr><td>2</td><td>Pi</td><td>1.4.0</td><td>57.7%</td><td>$0.563</td><td>$0.976</td><td>716 / 1240</td><td>31.2 min</td></tr>\" Built-in browser capture captures/frontierharness.txt (all-models view) agrees on pass rate and cost per task.",
+    "cost_covers": "USD, mean (average). Runta definition, curl raw HTML v1.1 post: \"Average cost per task: the mean cost of the priced trials of each task, then the mean over the tasks\" and \"Cost per pass: the average cost per task divided by the pass rate.\" 62 tasks, 4 attempts per task, 5 models, 1240 scored trials per harness; reward-hacking trials score 0 and stay in the denominator. Cost is list price times reported tokens (GitHub README release/v1.1 Methodology: \"Cost: list price x reported tokens\"; dashboard summary: \"Cost uses Harbor-reported cost, or tokens x models.dev list prices when Harbor has none\"). cost_per_task is not in the GitHub README table; it is stated in the mer.vin table and in the built-in browser capture, and cost_per_pass is stated in the README. Dividing the rounded cost_per_task by the rounded pass rate reproduces cost_per_pass only to rounding (see data-notes.md)."
+  },
+  {
+    "test": "FrontierHarness Eval v1.1 (all models)",
+    "agent": "Claude Code",
+    "models": "5 models on Baseten at maximum effort: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, Muse Spark Open, Kimi-K3",
+    "passes": 730,
+    "trials": 1240,
+    "pass_rate": 0.589,
+    "cost_per_task": 0.915,
+    "cost_per_pass": 1.555,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_task",
+      "cost_per_pass"
+    ],
+    "calculated": [],
+    "source_url": "https://runta.com/blog/introducing-frontierharness-eval-v1-1/",
+    "quote_or_field": "curl raw HTML of the Runta v1.1 post (HTTP 200) gives the definitions quoted in cost_covers. gh raw GitHub README at release/v1.1 (frontier-harness-eval/eval) row: \"| Claude Code | $1.55 | 58.9% | 94.3% | 1h 10m | `2.1.308` |\" curl raw HTML https://mer.vin/news/frontierharness-eval-v1-1-the-best-coding-agent-harness-per-model/ (HTTP 200) row: \"<tr><td>21</td><td>Claude Code</td><td>2.1.308</td><td>58.9%</td><td>$0.915</td><td>$1.555</td><td>730 / 1240</td><td>41.3 min</td></tr>\" Built-in browser capture captures/frontierharness.txt (all-models view) agrees on pass rate and cost per task. Recorded conflict to rounding: the GitHub README row rounds cost per pass to $1.55 while the mer.vin row gives $1.555; the numeric field uses $1.555.",
+    "cost_covers": "USD, mean (average). Runta definition, curl raw HTML v1.1 post: \"Average cost per task: the mean cost of the priced trials of each task, then the mean over the tasks\" and \"Cost per pass: the average cost per task divided by the pass rate.\" 62 tasks, 4 attempts per task, 5 models, 1240 scored trials per harness; reward-hacking trials score 0 and stay in the denominator. Cost is list price times reported tokens (GitHub README release/v1.1 Methodology: \"Cost: list price x reported tokens\"; dashboard summary: \"Cost uses Harbor-reported cost, or tokens x models.dev list prices when Harbor has none\"). cost_per_task is not in the GitHub README table; it is stated in the mer.vin table and in the built-in browser capture, and cost_per_pass is stated in the README. Dividing the rounded cost_per_task by the rounded pass rate reproduces cost_per_pass only to rounding (see data-notes.md)."
+  },
+  {
+    "test": "FrontierHarness Eval v1.1 (all models)",
+    "agent": "Codex",
+    "models": "5 models on Baseten at maximum effort: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1017, Muse Spark Open, Kimi-K3",
+    "passes": 758,
+    "trials": 1240,
+    "pass_rate": 0.611,
+    "cost_per_task": 0.573,
+    "cost_per_pass": 0.937,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_task",
+      "cost_per_pass"
+    ],
+    "calculated": [],
+    "source_url": "https://runta.com/blog/introducing-frontierharness-eval-v1-1/",
+    "quote_or_field": "curl raw HTML of the Runta v1.1 post (HTTP 200) gives the definitions quoted in cost_covers. gh raw GitHub README at release/v1.1 (frontier-harness-eval/eval) row: \"| **Codex CLI** | **$0.937** | 61.1% | 93.9% | 43m 48s | `0.164.0` |\" curl raw HTML https://mer.vin/news/frontierharness-eval-v1-1-the-best-coding-agent-harness-per-model/ (HTTP 200) row: \"<tr><td>1</td><td>Codex CLI</td><td>0.164.0</td><td>61.1%</td><td>$0.573</td><td>$0.937</td><td>758 / 1240</td><td>26.8 min</td></tr>\" Built-in browser capture captures/frontierharness.txt (all-models view) agrees on pass rate and cost per task.",
+    "cost_covers": "USD, mean (average). Runta definition, curl raw HTML v1.1 post: \"Average cost per task: the mean cost of the priced trials of each task, then the mean over the tasks\" and \"Cost per pass: the average cost per task divided by the pass rate.\" 62 tasks, 4 attempts per task, 5 models, 1240 scored trials per harness; reward-hacking trials score 0 and stay in the denominator. Cost is list price times reported tokens (GitHub README release/v1.1 Methodology: \"Cost: list price x reported tokens\"; dashboard summary: \"Cost uses Harbor-reported cost, or tokens x models.dev list prices when Harbor has none\"). cost_per_task is not in the GitHub README table; it is stated in the mer.vin table and in the built-in browser capture, and cost_per_pass is stated in the README. Dividing the rounded cost_per_task by the rounded pass rate reproduces cost_per_pass only to rounding (see data-notes.md)."
+  },
+  {
+    "test": "MiniMax Code paper Table 15 (arXiv:2612.13801)",
+    "agent": "OMP",
+    "models": "one M4 checkpoint (single model)",
+    "passes": null,
+    "trials": 230,
+    "pass_rate": 0.5764,
+    "cost_per_task": null,
+    "cost_per_pass": null,
+    "stated": [
+      "pass_rate (Score %)",
+      "trials (assigned tasks)",
+      "tokens_per_task_raw_M",
+      "tokens_per_task_tau_M",
+      "tokens_total_B"
+    ],
+    "calculated": [
+      "cost_per_task (USD): null, not calculated. Table 15 gives tokens only and no per-harness split into uncached input, cache reads and output, so the published M4 list price cannot be applied per harness (see cost_covers).",
+      "cost_per_pass (USD): null for the same reason.",
+      "raw candidate tokens per unit Score (informational only, million tokens): 23.82 / 0.5764 = 41.33. tau per unit Score (informational only, million tokens): 6.14 / 0.5764 = 10.65. These are token figures, not dollars, and Score is defined below."
+    ],
+    "source_url": "https://arxiv.org/html/2612.13801",
+    "quote_or_field": "curl raw HTML https://arxiv.org/html/2612.13801 (HTTP 200), Table 15 row (columns Harness, Version, Score (%), Total (B), Per task (M), tau per task (M)): \"omp 18.2.7 57.64 5.478 23.82 6.14\". Caption: \"Table 15: Eight harnesses on the 230-task benchmark with one M4 checkpoint (single snapshot; execution failures scored zero and one trailing in-flight task each in minimax-code and pi excluded from Score at capture [229/230; Appendix D.2], while per-task token columns divide total M4 gateway uncached input, cache reads, and output by all 230 assigned tasks; tau uses alpha_c = 0.2, alpha_o = 4).\"",
+    "cost_covers": "No dollars. Cost in this test is tokens only. Raw candidate tokens per assigned task: 23.82 million tokens (total 5.478 billion tokens over 230 assigned tasks). Weighted cost tau per assigned task: 6.14 million tokens, where tau weights cache reads at 0.2 and output at 4 relative to uncached input (caption above). Tokens are M4 gateway uncached input plus cache reads plus output across all task attempts, excluding judge and non-M4 auxiliary models (Appendix D.2). Cache reads are 94.5% (oh-my-pi) to 97.7% (Claude Code) of candidate tokens across the eight harnesses (paper text, curl raw HTML). Published list price stated elsewhere in the same paper, Table 10 caption: \"Costs use ordinary-input/cache-read/output rates per million tokens of CNY 5 / 0.30 / 20 for M4\" (currencies CNY, per million tokens). It is recorded here separately and was NOT used to make a dollar figure, because Table 15 does not publish the per-harness uncached/cache/output split needed to apply those three rates; applying a single rate to raw tokens or to tau would invent a mix. Score is the paper quality measure Q: \"Quality Q averages normalized verifier scores over all scheduled runs (execution failures scored zero)\" (paper text, curl raw HTML), so passes as an integer pass count is not stated and is null here; trials is assigned tasks (230, single run each). "
+  },
+  {
+    "test": "MiniMax Code paper Table 15 (arXiv:2612.13801)",
+    "agent": "Pi",
+    "models": "one M4 checkpoint (single model)",
+    "passes": null,
+    "trials": 230,
+    "pass_rate": 0.5419,
+    "cost_per_task": null,
+    "cost_per_pass": null,
+    "stated": [
+      "pass_rate (Score %)",
+      "trials (assigned tasks)",
+      "tokens_per_task_raw_M",
+      "tokens_per_task_tau_M",
+      "tokens_total_B"
+    ],
+    "calculated": [
+      "cost_per_task (USD): null, not calculated. Table 15 gives tokens only and no per-harness split into uncached input, cache reads and output, so the published M4 list price cannot be applied per harness (see cost_covers).",
+      "cost_per_pass (USD): null for the same reason.",
+      "raw candidate tokens per unit Score (informational only, million tokens): 17.35 / 0.5418999999999999 = 32.02. tau per unit Score (informational only, million tokens): 4.21 / 0.5418999999999999 = 7.77. These are token figures, not dollars, and Score is defined below."
+    ],
+    "source_url": "https://arxiv.org/html/2612.13801",
+    "quote_or_field": "curl raw HTML https://arxiv.org/html/2612.13801 (HTTP 200), Table 15 row (columns Harness, Version, Score (%), Total (B), Per task (M), tau per task (M)): \"pi 0.80.7 54.19 3.991 17.35 4.21\". Caption: \"Table 15: Eight harnesses on the 230-task benchmark with one M4 checkpoint (single snapshot; execution failures scored zero and one trailing in-flight task each in minimax-code and pi excluded from Score at capture [229/230; Appendix D.2], while per-task token columns divide total M4 gateway uncached input, cache reads, and output by all 230 assigned tasks; tau uses alpha_c = 0.2, alpha_o = 4).\"",
+    "cost_covers": "No dollars. Cost in this test is tokens only. Raw candidate tokens per assigned task: 17.35 million tokens (total 3.991 billion tokens over 230 assigned tasks). Weighted cost tau per assigned task: 4.21 million tokens, where tau weights cache reads at 0.2 and output at 4 relative to uncached input (caption above). Tokens are M4 gateway uncached input plus cache reads plus output across all task attempts, excluding judge and non-M4 auxiliary models (Appendix D.2). Cache reads are 94.5% (oh-my-pi) to 97.7% (Claude Code) of candidate tokens across the eight harnesses (paper text, curl raw HTML). Published list price stated elsewhere in the same paper, Table 10 caption: \"Costs use ordinary-input/cache-read/output rates per million tokens of CNY 5 / 0.30 / 20 for M4\" (currencies CNY, per million tokens). It is recorded here separately and was NOT used to make a dollar figure, because Table 15 does not publish the per-harness uncached/cache/output split needed to apply those three rates; applying a single rate to raw tokens or to tau would invent a mix. Score is the paper quality measure Q: \"Quality Q averages normalized verifier scores over all scheduled runs (execution failures scored zero)\" (paper text, curl raw HTML), so passes as an integer pass count is not stated and is null here; trials is assigned tasks (230, single run each). Pi specific: one trailing Pi task was still in flight at capture, so Pi Score at capture excludes that task (229/230) while token per-task columns divide by all 230 assigned tasks; Appendix D.2 gives the finished Pi Score as 53.99% once both trailing tasks finished. The Table 15 Score 54.19% is kept as the table value and the conflict is recorded in data-notes.md."
+  },
+  {
+    "test": "MiniMax Code paper Table 15 (arXiv:2612.13801)",
+    "agent": "Claude Code",
+    "models": "one M4 checkpoint (single model)",
+    "passes": null,
+    "trials": 230,
+    "pass_rate": 0.5818,
+    "cost_per_task": null,
+    "cost_per_pass": null,
+    "stated": [
+      "pass_rate (Score %)",
+      "trials (assigned tasks)",
+      "tokens_per_task_raw_M",
+      "tokens_per_task_tau_M",
+      "tokens_total_B"
+    ],
+    "calculated": [
+      "cost_per_task (USD): null, not calculated. Table 15 gives tokens only and no per-harness split into uncached input, cache reads and output, so the published M4 list price cannot be applied per harness (see cost_covers).",
+      "cost_per_pass (USD): null for the same reason.",
+      "raw candidate tokens per unit Score (informational only, million tokens): 48.23 / 0.5818 = 82.90. tau per unit Score (informational only, million tokens): 11.16 / 0.5818 = 19.18. These are token figures, not dollars, and Score is defined below."
+    ],
+    "source_url": "https://arxiv.org/html/2612.13801",
+    "quote_or_field": "curl raw HTML https://arxiv.org/html/2612.13801 (HTTP 200), Table 15 row (columns Harness, Version, Score (%), Total (B), Per task (M), tau per task (M)): \"claude-code 2.1.280 58.18 11.092 48.23 11.16\". Caption: \"Table 15: Eight harnesses on the 230-task benchmark with one M4 checkpoint (single snapshot; execution failures scored zero and one trailing in-flight task each in minimax-code and pi excluded from Score at capture [229/230; Appendix D.2], while per-task token columns divide total M4 gateway uncached input, cache reads, and output by all 230 assigned tasks; tau uses alpha_c = 0.2, alpha_o = 4).\"",
+    "cost_covers": "No dollars. Cost in this test is tokens only. Raw candidate tokens per assigned task: 48.23 million tokens (total 11.092 billion tokens over 230 assigned tasks). Weighted cost tau per assigned task: 11.16 million tokens, where tau weights cache reads at 0.2 and output at 4 relative to uncached input (caption above). Tokens are M4 gateway uncached input plus cache reads plus output across all task attempts, excluding judge and non-M4 auxiliary models (Appendix D.2). Cache reads are 94.5% (oh-my-pi) to 97.7% (Claude Code) of candidate tokens across the eight harnesses (paper text, curl raw HTML). Published list price stated elsewhere in the same paper, Table 10 caption: \"Costs use ordinary-input/cache-read/output rates per million tokens of CNY 5 / 0.30 / 20 for M4\" (currencies CNY, per million tokens). It is recorded here separately and was NOT used to make a dollar figure, because Table 15 does not publish the per-harness uncached/cache/output split needed to apply those three rates; applying a single rate to raw tokens or to tau would invent a mix. Score is the paper quality measure Q: \"Quality Q averages normalized verifier scores over all scheduled runs (execution failures scored zero)\" (paper text, curl raw HTML), so passes as an integer pass count is not stated and is null here; trials is assigned tasks (230, single run each). "
+  },
+  {
+    "test": "MiniMax Code paper Table 15 (arXiv:2612.13801)",
+    "agent": "Codex",
+    "models": "one M4 checkpoint (single model)",
+    "passes": null,
+    "trials": 230,
+    "pass_rate": 0.569,
+    "cost_per_task": null,
+    "cost_per_pass": null,
+    "stated": [
+      "pass_rate (Score %)",
+      "trials (assigned tasks)",
+      "tokens_per_task_raw_M",
+      "tokens_per_task_tau_M",
+      "tokens_total_B"
+    ],
+    "calculated": [
+      "cost_per_task (USD): null, not calculated. Table 15 gives tokens only and no per-harness split into uncached input, cache reads and output, so the published M4 list price cannot be applied per harness (see cost_covers).",
+      "cost_per_pass (USD): null for the same reason.",
+      "raw candidate tokens per unit Score (informational only, million tokens): 21.31 / 0.569 = 37.45. tau per unit Score (informational only, million tokens): 5.03 / 0.569 = 8.84. These are token figures, not dollars, and Score is defined below."
+    ],
+    "source_url": "https://arxiv.org/html/2612.13801",
+    "quote_or_field": "curl raw HTML https://arxiv.org/html/2612.13801 (HTTP 200), Table 15 row (columns Harness, Version, Score (%), Total (B), Per task (M), tau per task (M)): \"codex 0.153.4 56.90 4.901 21.31 5.03\". Caption: \"Table 15: Eight harnesses on the 230-task benchmark with one M4 checkpoint (single snapshot; execution failures scored zero and one trailing in-flight task each in minimax-code and pi excluded from Score at capture [229/230; Appendix D.2], while per-task token columns divide total M4 gateway uncached input, cache reads, and output by all 230 assigned tasks; tau uses alpha_c = 0.2, alpha_o = 4).\"",
+    "cost_covers": "No dollars. Cost in this test is tokens only. Raw candidate tokens per assigned task: 21.31 million tokens (total 4.901 billion tokens over 230 assigned tasks). Weighted cost tau per assigned task: 5.03 million tokens, where tau weights cache reads at 0.2 and output at 4 relative to uncached input (caption above). Tokens are M4 gateway uncached input plus cache reads plus output across all task attempts, excluding judge and non-M4 auxiliary models (Appendix D.2). Cache reads are 94.5% (oh-my-pi) to 97.7% (Claude Code) of candidate tokens across the eight harnesses (paper text, curl raw HTML). Published list price stated elsewhere in the same paper, Table 10 caption: \"Costs use ordinary-input/cache-read/output rates per million tokens of CNY 5 / 0.30 / 20 for M4\" (currencies CNY, per million tokens). It is recorded here separately and was NOT used to make a dollar figure, because Table 15 does not publish the per-harness uncached/cache/output split needed to apply those three rates; applying a single rate to raw tokens or to tau would invent a mix. Score is the paper quality measure Q: \"Quality Q averages normalized verifier scores over all scheduled runs (execution failures scored zero)\" (paper text, curl raw HTML), so passes as an integer pass count is not stated and is null here; trials is assigned tasks (230, single run each). "
+  },
+  {
+    "test": "FrontierHarness Eval v1.0 (Kimi K3)",
+    "agent": "OMP",
+    "models": "Kimi K3 via Fireworks (single model)",
+    "passes": 17,
+    "trials": 30,
+    "pass_rate": 0.5666666667,
+    "cost_per_task": null,
+    "cost_per_pass": 4.75,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass (median)"
+    ],
+    "calculated": [
+      "cost_per_task: null, not calculated. The source states only a median cost per pass; a median per pass cannot be inverted into a mean cost per task, and multiplying the median by the pass rate would not give a published mean cost per task. No mean cost per task is stated in the post, the README or results/eval-data.json (its per-task cost_first_cold_usd field is a normalised first-cold cost, not a mean cost per task, so it was not used)."
+    ],
+    "source_url": "https://runta.com/blog/introducing-frontierharness-eval/",
+    "quote_or_field": "curl raw HTML of the Runta v1.0 post (HTTP 200) table header \"Harness (configuration) Median cost per pass Pass rate Cache hit Median time\" with this row in the same order. gh raw GitHub README at release/v1.0 row: \"| Oh My Pi | 56.7% | $4.75 | 82.2% | 6m 46s |\" curl raw JSON https://frontierharness.org/leaderboard/eval-data.json (HTTP 200, freshly fetched and identical to the local copy): harnesses entry \"oh-my-pi\" pass_rate 0.5666666666666667, successful 17, expected 30, effective_cost_per_pass 4.745542235294117. The numeric cost_per_pass field uses the rounded post and README value; the precise data-file value is given here.",
+    "cost_covers": "USD, MEDIAN cost per pass (not a mean, and not comparable with the v1.1 average cost per pass). 30 tasks, 1 attempt per task, Kimi K3 only. Post scope: \"The harness benchmark covers 30 tasks (21 Terminal-Bench tasks and 9 DeepSWE tasks) across 9 harnesses\" with \"One attempt per cell\" in the lane read of the post; first-turn cache reads are repriced consistently across harnesses (post). No average cost per task is published in the sources read."
+  },
+  {
+    "test": "FrontierHarness Eval v1.0 (Kimi K3)",
+    "agent": "Pi",
+    "models": "Kimi K3 via Fireworks (single model)",
+    "passes": 18,
+    "trials": 30,
+    "pass_rate": 0.6,
+    "cost_per_task": null,
+    "cost_per_pass": 2.43,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass (median)"
+    ],
+    "calculated": [
+      "cost_per_task: null, not calculated. The source states only a median cost per pass; a median per pass cannot be inverted into a mean cost per task, and multiplying the median by the pass rate would not give a published mean cost per task. No mean cost per task is stated in the post, the README or results/eval-data.json (its per-task cost_first_cold_usd field is a normalised first-cold cost, not a mean cost per task, so it was not used)."
+    ],
+    "source_url": "https://runta.com/blog/introducing-frontierharness-eval/",
+    "quote_or_field": "curl raw HTML of the Runta v1.0 post (HTTP 200) table header \"Harness (configuration) Median cost per pass Pass rate Cache hit Median time\" with this row in the same order. gh raw GitHub README at release/v1.0 row: \"| Pi | 60.0% | $2.43 | 79.4% | 7m 33s |\" curl raw JSON https://frontierharness.org/leaderboard/eval-data.json (HTTP 200, freshly fetched and identical to the local copy): harnesses entry \"pi-responses\" pass_rate 0.6, successful 18, expected 30, effective_cost_per_pass 2.4329655. The numeric cost_per_pass field uses the rounded post and README value; the precise data-file value is given here.",
+    "cost_covers": "USD, MEDIAN cost per pass (not a mean, and not comparable with the v1.1 average cost per pass). 30 tasks, 1 attempt per task, Kimi K3 only. Post scope: \"The harness benchmark covers 30 tasks (21 Terminal-Bench tasks and 9 DeepSWE tasks) across 9 harnesses\" with \"One attempt per cell\" in the lane read of the post; first-turn cache reads are repriced consistently across harnesses (post). No average cost per task is published in the sources read."
+  },
+  {
+    "test": "FrontierHarness Eval v1.0 (Kimi K3)",
+    "agent": "Claude Code",
+    "models": "Kimi K3 via Fireworks (single model)",
+    "passes": 19,
+    "trials": 30,
+    "pass_rate": 0.6333333333,
+    "cost_per_task": null,
+    "cost_per_pass": 18.34,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass (median)"
+    ],
+    "calculated": [
+      "cost_per_task: null, not calculated. The source states only a median cost per pass; a median per pass cannot be inverted into a mean cost per task, and multiplying the median by the pass rate would not give a published mean cost per task. No mean cost per task is stated in the post, the README or results/eval-data.json (its per-task cost_first_cold_usd field is a normalised first-cold cost, not a mean cost per task, so it was not used)."
+    ],
+    "source_url": "https://runta.com/blog/introducing-frontierharness-eval/",
+    "quote_or_field": "curl raw HTML of the Runta v1.0 post (HTTP 200) table header \"Harness (configuration) Median cost per pass Pass rate Cache hit Median time\" with this row in the same order. gh raw GitHub README at release/v1.0 row: \"| Claude Code | 63.3% | $18.34 | 67.8% | 9m 38s |\" curl raw JSON https://frontierharness.org/leaderboard/eval-data.json (HTTP 200, freshly fetched and identical to the local copy): harnesses entry \"claude-code\" pass_rate 0.6333333333333333, successful 19, expected 30, effective_cost_per_pass 18.33683390526316. The numeric cost_per_pass field uses the rounded post and README value; the precise data-file value is given here.",
+    "cost_covers": "USD, MEDIAN cost per pass (not a mean, and not comparable with the v1.1 average cost per pass). 30 tasks, 1 attempt per task, Kimi K3 only. Post scope: \"The harness benchmark covers 30 tasks (21 Terminal-Bench tasks and 9 DeepSWE tasks) across 9 harnesses\" with \"One attempt per cell\" in the lane read of the post; first-turn cache reads are repriced consistently across harnesses (post). No average cost per task is published in the sources read."
+  },
+  {
+    "test": "FrontierHarness Eval v1.0 (Kimi K3)",
+    "agent": "Codex",
+    "models": "Kimi K3 via Fireworks (single model)",
+    "passes": 20,
+    "trials": 30,
+    "pass_rate": 0.6666666667,
+    "cost_per_task": null,
+    "cost_per_pass": 3.47,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass (median)"
+    ],
+    "calculated": [
+      "cost_per_task: null, not calculated. The source states only a median cost per pass; a median per pass cannot be inverted into a mean cost per task, and multiplying the median by the pass rate would not give a published mean cost per task. No mean cost per task is stated in the post, the README or results/eval-data.json (its per-task cost_first_cold_usd field is a normalised first-cold cost, not a mean cost per task, so it was not used)."
+    ],
+    "source_url": "https://runta.com/blog/introducing-frontierharness-eval/",
+    "quote_or_field": "curl raw HTML of the Runta v1.0 post (HTTP 200) table header \"Harness (configuration) Median cost per pass Pass rate Cache hit Median time\" with this row in the same order. gh raw GitHub README at release/v1.0 row: \"| **Codex** | **66.7%** | $3.47 | 88.0% | 6m 43s |\" curl raw JSON https://frontierharness.org/leaderboard/eval-data.json (HTTP 200, freshly fetched and identical to the local copy): harnesses entry \"codex\" pass_rate 0.6666666666666666, successful 20, expected 30, effective_cost_per_pass 3.468296325. The numeric cost_per_pass field uses the rounded post and README value; the precise data-file value is given here.",
+    "cost_covers": "USD, MEDIAN cost per pass (not a mean, and not comparable with the v1.1 average cost per pass). 30 tasks, 1 attempt per task, Kimi K3 only. Post scope: \"The harness benchmark covers 30 tasks (21 Terminal-Bench tasks and 9 DeepSWE tasks) across 9 harnesses\" with \"One attempt per cell\" in the lane read of the post; first-turn cache reads are repriced consistently across harnesses (post). No average cost per task is published in the sources read."
+  },
+  {
+    "test": "Composio Kimi K3 (best-ai-agent-harnesses)",
+    "agent": "OMP",
+    "models": "Kimi K3 via OpenRouter (moonshotai/kimi-k3), maximum reasoning (single model)",
+    "passes": 22,
+    "trials": 25,
+    "pass_rate": 0.88,
+    "cost_per_task": null,
+    "cost_per_pass": 0.52,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass"
+    ],
+    "calculated": [
+      "cost_per_task: null, not calculated as cost_per_pass times pass_rate. Cost per success covers a shared 24-task slice while pass_rate covers 25 valid tasks, and the number of successes inside the 24-task slice is not published per harness, so the 25-task rate must not be combined with the slice cost per success to invent a cost per task."
+    ],
+    "source_url": "https://composio.dev/content/best-ai-agent-harnesses",
+    "quote_or_field": "curl raw HTML https://composio.dev/content/best-ai-agent-harnesses (HTTP 200), results table row (columns Harness, Tasks passed, Pass rate, Median time, Tool calls, Cost per success): \"Oh My Pi | 22/25 | 88% | 231.7s | 248 | $0.52 |\" Slice quote (curl raw HTML, same page): \"Cost estimates use OpenRouter’s Kimi K3 list prices and the shared 24-task usage slice.\" and \"Cost per success uses the shared 24-task cost slice. One task was removed from the cost comparison because complete usage data was not available for every harness.\"",
+    "cost_covers": "USD per success (cost per pass), estimated. Costs use OpenRouter Kimi K3 list prices (page limitations: \"The cost table uses a shared 24-task set and OpenRouter list prices from July 30, 2026. The estimates do not include subscriptions, tool-provider charges, local compute, storage, or human review.\"). Mismatch recorded: passes, trials and pass_rate cover 25 valid tasks with 1 run per task (200 scored results over 8 harnesses), while cost covers only the shared 24-task usage slice. "
+  },
+  {
+    "test": "Composio Kimi K3 (best-ai-agent-harnesses)",
+    "agent": "Pi",
+    "models": "Kimi K3 via OpenRouter (moonshotai/kimi-k3), maximum reasoning (single model)",
+    "passes": 18,
+    "trials": 25,
+    "pass_rate": 0.72,
+    "cost_per_task": null,
+    "cost_per_pass": 0.57,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass"
+    ],
+    "calculated": [
+      "cost_per_task: null, not calculated as cost_per_pass times pass_rate. Cost per success covers a shared 24-task slice while pass_rate covers 25 valid tasks, and the number of successes inside the 24-task slice is not published per harness, so the 25-task rate must not be combined with the slice cost per success to invent a cost per task."
+    ],
+    "source_url": "https://composio.dev/content/best-ai-agent-harnesses",
+    "quote_or_field": "curl raw HTML https://composio.dev/content/best-ai-agent-harnesses (HTTP 200), results table row (columns Harness, Tasks passed, Pass rate, Median time, Tool calls, Cost per success): \"Pi Agent | 18/25 | 72% | 156.2s | 223 | $0.57 |\" Slice quote (curl raw HTML, same page): \"Cost estimates use OpenRouter’s Kimi K3 list prices and the shared 24-task usage slice.\" and \"Cost per success uses the shared 24-task cost slice. One task was removed from the cost comparison because complete usage data was not available for every harness.\"",
+    "cost_covers": "USD per success (cost per pass), estimated. Costs use OpenRouter Kimi K3 list prices (page limitations: \"The cost table uses a shared 24-task set and OpenRouter list prices from July 30, 2026. The estimates do not include subscriptions, tool-provider charges, local compute, storage, or human review.\"). Mismatch recorded: passes, trials and pass_rate cover 25 valid tasks with 1 run per task (200 scored results over 8 harnesses), while cost covers only the shared 24-task usage slice.  Pi token note from the same page summary: \"Lowest token use | Pi Agent | About 316,000 tokens per task\"."
+  },
+  {
+    "test": "Composio Kimi K3 (best-ai-agent-harnesses)",
+    "agent": "Claude Code",
+    "models": "Kimi K3 via OpenRouter (moonshotai/kimi-k3), maximum reasoning (single model)",
+    "passes": 19,
+    "trials": 25,
+    "pass_rate": 0.76,
+    "cost_per_task": null,
+    "cost_per_pass": 1.96,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass"
+    ],
+    "calculated": [
+      "cost_per_task: null, not calculated as cost_per_pass times pass_rate. Cost per success covers a shared 24-task slice while pass_rate covers 25 valid tasks, and the number of successes inside the 24-task slice is not published per harness, so the 25-task rate must not be combined with the slice cost per success to invent a cost per task."
+    ],
+    "source_url": "https://composio.dev/content/best-ai-agent-harnesses",
+    "quote_or_field": "curl raw HTML https://composio.dev/content/best-ai-agent-harnesses (HTTP 200), results table row (columns Harness, Tasks passed, Pass rate, Median time, Tool calls, Cost per success): \"Claude Code | 19/25 | 76% | 330.5s | 293 | $1.96 |\" Slice quote (curl raw HTML, same page): \"Cost estimates use OpenRouter’s Kimi K3 list prices and the shared 24-task usage slice.\" and \"Cost per success uses the shared 24-task cost slice. One task was removed from the cost comparison because complete usage data was not available for every harness.\"",
+    "cost_covers": "USD per success (cost per pass), estimated. Costs use OpenRouter Kimi K3 list prices (page limitations: \"The cost table uses a shared 24-task set and OpenRouter list prices from July 30, 2026. The estimates do not include subscriptions, tool-provider charges, local compute, storage, or human review.\"). Mismatch recorded: passes, trials and pass_rate cover 25 valid tasks with 1 run per task (200 scored results over 8 harnesses), while cost covers only the shared 24-task usage slice. "
+  },
+  {
+    "test": "Composio Kimi K3 (best-ai-agent-harnesses)",
+    "agent": "Codex",
+    "models": "Kimi K3 via OpenRouter (moonshotai/kimi-k3), maximum reasoning (single model)",
+    "passes": 17,
+    "trials": 25,
+    "pass_rate": 0.68,
+    "cost_per_task": null,
+    "cost_per_pass": 0.66,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass"
+    ],
+    "calculated": [
+      "cost_per_task: null, not calculated as cost_per_pass times pass_rate. Cost per success covers a shared 24-task slice while pass_rate covers 25 valid tasks, and the number of successes inside the 24-task slice is not published per harness, so the 25-task rate must not be combined with the slice cost per success to invent a cost per task."
+    ],
+    "source_url": "https://composio.dev/content/best-ai-agent-harnesses",
+    "quote_or_field": "curl raw HTML https://composio.dev/content/best-ai-agent-harnesses (HTTP 200), results table row (columns Harness, Tasks passed, Pass rate, Median time, Tool calls, Cost per success): \"Codex | 17/25 | 68% | 233.4s | 297 | $0.66 |\" Slice quote (curl raw HTML, same page): \"Cost estimates use OpenRouter’s Kimi K3 list prices and the shared 24-task usage slice.\" and \"Cost per success uses the shared 24-task cost slice. One task was removed from the cost comparison because complete usage data was not available for every harness.\"",
+    "cost_covers": "USD per success (cost per pass), estimated. Costs use OpenRouter Kimi K3 list prices (page limitations: \"The cost table uses a shared 24-task set and OpenRouter list prices from July 30, 2026. The estimates do not include subscriptions, tool-provider charges, local compute, storage, or human review.\"). Mismatch recorded: passes, trials and pass_rate cover 25 valid tasks with 1 run per task (200 scored results over 8 harnesses), while cost covers only the shared 24-task usage slice. "
+  },
+  {
+    "test": "Composio DeepSeek V4 Flash (best-agent-harness-deepseek-v4-flash and pi-vs-omp)",
+    "agent": "OMP",
+    "models": "DeepSeek V4 Flash (single model)",
+    "passes": 17,
+    "trials": 30,
+    "pass_rate": 0.5666666667,
+    "cost_per_task": 0.058333333333333334,
+    "cost_per_pass": 0.103,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass"
+    ],
+    "calculated": [
+      "cost_per_task: total cost / trials = 1.75 / 30 = 0.058333333333333334 USD, from the stated total cost in the pi-vs-omp table (see quote)."
+    ],
+    "source_url": "https://composio.dev/content/best-agent-harness-deepseek-v4-flash",
+    "quote_or_field": "curl raw HTML https://composio.dev/content/pi-vs-omp (HTTP 200), results table row (columns Harness, Tasks passed, Median time, Avg tokens per task, Total cost, Cost per success): \"OMP | 17/30 (56.7%) | 272.4s | 742,283 | $1.75 | $0.103 |\" curl raw HTML https://composio.dev/content/best-agent-harness-deepseek-v4-flash (HTTP 200) outcome table gives the same cost per success for this agent.",
+    "cost_covers": "USD per success (cost per pass) = total cost / successful tasks (page definition). Costs are API cost estimates \"estimated these costs from recorded token use and provider prices\" (DeepSeek page). 30 hard tasks, 1 run per task, 900-second limit per task. Runtime tokens per task as printed: 742,283 avg tokens per task. Warning from the DeepSeek page: runtime token values \"are separate from the input and output tokens that we used to calculate cost\", so runtime tokens must not be used to recompute dollars. Claude Code fresh-input share note (same page): only 1.5% of its tokens came from cache, compared with about 70% for Codex and 57% for OMP, and fresh input cost five times cached input."
+  },
+  {
+    "test": "Composio DeepSeek V4 Flash (best-agent-harness-deepseek-v4-flash and pi-vs-omp)",
+    "agent": "Pi",
+    "models": "DeepSeek V4 Flash (single model)",
+    "passes": 20,
+    "trials": 30,
+    "pass_rate": 0.6666666667,
+    "cost_per_task": 0.018666666666666668,
+    "cost_per_pass": 0.028,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass"
+    ],
+    "calculated": [
+      "cost_per_task: total cost / trials = 0.56 / 30 = 0.018666666666666668 USD, from the stated total cost in the pi-vs-omp table (see quote)."
+    ],
+    "source_url": "https://composio.dev/content/best-agent-harness-deepseek-v4-flash",
+    "quote_or_field": "curl raw HTML https://composio.dev/content/pi-vs-omp (HTTP 200), results table row (columns Harness, Tasks passed, Median time, Avg tokens per task, Total cost, Cost per success): \"Pi | 20/30 (66.7%) | 132.2s | 558,885 | $0.56 | $0.028 |\" curl raw HTML https://composio.dev/content/best-agent-harness-deepseek-v4-flash (HTTP 200) outcome table gives the same cost per success for this agent.",
+    "cost_covers": "USD per success (cost per pass) = total cost / successful tasks (page definition). Costs are API cost estimates \"estimated these costs from recorded token use and provider prices\" (DeepSeek page). 30 hard tasks, 1 run per task, 900-second limit per task. Runtime tokens per task as printed: 558,885 avg tokens per task. Warning from the DeepSeek page: runtime token values \"are separate from the input and output tokens that we used to calculate cost\", so runtime tokens must not be used to recompute dollars. Claude Code fresh-input share note (same page): only 1.5% of its tokens came from cache, compared with about 70% for Codex and 57% for OMP, and fresh input cost five times cached input. Pi comparability warning that must travel with the costs (pi-vs-omp page): \"Pi ran on high reasoning instead of max, and 24 of its 30 trials went through the official DeepSeek API instead of OpenRouter.\" The DeepSeek page states the same caution in shorter form (\"Pi used a different reasoning setting, and it used two model providers.\")."
+  },
+  {
+    "test": "Composio DeepSeek V4 Flash (best-agent-harness-deepseek-v4-flash and pi-vs-omp)",
+    "agent": "Claude Code",
+    "models": "DeepSeek V4 Flash (single model)",
+    "passes": 16,
+    "trials": 30,
+    "pass_rate": 0.5333333333,
+    "cost_per_task": 0.104,
+    "cost_per_pass": 0.195,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_task",
+      "cost_per_pass"
+    ],
+    "calculated": [],
+    "source_url": "https://composio.dev/content/best-agent-harness-deepseek-v4-flash",
+    "quote_or_field": "curl raw HTML https://composio.dev/content/best-agent-harness-deepseek-v4-flash (HTTP 200), outcome row (columns Harness, Pass rate, Median time, Cost per success): \"Claude Code | 53.3% | 122.7s | $0.195 |\" and prose on the same page: \"Claude Code spent $3.12 across 30 tasks and passed 16. This gave it an average cost of $0.104 per task and $0.195 per successful task.\"",
+    "cost_covers": "USD per success (cost per pass) = total cost / successful tasks (page definition). Costs are API cost estimates \"estimated these costs from recorded token use and provider prices\" (DeepSeek page). 30 hard tasks, 1 run per task, 900-second limit per task. Runtime tokens per task as printed: about 742,000 runtime tokens per task (page prose, see cost_covers warning). Warning from the DeepSeek page: runtime token values \"are separate from the input and output tokens that we used to calculate cost\", so runtime tokens must not be used to recompute dollars. Claude Code fresh-input share note (same page): only 1.5% of its tokens came from cache, compared with about 70% for Codex and 57% for OMP, and fresh input cost five times cached input."
+  },
+  {
+    "test": "Composio DeepSeek V4 Flash (best-agent-harness-deepseek-v4-flash and pi-vs-omp)",
+    "agent": "Codex",
+    "models": "DeepSeek V4 Flash (single model)",
+    "passes": 16,
+    "trials": 30,
+    "pass_rate": 0.5333333333,
+    "cost_per_task": 0.0432,
+    "cost_per_pass": 0.081,
+    "stated": [
+      "passes",
+      "trials",
+      "pass_rate",
+      "cost_per_pass"
+    ],
+    "calculated": [
+      "cost_per_task: cost_per_pass x passes / trials = 0.081 x 16 / 30 = 0.0432 USD, using the page definition Cost per success = total cost / successful tasks, so total cost = 0.081 x 16 = 1.296 USD over 30 tasks. No total cost for Codex is stated in the pages read, so this is calculated from the rounded cost per success and is approximate to that rounding (see data-notes.md)."
+    ],
+    "source_url": "https://composio.dev/content/best-agent-harness-deepseek-v4-flash",
+    "quote_or_field": "curl raw HTML https://composio.dev/content/best-agent-harness-deepseek-v4-flash (HTTP 200), outcome row (columns Harness, Pass rate, Median time, Cost per success): \"Codex | 53.3% | 245.0s | $0.081 |\" and the page definition: \"Cost per success = total cost / successful tasks\". No Codex total cost is stated in the pages read.",
+    "cost_covers": "USD per success (cost per pass) = total cost / successful tasks (page definition). Costs are API cost estimates \"estimated these costs from recorded token use and provider prices\" (DeepSeek page). 30 hard tasks, 1 run per task, 900-second limit per task. Runtime tokens per task as printed: between 665,000 and 692,000 runtime tokens per task (page prose group range, see cost_covers warning). Warning from the DeepSeek page: runtime token values \"are separate from the input and output tokens that we used to calculate cost\", so runtime tokens must not be used to recompute dollars. Claude Code fresh-input share note (same page): only 1.5% of its tokens came from cache, compared with about 70% for Codex and 57% for OMP, and fresh input cost five times cached input."
+  }
+]

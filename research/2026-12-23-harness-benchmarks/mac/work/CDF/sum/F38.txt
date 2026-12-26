@@ -1,0 +1,13 @@
+### nmayp/carpool — Claude Code delegation arms (single harness, subagent ablation)
+- Primary URL: https://github.com/nmayp/carpool
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: nmayp. Date: 2026 (Claude Code 2.1.341). Read 2026-12-23 (README fetched).
+- Harnesses / models (lane line): Harnesses/models: Claude Code direct vs Claude Code + subagent-per-issue vs shared helper — **one harness, one model**. Same-model? yes (single harness).
+- Task set / size / metric (lane line): Task set: 12 small Django fixes (SWE-bench Verified subset) ×4 arms-attempts = 48.
+- Headline result (raw quoted line(s) from lane file): Headline (raw): “the same 44 of 48 issues were resolved, but delegating cost 1.5 to 3.3 times as much” (ai-boost summary) and README: “one shared helper cost **54.7% less per resolved issue** than a separate helper for each issue. The shared helper still cost **50.2% more** than letting Claude Code handle the fixes directly. Each setup resolved 44 of 48 attempts.”
+- Tier: F — Tier: **F** (ablation inside Claude Code).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (Carpool is the author's tool; arms are Claude Code configurations — flag: publisher makes Carpool plugin, contestant-adjacent).
+- Status: new | Lane status line: Status: **new**; how read: curl raw README; confidence medium (docs/CLAUDE-CODE-RESULTS.md not separately fetched).
+- Source lane file(s): d8-github.md (blocks: 572)
+- How read: curl raw README; confidence medium (docs/CLAUDE-CODE-RESULTS.md not separately fetched). | Confidence (lane): medium (docs/CLAUDE-CODE-RESULTS
+- VERIFY PRIORITY: 2

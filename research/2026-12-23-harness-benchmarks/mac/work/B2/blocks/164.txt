@@ -1,0 +1,27 @@
+# row 164 | inv lines 7700-7725
+### QCoda LAB-009 — 5 engines × 7 local models bake-off (capture q51 lead → primary blog)
+- Primary URL: https://qcoda.com/blog/engine-model-bakeoff
+- Other URLs traced to it: https://qcoda.com/sitemap.xml
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: QCoda blog (Andrew Schwabe byline on page). Undated in extract; capture q51 dated 29 Jun 2026. Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? **Yes** (full 5×7 matrix, same task). Engines: aider (whole-file + diff modes counted separately), goose, opencode, pi, claude-code. Models: qwen2.5-coder:32b, qwen3-coder:30b, gpt-oss:20b, devstral-small-2:24b, glm-4.7-flash, gemma4:26b, gemma4:12b (all local Ollama, no cloud).
+- Task set / size / metric (lane line): Task set and size; metric: 1 task (add four specific routes to an existing Flask app with real spec/ledger context) × 10 trials per engine-model pair. Pass = all four routes present, file parses, no existing code dropped.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: "aider:whole went 0/10 on qwen3-coder:30b. aider:diff went 10/10 on the same model."; "Pi went 10/10 on it at 24 seconds" (glm-4.7-flash row; "the fastest clean result in the whole matrix"); "Aider:diff finishes in 21 seconds on qwen2.5-coder:32b."; matrix row example: "qwen3-coder:30b 10/10 0/10 10/10 10/10 9/10" (aider:diff / aider:whole / goose / claude-code / pi); caveat quoted: "(Opencode's 0/10 elsewhere is an unresolved invocation issue, not a discipline result — we're not counting that against it.)"
+- Tier: B — Tier: A.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (QCoda sells audit-trail governance; engines tested are third-party. Page states matching helper is lab tooling, "Automatic model matching is not a live QCoda feature.")
+- Status: new | Lane status line: Status: **new**. How read: curl raw HTML (qcoda.com/blog/engine-model-bakeoff, HTTP 200) + built-in browser capture q51 as discovery. Confidence: high.
+- Source lane file(s): d5-social-b.md (blocks: 408)
+- How read: curl raw HTML (qcoda.com/blog/engine-model-bakeoff, HTTP 200) + built-in browser capture q51 as discovery. Confidence: h | Confidence (lane): high
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d5-social-b.md :: QCoda LAB-009 — 5 engines × 7 local models bake-off (capture q51 lead → primary blog) -->
+
+
+  - URL (primary source): https://qcoda.com/blog/engine-model-bakeoff ("We Tested Every Agentic Coding Engine Against Every Local Model. The Results Were Weird."). Discovery: built-in browser capture q51 ("We Tested Every Agentic Coding Engine Against … — QCoda: five engines: aider…, goose, opencode, pi, and claude-code. Seven local models…"). Correct slug found via https://qcoda.com/sitemap.xml in this lane (guessed slug `/blog/we-tested-every-agentic-coding-engine` → HTTP 404 recorded under leads).
+  - Publisher / who ran it; date: QCoda blog (Andrew Schwabe byline on page). Undated in extract; capture q51 dated 29 Jun 2026. Read 2026-12-23.
+  - Harnesses compared and models used; same-model comparison? **Yes** (full 5×7 matrix, same task). Engines: aider (whole-file + diff modes counted separately), goose, opencode, pi, claude-code. Models: qwen2.5-coder:32b, qwen3-coder:30b, gpt-oss:20b, devstral-small-2:24b, glm-4.7-flash, gemma4:26b, gemma4:12b (all local Ollama, no cloud).
+  - Task set and size; metric: 1 task (add four specific routes to an existing Flask app with real spec/ledger context) × 10 trials per engine-model pair. Pass = all four routes present, file parses, no existing code dropped.
+  - Headline result, raw source lines quoted: "aider:whole went 0/10 on qwen3-coder:30b. aider:diff went 10/10 on the same model."; "Pi went 10/10 on it at 24 seconds" (glm-4.7-flash row; "the fastest clean result in the whole matrix"); "Aider:diff finishes in 21 seconds on qwen2.5-coder:32b."; matrix row example: "qwen3-coder:30b 10/10 0/10 10/10 10/10 9/10" (aider:diff / aider:whole / goose / claude-code / pi); caveat quoted: "(Opencode's 0/10 elsewhere is an unresolved invocation issue, not a discipline result — we're not counting that against it.)"
+  - Tier: A.
+  - Publisher sells a contestant: no (QCoda sells audit-trail governance; engines tested are third-party. Page states matching helper is lab tooling, "Automatic model matching is not a live QCoda feature.")
+  - Status: **new**. How read: curl raw HTML (qcoda.com/blog/engine-model-bakeoff, HTTP 200) + built-in browser capture q51 as discovery. Confidence: high.
+

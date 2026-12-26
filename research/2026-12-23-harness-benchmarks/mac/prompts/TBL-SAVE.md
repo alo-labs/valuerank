@@ -1,0 +1,1 @@
+BACKUP LANE NOTE: an earlier lane for a larger slice may time out before saving. Work in batches of 10 rows: after each batch, append the finished rows to your output file at once (write the header row first). Do not plan all rows before writing any. Keep thinking short per row; most rows need only the entry's header lines, not its full verbatim body.

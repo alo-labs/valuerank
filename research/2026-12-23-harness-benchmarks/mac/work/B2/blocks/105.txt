@@ -1,0 +1,27 @@
+# row 105 | inv lines 6227-6252
+### 123123213weqw/xharness-bench — XHarness (Rust replica) vs upstream DeepSeek Harness
+- Primary URL: https://github.com/123123213weqw/xharness-bench
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher: 123123213weqw. Date: 2026-09-17 (results doc). Read 2026-12-23.
+- Harnesses / models (lane line): Harnesses/models: XHarness 0.2.19 vs upstream dsh SDK 0.1.0rc7, **same model deepseek-v4-flash**, same prompt/tool surface. Tier B arm (+ Claude Code, Codex, OpenHands, mini-swe-agent) is designed but the published paired run is Tier A only. Same-model? **yes**.
+- Task set / size / metric (lane line): Task set: Terminal-Bench frozen 47 tasks (43 paired graded).
+- Headline result (raw quoted line(s) from lane file): Headline (raw, README): “| XHarness | 0.2.19 (replica of `dsh-v0.1.0-rc.8`) | 35/47 = 74.5% |” “| upstream dsh | SDK `0.1.0rc7` | 34/43 = 79.1% |” “Paired over the 43 tasks both arms were graded on: 31 both pass, 6 both fail, 3 and 3 the other way. Discordant 6, exact McNemar **p = 1.0000**.” Cost: “XHarness's median trial is 470 s against upstream's 224 s”.
+- Tier: B — Harnesses/models: XHarness 0.2.19 vs upstream dsh SDK 0.1.0rc7, **same model deepseek-v4-flash**, same prompt/tool surface. Tier B arm (+ Claude Code, Codex, OpenHands, mini-swe-agent) is designed but the published paired run is Tier A only. Same-model? **yes**.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (XHarness is the subject, but publisher is the bench author).
+- Status: new | Lane status line: Status: **new**; how read: curl raw; confidence high.
+- Source lane file(s): d8-github.md (blocks: 551)
+- How read: curl raw; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d8-github.md :: 123123213weqw/xharness-bench — XHarness (Rust replica) vs upstream DeepSeek Harness -->
+
+  - URL: https://github.com/123123213weqw/xharness-bench (README.md, docs/results.md, docs/findings.md)
+  - Publisher: 123123213weqw. Date: 2026-09-17 (results doc). Read 2026-12-23.
+  - Harnesses/models: XHarness 0.2.19 vs upstream dsh SDK 0.1.0rc7, **same model deepseek-v4-flash**, same prompt/tool surface. Tier B arm (+ Claude Code, Codex, OpenHands, mini-swe-agent) is designed but the published paired run is Tier A only. Same-model? **yes**.
+  - Task set: Terminal-Bench frozen 47 tasks (43 paired graded).
+  - Metric: externally verified pass/fail; McNemar.
+  - Headline (raw, README): “| XHarness | 0.2.19 (replica of `dsh-v0.1.0-rc.8`) | 35/47 = 74.5% |” “| upstream dsh | SDK `0.1.0rc7` | 34/43 = 79.1% |” “Paired over the 43 tasks both arms were graded on: 31 both pass, 6 both fail, 3 and 3 the other way. Discordant 6, exact McNemar **p = 1.0000**.” Cost: “XHarness's median trial is 470 s against upstream's 224 s”.
+  - Tier: **A** (implementation-fidelity comparison; author warns upstream has since shipped 16 tags — result is for 0.1.0rc7 only).
+  - Publisher sells a contestant: no (XHarness is the subject, but publisher is the bench author).
+  - Status: **new**; how read: curl raw; confidence high.
+

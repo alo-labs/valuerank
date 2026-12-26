@@ -1,0 +1,292 @@
+[
+ {
+  "file": "d7-dimensions.md",
+  "name": "SWEPatchTest (arXiv:2610.18004) — test-generation family",
+  "meta": false,
+  "body": "SWEPatchTest (2610.18004): \"619 tasks from SWE-bench Pro, SWE-bench Multilingual, and DeepSWE and 82,579 candidate patches\"; headline \"the best-performing configuration achieves only 9.21% JVR despite reproducing the reference transition on 59.29% of tasks\". Config names not in abstract.",
+  "head": "### SWEPatchTest (arXiv:2610.18004) — test-generation family",
+  "urls": [],
+  "_pseudo_from": 488,
+  "idx": "P0"
+ },
+ {
+  "file": "d7-dimensions.md",
+  "name": "TestSuiteBench (arXiv:2610.13065) — test-generation family",
+  "meta": false,
+  "body": "TestSuiteBench (2610.13065): \"165 open-source applications... on average 74 mutants\"; headline \"achieving mutation scores below 60\\\\%, despite their suites being largely valid and 88\\\\% of their tests passing on the reference implementation\"; implementations \"pass 82\\\\% of the reference tests\".",
+  "head": "### TestSuiteBench (arXiv:2610.13065) — test-generation family",
+  "urls": [],
+  "_pseudo_from": 488,
+  "idx": "P1"
+ },
+ {
+  "file": "d7-dimensions.md",
+  "name": "SpecEngineeringBench (arXiv:2611.32973) — test-generation family",
+  "meta": false,
+  "body": "SpecEngineeringBench (2611.32973): \"100 instances from 78 open-source Python repositories\"; \"Across seven frontier coding agents\" (unnamed in abstract); headline \"agents achieve a 91.47% Head Pass Rate and 80.48% Change-focused Coverage alongside a 26.36% Fail-to-Pass Rate\".",
+  "head": "### SpecEngineeringBench (arXiv:2611.32973) — test-generation family",
+  "urls": [],
+  "_pseudo_from": 488,
+  "idx": "P2"
+ },
+ {
+  "file": "d7-dimensions.md",
+  "name": "PrivacyPR review (arXiv:2611.18293) — test-generation family",
+  "meta": false,
+  "body": "PrivacyPR review (2611.18293, also code-review): \"4,131 merged GitHub pull requests\"; \"On Small, two coding agents detect only 42-51% of defects under a generic review prompt, but 88-91% when explicitly asked to check privacy, while flagging 11-15% of non-fix PRs\".",
+  "head": "### PrivacyPR review (arXiv:2611.18293) — test-generation family",
+  "urls": [],
+  "_pseudo_from": 488,
+  "idx": "P3"
+ },
+ {
+  "file": "d7-dimensions.md",
+  "name": "Delegation prompt-injection study (arXiv:2612.26127)",
+  "meta": false,
+  "body": "Delegation paper (2612.26127): coding agent gpt-6-luna + 6 more models + OpenHands second harness; \"a preregistered run found the attacker's change in 171 of 286 delegated runs and 9 of 285 scoped runs\" on \"36 real open-source repositories under a production harness\".",
+  "head": "### Delegation prompt-injection study (arXiv:2612.26127)",
+  "urls": [],
+  "_pseudo_from": 489,
+  "idx": "P4"
+ },
+ {
+  "file": "d7-dimensions.md",
+  "name": "Permission-checker study (arXiv:2611.39420) — three coding agents",
+  "meta": false,
+  "body": "Permission-checker study (2611.39420v2): \"three widely used coding agents (Claude Code, Codex, and Qwen Code) on DevOps and prompt injection benchmarks\"; headline \"the three permission checkers incorrectly approve 54%-93% of out-of-scope actions\"; with explicit rules miss rates fall \"from 67%-92% to 8%-26%\".",
+  "head": "### Permission-checker study (arXiv:2611.39420) — three coding agents",
+  "urls": [],
+  "_pseudo_from": 489,
+  "idx": "P5"
+ },
+ {
+  "file": "d7-dimensions.md",
+  "name": "AgentOrdeal (arXiv:2612.25601)",
+  "meta": false,
+  "body": "AgentOrdeal (2612.25601): \"91 security scenarios in six categories\"; \"scores for eleven agent targets on battery 1.2.0, from 75.8 to 93.5\" plus 3 MCP reference servers re-measured (probe v1 scores mostly vacuous 87-88 — comparability warning in abstract). Agent names not in abstract.",
+  "head": "### AgentOrdeal (arXiv:2612.25601)",
+  "urls": [],
+  "_pseudo_from": 489,
+  "idx": "P6"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "roboco-io/coding-agent-benchmark — Ralph-loop model×harness completions",
+  "meta": false,
+  "body": "roboco-io/coding-agent-benchmark → **B** (see entry): model×harness Ralph-loop completions on 1 RealWorld backend task, n=3/condition, EXP-001..073. Headline raw: “PTE 1,128,420 vs Ralph 136,506 (8.27×)” token proxy (EXP-001, Claude Code 2.1.215, different grading suites — author warns against equal-quality cost claim). Same-model pairs exist inside (e.g. pi×gpt-6.1-terra EXP-055 vs Codex×same EXP-054) but headline claims are per-combination completion (3/3 at iteration 1 etc.). Publisher sells contestant: no. Status new; confidence high. *Note: the fetched README table is the primary source; per-EXP reports not individually fetched.*",
+  "head": "### roboco-io/coding-agent-benchmark — Ralph-loop model×harness completions",
+  "urls": [],
+  "_pseudo_from": 593,
+  "idx": "P7"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "wondelai/ai-coding-harness-benchmarks — harness-config audit (20 repos)",
+  "meta": false,
+  "body": "wondelai/ai-coding-harness-benchmarks → **scope unclear / not A–D**: audits 20 *repositories'* harness files (AGENTS.md etc.) with 30 deterministic checks; subjects are repos, not agents running tasks. Raw: “median AI coding agent harness score is **70/100** (mean **66/100**, range **44–79**)”, leaderboard PostHog 79/100 … drizzle-orm 44/100. Tier F-like (harness-config audit). Publisher sells contestant: no (sells audit tool). Status new; confidence high. Counted separately, not in A total.",
+  "head": "### wondelai/ai-coding-harness-benchmarks — harness-config audit (20 repos)",
+  "urls": [],
+  "_pseudo_from": 593,
+  "idx": "P8"
+ },
+ {
+  "file": "d4-community.md",
+  "name": "Medium (Aditya Inamdar) — Same Model. Different Harness. 68% to 88% (capture-only)",
+  "meta": false,
+  "body": "Aditya Inamdar) — Same Model. Different Harness. 68% to 88%.** (capture q04): \"Eight different harnesses, the same 25 tasks, the same model underneath. The success rate went from 68% to 88%.\" Primary Medium URL not retrieved in this lane.",
+  "head": "### Medium (Aditya Inamdar) — Same Model. Different Harness. 68% to 88% (capture-only)",
+  "urls": [],
+  "_pseudo_from": 324,
+  "idx": "P9"
+ },
+ {
+  "file": "d4-community.md",
+  "name": "Morph — Aider vs Claude Code (capture-only, primary 429)",
+  "meta": false,
+  "body": "Morph — Aider vs Claude Code** (capture q08): \"Claude Code scored 55.5% but required 745 seconds and 397K tokens\" and \"Claude Code uses 4.2x more tokens than Aider on the same tasks, but its code works without human edits 78% of the time (vs. 71% for Aider).\" Primary returned HTTP 429 in this lane; underlying task set unknown — treat as unverified secondary claim, possibly repeating another test.",
+  "head": "### Morph — Aider vs Claude Code (capture-only, primary 429)",
+  "urls": [],
+  "_pseudo_from": 324,
+  "idx": "P10"
+ },
+ {
+  "file": "d4-community.md",
+  "name": "Codesota — SWE-bench side-by-side of 14 agents (capture-only lead)",
+  "meta": false,
+  "body": "Codesota — SWE-bench side-by-side of 14 autonomous coding agents** (built-in browser capture q10): \"Side-by-side comparison of 14 autonomous coding agents on SWE-bench Verified: cost per task, headline score, sandbox model, iteration loop, license.\" Aggregator page; not opened in this lane; likely overlaps other lanes' SWE-bench items — trace to primaries before counting.",
+  "head": "### Codesota — SWE-bench side-by-side of 14 agents (capture-only lead)",
+  "urls": [],
+  "_pseudo_from": 325,
+  "idx": "P11"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: reacher-z/HarnessBench (69★) — browser-agent harness bench (ClawBench sister); leaderboard",
+  "meta": false,
+  "body": "- reacher-z/HarnessBench (69★) — browser-agent harness bench (ClawBench sister); leaderboard explicitly TBD/placeholders: “Initial runs … are in flight -- numbers below are placeholders”.",
+  "head": "### E: reacher-z/HarnessBench (69★) — browser-agent harness bench (ClawBench sister); leaderboard",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P12"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: zenixos/harness-bench — pre-registered SWE-bench harness protocol (Claude Opus 4.8 low, 12",
+  "meta": false,
+  "body": "- zenixos/harness-bench — pre-registered SWE-bench harness protocol (Claude Opus 4.8 low, 12-instance pilot); “scored runs TBD”, “All result cells are TBD”. Also zeredy watchlist.",
+  "head": "### E: zenixos/harness-bench — pre-registered SWE-bench harness protocol (Claude Opus 4.8 low, 12",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P13"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: LamaSu/harness-bench — Inspect-AI ablation suite design (37 arms, 8 adapters); only v1-smo",
+  "meta": false,
+  "body": "- LamaSu/harness-bench — Inspect-AI ablation suite design (37 arms, 8 adapters); only v1-smoke single-harness (`claude_code_go` on M1) summaries committed; no cross-harness table. Zeredy watchlist.",
+  "head": "### E: LamaSu/harness-bench — Inspect-AI ablation suite design (37 arms, 8 adapters); only v1-smo",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P14"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: yogeshsuryag/harnessbench — TB4.0 330-trial pilot design (66 tasks × 5 agents: OpenCode/Op",
+  "meta": false,
+  "body": "- yogeshsuryag/harnessbench — TB4.0 330-trial pilot design (66 tasks × 5 agents: OpenCode/OpenCode2/Codex/Claude Code/Pi, locked model stealth/ox-alpha); results gitignored (`results/runs/` ignored), no committed numbers.",
+  "head": "### E: yogeshsuryag/harnessbench — TB4.0 330-trial pilot design (66 tasks × 5 agents: OpenCode/Op",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P15"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: developmentjik/developjik harness-bench (developjik/harness-bench) — mines tasks from own ",
+  "meta": false,
+  "body": "- developmentjik/developjik harness-bench (developjik/harness-bench) — mines tasks from own git history; demo is mock oracle/noop only (“mock:oracle 1.00 … mock:noop 0.10”); no real-harness results committed.",
+  "head": "### E: developmentjik/developjik harness-bench (developjik/harness-bench) — mines tasks from own ",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P16"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: Shikhaar/HarnessBench — leaderboard contains only `mock` harness: “| #1 | **mock** | **92.",
+  "meta": false,
+  "body": "- Shikhaar/HarnessBench — leaderboard contains only `mock` harness: “| #1 | **mock** | **92.3%** (12/13) |” (13 execs, claude-3-5-sonnet label, $0); external-reference rows are copied third-party numbers (Aider/OpenHands/SWE-agent), explicitly segregated. No real ≥2-harness run.",
+  "head": "### E: Shikhaar/HarnessBench — leaderboard contains only `mock` harness: “| #1 | **mock** | **92.",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P17"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: TheLime1/harness-bench (10★) — leaderboard scaffold; “seeded results are fixtures plus pub",
+  "meta": false,
+  "body": "- TheLime1/harness-bench (10★) — leaderboard scaffold; “seeded results are fixtures plus public-reference entries”. No own run.",
+  "head": "### E: TheLime1/harness-bench (10★) — leaderboard scaffold; “seeded results are fixtures plus pub",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P18"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: NochnoyRitzar/harness-bench — 5×8×3=120-run design ($0.52 est. full matrix); fetched files",
+  "meta": false,
+  "body": "- NochnoyRitzar/harness-bench — 5×8×3=120-run design ($0.52 est. full matrix); fetched files show sanity-gate PASS rows only, no pass-rate table. (Spec §13 criteria table is plumbing, not benchmark results.)",
+  "head": "### E: NochnoyRitzar/harness-bench — 5×8×3=120-run design ($0.52 est. full matrix); fetched files",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P19"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: get3w/harness-bench — DeepSeek Harness/Pi/OpenCode evaluation controller; README (Chinese)",
+  "meta": false,
+  "body": "- get3w/harness-bench — DeepSeek Harness/Pi/OpenCode evaluation controller; README (Chinese): “尚未完成三种 Harness 的真实能力验收” (three-harness acceptance not yet done), “没有生成或宣称真实能力分数” (no real scores generated/claimed).",
+  "head": "### E: get3w/harness-bench — DeepSeek Harness/Pi/OpenCode evaluation controller; README (Chinese)",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P20"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: criterialoop/criterialoop — experiment engine/studio (Claude Code/Codex/Gemini adapters); ",
+  "meta": false,
+  "body": "- criterialoop/criterialoop — experiment engine/studio (Claude Code/Codex/Gemini adapters); README describes platform + simulations (16,000/60,000 synthetic experiments), no published live ≥2-harness task results in fetched README.",
+  "head": "### E: criterialoop/criterialoop — experiment engine/studio (Claude Code/Codex/Gemini adapters); ",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P22"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: thoroc/agentic-harness-leaderboard — ranks agents by GitHub stars (daily Actions), not tas",
+  "meta": false,
+  "body": "- thoroc/agentic-harness-leaderboard — ranks agents by GitHub stars (daily Actions), not task performance. Out-of-scope as a benchmark (popularity board); E/out.",
+  "head": "### E: thoroc/agentic-harness-leaderboard — ranks agents by GitHub stars (daily Actions), not tas",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P23"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: musman550/musfira-ai-harness-leaderboard… — re-report blog repo pointing to Reddit r/Local",
+  "meta": false,
+  "body": "- musman550/musfira-ai-harness-leaderboard… — re-report blog repo pointing to Reddit r/LocalLLaMA post (2026-11-07); README contains generic filler + contact links, no results table. Trace to Reddit/HF board; do not count.",
+  "head": "### E: musman550/musfira-ai-harness-leaderboard… — re-report blog repo pointing to Reddit r/Local",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P24"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: sploithunter/harnesss-bench (5★) — framework/protocol vision doc only; no results.",
+  "meta": false,
+  "body": "- sploithunter/harnesss-bench (5★) — framework/protocol vision doc only; no results.",
+  "head": "### E: sploithunter/harnesss-bench (5★) — framework/protocol vision doc only; no results.",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P25"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: CanerBaba25/RivalCode — local profiler/battle tool (Codex/Claude/Gemini/OpenCode same-comm",
+  "meta": false,
+  "body": "- CanerBaba25/RivalCode — local profiler/battle tool (Codex/Claude/Gemini/OpenCode same-commit battles); demo uses local Demo Agent, README table cells are template (“Your agent … N/A*”); no published real-agent comparison committed.",
+  "head": "### E: CanerBaba25/RivalCode — local profiler/battle tool (Codex/Claude/Gemini/OpenCode same-comm",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P26"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: macanderson/arenabench (1★) — live contest runner (Harbor/TB tasks, oracle-vs-nop smoke); ",
+  "meta": false,
+  "body": "- macanderson/arenabench (1★) — live contest runner (Harbor/TB tasks, oracle-vs-nop smoke); tool only in fetched README, no published match results.",
+  "head": "### E: macanderson/arenabench (1★) — live contest runner (Harbor/TB tasks, oracle-vs-nop smoke); ",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P27"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "E: Dev-RMEH/agent-harness-bench — README is 2 lines (token suite description: Cline/OpenCode/",
+  "meta": false,
+  "body": "- Dev-RMEH/agent-harness-bench — README is 2 lines (token suite description: Cline/OpenCode/Pi/DeepAgents on React+TS); no results files.",
+  "head": "### E: Dev-RMEH/agent-harness-bench — README is 2 lines (token suite description: Cline/OpenCode/",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P28"
+ },
+ {
+  "file": "d8-github.md",
+  "name": "levelcfo/levelbench-100 — CLI-harness track (scope unclear, numbers unverified in CSV excerpt)",
+  "meta": false,
+  "body": "- levelcfo/levelbench-100 — mostly model-only accounting board (15 models, one fixed loop); CLI-harness sub-track exists: “`cli_harness_benchmark` | 6 | 6 receipt-verified multi-file CLI runs evaluated across 16 close checks” + README claim “multi-file CLI harnesses reach 84.0% unassisted and 100.0% (0.0% bad entries) when paired with deterministic verification” vs raw-model top 71.0%/28.6% bad-entry (ai-boost summary). Fetched leaderboard.csv excerpt shows model rows only → harness-track numbers not verified in raw CSV this run. Tier: scope unclear (has separate harness track per brief → include track, needs verify). Status: new, confidence low. Publisher sells contestant: yes (Level playbook is a subject).",
+  "head": "### levelcfo/levelbench-100 — CLI-harness track (scope unclear, numbers unverified in CSV excerpt)",
+  "urls": [],
+  "_pseudo_from": 594,
+  "idx": "P29"
+ }
+]

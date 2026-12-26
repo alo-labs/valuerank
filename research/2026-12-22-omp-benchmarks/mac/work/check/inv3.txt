@@ -1,0 +1,63 @@
+== Sources definition (allowed ground truth list) – note work/l1/*.json NOT in list except work/report/aws-check.txt ==
+aws-check.txt
+aws-err1.txt
+aws-err2.txt
+aws-harness-omp-swe3.md
+aws-results-swe3-v2.md
+hl-api-index-live.json
+hl-public-live.json
+== HL _all combined in ALLOWED sources? ==
+--ADVISOR.md
+--discovery.md
+--boards.md
+--verify.md
+--frontierharness.md
+--harness-leaderboard.md
+177:(verified: e.g. oh-my-pi `(0.5619+0.6125+0.2198+0.4439+0.5763)/5 = 0.48288 ≈ 0.4829`;
+--discovery2-code.md
+--discovery2-web.md
+--discovery3-papers.md
+--prompts/REPORT.md
+captures:
+575:56.2%
+578:61.3%
+727:61.1%
+730:68.0%
+792:53.6% macro · CI 51.0%–56.2%
+815:51.0%–56.2%	56.9%	24.7%	72.7%	47.7%	66.1%	63.3%
+947:47.8%–53.0%	53.6%	25.5%	68.0%	43.8%	61.1%	58.7%
+1002:45.7%–50.9%	57.6%	22.0%	61.3%	44.4%	56.2%	54.8%
+== pairwise diff in allowed? ==
+== AWS OMP per-task costs in allowed sources (full precision) ==
+discovery2-code.md:115:Frontier summary (`docs/results-index.md`, quoted): "**claude-opus-5 tops quality at 82.83 for $11.95 a task.** `claude-opus-5-5` comes within 1.7 points at 81.16 for $4.44" and "Within the metered Bedrock rows alone the frontier is `claude-haiku-5-5` ($0.14, 72.69), `claude-sonnet-5-5` ($2.62, 79.49), `claude-opus-5-5` ($4.44, 81.16) and `claude-opus-5` ($11.95, 82.83)."
+discovery2-code.md:116:Machine table: `docs/metrics/pareto-frontier-omp-swe3.json` (`"harness": "omp"`, `"repo": "mcp-gateway-registry-v2"`) carries the same mean/cost-per-task pairs (e.g. `"model": "claude-opus-5", "mean_score": 82.83, "mean_cost_per_task": 11.9543, "n_scored": 21, "n_tasks": 21`).
+discovery2-code.md:104:> "| claude-opus-5 | 82.83 | 21/21 | … | $251.04 | metered (Bedrock) |"
+discovery2-code.md:111:> "| claude-haiku-4-5 | 56.18 | 21/21 | … | $16.06 | metered (Bedrock) |"
+work/report/aws-check.txt:23:It is a printed row in docs/harness-omp-swe3.md, not a derived number and not only in a run-summary. Verbatim row: "| claude-sonnet-5 | 76.97 | 21/21 | 120,391 | 1,624,550 | 351,043,732 | 4,562,581 | 357,351,254 | 356.3m | $98.10 | metered (Bedrock) |". The same value is mean_task_score_excl_failed 76.97 in benchmarks/swe-benchmark-data/claude-sonnet-5/omp/swe3/mcp-gateway-registry-v2/run-summary.json. L7 quoted only selected headline rows of that table, which is why 76.97 looked missing; the full table contains it.
+aws-check totals?
+- Means in run-summaries: omp opus-5 mean_task_score_excl_failed 82.83, pi 77.62; omp sonnet-5 76.97, pi 72.53; omp haiku-4-5 56.18, pi 57.26. These match the printed tables.
+
+Where does 76.97 come from?
+It is a printed row in docs/harness-omp-swe3.md, not a derived number and not only in a run-summary. Verbatim row: "| claude-sonnet-5 | 76.97 | 21/21 | 120,391 | 1,624,550 | 351,043,732 | 4,562,581 | 357,351,254 | 356.3m | $98.10 | metered (Bedrock) |". The same value is mean_task_score_excl_failed 76.97 in benchmarks/swe-benchmark-data/claude-sonnet-5/omp/swe3/mcp-gateway-registry-v2/run-summary.json. L7 quoted only selected headline rows of that table, which is why 76.97 looked missing; the full table contains it.
+
+Differences found (recorded, not disqualifying for dataset/skill/judge/ref sameness):
+- serving.instance_type is "g6e.12xlarge" in the three omp summaries and "g6e.4xlarge" in the three pi summaries; serving.context_window is null on the omp side and 200000 on the pi side. The FP8 pair is identical on both fields (g6e.4xlarge, 262144).
+- judge.evaluated_at differs between sides, as expected for separate judging passes (omp opus-5 2026-08-31T13:44:40.580582Z, pi opus-5 2026-08-28T08:22:53.411156Z, and similarly for the other models). Judge model, provider, effort and repo_ref are the same.
+- Harness versions are not in the run-summaries or sampled metrics.json files. Docs-level statement only: omp results produced with v18.0.10 (docs/omp-setup.md via discovery2-code.md section A1). Pi and Codex harness versions are unstated in the files checked.
+
+Repository warning (must be stated plainly in report.md):
+docs/results-swe3-v2.md opens: "This page covers the same v2 dataset under the pi harness, 3 models. Different task sets and harnesses, so the scores here do not compare with it."
+Note the internal tension: the first sentence says same v2 dataset, the quoted warning says different task sets. The file data checked above show the same 21 tasks, same refs, same skill and same judge. The warning is quoted in the report as the repository's own position, and the verification result is reported alongside it. Because dataset, skill, judge and task refs are the same, the OMP-vs-Pi pair stays in the head-to-head count in report.md, with the warning disclosed.
+
+FP8 pair re-verified: do-not-include README rows omp 59.23 and codex 61.45, 21/21 each, with line "the paired per-task delta is +2.22 with sd 8.27, a 95% confidence interval of -1.32 to +5.75, and codex ahead on 11 of 21 tasks" and "Both are excluded on cost basis, not on quality." Run-summaries confirm mean_task_score_excl_failed 59.23 (omp) and 61.45 (codex), same judge, same task->ref map.
+== check work/report/aws-harness file exists but is it allowed? instructions say sources: ... work/report/aws-check.txt only ==
+== FrontierHarness capture times vs report ==
+14:Pi 57.7% · $0.563 · 31m11s
+16:Oh My Pi 57.3% · $0.564 · 33m57s
+111:| Pi | 1.4.0 | 57.7% | 716 / 1240 | $0.563* | $0.976 | 54m 01s per pass; 31.2 min avg/task* |
+112:| Oh My Pi | 18.12.6 | 57.3% | 711 / 1240 | $0.564* | $0.983 | 59m 13s per pass; 34.0 min avg/task* |
+209:| ZCode × Muse Spark Open | 143/248 | 57.7% | $1.032 | $1.790 | 31.2 min |
+264:> "<tr><td>2</td><td>Pi</td><td>1.4.0</td><td>57.7%</td><td>$0.563</td><td>$0.976</td><td>716 / 1240</td><td>31.2 min</td></tr>"
+265:> "<tr><td>4</td><td>Oh My Pi</td><td>18.12.6</td><td>57.3%</td><td>$0.564</td><td>$0.983</td><td>711 / 1240</td><td>34.0 min</td></tr>"
+438:- OMP (Oh My Pi 18.12.6): 57.3% (711/1240), $0.564/task, $0.983/pass, 34.0 min avg/task.
+439:- Pi (1.4.0): 57.7% (716/1240), $0.563/task, $0.976/pass, 31.2 min avg/task.

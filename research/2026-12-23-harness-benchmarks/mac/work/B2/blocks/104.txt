@@ -1,0 +1,24 @@
+# row 104 | inv lines 6203-6225
+### Warp — Factory Benchmarks / WarpBench (product + internal benchmark)
+- Primary URL: https://www.warp.dev/factories/benchmarks
+- Other URLs traced to it: https://www.warp.dev/blog/warp-factory-benchmarks, https://www.warp.dev/factories/benchmarks/warpbench, https://www.warp.dev/blog/how-to-eval-your-coding-agents
+- Publisher / date (lane line, verbatim): Publisher / date: Warp; 2026-09-02/03, product page live Dec 2026.
+- Harnesses / models (lane line): Harnesses compared: product claims matrix over models AND harnesses ("Evaluate agent harnesses side by side, including Warp, Claude Code, and Codex" — benchmarks page; launch post says harness variation "(soon)" at launch, example "Claude Code vs. Codex"). Internal WarpBench run compared model families in Warp harness (GPT 5.6 Sol high winner; example bake-off Grok 4.6 med / GLM 5.3 flash / Claude Opus 5 med). Same-model? WarpBench internal: no (model comparison in one harness).
+- Task set / size / metric (lane line): Task set and size: customer's own replayed Factory tasks (counts not published); internal example "5 tasks with 50 LOC or fewer UI changes" is an illustration, not the WarpBench size. Metric: LLM-judge scorers (correctness/quality/efficiency/verbosity/cost), Pareto routing.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "Compare models, harnesses, and configurations across quality, correctness, efficiency, and custom scorers." (benchmarks page); "Using Benchmarks, we have already adjusted our internal factory configuration to reduce costs by 63% on certain types of tasks without impacting quality."; "We've used WarpBench to lower internal cost per PR by about 63% over the past couple weeks."; WarpBench case "Cutting our cost per PR from $80 to $30"; "Our task compliance scores went up after the change, from 69% to 87%."
+- Tier: B — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **medium** (product capability high; WarpBench task N not published — verify lane may find counts in charts).
+- Source lane file(s): d3-vendors.md (blocks: 234)
+- How read: curl raw HTML; confidence **medium** (product capability high; WarpBench task N not published — verify lane may find cou | Confidence (lane): medium** (product capability high
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d3-vendors.md :: Warp — Factory Benchmarks / WarpBench (product + internal benchmark) -->
+
+  - URLs: https://www.warp.dev/factories/benchmarks ; https://www.warp.dev/blog/warp-factory-benchmarks (Sep 3, 2026); https://www.warp.dev/factories/benchmarks/warpbench (Sep 2, 2026); how-to post https://www.warp.dev/blog/how-to-eval-your-coding-agents (Dec 17, 2026, method only).
+  - Publisher / date: Warp; 2026-09-02/03, product page live Dec 2026.
+  - Harnesses compared: product claims matrix over models AND harnesses ("Evaluate agent harnesses side by side, including Warp, Claude Code, and Codex" — benchmarks page; launch post says harness variation "(soon)" at launch, example "Claude Code vs. Codex"). Internal WarpBench run compared model families in Warp harness (GPT 5.6 Sol high winner; example bake-off Grok 4.6 med / GLM 5.3 flash / Claude Opus 5 med). Same-model? WarpBench internal: no (model comparison in one harness).
+  - Task set and size: customer's own replayed Factory tasks (counts not published); internal example "5 tasks with 50 LOC or fewer UI changes" is an illustration, not the WarpBench size. Metric: LLM-judge scorers (correctness/quality/efficiency/verbosity/cost), Pareto routing.
+  - Headline result, raw lines quoted: "Compare models, harnesses, and configurations across quality, correctness, efficiency, and custom scorers." (benchmarks page); "Using Benchmarks, we have already adjusted our internal factory configuration to reduce costs by 63% on certain types of tasks without impacting quality."; "We've used WarpBench to lower internal cost per PR by about 63% over the past couple weeks."; WarpBench case "Cutting our cost per PR from $80 to $30"; "Our task compliance scores went up after the change, from 69% to 87%."
+  - Status: **new**; how read: curl raw HTML; confidence **medium** (product capability high; WarpBench task N not published — verify lane may find counts in charts).
+

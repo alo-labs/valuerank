@@ -1,0 +1,13 @@
+### Cline — Open-sourcing evals for open-weight agents (Harbor/Terminal-Bench traces)
+- Primary URL: https://cline.bot/blog/open-sourcing-evals-for-open-weight-agents
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: Cline; August 18, 2026.
+- Harnesses / models (lane line): Harnesses compared: **one harness (Cline)** across models/providers; cross-harness claim is comparative token-size only ("our requests ran 20–30% heavier than the publicly advertised averages of the most efficient harnesses" — no table of rivals in fetched text). Same-model comparison? No (model/provider varies; one provider-route example: GLM-5.2 same build CoreWeave 66/89 74.2% vs OpenRouter 55/89 61.8%).
+- Task set / size / metric (lane line): Task set and size: Terminal-Bench 89 tasks via Harbor; rerun-spread tables per model (e.g. minimax-m3 5 reruns 43.8%–56.2%). Metric: pass rate, tokens, net price, tool calls.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw lines quoted: "Our new SDK lets us measure the average token size of Cline requests, and the conclusion was damning: our requests ran 20–30% heavier than the publicly advertised averages of the most efficient harnesses."; "I can easily score 91% on Terminal Bench if I use Fable's max mode, but it will cost 10 times as much as Kimi K3."; truncation-clamp table "minimax-m2.7 32.6% → 41.6% → 46.1% +13.5 points … glm-5.1 48.3% → 52.8% → 57.3% +9.0 points" (before→fix→final, within Cline).
+- Tier: F — Tier: **F component ablation inside one harness / D overhead traces (scope unclear)** — publishes traces/CSVs, no rival-harness results table.
+- Publisher sells a contestant (lane line): Publisher sells a contestant: **yes** (Cline).
+- Status: new | Lane status line: Status: **new**; how read: curl raw HTML; confidence **high** for quoted lines, **low** for cross-harness relevance.
+- Source lane file(s): d3-vendors-b.md (blocks: 265)
+- How read: curl raw HTML; confidence **high** for quoted lines, **low** for cross-harness relevance. | Confidence (lane): high** for quoted lines, **low** for cross-harness relevance
+- VERIFY PRIORITY: 2

@@ -1,0 +1,26 @@
+# row 157 | inv lines 7555-7579
+### MobileDev-Bench (arXiv:2603.24946) — mobile app issue resolution (Android/RN/Flutter)
+- Primary URL: https://arxiv.org/abs/2603.24946
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: abstract fetched 2026-12-23 via curl arXiv abs; submission date not in abstract excerpt (do not infer).
+- Harnesses / models (lane line): Harnesses compared: abstract frames evaluation as "four frontier LLMs (Claude Sonnet 4.5, Qwen3-Coder, GPT-5.2, and Gemini 2.5 Flash)" under "automated retrieval" vs "oracle retrieval". Harness/scaffold names not given in abstract — scope unclear: models compared inside a retrieval setup, named harnesses unknown. Include per scope rule (mobile dimension was empty in d7-dimensions.md).
+- Task set / size / metric (lane line): Task set and size: "407 real-world issue-resolution tasks collected from 19 production mobile applications spanning Android Native (Java/Kotlin), React Native (TypeScript), and Flutter (Dart)". Metric: end-to-end resolution rate with executable test patches in mobile build environments. Patch complexity: "fixes modify 12.9 files and 334.6 lines on average".
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source line quoted: "yields end-to-end resolution rates of only 3.23% - 4.23% under automated retrieval and at most 5.69% under oracle retrieval"
+- Tier: B — Harnesses compared: abstract frames evaluation as "four frontier LLMs (Claude Sonnet 4.5, Qwen3-Coder, GPT-5.2, and Gemini 2.5 Flash)" under "automated retrieval" vs "oracle retrieval". Harness/scaffold names not given in abstract — scope unclear: models compared inside a retrieval setup, named harnesses unknown. Include per scope rule (mobile dimension was empty in d7-dimensions.md).
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no (per abstract)
+- Status: new | Lane status line: Status: new; how read: curl arXiv abs HTML; confidence high for quoted numbers, low for harness design.
+- Source lane file(s): d7-dimensions-b.md (blocks: 506)
+- How read: curl arXiv abs HTML; confidence high for quoted numbers, low for harness design. | Confidence (lane): high for quoted numbers, low for harness design
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d7-dimensions-b.md :: MobileDev-Bench (arXiv:2603.24946) — mobile app issue resolution (Android/RN/Flutter) -->
+
+  - URL (primary): https://arxiv.org/abs/2603.24946
+  - Publisher / who ran it; date: abstract fetched 2026-12-23 via curl arXiv abs; submission date not in abstract excerpt (do not infer).
+  - Harnesses compared: abstract frames evaluation as "four frontier LLMs (Claude Sonnet 4.5, Qwen3-Coder, GPT-5.2, and Gemini 2.5 Flash)" under "automated retrieval" vs "oracle retrieval". Harness/scaffold names not given in abstract — scope unclear: models compared inside a retrieval setup, named harnesses unknown. Include per scope rule (mobile dimension was empty in d7-dimensions.md).
+  - Task set and size: "407 real-world issue-resolution tasks collected from 19 production mobile applications spanning Android Native (Java/Kotlin), React Native (TypeScript), and Flutter (Dart)". Metric: end-to-end resolution rate with executable test patches in mobile build environments. Patch complexity: "fixes modify 12.9 files and 334.6 lines on average".
+  - Headline result, raw source line quoted: "yields end-to-end resolution rates of only 3.23% - 4.23% under automated retrieval and at most 5.69% under oracle retrieval"
+  - Tier: B/F (model pairs under retrieval variants; harness list unconfirmed — scope unclear)
+  - Publisher sells a contestant: no (per abstract)
+  - Status: new; how read: curl arXiv abs HTML; confidence high for quoted numbers, low for harness design.
+

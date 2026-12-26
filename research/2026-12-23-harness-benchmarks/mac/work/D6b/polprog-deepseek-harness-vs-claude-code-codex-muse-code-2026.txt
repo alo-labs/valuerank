@@ -1,0 +1,100 @@
+DeepSeek Harness vs Claude Code vs Codex vs Muse Code | POLPROG 
+ Skip to content 
+ ⚠ JavaScript is disabled. Some features like dark mode, animations and dynamic filtering are unavailable. All content remains fully accessible. 
+ contact@polprog.pl Warsaw, Poland EN PL DE FR ES IT NL CS SK UK Solutions submenu SOLUTIONS We build software that solves real problems. Software development Custom Software Software built precisely for your needs Web Applications Fast, accessible web applications that users love Mobile Apps Native-feel apps on both platforms from a single codebase Technology and support Browser Extensions Extend the browser. Empower your users. IT Consulting Architecture decisions that pay dividends for years All services Products submenu PRODUCTS Our own apps and tools. Apps Mobile Apps (7) Browser Extensions (10) Release Center Web and tools Websites & web apps (26) Integrations & tools (119) Online Games (48) All Products Knowledge submenu KNOWLEDGE We share knowledge, experience and tools. Knowledge & learning Learning (237) Learning Roadmaps Developer Challenges Visualizations Technology Glossary Developer Reference Architecture Atlas Blog (56) Go to the knowledge base Technologies & analysis Technology Index AI Model Index Technology Map Open Source Explorer Technology Comparisons Technology Lifecycle Cloud and Infrastructure Browse technologies Tools & resources Online tools (107) Online tools submenu Numbers and calculations (16) Documents and presentation (12) AI and language models (11) Stack Builder Compatibility Center Templates Developer Cheat Sheets API Explorer All tools (107) Weekly briefing The week's top 10 in tech. Archive of editions Company submenu COMPANY Get to know us. Who we are About POLPROG Activity Arke AI model Information How we work Contact Get to know us Contact Contact Solutions Custom Software Web Applications Mobile Apps Browser Extensions IT Consulting Products Mobile Apps (7) Integrations & tools (119) Browser Extensions (10) Websites & web apps (26) Online Games (48) Release Center Knowledge Knowledge & learning Learning (237) Learning Roadmaps Developer Challenges Visualizations Technology Glossary Developer Reference Architecture Atlas Blog (56) Technologies & analysis Technology Index AI Model Index Technology Map Open Source Explorer Technology Comparisons Technology Lifecycle Cloud and Infrastructure Weekly briefing Tools & resources Online tools (107) Online tools submenu Numbers and calculations (16) Documents and presentation (12) AI and language models (11) Stack Builder Compatibility Center Templates Developer Cheat Sheets API Explorer Company About POLPROG Activity Arke AI model How we work Contact Email contact@polprog.pl Location Warsaw, Poland Sign in Sign up EN PL DE FR ES IT NL CS SK UK Light Dark System Esc Close Search Articles, tools, solutions and knowledge base guides All results (0) Tools (0) Apps (0) Knowledge base (0) Reference (0) News (0) Weekly briefings (0) Pages (0) Sort Relevance Newest first Name, A to Z Name, Z to A Start typing to search across articles, tools and apps. Search Search suggestions css tailwind css bootstrap seo react Popular topics CSS Tailwind Bootstrap SEO Frontend Performance React Next.js Contact 
+ Home 
+ Learning 
+ AI 
+ DeepSeek Harness vs Claude Code vs Codex vs Muse Code: the open-source AI agent framework in 2026 
+ DeepSeek Harness vs Claude Code vs Codex vs Muse Code: the open-source AI agent framework in 2026 
+ Verified analysis of DeepSeek Harness: Everything is a Plugin architecture, Cordis, model providers, subagents, Web UI, security, MIT licence, developer-preview status and comparison with Claude Code, OpenAI Codex and Meta Muse Code. 
+ AI 
+ Published 
+ 31 Aug 2026 
+ Written by 
+ POLPROG 
+ Reading time 
+ 18 min read 
+ Share 
+ Share this project 
+ A preview of the shared project. 
+ polprog.pl 
+ DeepSeek Harness vs Claude Code vs Codex vs Muse Code: the open-source AI agent framework in 2026 
+ Verified analysis of DeepSeek Harness: Everything is a Plugin architecture, Cordis, model providers, subagents, Web UI, security, MIT licence, developer-preview status and comparison with Claude Code, OpenAI Codex and Meta Muse Code. 
+ AI 
+ polprog.pl/en/learning/deepseek-harness-vs-claude-code-codex-muse-code-2026 
+ Copy link 
+ Share via 
+ Share via app 
+ Listen to article 
+ Uses your browser’s built-in voice. No account required. 
+ Voice 
+ Speed 
+ 0.85× 1× 1.15× 1.3× 1.5× 1.75× 2× 
+ On this page 
+ Contents: quick navigation between sections 
+ Search the contents 
+ No entries match your search. 
+ 1. TL;DR 
+ 2. What is an agent harness? 
+ 3. Why not just build another coding CLI? 
+ 4. “Everything is a plugin” includes the agent loop 
+ 5. Cordis is the architectural foundation 
+ 6. Profiles and bundles 
+ 7. Configuration is layered 
+ 8. Web UI: DSH is not terminal-only 
+ 9. DeepSeek Harness is not tied to DeepSeek models 
+ 10. Custom models can be added through an LLM adapter 
+ 11. Model configuration can change without restarting the Web UI 
+ 12. Four runtime modes 
+ 13. Append-only session log 
+ 14. “Model-visible means logged” 
+ 15. Subagents are a capability, not a hard-coded loop feature 
+ 16. DSH can start a real Codex product process 
+ 17. It can delegate to Claude Code too 
+ 18. That changes the comparison with Claude Code and Codex 
+ 19. Agent Teams are experimental 
+ 20. DeepSeek Harness vs Claude Code 
+ 21. DeepSeek Harness vs OpenAI Codex 
+ 22. DeepSeek Harness vs Muse Code 
+ 23. Comparison table 
+ 24. Why there is no honest “DSH beats Claude Code by X%” benchmark 
+ 25. How to benchmark an agent harness fairly 
+ 26. Security is the most important section 
+ 27. Sandbox does not guarantee isolation 
+ 28. Local-first does not mean “no data ever leaves” 
+ 29. Telemetry is more nuanced than simply “on” or “off” 
+ 30. Developer preview means real compatibility breaks 
+ 31. Is it worth writing plugins today? 
+ 32. Who should use DeepSeek Harness? 
+ 33. When are Claude Code, Codex or Muse Code a better choice? 
+ 34. Production checklist before running dsh 
+ 35. POLPROG verdict 
+ In August 2026 DeepSeek made DeepSeek Harness ( dsh ) available as a developer preview. The project is open source under the MIT licence and is not merely another terminal coding agent. DeepSeek presents it as an agent harness , the layer that connects a model to tools, session memory, sandboxing, approval policy, subagents, web search, skills, workflows and the user interface. [1] [2] 
+ Its defining design principle is: 
+ Everything is a plugin. 
+ Models, tools, skills, sessions, sandboxes, storage, the agent loop, scheduling, subagents and even the UI are composed as plugins on top of Cordis . [1] [3] [11] 
+ That is a materially different design from a conventional product shaped like: 
+ model
++
+fixed agent loop
++
+fixed tool surface
++
+one product interface 
+ In dsh , even the agent loop is replaceable through composition. [3] 
+ This does not mean DeepSeek Harness is currently more mature than Claude Code, Codex or Muse Code. Its official safety document says explicitly that it is experimental developer-preview software , has not undergone a security audit , and must not be treated as secure or production-ready. [6] 
+ The public @deepseek-ai/dsh npm package checked on 31 August is 0.1.1-rc.2 . [10] 
+ Short version: DeepSeek Harness is currently more compelling as open, replaceable infrastructure for building your own agents than as a universal drop-in replacement for Claude Code or Codex. It can also delegate real work to Claude Code and Codex as subagents, so it may operate above those products rather than only against them. [8] [9] 
+ Information status: 31 August 2026. 
+ TL;DR 
+ Question Verified answer What is DeepSeek Harness? Open-source agent harness and agent runtime Licence MIT Status Developer preview Current npm version 0.1.1-rc.2 Production-ready? No, according to official SAFETY.md Security audited? The project says no Core architecture Everything is a plugin Underlying framework Cordis DeepSeek-model-only? No Other providers Including Anthropic, OpenAI, Bedrock, Vertex, Azure and custom endpoints Can you add your own model? Yes, through a provider/adapter Interfaces Web UI, headless runtime, SDK and profiles Subagents? Yes Can it run Claude Code as a subagent? Yes Can it run Codex as a subagent? Yes Is Codex CLI open source? Yes, Apache-2.0 Is Claude Code open source on similar terms? No, its repo points to Anthropic Commercial Terms Is Muse Code beta? Yes Is there a fair common benchmark of these harnesses? We found no public harness-identical benchmark Biggest DSH advantage Composability and replaceability across the runtime Biggest risk Developer-preview maturity and broad local-agent privileges 
+ What is an agent harness? 
+ A language model by itself is not a complete agent. 
+ A model can produce: 
+ text
+code
+plans
+tool calls 
+ but another layer must decide: 
+ which tools exist, how commands run, where the agent can write, when approval

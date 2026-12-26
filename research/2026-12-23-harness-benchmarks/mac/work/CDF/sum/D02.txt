@@ -1,0 +1,13 @@
+### Diluted, Not Removed: How System Limits Slow Down AI Coding Agents (arXiv:2612.33685) — seen-only lead opened
+- Primary URL: https://arxiv.org/abs/2612.33685
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Yuvraj Sehgal, Sneh Patel, Mahsa Panahandeh, Naser Ezzati-Jivan; submitted 20 Dec 2026
+- Harnesses / models (lane line): Harnesses compared (list) and models used; same-model comparison? Primarily Claude Code (2,199 runs); check with two other agents OpenHands and Codex ('same mechanism, but the best prediction depends on the agent'); overhead study, not a harness race
+- Task set / size / metric (lane line): Task set and size (tasks x runs/attempts); metric: 11 real SWE-bench tasks x ten kinds of system limits at platform container sizes, 4 cloud VMs (2/4/8 vCPUs); metric wall-clock slowdown, machine-time vs user-wait, crash/kill rates
+- Headline result (raw quoted line(s) from lane file): Headline result, with the raw source line quoted: "We ran Claude Code 2,199 times on four cloud VMs with 2, 4 and 8 vCPUs" and "At a quarter of a core, the agent\’s work on the machine takes 3.9 to 4.8 times longer, but the user waits only 1.8 to 2.6 times longer." — [arXiv:2612.33685 abstract]
+- Tier: D — Tier: D overhead only (system limits), with a 2-agent mechanism check — include as overhead evidence, not a harness ranking
+- Publisher sells a contestant (lane line): Publisher sells a contestant: no
+- Status: new | Lane status line: Status: new (was 'seen only' as bare id 2612.33685); how read: arXiv abs curl (HF papers/2612.33685 = 404, OpenAlex search count 0 — id resolves only on arXiv); confidence high
+- Source lane file(s): d2-papers-b.md (blocks: 152)
+- How read: arXiv abs curl (HF papers/2612.33685 = 404, OpenAlex search count 0 — id resolves only on arXiv); confidence high | Confidence (lane): high
+- VERIFY PRIORITY: 2

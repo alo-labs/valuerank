@@ -1,0 +1,13 @@
+### Qiita — chooser local-model replacement test qwen3-coder-30B vs Qwen4/Qwen3.8 on 30 tasks (model-only, harness fixed — scope unclear)
+- Primary URL: https://qiita.com/chooser/items/38c540d2b2f7da5877a3
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / date: chooser (Masayoshi Uehara, EarthLink Network); Posted at 2026-12-16. DGX Spark + Ollama, routing fixed, models swapped: 「同じ機械の上で、同じ課題を候補のモデルに順に解かせます」30 tasks (implementation 14 / bugfix 9 / test-writing 7) × 1 run, temp 0.2, 120s×3. Raw headline: 「30 件の課題で比べ直すと、思考を止めた qwen4 が、30B の 22 件より多い 25 件に合格し」[thinking-off Qwen4 passed 25 vs 30B's 22]; table: qwen3-coder-30B 22 (7.2s mean), Qwen4 none 25 (12.0s), Qwen4 default 25 (31.6s), Qwen3.8-27B none 25 (29.1s). Author caveat: single run, 1–2 task gaps are noise.
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): (task/size line in verbatim body below — no single 'Task set' bullet in lane file)
+- Headline result: (no quoted line extracted by MERGE — see verbatim lane body below; do not infer a number)
+- Tier: F — Tier: **scope unclear: model-only in fixed harness** (include per single-scaffold-track rule only if track counted; otherwise out of scope). Status: **new record**; how read: curl raw HTML; confidence high.
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Tier: **scope unclear: model-only in fixed harness** (include per single-scaffold-track rule only if track counted; otherwise out of scope). Status: **new record**; how read: curl raw HTML; confidence high.
+- Source lane file(s): d6-nonenglish-b.md (blocks: 450)
+- How read: curl raw HTML; confidence high. | Confidence (lane): high
+- VERIFY PRIORITY: 2

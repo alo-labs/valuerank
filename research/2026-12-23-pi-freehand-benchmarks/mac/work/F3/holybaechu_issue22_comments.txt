@@ -1,0 +1,17 @@
+
+@holybaechu 2026-12-21T12:20:58Z https://github.com/holybaechu/pi-extensions/issues/22#issuecomment-7911809140
+#37 tested a fix and found it didn't help. Two lines added to the shell description made no difference on either model, except that Opus MCP runs cost 9% more (R 1.090, p 0.006).
+
+Why it cost more on Opus AutomationBench, comparing the candidate with v1 over 120 runs each:
+- Per-task geomean: turns ×1.10, cache reads ×1.19, cache writes ×1.10, output tokens ×1.06.
+- `wc` calls rose from 7 to 89, and `| head`/`| tail` pipes from 281 to 447. The "check sizes first" line added about one exploratory call per run, on MCP results that were small anyway.
+- `2>&1 | grep` rose from 6 to 18, so the stderr line didn't take hold either.
+- ShellBench did not get cheaper: R 1.025 against v1 on Opus, 0.992 on Sonnet.
+
+Freehand's shell shows at most 40,000 characters, cut from the middle, and follows each result with `[exit N, Ts]`. Pi's limit is 50KB / 2,000 lines, cut from the end, so the two limits are about the same size. The shell-task gap therefore doesn't come from a smaller output limit.
+
+A second sample of 1.0.0 against Freehand repeats both gaps: Opus MCP solved 64 vs 73 (gate p 0.039), and Freehand is significantly cheaper on the coding tasks (R 1.13 on Opus, 1.18 on Sonnet).
+
+
+@holybaechu 2026-12-21T23:30:46Z https://github.com/holybaechu/pi-extensions/issues/22#issuecomment-7930325013
+A second fix, a footer `[exit 0 · 0.3s · 2.1k chars]` on every shell result, didn't help either (#37). It didn't make the model cap its reads (52% vs 57% of Opus ShellBench commands), Opus coding cost 7.5% more (R 1.075, p 0.022), and Sonnet's coding solves fell, 30 vs 39 (gate p 0.006). MCP showed no difference. A third sample of 1.0.0 against Freehand: MCP is 25–30% cheaper, Opus solved 59 vs 63 (gate passes this time), and coding is 11% more expensive on both models. Neither prompt wording nor passive size info moved the coding gap, so what's left is probably Pi's base prompt and harness rather than anything Shellmode controls. The Opus MCP solve gap passed the gate in this third sample.

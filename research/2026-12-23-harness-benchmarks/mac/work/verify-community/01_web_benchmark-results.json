@@ -1,0 +1,173 @@
+{
+  "benchmarks": [
+    {
+      "id": "terminal-bench-2.1",
+      "name": "Terminal-Bench 2.1",
+      "description": "Agentic terminal coding",
+      "metric": "Pass rate",
+      "source": "Gemini model benchmark comparison supplied 2026-09-01"
+    },
+    {
+      "id": "terminal-bench-3.0",
+      "name": "Terminal-Bench 3.0",
+      "description": "General agent capabilities",
+      "metric": "Pass rate",
+      "source": "Gemini model benchmark comparison supplied 2026-09-01"
+    }
+  ],
+  "results": [
+    {
+      "id": "penguin-deepseek-tb21",
+      "benchmark": "terminal-bench-2.1",
+      "harness": "Penguin",
+      "harnessVersion": "setup pending",
+      "model": "DeepSeek",
+      "provider": "Open source",
+      "thinkingLevel": "xhigh",
+      "sandbox": "Docker",
+      "score": null,
+      "status": "scheduled",
+      "configuration": {
+        "runWindow": "Night off-peak",
+        "goal": "Establish the Penguin harness threshold",
+        "isolation": "Fresh container per task",
+        "notes": "First open-source model candidate; exact checkpoint and image digest must be pinned before the run."
+      }
+    },
+    {
+      "id": "gpt56-terra-tb21",
+      "benchmark": "terminal-bench-2.1",
+      "harness": "Official baseline",
+      "harnessVersion": "not disclosed",
+      "model": "GPT-5.6 Terra",
+      "provider": "OpenAI",
+      "thinkingLevel": "not disclosed",
+      "sandbox": "Official evaluation",
+      "score": 87.4,
+      "status": "reference",
+      "configuration": { "source": "Supplied Gemini comparison chart", "reproducibility": "Configuration not disclosed in source chart" }
+    },
+    {
+      "id": "gemini37-tb21",
+      "benchmark": "terminal-bench-2.1",
+      "harness": "Official baseline",
+      "harnessVersion": "not disclosed",
+      "model": "Gemini 3.7 Flash",
+      "provider": "Google",
+      "thinkingLevel": "not disclosed",
+      "sandbox": "Official evaluation",
+      "score": 85.8,
+      "status": "reference",
+      "configuration": { "source": "Supplied Gemini comparison chart", "reproducibility": "Configuration not disclosed in source chart" }
+    },
+    {
+      "id": "muse-spark-tb21",
+      "benchmark": "terminal-bench-2.1",
+      "harness": "Official baseline",
+      "harnessVersion": "not disclosed",
+      "model": "Muse Spark 1.2",
+      "provider": "Muse",
+      "thinkingLevel": "not disclosed",
+      "sandbox": "Official evaluation",
+      "score": 82.9,
+      "status": "reference",
+      "configuration": { "source": "Supplied Gemini comparison chart", "reproducibility": "Configuration not disclosed in source chart" }
+    },
+    {
+      "id": "claude-sonnet5-tb21",
+      "benchmark": "terminal-bench-2.1",
+      "harness": "Official baseline",
+      "harnessVersion": "not disclosed",
+      "model": "Claude Sonnet 5",
+      "provider": "Anthropic",
+      "thinkingLevel": "not disclosed",
+      "sandbox": "Official evaluation",
+      "score": 80.4,
+      "status": "reference",
+      "configuration": { "source": "Supplied Gemini comparison chart", "reproducibility": "Configuration not disclosed in source chart" }
+    },
+    {
+      "id": "gemini36-tb21",
+      "benchmark": "terminal-bench-2.1",
+      "harness": "Official baseline",
+      "harnessVersion": "not disclosed",
+      "model": "Gemini 3.6 Flash",
+      "provider": "Google",
+      "thinkingLevel": "not disclosed",
+      "sandbox": "Official evaluation",
+      "score": 78.0,
+      "status": "reference",
+      "configuration": { "source": "Supplied Gemini comparison chart", "reproducibility": "Configuration not disclosed in source chart" }
+    },
+    {
+      "id": "penguin-deepseek-tb30",
+      "benchmark": "terminal-bench-3.0",
+      "harness": "Penguin",
+      "harnessVersion": "setup pending",
+      "model": "DeepSeek",
+      "provider": "Open source",
+      "thinkingLevel": "xhigh",
+      "sandbox": "Docker",
+      "score": null,
+      "status": "scheduled",
+      "configuration": {
+        "runWindow": "Night off-peak",
+        "goal": "Measure available headroom and establish the Penguin harness threshold",
+        "isolation": "Fresh container per task",
+        "notes": "First open-source model candidate; exact checkpoint and image digest must be pinned before the run."
+      }
+    },
+    {
+      "id": "gpt56-terra-tb30",
+      "benchmark": "terminal-bench-3.0",
+      "harness": "Official baseline",
+      "harnessVersion": "not disclosed",
+      "model": "GPT-5.6 Terra",
+      "provider": "OpenAI",
+      "thinkingLevel": "not disclosed",
+      "sandbox": "Official evaluation",
+      "score": 20.8,
+      "status": "reference",
+      "configuration": { "source": "Supplied Gemini comparison chart", "reproducibility": "Configuration not disclosed in source chart" }
+    },
+    {
+      "id": "gemini37-tb30",
+      "benchmark": "terminal-bench-3.0",
+      "harness": "Official baseline",
+      "harnessVersion": "not disclosed",
+      "model": "Gemini 3.7 Flash",
+      "provider": "Google",
+      "thinkingLevel": "not disclosed",
+      "sandbox": "Official evaluation",
+      "score": 14.9,
+      "status": "reference",
+      "configuration": { "source": "Supplied Gemini comparison chart", "reproducibility": "Configuration not disclosed in source chart" }
+    },
+    {
+      "id": "claude-sonnet5-tb30",
+      "benchmark": "terminal-bench-3.0",
+      "harness": "Official baseline",
+      "harnessVersion": "not disclosed",
+      "model": "Claude Sonnet 5",
+      "provider": "Anthropic",
+      "thinkingLevel": "not disclosed",
+      "sandbox": "Official evaluation",
+      "score": 14.6,
+      "status": "reference",
+      "configuration": { "source": "Supplied Gemini comparison chart", "reproducibility": "Configuration not disclosed in source chart" }
+    },
+    {
+      "id": "gemini36-tb30",
+      "benchmark": "terminal-bench-3.0",
+      "harness": "Official baseline",
+      "harnessVersion": "not disclosed",
+      "model": "Gemini 3.6 Flash",
+      "provider": "Google",
+      "thinkingLevel": "not disclosed",
+      "sandbox": "Official evaluation",
+      "score": 5.4,
+      "status": "reference",
+      "configuration": { "source": "Supplied Gemini comparison chart", "reproducibility": "Configuration not disclosed in source chart" }
+    }
+  ]
+}

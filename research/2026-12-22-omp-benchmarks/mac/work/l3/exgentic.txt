@@ -1,0 +1,101 @@
+Open Agent Leaderboard
+Exgentic
+☰
+Leaderboard
+Findings
+FAQ
+Blog
+Paper
+GitHub
+☾
+Open Source
+Open Agent Leaderboard
+How good are general purpose AI agents? We test them across diverse domains. No hand-tuning. No shortcuts. Fairly Ranked.
+Personal Assistance AppWorld
+Customer Service τ²-bench Airline, Retail
+Technical Support τ²-bench Telecom
+Deep Research BrowseComp+
+Software Engineering SWE-Bench
+Explore Leaderboard
+GitHub
+Live Rankings
+The Agent Leaderboard
+Head-to-head performance across diverse benchmarks.
+Leaderboard
+All Models
+Download CSV · License
+Efficiency
+What Does Performance Cost?
+Which agents deliver the most for the least?
+Results
+What the Data Shows
+Five findings that challenge conventional assumptions about AI agents.
+General agents adapt without manual tuning
+Software engineering, customer service, web research, and everyday digital tasks, all without per-domain manual customization or training.
+The model matters most, but so does the agent
+Model choice drives 28% of task variance, but agent choice still swings results by up to 11 percentage points.
+General agents already rival specialists
+On half the tested benchmarks, general agents match or beat the top published scores from domain-specific systems, with none of the per-domain engineering.
+Open-weight models aren't reliably general
+The open-weight models we tested can swing wildly depending on the agent, or collapse on entire tasks. Closed-source frontier models hold up.
+Similar scores, very different failures
+Two agents with the same overall score can fail in very different ways: some stop too early, others skip past the evidence. Scores alone don't tell the whole story.
+Read the Full Paper (arXiv) →
+Network Map
+The Evaluation Graph
+Every agent. Every benchmark. Every connection.
+FAQ
+Frequently Asked Questions
+Common questions about Exgentic's evaluation methodology and results.
+Why are your reported results different from those in the leaderboard or whitepaper? ▼ Many agent or model whitepapers rely on significant prompt optimization to maximize performance on specific benchmarks. In Exgentic, we intentionally avoid prompt optimization to provide a more neutral and comparable evaluation across agents.
+In addition, we report results on 100 sampled tasks per benchmark. For some benchmarks this is a subset of the full dataset, but we believe this is not the primary factor driving differences in results.
+Do you modify benchmarks or agents? ▼ No. We do not modify the benchmarks or the agent implementations. In some cases, we needed to slightly adapt the interface to fit the unified protocol—for example: Externalizing prompts that are embedded inside the benchmark (e.g., TAU-Bench). Adding task instructions when required by the benchmark specification (e.g., SWE-Bench Verified). These adjustments do not change the task itself.
+How did you decide which agents to include? ▼ We selected agents that represent commonly used general-agent architectures and that can operate across multiple benchmarks with minimal task-specific customization. Our goal is to evaluate general-purpose agents, not agents tailored to a single benchmark. We will add more agents, and we welcome contributions from the community.
+How did you select the benchmarks? ▼ Since Exgentic focuses on evaluating generality, we chose benchmarks that cover a diverse range of domains and task types, including coding, tool use, reasoning, and interactive environments.
+Why do I only see closed models in the leaderboard? ▼ We started with a small set of widely used models to establish the initial leaderboard. We plan to expand the leaderboard soon with many open-weight models as well as additional closed models.
+Can I reproduce your results? ▼ Yes. Exgentic is fully open. The evaluation pipeline, agent implementations, and configuration are available in the repository so results can be reproduced. Minor variations may occur due to model version changes or nondeterminism in LLM outputs.
+Get Involved
+Open Source. Open Data. Open Leaderboard.
+Everything is open. Jump in.
+Run Evaluations
+Clone the repo. Evaluate your agent against the field. Results in hours, not weeks.
+Get the Code
+Submit Your Agent
+Put your agent on the board. See exactly where it stands against the field.
+Submit
+Add a Benchmark
+Plug your evaluation environment into the Unified Protocol. Instant cross-agent testing.
+Integrate
+Insights
+Blog
+Research updates, benchmarks, and findings from the Exgentic team.
+May 13, 2026
+·
+10 min read
+Are open-weight models fit for agentic workloads?
+We compared widely used open-weight models to frontier closed ones. We find that open models trail on quality, fail unpredictably, and only tie on cost.
+Read more →
+Mar 17, 2026
+·
+12 min read
+Rethinking Agent Evaluation Reporting
+Why pass/fail scores hide what matters most about agent systems.
+Read more →
+Mar 15, 2026
+·
+9 min read
+The Open Agent Leaderboard
+How good are general purpose AI agents? We built an open evaluation framework to find out.
+Read more →
+Exgentic
+The open community for evaluating AI agents.
+Resources
+GitHub
+Paper
+Contribute
+Submit
+Community
+License
+Citation
+Contact
+© 2026 Exgentic

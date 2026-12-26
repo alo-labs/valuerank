@@ -1,0 +1,26 @@
+# row 141 | inv lines 7130-7154
+### Greptile AI Code Review Benchmarks 2025 — 50 real bugs, five review tools
+- Primary URL: https://greptile.com/benchmarks
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Greptile (Tabnam, Inc. per page footer). "Note that this evaluation was conducted in July 2025" (page methodology). Read 2026-12-23 via curl raw HTML.
+- Harnesses / models (lane line): (harness list in verbatim body subsections below — no single 'Harnesses compared' bullet in lane file)
+- Task set / size / metric (lane line): Task set and size: "50 real-world pull requests" / "50 real-world bugs from production codebases", 5 repos x 10 bug-fix PRs (Sentry/Python, Cal.com/TypeScript, Grafana/Go, Keycloak/Java, Discourse/Ruby). Each case replicated across 5 clean forks, one per tool. Metric: bug-catch rate (explicit line-level comment identifying faulty code + impact), by severity; also comment quality/noise/time/setup described but catch rate is the scored headline.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted (page text): "Greptile led with an 82 % catch rate, 41 % higher than Bugbot ( 58 %)" ; "Copilot at 52 %, CodeRabbit at 44 %, and Graphite at 6 %"; severity chart values in page text: Critical "73% 60% 53% 33% 7%" for Greptile/Bugbot/Copilot/CodeRabbit/Graphite in listed order.
+- Tier: B — Tier: B (agent+model product pairs, confounded; default settings)
+- Publisher sells a contestant (lane line): Publisher sells a contestant: yes (Greptile)
+- Status: new | Lane status line: Status: new; how read: curl raw HTML; confidence high. Note lineage: the same five repos (Sentry/Cal.com/Grafana/Keycloak/Discourse) and 50-PR scale recur in Martian's bench below — likely overlapping source PRs, different scoring; do not merge numbers. Not in d7-dimensions.md.
+- Source lane file(s): d7-dimensions-b.md (blocks: 503)
+- How read: curl raw HTML; confidence high. Note lineage: the same five repos (Sentry/Cal.com/Grafana/Keycloak/Discourse) and 50-PR | Confidence (lane): high
+- VERIFY PRIORITY: 1
+- Verbatim lane body (copied exactly; merged blocks in order):
+  <!-- d7-dimensions-b.md :: Greptile AI Code Review Benchmarks 2025 — 50 real bugs, five review tools -->
+
+  - URL (primary): https://greptile.com/benchmarks
+  - Publisher / who ran it; date: Greptile (Tabnam, Inc. per page footer). "Note that this evaluation was conducted in July 2025" (page methodology). Read 2026-12-23 via curl raw HTML.
+  - Harnesses/tools compared: Greptile, Bugbot (Cursor Bugbot), Copilot (GitHub Copilot), CodeRabbit, Graphite. Same-model? no — hosted tools with default settings, models not separated.
+  - Task set and size: "50 real-world pull requests" / "50 real-world bugs from production codebases", 5 repos x 10 bug-fix PRs (Sentry/Python, Cal.com/TypeScript, Grafana/Go, Keycloak/Java, Discourse/Ruby). Each case replicated across 5 clean forks, one per tool. Metric: bug-catch rate (explicit line-level comment identifying faulty code + impact), by severity; also comment quality/noise/time/setup described but catch rate is the scored headline.
+  - Headline result, raw source lines quoted (page text): "Greptile led with an 82 % catch rate, 41 % higher than Bugbot ( 58 %)" ; "Copilot at 52 %, CodeRabbit at 44 %, and Graphite at 6 %"; severity chart values in page text: Critical "73% 60% 53% 33% 7%" for Greptile/Bugbot/Copilot/CodeRabbit/Graphite in listed order.
+  - Tier: B (agent+model product pairs, confounded; default settings)
+  - Publisher sells a contestant: yes (Greptile)
+  - Status: new; how read: curl raw HTML; confidence high. Note lineage: the same five repos (Sentry/Cal.com/Grafana/Keycloak/Discourse) and 50-PR scale recur in Martian's bench below — likely overlapping source PRs, different scoring; do not merge numbers. Not in d7-dimensions.md.
+

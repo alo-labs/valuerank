@@ -1,0 +1,13 @@
+### Macroscope code-review benchmark (Reddit lead → primary page) — model board, flagged scope-unclear
+- Primary URL: https://www.macroscope.com/benchmark
+- Other URLs traced to it: (none listed beyond primary in lane files)
+- Publisher / date (lane line, verbatim): Publisher / who ran it; date: Macroscope. Page read 2026-12-23; Reddit post 2026-09-25.
+- Harnesses / models (lane line): Harnesses compared and models used; same-model comparison? **Scope unclear:** the page lists models (Claude Opus 5.5/5.6, Sonnet 5.5/5.6, Fable 5.2, GPT-6.x Astra/Terra/Sol, DeepSeek V4.1 Flash…) run as code reviewers; whether each row is a distinct harness or one fixed reviewer scaffold is not stated in the extracted text. Included per brief ("if unsure, include and mark scope unclear").
+- Task set / size / metric (lane line): Task set and size; metric: bug-detection tasks at introducing commits; "Every model is run 3 independent times". Metric: Score (precision+recall), Recall, Precision, cost/task, median seconds/task.
+- Headline result (raw quoted line(s) from lane file): Headline result, raw source lines quoted: Reddit: "gpt-6 sol with almost similar score at less than 1/3rd the cost" (vs Opus 5.5); page definitions: "The detection rate of the known bugs within the benchmark dataset." / "The percentage of all bugs reported by the model across the full benchmark that an LLM judge determines to be valid bugs…" Per-model scores are chart-rendered; none quoted here.
+- Tier: F — (tier assigned by lane heading/body; see lane body)
+- Publisher sells a contestant (lane line): not stated in lane file — treat as no (no contestant sale claimed); VERIFY to confirm
+- Status: new | Lane status line: Status: **new, scope unclear**; how read: Lemmy mirror + curl primary page. Confidence: **low** for rankings (not extracted), **medium** for method.
+- Source lane file(s): d5-social.md (blocks: 390)
+- How read: Lemmy mirror + curl primary page. Confidence: **low** for rankings (not extracted), **medium** for method. | Confidence (lane): low** for rankings (not extracted), **medium** for method
+- VERIFY PRIORITY: 2
