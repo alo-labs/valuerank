@@ -2,7 +2,7 @@
 
 Asserts (brief item 5):
 - data/price_records.json top-level observedAt is within 7 days of
-  2026-12-31T00:00Z (the planned cutoff day, PLAN.md E374) and not after it;
+  2026-12-28T00:00Z (the planned cutoff day, PLAN.md E374) and not after it;
 - the new E377 banded record's band (threshold, short/long price vectors and
   multipliers) and its source page sha256 match the archive in
   research/2026-12-27-refresh/prices/ (manifest.json + the archived bytes);
@@ -30,7 +30,7 @@ NEW_SLUGS = ["gpt-6-3-astra", "gpt-6-3-astra-low", "gpt-6-3-astra-medium",
              "gpt-6-3-astra-high", "gpt-6-3-astra-xhigh", "gpt-6-3-astra-persistent"]
 SHORT = {"input": 8.0, "cacheRead": 0.4, "cacheWrite": 10.0, "output": 40.0}
 LONG = {"input": 16.0, "cacheRead": 0.8, "cacheWrite": 20.0, "output": 60.0}
-CUTOFF_DAY = datetime(2026, 12, 31, tzinfo=timezone.utc)
+CUTOFF_DAY = datetime(2026, 12, 28, tzinfo=timezone.utc)
 
 
 def _registry() -> dict:
@@ -53,7 +53,7 @@ def test_price_records_observed_at_within_7_days_of_cutoff_day():
     age_days = (CUTOFF_DAY - instant).total_seconds() / 86400
     assert 0 <= age_days <= 7, (
         f"price_records observedAt {observed} is {age_days:.2f} days before "
-        f"2026-12-31T00:00Z; E216/3e require <= 7 days (value_v3 PRICE_RECORD_MAX_AGE_DAYS)")
+        f"{CUTOFF_DAY.strftime('%Y-%m-%dT%H:%M:%SZ')}; E216/3e require <= 7 days (value_v3 PRICE_RECORD_MAX_AGE_DAYS)")
 
 
 def test_new_record_band_matches_archive():

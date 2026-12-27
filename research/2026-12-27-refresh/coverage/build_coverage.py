@@ -627,7 +627,7 @@ def main():
         "schema": "valuerank-coverage/2026-12-27 (WBS 3a build_coverage.py; 2026-12-03 shape kept, extended with vulcan-bench and argo-bench boards)",
         "capturedAt": f"{aa_captured} (AA pages, Index v5.1.1); third-party boards read 2026-12-26T23:21:45Z..23:22:18Z plus rendered tbench.ai scrapedAt {tb['readAt']}",
         "readAt": {b["key"]: b.get("readAt") for b in boards},
-        "cutoff": "release cutoff is fixed by the scores build (O65); this coverage is built for the planned cutoff 2026-12-31 UTC, so the 2026-12-27 leaf searches sit within 7 days (O36; check_leaf_searches at 2026-12-31 is the acceptance check)",
+        "cutoff": "release cutoff is fixed by the scores build (O65); this coverage is built for the planned cutoff 2026-12-28 UTC, so the 2026-12-27 leaf searches sit within 7 days (O36; check_leaf_searches at 2026-12-28 is the acceptance check)",
         "previousCutoff": "the previous release's coverage file (38 configurations), in the December Ember 1.1 admission folder",
         "cohort": f"research/2026-12-27-refresh/aa/cohort.json (41 configurations: 17 frontier, 11 near, 13 retained; sha256 {COHORT_SHA256})",
         "retained": [c["id"] for c in CONFIGS if c["chartTier"] == "retained"],

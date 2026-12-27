@@ -107,3 +107,46 @@ Only that word; the lane's checker still passes (its assertions do not read it).
   plus rows 6, 7, 8); the pre/post comparison also finds the third o223 test (row 3), so the full set is **eight**. All eight are
   intended results of 4.3 (E371/E372/E378 routes, D = 2026-12-26 and the window end 2026-12-31). Row 1's second assert
   (`repointed == 48+2`) is not reached today because the first fails; it will also need re-pinning (expected 50+27 = 77, not yet run).
+
+## Slip to 2026-12-28 (2026-12-27)
+
+The planned cutoff build day moved from 2026-12-31 to 2026-12-28 UTC under the plan's own slip
+mechanism (PLAN.md 4.3: if the 7.2 build day differs from the end 4.3 wrote, 4.3 is re-run before
+the build, window end/start only; release.py DATE/SHORT_DATE and the dated research README are
+re-set; a pre-build assertion checks DATE equals the build's UTC day). The 7.2a rehearsal is pinned
+to a 2026-12-28 instant.
+
+What changed:
+
+- `plan/apply_plan_registry.py`: `BUILD_DAY` 2026-12-31 -> 2026-12-28, `WINDOW_START` 2026-12-01 ->
+  2026-11-28 (BUILD_DAY - 30 days), docstring date updated. Re-run idempotently
+  (`PYTHONPATH=. .venv/bin/python research/2026-12-27-refresh/plan/apply_plan_registry.py` ->
+  addedEntries/Records/Routes 0, cautionedNow 0; second run byte-identical). `git diff
+  data/plan_cost_routes.json` is exactly the two window fields (`start` 2026-12-01 -> 2026-11-28,
+  `end` 2026-12-31 -> 2026-12-28); `searchCutoff` and registry `asOf` stay 2026-12-26 (D).
+- `tests/test_plan_registry_20261227.py`: `BUILD_DAY` and every window expectation re-pinned to
+  2026-12-28 / 2026-11-28 (red first: the two window assertions failed against the old
+  2026-12-01..31 registry, then green after the re-run). The E379/E194/O81 red test still holds with
+  the window ending 2026-12-28 (unstamped reports raise E194/O81; stamped pass, multiples unchanged
+  at 11.72 / 8.19 / 27.93) -- not weakened.
+- `valuerank/release.py`: `DATE` "December 28, 2026", `SHORT_DATE` "Dec 28" (VERSION stays v3.14.0);
+  `tests/test_wbs71_release_bump.py` expectations updated red-first, green.
+- `release/refreeze.py`: pre-build DATE assertion added (see release/README.md): every mode refuses,
+  writing nothing, when `release.DATE` parsed as "%B %d, %Y" is not the build's UTC day (current UTC
+  day via `clock.utcnow` for run/recover-before-stamp, the pin's UTC day for rehearsal, the stamp's
+  UTC day for recover-after-stamp). Red-first tests appended in `tests/test_wbs72_refreeze_guard.py`
+  (date_in_sync unit, decide() mismatch per mode, main() refusal with nothing written, matching-date
+  admission per mode); all 101 pre-existing guard tests still green (114 total). The pre-existing
+  tests pin 2026-12-27 instants, so an appended autouse fixture aligns `release.DATE` to their
+  authored day where the `tree` fixture is used; no pre-existing test was edited.
+- `coverage/` (README, verify_coverage.py, build_coverage.py): the planned cutoff replay date and
+  text are now 2026-12-28. `python3 -I research/2026-12-27-refresh/coverage/verify_coverage.py` ->
+  ALL PASS (check_leaf_searches at 2026-12-27 and 2026-12-28, frontier = all 41, and at 2026-12-28
+  with an empty frontier set). `build_coverage.py` regenerated `coverage-2026-12-27.json` with only
+  the cutoff text changed; `leaf-searches.json` is byte-identical after builder + injector.
+
+Commands (red -> green): `.venv/bin/python -m pytest tests/test_plan_registry_20261227.py -q`
+(2 window failures, then green); `.venv/bin/python -m pytest tests/test_wbs71_release_bump.py -q`
+(DATE assertion failure, then green); `.venv/bin/python -m pytest tests/test_wbs72_refreeze_guard.py
+-q -k slip` (date_in_sync missing / mismatched DATE admitted, then green);
+`.venv/bin/python -m pytest tests/test_wbs72_refreeze_guard.py -q` -> 114 passed.

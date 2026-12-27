@@ -14,7 +14,7 @@ Writes (PLAN.md item 4.3, revision 50):
   (Argon $15/1.5, Kimi K3.1 Pro $60/6.0, DeepSeek 1017 supersession note, 11 confirmed
   Go re-captures); the O235 caution lines; the E379 admittedOn stamp; the O130
   SemiAnalysis reread; reportingWindow/searchCutoff/asOf rolled to the planned
-  build day 2026-12-31 with plan-evidence day D = 2026-12-26.
+  build day 2026-12-28 with plan-evidence day D = 2026-12-26.
 
 Binding requirements honoured generically:
 - a record carrying proposeToRegistry:false is skipped (never written anywhere);
@@ -30,8 +30,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 ROUTES_PATH = ROOT / "data" / "plan_cost_routes.json"
 PLAN = ROOT / "research" / "2026-12-27-refresh" / "plan"
-BUILD_DAY = "2026-12-31"          # planned build day (binding requirement g)
-WINDOW_START = "2026-12-01"       # BUILD_DAY - 30 days (E213)
+BUILD_DAY = "2026-12-28"          # planned build day (slipped from 2026-12-31; PLAN 4.3 slip mechanism)
+WINDOW_START = "2026-11-28"       # BUILD_DAY - 30 days (E213)
 API_FILE = "research/2026-12-27-refresh/plan/freshness/archive/opencode-go-v1-models.json"
 API_SHA = "9dc48a5eecb8b390812eeb168187479278c040de25feb2f22d3025a8fbc810cd"
 DOCS_FILE = "research/2026-12-27-refresh/plan/freshness/archive/opencode-go-docs.html"

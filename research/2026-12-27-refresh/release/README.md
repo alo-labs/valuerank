@@ -12,7 +12,7 @@ commands also run under `python3` resolving to that environment).
 | `e184_check.py` | The E184 pre-check helper called by `regen.sh` (tested in `tests/test_wbs72_refreeze_guard.py`). |
 | `previous-anchors/` | The a14 anchor objects (`v3-2026-12-17-a14`, `-common`, `-aicd`) for the O12 dual run (`data/v3_dual_run*.json`). |
 
-Run order (each step now, before the next — WBS 7.2a rehearsal first in a scratch tree, then 7.2b):
+Run order (each step now, before the next — WBS 7.2a rehearsal first in a scratch tree, then 7.2b): every action first asserts that `valuerank.release.DATE` (parsed as "%B %d, %Y") equals the build's UTC day (current UTC day for `run`/`--recover-before-stamp`, the pin's UTC day for `--rehearsal`, the stamp's UTC day for `--recover-after-stamp`) and refuses, writing nothing, otherwise.
 
 1. `PYTHONPATH=. python3 research/2026-12-27-refresh/release/refreeze.py` — once, on the real clock
    (the rehearsal is the same script with `--rehearsal --pin <planned cutoff>` in a scratch worktree).

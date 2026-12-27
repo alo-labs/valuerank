@@ -23,6 +23,11 @@ even if the build dies before ranking_summary.json is written. `run` and `--reco
 to start with VALUERANK_NOW set in the environment (the cutoff build is unpinned); every action refuses
 unless valuerank.paths.ROOT/DATA are the tree this script's guard inspected.
 
+Pre-build DATE assertion (PLAN 4.3 slip mechanism): every action refuses unless valuerank.release.DATE,
+parsed as "%B %d, %Y", equals the build's UTC day -- the current UTC day for `run` and
+`--recover-before-stamp` (the same clock valuerank.clock.utcnow uses, VALUERANK_NOW honoured there),
+the --pin's UTC day for `--rehearsal`, and the stamp's UTC day for `--recover-after-stamp`.
+
 Any other combination (a recovery flag in the other state, both flags, a recovery flag with
 --rehearsal, --pin without --rehearsal, unknown flags) is refused. Importing this module runs
 nothing: the build happens only in main(), after decide() admits the run.
@@ -85,6 +90,43 @@ def _stamp_date(stamp):
     return parsed.astimezone(timezone.utc).date().isoformat()
 
 
+def date_in_sync(release_date, build_day):
+    """True when release_date ("%B %d, %Y", e.g. valuerank.release.DATE) names build_day (an ISO date
+    string or a date). False for an unparseable release date or a missing/non-date build day."""
+    if not release_date or build_day is None:
+        return False
+    try:
+        parsed = datetime.strptime(str(release_date).strip(), "%B %d, %Y").date()
+    except ValueError:
+        return False
+    if isinstance(build_day, datetime):
+        build_day = build_day.date()
+    if not isinstance(build_day, date):
+        try:
+            build_day = date.fromisoformat(str(build_day).strip())
+        except ValueError:
+            return False
+    return parsed == build_day
+
+
+def _check_release_date(state, args):
+    """The pre-build DATE assertion, when the caller supplies both halves.
+
+    state carries release_date (valuerank.release.DATE) and build_day (the UTC day this run would
+    stamp: the current UTC day for run/recover-before-stamp, the pin's UTC day for rehearsal, the
+    stamp's UTC day for recover-after-stamp). decide() historically takes state without either half:
+    when either is absent the check is skipped here and main() enforces it before admitting a run
+    (and before writing anything), so the pure guard tests stay valid unchanged."""
+    release_date = _get(state, "release_date")
+    build_day = _get(state, "build_day")
+    if release_date is None or build_day is None:
+        return
+    if not date_in_sync(release_date, build_day):
+        raise RefreezeRefused(
+            f"valuerank.release.DATE {release_date!r} is not the build's UTC day {build_day!r}; "
+            "re-set DATE/SHORT_DATE (and re-run 4.3) for the slipped build day before building; refusing")
+
+
 def decide(state, args):
     """Pure guard: map (on-disk state, flag combination) to an action, or raise RefreezeRefused.
 
@@ -92,8 +134,11 @@ def decide(state, args):
            frozen_ats (the three frozenAt fields), policy_version, repo_root (script's resolved root),
            optionally unreadable (three booleans: the file exists but could not be read/parsed).
     args:  rehearsal, pin, recover_before_stamp, recover_after_stamp.
+           Optionally (the slip's DATE assertion) state carries release_date and build_day; when
+           both are supplied a mismatch refuses here, otherwise main() enforces it before admitting.
     Returns one of "run", "rehearsal", "recover-before-stamp", "recover-after-stamp".
     """
+    _check_release_date(state, args)
     anchor_versions = tuple(_get(state, "anchor_versions") or ())
     frozen_ats = tuple(_get(state, "frozen_ats") or ())
     policy_version = _get(state, "policy_version")
@@ -300,9 +345,29 @@ def main(argv=None, *, repo_root=None, data_dir=None, previous_dir=None):
         os.environ["VALUERANK_NOW"] = pin
     from valuerank.value_v3 import ANCHOR_POLICY
 
+    # Pre-build DATE assertion (PLAN 4.3): DATE must name this run's UTC build day. The clock has
+    # VALUERANK_NOW pinned for the pinned modes already; for the unpinned modes VALUERANK_NOW was
+    # refused above, so utcnow() is the real current UTC day (the same source build_scores uses).
+    from valuerank import clock as _clock
+    from valuerank import release as _release
+    if args["rehearsal"]:
+        build_day = _stamp_date(args["pin"])
+    elif args["recover_after_stamp"]:
+        build_day = _stamp_date(args["recover_after_stamp"])
+    else:
+        build_day = _clock.utcnow().date().isoformat()
+    # An unparseable pin/stamp (build_day None) is refused by decide() with its own message below;
+    # the DATE assertion compares days, so it only fires on a day the run would actually stamp.
+    if build_day is not None and not date_in_sync(_release.DATE, build_day):
+        print(f"refreeze.py: refused: valuerank.release.DATE {_release.DATE!r} is not the build's UTC day "
+              f"{build_day!r}; re-set DATE/SHORT_DATE (and re-run 4.3) for the slipped build day before "
+              "building. Nothing was written.", file=sys.stderr)
+        return 1
+
     state = read_on_disk_state(data, ANCHOR_POLICY["version"], root,
                                tolerate_unreadable=bool(args["recover_before_stamp"]) and not args["recover_after_stamp"]
                                and not args["rehearsal"])
+    state = {**state, "release_date": _release.DATE, "build_day": build_day}
     try:
         action = decide(state, args)
     except RefreezeRefused as exc:

@@ -6,5 +6,5 @@ suite checks that they agree with these constants.
 """
 
 VERSION = "v3.14.0"
-DATE = "December 31, 2026"
-SHORT_DATE = "Dec 31"
+DATE = "December 28, 2026"
+SHORT_DATE = "Dec 28"

@@ -7,7 +7,7 @@ byte count, SHA-256 and fetch instant; each HTML fetch also has a
 `<name>.headers.txt` with the response headers. The review that uses them is
 this README plus `expected_gate.json`; the registry record is
 `data/price_records.json` (top-level `observedAt` 2026-12-27T07:40:21Z, the
-capture instant, 3.7 days before 2026-12-31T00:00Z — inside
+capture instant, 0.7 days before 2026-12-28T00:00Z — inside
 the E216 7-day gate, `value_v3.PRICE_RECORD_MAX_AGE_DAYS`).
 
 Pattern: `research/2026-12-17-ember-1-1-admission/e4b/prices/` (and `e4e/prices/`
@@ -69,4 +69,4 @@ displayed prices, so each gates `valuation basis unverified` — and
 Green after registration: `python3 -I research/2026-12-27-refresh/prices/check_gate.py`
 (exit 0, 17 unverified rows — the 12 Claude 5.6/Fable 5.2 rows above plus the 5 carried stubs).
 Test: `tests/test_price_records_2026_12_27.py` (observedAt ≤7 days before
-2026-12-31; E377 band and source sha256 against this archive).
+2026-12-28; E377 band and source sha256 against this archive).

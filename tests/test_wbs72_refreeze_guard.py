@@ -727,3 +727,119 @@ def test_l1_offset_recover_after_stamp_compared_on_utc_date():
                         args(recover_after_stamp=stamp))
     assert refreeze.decide(state(anchor_versions=A15_IDS, frozen_ats=("2026-12-26",) * 3),
                            args(recover_after_stamp=stamp)) == "recover-after-stamp"
+
+
+# === Slip to 2026-12-28: the pre-build DATE assertion (PLAN 4.3 slip mechanism) ====================
+
+# refreeze.main refuses (non-zero exit, nothing written) when valuerank.release.DATE, parsed as
+# "%B %d, %Y", is not the build's UTC day: run / recover-before-stamp -> the current UTC day (via
+# valuerank.clock.utcnow, VALUERANK_NOW honoured as there); --rehearsal --pin -> the pin's UTC day;
+# --recover-after-stamp -> the stamp's UTC day. The decide() guard below is unit-tested directly.
+
+import valuerank.clock as vr_clock
+import valuerank.release as vr_release
+
+SLIP_DATE = "December 28, 2026"
+SLIP_PIN = "2026-12-28T09:31:00Z"
+
+
+@pytest.fixture(autouse=True)
+def _align_release_date_to_authored_build_day(request, monkeypatch):
+    """Keep the pre-existing guard tests on their authored 2026-12-27 build day.
+
+    Those tests predate the DATE assertion and pin 2026-12-27 instants throughout; without this
+    their main() runs would trip the new (correct) DATE check for the wrong reason. The slip tests
+    below override release.DATE explicitly. No existing test is edited or weakened.
+    """
+    # tree deletes VALUERANK_NOW, so clock.utcnow would fall back to the real wall clock; pin it to
+    # the same authored 2026-12-27 day as DATE, so these tests pass on any run date (before this pin
+    # they only passed while the wall clock read 2026-12-27). Tests that mock clock.utcnow (the slip
+    # tests, test_f6c) set their own day afterwards and still override this pin.
+    # Scoped to tree-using tests only: non-tree tests (regen/e184check) never call main().
+    if "tree" not in request.fixturenames:
+        yield
+        return
+    monkeypatch.setattr(vr_release, "DATE", "December 27, 2026")
+    monkeypatch.setattr(vr_clock, "utcnow", lambda: datetime(2026, 12, 27, 9, 31, 4, tzinfo=timezone.utc))
+    yield
+
+
+def _slip_state(action_args):
+    """An otherwise-admissible on-disk state for the given args."""
+    if action_args.get("recover_after_stamp"):
+        return state(anchor_versions=A15_IDS, frozen_ats=("2026-12-28",) * 3)
+    return state()
+
+
+def test_slip_date_check_helper_matches_and_mismatches():
+    """Unit: the DATE/build-day predicate itself (the seam main() and decide() share)."""
+    assert refreeze.date_in_sync(SLIP_DATE, "2026-12-28") is True
+    assert refreeze.date_in_sync(SLIP_DATE, "2026-12-27") is False
+    assert refreeze.date_in_sync(SLIP_DATE, "2026-12-31") is False
+
+
+@pytest.mark.parametrize("action", ["run", "recover-before-stamp", "rehearsal", "recover-after-stamp"])
+def test_slip_decide_refuses_mismatched_date(tree, action):
+    """decide() refuses a DATE that is not the build's UTC day, in every mode.
+
+    run / recover-before-stamp: the harness clock reads 2026-12-27, so the slip's Dec-28 DATE is a
+    mismatch today. rehearsal / recover-after-stamp: the pin/stamp day IS 2026-12-28, so the old
+    Dec-31 DATE mismatches it."""
+    wrong = SLIP_DATE if action in ("run", "recover-before-stamp") else "December 31, 2026"
+    with pytest.raises(refreeze.RefreezeRefused):
+        refreeze.decide({**_slip_state(args()), "release_date": wrong,
+                         "build_day": refreeze._stamp_date(SLIP_PIN) if action in ("rehearsal", "recover-after-stamp") else "2026-12-27"},
+                        {"rehearsal": action == "rehearsal",
+                         "pin": SLIP_PIN if action == "rehearsal" else None,
+                         "recover_before_stamp": action == "recover-before-stamp",
+                         "recover_after_stamp": SLIP_PIN if action == "recover-after-stamp" else None})
+
+
+@pytest.mark.parametrize("action", ["run", "recover-before-stamp"])
+def test_slip_main_refuses_mismatched_date(tree, action, capsys):
+    """main() exits non-zero, writes nothing and never builds when DATE != current UTC day."""
+    from valuerank import clock as vr_clock
+    tree.monkeypatch.setattr(vr_clock, "utcnow", lambda: datetime(2026, 12, 28, 9, 31, 4, tzinfo=timezone.utc))
+    tree.monkeypatch.setattr(vr_release, "DATE", "December 27, 2026")
+    _prepare(tree, action) if action == "recover-before-stamp" else _prepare(tree, "run")
+    before = _snapshot(tree.data)
+    argv = ACTION_ARGV[action]
+    assert tree.run(argv) == 1
+    assert tree.calls == []
+    assert _snapshot(tree.data) == before
+    assert "DATE" in capsys.readouterr().err
+
+
+def test_slip_main_refuses_rehearsal_pin_day_mismatch(tree, capsys):
+    tree.monkeypatch.setattr(vr_release, "DATE", "December 27, 2026")
+    before = _snapshot(tree.data)
+    assert tree.run(["--rehearsal", "--pin", SLIP_PIN]) == 1
+    assert tree.calls == []
+    assert _snapshot(tree.data) == before
+    assert "DATE" in capsys.readouterr().err
+
+
+def test_slip_main_refuses_recover_after_stamp_day_mismatch(tree, capsys):
+    tree.monkeypatch.setattr(vr_release, "DATE", "December 27, 2026")
+    _write_state(tree.data, A15_IDS, "2026-12-28")
+    before = _snapshot(tree.data)
+    assert tree.run(["--recover-after-stamp", SLIP_PIN]) == 1
+    assert tree.calls == []
+    assert _snapshot(tree.data) == before
+    assert "DATE" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("action", ["run", "recover-before-stamp", "rehearsal", "recover-after-stamp"])
+def test_slip_main_admits_matching_date(tree, action):
+    """A DATE equal to the build's UTC day passes the check and reaches the build in every mode."""
+    from valuerank import clock as vr_clock
+    if action in ("run", "recover-before-stamp"):
+        tree.monkeypatch.setattr(vr_clock, "utcnow", lambda: datetime(2026, 12, 28, 9, 31, 4, tzinfo=timezone.utc))
+    if action == "recover-after-stamp":
+        _write_state(tree.data, A15_IDS, "2026-12-28")
+    tree.monkeypatch.setattr(vr_release, "DATE", SLIP_DATE)
+    argv = {"run": [], "recover-before-stamp": ["--recover-before-stamp"],
+            "rehearsal": ["--rehearsal", "--pin", SLIP_PIN],
+            "recover-after-stamp": ["--recover-after-stamp", SLIP_PIN]}[action]
+    assert tree.run(argv) == 0
+    assert len(tree.calls) == 1

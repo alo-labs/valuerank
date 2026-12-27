@@ -4,7 +4,7 @@ For the 41-configuration cohort (`../aa/cohort.json` from WBS 2: 17 frontier, 11
 `ce013b3c…e47002`, checked against the WBS 1.2b literal and never regenerated), every configuration is mapped to
 its row on every board the 2026-12-26 capture read, every missing leaf per ranking is listed, and the O36/O38
 exhaustive search is logged for each gap, so `valuerank/value_v3.py` `check_leaf_searches` passes at the planned
-cutoff 2026-12-31 (searchedOn 2026-12-27, within 7 days; verified by replay in `verify_coverage.py` and in
+cutoff 2026-12-28 (searchedOn 2026-12-27, within 7 days; verified by replay in `verify_coverage.py` and in
 `tests/test_coverage_20261227.py`).
 
 Copied from the previous release's coverage folder (December Ember 1.1 admission) and adapted per PLAN.md WBS 3
@@ -91,7 +91,7 @@ python3 -I research/2026-12-27-refresh/coverage/verify_coverage.py
 .venv/bin/python3 -m pytest tests/test_coverage_20261227.py tests/test_third_party_20261227.py -q
 ```
 
-`verify_coverage.py` replays `check_leaf_searches` at 2026-12-27 and at the planned cutoff 2026-12-31 with the
+`verify_coverage.py` replays `check_leaf_searches` at 2026-12-27 and at the planned cutoff 2026-12-28 with the
 frontier set = all 41 ids (the strictest I28 reading, covering retained rows too). Light checks only; no full
 suite was run on this Mac.
 
@@ -103,4 +103,4 @@ suite was run on this Mac.
    complete). It is listed in all three rankings with logged searches.
 3. **Tencent Hy4 Flash** likewise has only its AI Coding Daily row; listed everywhere. Its tbench "(none)" row is
    not an exact match (AA effort high).
-4. The build must still re-check O60/O69 against the release cutoff instant (planned 2026-12-31 UTC).
+4. The build must still re-check O60/O69 against the release cutoff instant (planned 2026-12-28 UTC).

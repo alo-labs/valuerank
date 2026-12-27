@@ -64,8 +64,8 @@ def test_earlier_keys_unchanged_v3120_literal():
 
 def test_release_constants():
     assert VERSION == "v3.14.0"
-    assert DATE == "December 31, 2026"
-    assert SHORT_DATE == "Dec 31"
+    assert DATE == "December 28, 2026"
+    assert SHORT_DATE == "Dec 28"
 
 
 def test_package_versions():

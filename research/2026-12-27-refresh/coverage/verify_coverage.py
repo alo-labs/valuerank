@@ -6,7 +6,7 @@ Asserts: every cohort x leaf cell resolved (41 x 6 boards + 8 AA leaves); counts
 arithmetic and components (including the blank-sixth-column rule); Vulcan n<23 flags and headline
 values; Bug Hunt scale setters; LiveBench 20261106 weighted-Overall reproduction and the Fable site
 note; rendered-tbench basis (63 rows); the five E370 stubs missing every AA leaf with an AA-leaf
-search each; and replays valuerank.value_v3.check_leaf_searches at the planned cutoff 2026-12-31
+search each; and replays valuerank.value_v3.check_leaf_searches at the planned cutoff 2026-12-28
 with the frontier set = every incomplete configuration id (the strictest I28 reading).
 """
 from __future__ import annotations
@@ -129,7 +129,7 @@ documents = {"leafEvidence": {"searches": searches, "sourceRegistry": json.loads
 incomplete = [{"id": r["modelId"], "name": r["displayName"], "effort": r["effort"], "missing": r["missingUnion"]}
               for r in mem["perConfiguration"] if r["missingUnion"]]
 frontier_all = frozenset(ids)  # strictest: I28 for every incomplete configuration
-for day in (date(2026, 12, 27), date(2026, 12, 31)):
+for day in (date(2026, 12, 27), date(2026, 12, 28)):
     try:
         v3.check_leaf_searches(incomplete, documents, day, frontier_all)
         check(True, f"check_leaf_searches passes at cutoff {day} (frontier = all 41)")
@@ -137,8 +137,8 @@ for day in (date(2026, 12, 27), date(2026, 12, 31)):
         check(False, f"check_leaf_searches at {day}: {e}")
 # and with an empty frontier set (retained-only reading still passes the age rule)
 try:
-    v3.check_leaf_searches(incomplete, documents, date(2026, 12, 31), frozenset())
-    check(True, "check_leaf_searches passes at 2026-12-31 with empty frontier set too")
+    v3.check_leaf_searches(incomplete, documents, date(2026, 12, 28), frozenset())
+    check(True, "check_leaf_searches passes at 2026-12-28 with empty frontier set too")
 except Exception as e:  # noqa: BLE001
     check(False, f"check_leaf_searches empty-frontier: {e}")
 

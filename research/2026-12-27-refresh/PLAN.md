@@ -1,4 +1,4 @@
-# ValueRank v3.14.0 refresh plan (2026-12-27 AEDT; UTC day 2026-12-26), revision 51
+# ValueRank v3.14.0 refresh plan (2026-12-27 AEDT; UTC day 2026-12-26), revision 52
 
 Owner request (Shafqat, 2026-12-26 22:39Z): continue from the handoff and refresh all ValueRank benchmarks, autonomously.
 Base: origin/main 88771952 (v3.13.0 data, methodology 3.11.0, anchors a14, cutoff 2026-12-17T08:32:22Z). Branch: claude/project-thread-tepg88.
@@ -15,6 +15,7 @@ Revision 4 applies R-loop round 2 (Reviewer r2-plan, Ember Max; Triager t2-plan,
 with scenarios and per-ranking dual runs; carried-entry merge mechanism; per-file builder/clock substeps; AA version strings; searchLog
 entries and route tests; 26 new manifest rows; runbook preflight; canonical cost-chart legend; deadline instant and VALUERANK_NOW pin
 rule; E369 narrowed; CSV rows per run.
+Revision 52 applies the plan's own slip clause (4.3 slip steps; no new decision): target build day 2026-12-28 UTC, the earliest day the rules allow (coordinator request 2026-12-27T09:45Z); the 7.2a rehearsal runs pinned to a 2026-12-28 instant; slip steps by lane w-slip28; 7.2c's row list is superseded by the full list in release/vulcan-v4-v5-comparison.md (16 cohort configurations without a v4 row, Verifier v-72c O1).
 Revision 51 applies the WBS 7.2 tooling V-loop round 4 plan text (Triager t-w72-r4, Opus Medium, triage/t-w72-r4.report.md; docs only, no logic): 7.2b's re-pin clause adds the anchorVersion literals, the previous-anchors path names research/2026-12-27-refresh/release/previous-anchors/ at all three places, and the before-stamp failure includes a crash part-way through the freeze, with the (a15,a15,truncated) case on the README's manual fallback.
 Revision 50 applies A-loop round 12 (Advisor a13-plan, Fable Medium, triage/a13-advice.md; Triager ta13-plan, Opus Medium, triage/ta13.md: Low only, 1/1 accepted narrowed; the second consecutive clean A-loop round, so the A-loop closes and execution (step 4) starts): the slip path and Risks say a cutoff day after 2027-01-04 hard-expires the SemiAnalysis routes and their transfers.
 Revision 49 applies A-loop round 11 (Advisor a12-plan, Fable Medium, triage/a12-advice.md; Triager ta12-plan, Opus Medium, triage/ta12.md: Low only, 4/4 accepted, three narrowed; a clean round, the first of the two needed to close the A-loop; Low-only fixes need no R-loop re-entry): 7.2a's rehearsal runs refreeze, the per-ranking dual runs against a14, the bar bridge, `value_v3 scenarios` and a rebuild before it reads `releaseHold.hold`, records each ranking's main workload hash beside a14's and its measured Plan reference count, and gains an E184 no-dual-run branch; the copied coverage builder keeps the 80-point AI Coding Daily value when the excluded sixth column is blank; emit_docs.py:1240 and r248:28 and :79 state the aicd exclusion as dated facts, the leaf label is kept; E379's alternative records that removal would stop the O157 freeze.
@@ -77,8 +78,8 @@ target build day and go/no-go day.
 - Cutoff = the instant `npm run build:scores` stamps (never set VALUERANK_NOW). O60 needs every board's last update before the cutoff's
   day, and AI Coding Daily updated 2026-12-26, so the build runs on or after 2026-12-27 UTC. The binding age rule is the inventory gate (`aa_reconciliation.py`: now − observedAt
   ≤ 7 days, inventory observedAt 2026-12-26T22:54:29Z), so the cutoff build runs by **2027-01-02T22:54Z**; after that every AA source is
-  re-captured. Target build day: **2026-12-31 UTC** (lifecycle flags: after 4.3's E379 stamp the report pairs age on `partitionStage`, plan_routes.py:711: Google AI Pro Gemini 4 Neon is
-  possibly-superseded from 12-27 and GPT-6.2 Sol and GPT-6.2 Astra from 12-28; nothing changes from 12-28 to 01-02, so the build day inside that span does not change the flags); the 7.2a rehearsal runs the day before the build day; go/no-go on **2027-01-01 12:00Z** at the latest: if the build has not run
+  re-captured. Target build day: **2026-12-28 UTC** (moved from 2026-12-31 at rev 52, 2026-12-27T10:38Z: the earliest day the rules allow, coordinator request; 4.3's slip steps re-run for it) (lifecycle flags: after 4.3's E379 stamp the report pairs age on `partitionStage`, plan_routes.py:711: Google AI Pro Gemini 4 Neon is
+  possibly-superseded from 12-27 and GPT-6.2 Sol and GPT-6.2 Astra from 12-28; nothing changes from 12-28 to 01-02, so the build day inside that span does not change the flags); the 7.2a rehearsal runs before the build, pinned to a build-day instant; go/no-go on **2027-01-01 12:00Z** at the latest: if the build has not run
   by then, it runs on 2027-01-01 or 2027-01-02 before the bound, or, if WBS 1-6 cannot finish by 2027-01-02T22:54Z, every AA source is re-captured and the plan's dates move; a cutoff day after 2027-01-04 puts the eleven SemiAnalysis routes (evidence 2026-10-06) and the routes resting on them past the 90-day hard expiry (O155: listed, flagged, out of the label competition; plan_routes.py:38, :198-200, :224-225), so 7.2a's flag count, r249's Plan sentences and the decision list are redone before that build. Any AA read after the stamp moves the cutoff, re-captures every AA source and re-freezes. The cutoff build runs unpinned;
   every rebuild after it (freeze reruns, scenarios, verify) pins `VALUERANK_NOW` to `ranking_summary.json` observedAt (the 2026-12-17
   regen.sh pattern).
@@ -493,7 +494,7 @@ The Anthropic holiday promotion is a benign temporary limit change; the O235 Wok
        (third-party/vulcan/v5-status/: leaderboard-v5.html answers 307 to the v4 board, the repository at HEAD 9dcdd8e6 has no v5 page or
        data, and the 2026-12-17 page was headed draft, "do not cite"; its data file was never captured), so the requested comparison cannot
        be computed. Write research/2026-12-27-refresh/release/vulcan-v4-v5-comparison.md in the real tree: the evidence above, the 7.2a
-       ranked/listed figures, and the rows that would need a v5 row to rank (all nine Claude 5.6 rows, GPT-6.3 Astra low). If a citable v5
+       ranked/listed figures, and the rows that would need a v5 row to rank (all nine Claude 5.6 rows, GPT-6.3 Astra low; rev 52: the full list is the 16 cohort configurations without a v4 row, in the note). If a citable v5
        board with data appears before 7.2a, archive it with SHA-256 and its updated date and record it in the note as input for a later
        release. On the rehearsal day, re-read leaderboard-v5.html (response headers) and the repository HEAD, hashed and saved under
        third-party/vulcan/v5-status/ with the fetch instant, and re-read the live v4 page (https://vulcanbench.com/leaderboard.html), the repo copy of leaderboard.html and

@@ -21,7 +21,7 @@ from valuerank.value_v3 import cell_search_dates, check_freshness, configuration
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "research/2026-12-27-refresh/plan"
-BUILD_DAY = date(2026, 12, 31)  # binding requirement g: planned build day
+BUILD_DAY = date(2026, 12, 28)  # planned build day, slipped from 2026-12-31 (PLAN 4.3 slip mechanism)
 D = "2026-12-26"  # freshness entry searchedOn (plan-evidence day)
 
 _spec = importlib.util.spec_from_file_location("apply_plan_registry", PLAN / "apply_plan_registry.py")
@@ -63,7 +63,7 @@ def by_id(doc):
 def widened_policy(doc):
     """The 4.3 dates: reporting window ending on the build day (E374/E213)."""
     pol = copy.deepcopy(doc["evidencePolicy"])
-    pol["reportingWindow"] = {"start": "2026-12-01", "end": "2026-12-31"}
+    pol["reportingWindow"] = {"start": "2026-11-28", "end": "2026-12-28"}
     return pol
 
 
@@ -170,7 +170,7 @@ def test_freshness_entry_shape_and_dates():
     assert any('"gemini-4-argon"' in r and '"adverse"' in r for r in recs)
     assert any('"kimi-k3-1-pro"' in r and '"benign"' in r for r in recs)
     assert pol["searchCutoff"] == D and doc["asOf"] == D
-    assert pol["reportingWindow"] == {"start": "2026-12-01", "end": "2026-12-31"}
+    assert pol["reportingWindow"] == {"start": "2026-11-28", "end": "2026-12-28"}
 
 
 def test_check_freshness_passes_and_fails_without_owed_entries():
@@ -671,7 +671,7 @@ def test_e379_stamped_reports_pass_window_and_routes():
     reports = [rep for rid in E379_ROUTES for rep in routes[rid].get("independentReports") or []]
     assert len(reports) == 7
     assert all(rep.get("admittedOn") == "2026-12-03" for rep in reports)
-    plan_routes.check_report_window(doc)  # the applied window ends 2026-12-31
+    plan_routes.check_report_window(doc)  # the applied window ends 2026-12-28
     cells, fam = _e379_cells(doc)
     plan_admission.check_routes(doc["routes"], cells, set(fam), plan_routes.REPORT_KINDS, fam)
     assert routes["chatgpt-plus-gpt-6.2-sol-user-reports"]["valueMultiple"] == 11.72
@@ -688,7 +688,7 @@ def test_e379_unstamped_reports_stop_the_build():
         if route["id"] in E379_ROUTES:
             for rep in route.get("independentReports") or []:
                 rep.pop("admittedOn", None)
-    doc["evidencePolicy"]["reportingWindow"] = {"start": "2026-12-01", "end": "2026-12-31"}
+    doc["evidencePolicy"]["reportingWindow"] = {"start": "2026-11-28", "end": "2026-12-28"}
     with pytest.raises(ValueError, match="outside the report window"):
         plan_routes.check_report_window(doc)
     cells, fam = _e379_cells(doc)
@@ -726,12 +726,12 @@ def test_every_donor_resolves():
 
 
 def test_window_is_thirty_days_ending_on_build_day():
-    """RED: today's window ends 2026-12-17. After apply: 2026-12-01..31;
+    """RED: today's window ends 2026-12-17. After apply: 2026-11-28..2026-12-28;
     a 29/31-day window fails check_report_window (4.3)."""
     doc = load_routes()
-    assert doc["evidencePolicy"]["reportingWindow"] == {"start": "2026-12-01", "end": "2026-12-31"}
+    assert doc["evidencePolicy"]["reportingWindow"] == {"start": "2026-11-28", "end": "2026-12-28"}
     plan_routes.check_report_window(doc) if "2026-12-21" in json.dumps(doc) else None
     bad = copy.deepcopy(doc)
-    bad["evidencePolicy"]["reportingWindow"] = {"start": "2026-12-02", "end": "2026-12-31"}
+    bad["evidencePolicy"]["reportingWindow"] = {"start": "2026-11-29", "end": "2026-12-28"}
     with pytest.raises(ValueError, match="must span 30 days"):
         plan_routes.check_report_window(bad)

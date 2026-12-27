@@ -24,7 +24,7 @@ BUILDER = ROOT / "research/2026-12-27-refresh/coverage/build_coverage.py"
 COVERAGE_DOC = ROOT / "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json"
 LEAF_SEARCHES = ROOT / "research/2026-12-27-refresh/coverage/leaf-searches.json"
 COHORT = ROOT / "research/2026-12-27-refresh/aa/cohort.json"
-PLANNED_CUTOFF = date(2026, 12, 31)
+PLANNED_CUTOFF = date(2026, 12, 28)
 STUBS = {"gpt-6.2-astra-xhigh", "gpt-6.2-astra", "gpt-6.1-sol", "gpt-6.2-astra-medium", "gpt-6.2-astra-high"}
 
 
@@ -107,7 +107,7 @@ def test_aa_leaf_searches_shape_for_missing_pairs(coverage_doc):
 
 def test_every_missing_leaf_pair_has_search_within_7_days_of_planned_cutoff(coverage_doc):
     """3a: before the 7.2a rehearsal, every (id, missing leaf) pair of every incomplete configuration has a
-    search dated within 7 days of the planned cutoff 2026-12-31 (value_v3.check_leaf_searches)."""
+    search dated within 7 days of the planned cutoff 2026-12-28 (value_v3.check_leaf_searches)."""
     from valuerank.value_v3 import check_leaf_searches
 
     searches = load(LEAF_SEARCHES)["searches"]
