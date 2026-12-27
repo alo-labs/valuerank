@@ -4,8 +4,10 @@ Red first. The leaf readers follow the 1.2 rule (E368/E369/E367): FrontierCode 2
 `frontiercode20` first, then the old `frontierCode20`, and never the bare `frontiercode`;
 AutomationBench reads `automationbenchPartialScore` only (the old `automationBenchPartialScore` never
 fills it); the dead CritPt v2 entry is dropped from leaves_cfg; the footnote-register header date is
-taken from aa-pages.json `capturedAt`, not the CLEAN_DATE literal. The pre-flight guard at the top of
-main() exits non-zero, writing nothing, when the data manifest already holds every capture id.
+taken from aa-pages.json `capturedAt`, not the CLEAN_DATE literal. Post-apply (f-w22-post, v-f-w22-post
+M2): the old 1.2b pre-flight guard (refuse when data/ already holds every capture id) is replaced by
+sha256 pins on the three previous-release inputs; a copied tree carrying the pins must refuse on a
+mutated pin (naming it, writing nothing) and rerun idempotently when they are intact.
 """
 
 import hashlib
@@ -81,41 +83,77 @@ def test_cohort_json_sha_is_the_recorded_literal():
     assert hashlib.sha256((AA / "cohort.json").read_bytes()).hexdigest() == COHORT_SHA
 
 
-def test_preflight_guard_exits_nonzero_and_writes_nothing_when_manifest_already_current(tmp_path):
-    """1.2b pre-flight: a data manifest that already holds every capture id -> exit non-zero, no writes.
+PIN_FILES = ["coding_agents_manifest.json", "aa_reconciliation_inventory.json", "footnote_register.json",
+             "previous_cohort.json"]
 
-    Runs build_inputs.py in a copied tree whose data manifest is the capture itself."""
+
+def _copied_tree(tmp_path):
+    """Copied tree with the pinned previous-release inputs under aa/pins/ (WBS 2.3 M1; Verifier H moved them
+    out of research/2026-12-17-*). No research/2026-12-17-* folder is created, so a run that still reads it fails."""
     work = tmp_path / "tree"
-    (work / "research/2026-12-27-refresh/aa").mkdir(parents=True)
-    (work / "data/aa").mkdir(parents=True)
-    (work / "research/2026-12-17-ember-1-1-admission/aa").mkdir(parents=True)
-    (work / "research/2026-12-17-ember-1-1-admission/aa/cohort.json").write_bytes(
-        (ROOT / "research/2026-12-17-ember-1-1-admission/aa/cohort.json").read_bytes())
-    # every input main() reads before its first write, so a run without the guard would write outputs
+    (work / "research/2026-12-27-refresh/aa/pins").mkdir(parents=True)
+    for name in PIN_FILES:
+        (work / "research/2026-12-27-refresh/aa/pins" / name).write_bytes((AA / "pins" / name).read_bytes())
+    # every input main() reads, so a run without the pin assert would write outputs
     for name in ["chart-capture.json", "cohort.json", "aa-pages.json", "urls.json",
                  "previous-frontier-capture.json", "coding_agents_capture.json", "cost_charts_capture.json",
                  "build_inputs.py"]:
         (work / "research/2026-12-27-refresh/aa" / name).write_bytes((AA / name).read_bytes())
-    for rel in ["data/aa_reconciliation_inventory.json", "data/aa/aa_footnote_register.json"]:
-        (work / rel).parent.mkdir(parents=True, exist_ok=True)
-        (work / rel).write_bytes((ROOT / rel).read_bytes())
-    # value_v3/basket imports resolve from the copied tree only if the package is reachable; point
-    # PYTHONPATH at the real root for imports while HERE/DATA stay inside the copied tree.
-    (work / "valuerank").mkdir(parents=True)
-    (work / "valuerank/__init__.py").write_text("")
+    # data/ manifest already current (all capture ids): post-pin this must NOT refuse.
+    (work / "data/aa").mkdir(parents=True, exist_ok=True)
     capture = load(AA / "coding_agents_capture.json")
     (work / "data/aa/coding_agents_manifest.json").write_text(json.dumps(
         {**load(ROOT / "data/aa/coding_agents_manifest.json"),
          "rows": {row["id"]: {"label": row["label"]} for row in capture["configurations"]}}))
-    (work / "data/aa/coding_agents_capture.json").write_text(json.dumps(capture))
-    before = {str(path.relative_to(work)): hashlib.sha256(path.read_bytes()).hexdigest()
-              for path in (work / "research/2026-12-27-refresh/aa").iterdir()}
-    result = subprocess.run([sys.executable, "-I", str(work / "research/2026-12-27-refresh/aa/build_inputs.py")],
-                            cwd=work, capture_output=True, text=True, timeout=120)
+    # valuerank imports resolve from the real package (PYTHONPATH order puts the copied
+    # tree's empty stub first, so no stub valuerank/ is created here).
+    return work
+
+
+def _tree_shas(work):
+    aa_dir = work / "research/2026-12-27-refresh/aa"
+    return {str(path.relative_to(work)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in aa_dir.iterdir() if path.is_file()}
+
+
+def _run_copied(work):
+    # -I ignores PYTHONPATH, so valuerank resolves via build_inputs.py's own sys.path insert
+    # (ROOT = copied tree). Symlink the real package in as `valuerank` so value_v3/basket load;
+    # HERE/DATA still point inside the copied tree (build_inputs derives them from __file__).
+    link = work / "valuerank"
+    if not link.exists():
+        link.symlink_to(ROOT / "valuerank", target_is_directory=True)
+    return subprocess.run([sys.executable, "-I", str(work / "research/2026-12-27-refresh/aa/build_inputs.py")],
+                          cwd=work, capture_output=True, text=True, timeout=300)
+
+
+@pytest.mark.parametrize("pin_name", PIN_FILES)
+def test_mutated_pin_refuses_naming_the_pin_and_writes_nothing(tmp_path, pin_name):
+    """M2(a): one flipped byte in any pinned previous input -> non-zero exit naming that pin,
+    no output written. The pin must be present (copied) so the assert, not FileNotFoundError,
+    is what fires."""
+    work = _copied_tree(tmp_path)
+    pin = work / "research/2026-12-27-refresh/aa/pins" / pin_name
+    data = bytearray(pin.read_bytes()); data[100] ^= 1; pin.write_bytes(bytes(data))
+    before = _tree_shas(work)
+    result = _run_copied(work)
     assert result.returncode != 0, result.stdout[-2000:]
-    after = {str(path.relative_to(work)): hashlib.sha256(path.read_bytes()).hexdigest()
-             for path in (work / "research/2026-12-27-refresh/aa").iterdir()}
-    assert before == after, "pre-flight guard wrote files before exiting"
+    assert pin_name in (result.stdout + result.stderr), result.stderr[-2000:]
+    assert "FileNotFoundError" not in (result.stdout + result.stderr)
+    assert _tree_shas(work) == before, "pin refusal wrote files before exiting"
+
+
+def test_intact_pins_rerun_idempotently_in_copied_tree(tmp_path):
+    """M2(b): intact pins + a data/ manifest that already holds every capture id rerun
+    idempotently (exit 0, identical output sha256s on the second run)."""
+    work = _copied_tree(tmp_path)
+    assert not (work / "research/2026-12-17-ember-1-1-admission").exists()
+    first = _run_copied(work)
+    assert first.returncode == 0, first.stderr[-3000:]
+    first_shas = _tree_shas(work)
+    second = _run_copied(work)
+    assert second.returncode == 0, second.stderr[-3000:]
+    assert _tree_shas(work) == first_shas
 
 
 def test_missing_leaves_header_names_the_pages_capture_date_not_the_cohort_date():

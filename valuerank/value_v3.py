@@ -47,7 +47,7 @@ from valuerank.clock import utcnow
 from valuerank.paths import DATA, ROOT
 from valuerank.plan_costs import COST_WEIGHT_PCT
 
-METHODOLOGY_VERSION = "3.11.0"
+METHODOLOGY_VERSION = "3.12.0"
 BASKET_VERSION = "SDLC basket v1"
 BETA = COST_WEIGHT_PCT / 100.0
 BASES = ("api", "plan")
@@ -858,7 +858,10 @@ def check_freshness(policy: dict, release_day: date) -> dict | None:
         raise ValueError(f"the latest all-provider three-stage search, {three_stage}, is more than {RESEARCH_MAX_AGE_DAYS} days before the release cutoff {release_day} (O164, O167)")
     checks = [entry for entry in log if entry.get("freshnessCheck")]
     for check in checks:
-        for provider in sorted({change["provider"] for change in check.get("changesFound") or []}):
+        found = check.get("changesFound") or []
+        if not isinstance(found, list) or not all(isinstance(item, dict) for item in found):
+            raise ValueError(f"the freshness check of {check['searchedOn']} records changesFound as a string, not a list of typed change dicts (E375)")
+        for provider in sorted({change["provider"] for change in found}):
             if not any(entry["searchedOn"] >= check["searchedOn"] and provider in (entry.get("providers") or []) for entry in staged_entries):
                 raise ValueError(f"the freshness check of {check['searchedOn']} found a {provider} change with no three-stage search after it (O167)")
     return {"threeStage": three_stage, "freshnessCheck": max((entry["searchedOn"] for entry in checks), default=None)}

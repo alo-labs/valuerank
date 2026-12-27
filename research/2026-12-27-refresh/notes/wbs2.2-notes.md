@@ -155,3 +155,54 @@ No other failures. tests/test_build_aa_metrics.py: all passed.
 - OPEN: manifest test failure expects scores regeneration (WBS 3+) before it
   can pass; confirms cause B/C attribution but should be re-checked by Verifier
   after the cutoff build.
+
+## 5. Post-apply follow-ups (f-w22-post, 2026-12-27): carried stub name (Task A) + M1 (Task B)
+
+Orchestrator decision (decisions.md 2026-12-27 08:08Z): the single-cohort-sibling naming rule in
+build_inputs.py stays uniform; the stub's `requestedName` follows the mapping.
+
+### Task A evidence (no consumer keys on "GPT-6.1 Sol (max)" for a cohort configuration)
+- `requestedName` is read nowhere in `valuerank/` except `capture_aa.py:81` (writes it from the
+  mapping `displayName`); `build_aa_metrics.py` keys the snapshot by page `id` and reads
+  `model`/`url`/`capture` only (displayName comes from the mapping, :405).
+- `exact_agent_records` (value_v3.py:1031) matches parsed label model in {family, family without
+  "Claude "} + effort; family "GPT-6.1 Sol" + effort "max" matches "Codex - GPT-6.1 Sol (max)"
+  either way (verified by test_exact_match.py:62-65 and the manifest exact registrations).
+- `plan_routes.SOURCE_MODEL_IDS` keys on bare "GPT-6.1 Sol" -> id `gpt-6.1-sol`; price/plan records
+  carry `gpt-6.1-sol` ids (56 hits in plan_cost_routes.json, 4 in price_records.json, no displayName).
+- Bare-family keys for this id already exist in live code: exact_match.TB4_BASE_NAMES "GPT-6.1 Sol",
+  bug_hunt_names, build_scores DEVELOPER/SHORT both spellings. No STOP condition found.
+- Regenerated with `write_carried_stubs.py`: all 5 `requestedName` == mapping `displayName`;
+  slug/variant still asserted against the Dec-17 page; the other 4 stubs and every other page are
+  byte-unchanged (git diff = 1 line). aa-pages.json sha b846ef2b... -> 7b42e37198b0399509526483e215d4f37eac47a51b1bcc050c496e006ce30d4a.
+
+### Task B (M1, TDD in tests/test_build_inputs_manifest_reason.py, new)
+- Red: `.venv/bin/python -m pytest tests/test_build_inputs_manifest_reason.py -q` -> 3 failed
+  (`AttributeError: manifest_other_reason`, pinned sha absent from source).
+- Fix in build_inputs.py: `manifest_other_reason()` recomputes every non-exact row's reason from the
+  current cohort (multi-model / cohort-family-other-effort / outside-cohort); a previous reason is kept
+  only when it is not one of the three generated reasons. Previous manifest pinned to
+  research/2026-12-17-ember-1-1-admission/aa/coding_agents_manifest.json (sha256
+  b459d0d781fa4c22cc29b5e03c9b0f8e9cb17e1d163562a2018abd811cab5a36 = git show
+  303f73b8:data/aa/coding_agents_manifest.json) with a sha assert before any write; the superseded
+  1.2b guard is replaced by that assert (test_build_inputs_1_2b's copied-tree guard test still passes
+  -- in its copied tree the pinned file is absent, so the run exits non-zero writing nothing -- but its
+  stated mechanism no longer matches; owner to confirm, see open questions). The inventory-header and footnote-register
+  reads are pinned to the same Dec-17 copies (byte-identical to the 303f73b8 data blobs; no output
+  bytes change) so the rerun is fully idempotent.
+- Green: same command -> 3 passed. Full rerun chain: build_inputs.py x2 (identical sha256s),
+  verify_aa.py exit 0 ALL PASS, apply_aa.py --dry-run then apply (41/17/11/13),
+  `.venv/bin/python -m valuerank.build_aa_metrics` exit 0 (41 models; observedAt 2026-12-27T08:13:56Z).
+- Only byte changes: aa-pages.json + data/aa/aa_v432_snapshot.json (the one requestedName line),
+  research+data coding_agents_manifest.json (exactly the 2 M1 reasons -> "model outside the cohort
+  (O51)"), manifest-proposal.json (basis text only; counts unchanged 26 new / 1 relabelled / 0 vanished),
+  data/aa_metrics.json + data/coverage_matrix.json (observedAt stamp only). cohort.json unchanged
+  (ce013b3c...47002). data manifest == research manifest; snapshot == aa-pages.json (cmp clean).
+- Targeted acceptance: tests/test_carried_stubs.py tests/test_build_inputs_1_2b.py
+  research/2026-12-27-refresh/aa/test_verify_aa.py tests/test_build_aa_metrics.py +
+  tests/test_build_inputs_manifest_reason.py -> 96 tests, 0 failures (junit). Full suite: 90 FAILED +
+  16 ERROR, all in other lanes' territory (build_scores fixtures stop at "LiveBench snapshot must
+  contain exactly the current AA model cohort"; emit_docs KeyError 'frontierPhysics' against the
+  pre-refresh scores bundle; the known manifest test) -- none in files this lane owns; the carried-stub
+  failure is fixed. v-w22-apply rated no Critical/High; its Medium M1 is this fix; Lows L1-L4 are in
+  verify_aa.py/tests wording (not owned here), L3's count nit noted.

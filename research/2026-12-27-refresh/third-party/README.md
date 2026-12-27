@@ -19,7 +19,7 @@ the capture folder is dated 2026-12-27 local). Source last-update dates are all 
 |---|---|---|---|---|
 | LiveBench 2.0 | 2026-12-26T23:21:45Z | Release **20261216 dated 2026-12-16** (site bundle `main.0fbe8384.js`, Last-Modified 2026-12-22T20:53 on every file) | `livebench/` (index, bundle, table/categories/cost/notes/breakdown/llm_time/weights for 20261014, 20261025, 20261106, 20261216 + headers) | `livebench/rows.json` (per-release, weighted Overall; 20261216: **37 rows**, was 31) |
 | Bug Hunt Bench | site 2026-12-26T23:21:47Z; clone verify 23:22:29Z | `meta.updated` **2026-12-25**; HEAD `f74fd0b` 2026-12-25 | `bughunt/benchmark.json`, `ls-remote.txt`, `git-log-since-2026-12-17.txt` | `bughunt/rows.json` (278 runs, was 254) |
-| VulcanBench Frontier v4 (archived) | 2026-12-26T23:21:50Z | Page: **Updated 2026-12-15** (archived board, unchanged) | `vulcan/swe-v4-board.csv`, `leaderboard.html` (= live page, byte-identical), `leaderboard-v5.html` (404 at new HEAD — see below), `ls-remote.txt` | `vulcan/rows.json` (106 rows — CSV byte-identical to 2026-12-17) |
+| VulcanBench Frontier v4 board, archived 2026-12-05 | 2026-12-26T23:21:50Z | Page: **Updated 2026-12-15** (Frontier v4 board, archived 2026-12-05; at the 2026-12-26 capture the v4 page showed no archive notice; unchanged) | `vulcan/swe-v4-board.csv`, `leaderboard.html` (= live page, byte-identical), `leaderboard-v5.html` (404 at new HEAD — see below), `ls-remote.txt` | `vulcan/rows.json` (106 rows — CSV byte-identical to 2026-12-17) |
 | Argo-Bench v1.4.3 (TextQL) | 2026-12-26T23:22:10Z | Board data time **2026-12-22T12:02:23Z** (chunk `B622PqOf.js`, was `ClNXxhj3.js`) | `argo/index.html` + all 21 referenced chunks (data chunk `B622PqOf.js`) | `argo/rows.json` (29 models, 98 rows; was 27 / 90) |
 | AI Coding Daily | page 2026-12-26T23:22:16Z; Livewire 23:22:18Z | "**Last update: December 26th, 2026**"; newest tested 2026-12-24 | `aicd/leaderboard.html`, `leaderboard-allrows.html`, `livewire-update-response.json` | `aicd/leaderboard-allrows-parsed.json` (87 rows, was 75) + `leaderboard-parsed.json` (80 rows) |
 | tbench.ai Terminal-Bench 4.1 | 2026-12-26T23:24:00Z | board updated 2026-12-22T16:34:04Z | `tbench/` (HTML, headers, rendered rows) | `tbench/rows-v41.json` — 76 rows (63 rendered) |
@@ -75,7 +75,7 @@ comparisons); no comparison removed.
 
 Rebuild: clone + `cmp` as above; parse is `build_rows.py` (rows.json = `runs` verbatim + meta).
 
-## VulcanBench Frontier v4 (archived) — board unchanged; repo HEAD moved
+## VulcanBench Frontier v4 board, archived 2026-12-05 — board unchanged; repo HEAD moved
 
 Method (as 2026-12-17): board CSV from the repo at immutable HEAD (`assets/data/swe-v4-board.csv`
 at `9dcdd8e6…`, was `0227db0a…`), page HTML from the repo and live

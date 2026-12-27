@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-17T04:28:14Z",
+  "capturedAt": "2026-12-26T23:22:18Z",
   "rule": "Owner decisions O53-O55: leaves added by the max-effort and AI Coding Daily rankings; exact configuration only (O36), MiMo-V2.6-Pro matched at high by owner statement (O54, E252)",
   "sources": {
     "vibeCode": {
@@ -34,7 +34,7 @@
       "benchmark": "LiveBench 2.0 Overall (release 2026-11-06)",
       "publisher": "LiveBench",
       "updated": "2026-11-06",
-      "updatedBasis": "the release label (20261106, O211 pin kept); the release was edited in place on 2026-12-16 (five models added, none removed or edited; HTTP Last-Modified 2026-12-16T20:40:51Z), as re-read 2026-12-17",
+      "updatedBasis": "the release label (20261106, O211 pin kept, E373); re-read in full on 2026-12-26 with the table byte-identical to the previous capture (HTTP Last-Modified Tue, 22 Dec 2026 20:53:18 GMT on this capture's headers file); no in-place edit is claimed on this capture",
       "url": "https://livebench.ai/data/20261106/table.csv",
       "harness": "LiveBench's own, one run per model at its top effort",
       "metric": "LiveBench's weighted Overall of the seven category scores (Long Agentic 2, Coding 1.5, Design 1.5, Reasoning, Browser, Data Analysis and Research 1; O67), 0-100",
@@ -51,29 +51,29 @@
           "design": 25
         }
       },
-      "capturedAt": "2026-12-17T04:27:35Z"
+      "capturedAt": "2026-12-26T23:21:45Z"
     },
     "aiCodingDaily": {
       "benchmark": "AI Coding Daily LLM Coding Leaderboard (Laravel 10 + React-TS 10 + Python 20 + Improve-Speed 20 + Edge 20 = 80 points; O236)",
       "publisher": "AI Coding Daily (Povilas Korop)",
-      "updated": "2026-12-06",
-      "updatedBasis": "the board as rerun 2026-12-06 with new project maxima (Laravel 20->10, React-TS 20->10, Bug Finding 10->20, Improve-Speed 10->20; page 'Last update: December 15th, 2026')",
+      "updated": "2026-12-26",
+      "updatedBasis": "the board's own 'Last update: December 26th, 2026' (capture.json boardUpdated), read 2026-12-26; columns reordered to Laravel, React-TS, Python, Improve-Speed, Bug Fixing Test, Edge-case Testing (WBS 1.5 header binding)",
       "url": "https://aicodingdaily.com/leaderboard",
       "harness": "varies by model: Claude Code, Codex CLI, OpenCode, Antigravity, Muse Code (named on each record)",
-      "metric": "judged points out of 80: Laravel + React-TS + Python + Improve-Speed + Edge-case at the board's new maxima (O236, owner decision 2026-12-17 05:15Z: follow the board's new weights); the Bug Finding column and the consistency penalty are excluded (bug finding overlaps Bug Hunt, O215)",
+      "metric": "judged points out of 80: Laravel + React-TS + Python + Improve-Speed + Edge-case at the board's maxima (O236); the board's sixth project column ('Bug Fixing Test' at this capture, 'Bug Finding Test' on 2026-12-17) and the consistency penalty are excluded (O236)",
       "unit": "points of 80",
       "sampling": {
         "kind": "tasks",
         "tasks": 8,
         "unit": "graded projects (Laravel, React-TS, Python, 4 edge-case projects and Improve-Speed)"
       },
-      "capturedAt": "2026-12-17T04:28:14Z"
+      "capturedAt": "2026-12-26T23:22:18Z"
     },
     "vulcanBench": {
       "benchmark": "VulcanBench Frontier v4 (archived suite; combined score)",
       "publisher": "VulcanBench (Morgan Linton)",
       "updated": "2026-12-15",
-      "updatedBasis": "the board's own 'Updated 2026-12-15' (Amazon Ergo and Muse Ember 1.1 added on request 2026-12-09/15); the board was archived on 2026-12-05 with every column as published (O230). E364: the headline combined score over judged tasks is the leaf value; rows judged on fewer than 23 tasks are flagged",
+      "updatedBasis": "the board's own 'Updated 2026-12-15' on the page as captured 2026-12-26; the suite was archived on 2026-12-05 (a dated past event; the captured page shows no archive notice) with every column as published (O230). E364: the headline combined score over judged tasks is the leaf value; rows judged on fewer than 23 tasks are flagged",
       "url": "https://vulcanbench.com/leaderboard.html",
       "harness": "each vendor's own agent CLI (Claude Code, Codex, Antigravity), named on each record",
       "metric": "the board's combined score (combined_33: 50% functional correctness by hidden tests, 33% code quality judged by a model panel, 8.5% lint and complexity, 8.5% security), 0-100, over the row's judged tasks, with its published standard error; where runs timed out the board also publishes the score with each timeout counted as 0, recorded beside the value (E364)",
@@ -82,13 +82,13 @@
         "kind": "publishedStandardError",
         "tasks": 23
       },
-      "capturedAt": "2026-12-17T04:27:41Z"
+      "capturedAt": "2026-12-26T23:21:50Z"
     },
     "argoBench": {
       "benchmark": "Argo-Bench v1.4.3 (TextQL; All settings view)",
       "publisher": "TextQL",
-      "updated": "2026-12-14",
-      "updatedBasis": "the board data's own update time 2026-12-14T19:58:23Z (v1.4.3, chunk ClNXxhj3.js)",
+      "updated": "2026-12-22",
+      "updatedBasis": "the board data's own update time 2026-12-22T12:02:23+00:00 (v1.4.3; the changelog dates it Nov 2026) (data chunk B622PqOf.js)",
       "url": "https://argo-bench.com/#leaderboard",
       "harness": "the benchmark's published reference agent (warehouse, sandbox and tools); the board names no other agent",
       "metric": "mean task score out of 100 over 210 enterprise data-science tasks (O231)",
@@ -98,7 +98,7 @@
         "tasks": 210,
         "unit": "tasks (mean task score read as a binomial share, an assumption)"
       },
-      "capturedAt": "2026-12-17T04:27:53Z"
+      "capturedAt": "2026-12-26T23:22:10Z"
     }
   },
   "records": [
@@ -213,7 +213,7 @@
       "value": 69.88,
       "sourceLabel": "muse-ember-1.1",
       "effort": "max",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=livebench2-overall].coverage[muse-ember-1-1]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=livebench2-overall].coverage[muse-ember-1-1]",
       "categories": {
         "long_agentic": 40.1,
         "reasoning": 90.6,
@@ -239,7 +239,7 @@
       "value": 80.31,
       "sourceLabel": "gpt-6.2-sol",
       "effort": "max",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=livebench2-overall].coverage[gpt-6.2-sol]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=livebench2-overall].coverage[gpt-6.2-sol]",
       "categories": {
         "long_agentic": 63.6,
         "reasoning": 90.6,
@@ -260,38 +260,12 @@
       }
     },
     {
-      "modelId": "gpt-6.2-astra",
-      "leaf": "livebench2Overall",
-      "value": 84.87,
-      "sourceLabel": "gpt-6.2-astra",
-      "effort": "max",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=livebench2-overall].coverage[gpt-6.2-astra]",
-      "categories": {
-        "long_agentic": 70.8,
-        "reasoning": 91.6,
-        "coding": 91.9,
-        "browser": 93.0,
-        "data_analysis": 84.1,
-        "research": 91.5,
-        "design": 82.8
-      },
-      "weights": {
-        "long_agentic": 2.0,
-        "reasoning": 1.0,
-        "coding": 1.5,
-        "browser": 1.0,
-        "data_analysis": 1.0,
-        "research": 1.0,
-        "design": 1.5
-      }
-    },
-    {
       "modelId": "gpt-6.3-astra",
       "leaf": "livebench2Overall",
       "value": 85.03,
       "sourceLabel": "gpt-6.3-astra",
       "effort": "max",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=livebench2-overall].coverage[gpt-6.3-astra]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=livebench2-overall].coverage[gpt-6.3-astra]",
       "categories": {
         "long_agentic": 74.4,
         "reasoning": 90.1,
@@ -312,38 +286,12 @@
       }
     },
     {
-      "modelId": "gpt-6.1-sol",
-      "leaf": "livebench2Overall",
-      "value": 81.17,
-      "sourceLabel": "gpt-6.1-sol",
-      "effort": "max",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=livebench2-overall].coverage[gpt-6.1-sol]",
-      "categories": {
-        "long_agentic": 64.7,
-        "reasoning": 92.6,
-        "coding": 82.1,
-        "browser": 93.3,
-        "data_analysis": 82.7,
-        "research": 90.0,
-        "design": 79.6
-      },
-      "weights": {
-        "long_agentic": 2.0,
-        "reasoning": 1.0,
-        "coding": 1.5,
-        "browser": 1.0,
-        "data_analysis": 1.0,
-        "research": 1.0,
-        "design": 1.5
-      }
-    },
-    {
       "modelId": "gemini-4-neon",
       "leaf": "livebench2Overall",
       "value": 87.44,
       "sourceLabel": "gemini-4-neon",
       "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=livebench2-overall].coverage[gemini-4-neon]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=livebench2-overall].coverage[gemini-4-neon]",
       "categories": {
         "long_agentic": 82.6,
         "reasoning": 89.6,
@@ -369,7 +317,7 @@
       "value": 84.88,
       "sourceLabel": "claude-fable-5.2",
       "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=livebench2-overall].coverage[claude-fable-5-2-xhigh]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=livebench2-overall].coverage[claude-fable-5-2-xhigh]",
       "categories": {
         "long_agentic": 82.9,
         "reasoning": 88.8,
@@ -391,20 +339,20 @@
       "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration). LiveBench shows Claude Fable 5.2 at xhigh: its notes.json states the max-effort run scored 84.2 overall against 84.9 at xhigh; the weighted Overall rebuilt here rounds to the site's published value."
     },
     {
-      "modelId": "gemini-4-carbon",
+      "modelId": "gpt-6.2-astra",
       "leaf": "livebench2Overall",
-      "value": 83.33,
-      "sourceLabel": "gemini-4-carbon",
-      "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=livebench2-overall].coverage[gemini-4-carbon]",
+      "value": 84.87,
+      "sourceLabel": "gpt-6.2-astra",
+      "effort": "max",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=livebench2-overall].coverage[gpt-6.2-astra]",
       "categories": {
-        "long_agentic": 71.8,
-        "reasoning": 90.6,
-        "coding": 91.0,
-        "browser": 80.0,
-        "data_analysis": 86.5,
-        "research": 92.5,
-        "design": 80.2
+        "long_agentic": 70.8,
+        "reasoning": 91.6,
+        "coding": 91.9,
+        "browser": 93.0,
+        "data_analysis": 84.1,
+        "research": 91.5,
+        "design": 82.8
       },
       "weights": {
         "long_agentic": 2.0,
@@ -417,20 +365,20 @@
       }
     },
     {
-      "modelId": "claude-opus-5-5",
+      "modelId": "gpt-6.1-sol",
       "leaf": "livebench2Overall",
-      "value": 83.44,
-      "sourceLabel": "claude-opus-5.5",
+      "value": 81.17,
+      "sourceLabel": "gpt-6.1-sol",
       "effort": "max",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=livebench2-overall].coverage[claude-opus-5-5]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=livebench2-overall].coverage[gpt-6.1-sol]",
       "categories": {
-        "long_agentic": 72.8,
-        "reasoning": 92.2,
-        "coding": 87.1,
-        "browser": 88.4,
-        "data_analysis": 80.3,
-        "research": 88.9,
-        "design": 83.3
+        "long_agentic": 64.7,
+        "reasoning": 92.6,
+        "coding": 82.1,
+        "browser": 93.3,
+        "data_analysis": 82.7,
+        "research": 90.0,
+        "design": 79.6
       },
       "weights": {
         "long_agentic": 2.0,
@@ -440,8 +388,7 @@
         "data_analysis": 1.0,
         "research": 1.0,
         "design": 1.5
-      },
-      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration)."
+      }
     },
     {
       "modelId": "claude-fable-5-2",
@@ -460,7 +407,7 @@
       "value": 46.27,
       "sourceLabel": "GPT-6-Luna (Medium)",
       "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6-luna-medium]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6-luna-medium]",
       "harness": "Codex CLI",
       "tested": "2026-12-04",
       "components": {
@@ -471,33 +418,10 @@
         "edge": 10.5
       },
       "diagnostics": {
-        "total": 52.01,
-        "bug": 7.78,
-        "penalty": -2.04,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
-      }
-    },
-    {
-      "modelId": "tencent-hy4-flash",
-      "leaf": "aiCodingDaily",
-      "value": 55.03,
-      "sourceLabel": "Tencent Hy4 Flash (High)",
-      "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[tencent-hy4-flash]",
-      "harness": "OpenCode",
-      "tested": "2026-12-06",
-      "components": {
-        "laravel": 8.81,
-        "react": 8.84,
-        "python": 16.73,
-        "speed": 7.5,
-        "edge": 13.15
-      },
-      "diagnostics": {
-        "total": 62.88,
-        "bug": 10.28,
-        "penalty": -2.43,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "total": 60.25,
+        "bug": 15.98,
+        "penalty": -2.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
@@ -506,9 +430,9 @@
       "value": 63.8,
       "sourceLabel": "Muse Ember 1.1 (Max)",
       "effort": "max",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[muse-ember-1-1]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[muse-ember-1-1]",
       "harness": "OpenCode",
-      "tested": "2026-12-09",
+      "tested": "2026-12-17",
       "components": {
         "laravel": 8.45,
         "react": 9.0,
@@ -517,10 +441,10 @@
         "edge": 16.75
       },
       "diagnostics": {
-        "total": 80.84,
-        "bug": 17.08,
-        "penalty": -0.04,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "total": 83.04,
+        "bug": 19.24,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
@@ -529,7 +453,7 @@
       "value": 50.44,
       "sourceLabel": "GPT-6.1-Terra (High)",
       "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6.1-terra-high]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.1-terra-high]",
       "harness": "Codex CLI",
       "tested": "2026-12-05",
       "components": {
@@ -540,33 +464,33 @@
         "edge": 11.9
       },
       "diagnostics": {
-        "total": 66.14,
-        "bug": 15.7,
+        "total": 67.18,
+        "bug": 16.74,
         "penalty": 0.0,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
-      "modelId": "gpt-6.1-terra-xhigh",
+      "modelId": "gpt-6.3-astra-low",
       "leaf": "aiCodingDaily",
-      "value": 56.8,
-      "sourceLabel": "GPT-6.1-Terra (Xhigh)",
-      "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6.1-terra-xhigh]",
+      "value": 69.88,
+      "sourceLabel": "GPT-6.3-Astra (Low)",
+      "effort": "low",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.3-astra-low]",
       "harness": "Codex CLI",
-      "tested": "2026-12-05",
+      "tested": "2026-12-19",
       "components": {
-        "laravel": 8.12,
-        "react": 8.75,
-        "python": 15.57,
-        "speed": 10.46,
-        "edge": 13.9
+        "laravel": 9.28,
+        "react": 9.75,
+        "python": 18.27,
+        "speed": 13.08,
+        "edge": 19.5
       },
       "diagnostics": {
-        "total": 73.95,
-        "bug": 17.64,
-        "penalty": -0.49,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "total": 88.99,
+        "bug": 19.11,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
@@ -575,9 +499,9 @@
       "value": 69.51,
       "sourceLabel": "GPT-6.2-Sol (Medium)",
       "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6.2-sol-medium]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.2-sol-medium]",
       "harness": "Codex CLI",
-      "tested": "2026-12-06",
+      "tested": "2026-12-17",
       "components": {
         "laravel": 9.56,
         "react": 9.59,
@@ -586,10 +510,10 @@
         "edge": 19.2
       },
       "diagnostics": {
-        "total": 86.23,
-        "bug": 17.22,
+        "total": 87.74,
+        "bug": 18.73,
         "penalty": -0.5,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
@@ -598,9 +522,9 @@
       "value": 69.87,
       "sourceLabel": "GPT-6.2-Sol (High)",
       "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6.2-sol-high]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.2-sol-high]",
       "harness": "Codex CLI",
-      "tested": "2026-12-06",
+      "tested": "2026-12-17",
       "components": {
         "laravel": 9.59,
         "react": 9.59,
@@ -609,56 +533,129 @@
         "edge": 19.0
       },
       "diagnostics": {
-        "total": 87.71,
-        "bug": 17.84,
+        "total": 88.47,
+        "bug": 18.6,
         "penalty": 0.0,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
-      "modelId": "gpt-6.3-astra-high",
+      "modelId": "gpt-6.3-astra-medium",
       "leaf": "aiCodingDaily",
-      "value": 73.1,
-      "sourceLabel": "GPT-6.3-Astra (High)",
-      "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6.3-astra-high]",
+      "value": 72.46,
+      "sourceLabel": "GPT-6.3-Astra (Medium)",
+      "effort": "medium",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.3-astra-medium]",
       "harness": "Codex CLI",
-      "tested": "2026-12-12",
+      "tested": "2026-12-17",
       "components": {
-        "laravel": 9.64,
-        "react": 9.92,
+        "laravel": 9.51,
+        "react": 9.67,
         "python": 18.5,
-        "speed": 15.04,
+        "speed": 14.78,
         "edge": 20.0
       },
       "diagnostics": {
-        "total": 89.18,
-        "bug": 16.08,
+        "total": 92.08,
+        "bug": 19.62,
         "penalty": 0.0,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
-      "modelId": "gpt-6-luna-high",
+      "modelId": "claude-sonnet-5-6-high",
       "leaf": "aiCodingDaily",
-      "value": 56.63,
-      "sourceLabel": "GPT-6-Luna (High)",
+      "value": 70.02,
+      "sourceLabel": "Sonnet 5.6 (High)",
       "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6-luna-high]",
-      "harness": "Codex CLI",
-      "tested": "2026-12-05",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[claude-sonnet-5-6-high]",
+      "harness": "Claude Code",
+      "tested": "2026-12-23",
       "components": {
-        "laravel": 8.45,
-        "react": 7.92,
-        "python": 15.53,
-        "speed": 9.78,
-        "edge": 14.95
+        "laravel": 9.36,
+        "react": 8.83,
+        "python": 18.87,
+        "speed": 12.96,
+        "edge": 20.0
       },
+      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
       "diagnostics": {
-        "total": 66.88,
-        "bug": 10.7,
-        "penalty": -0.45,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "total": 89.14,
+        "bug": 19.37,
+        "penalty": -0.25,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "claude-opus-5-6-low",
+      "leaf": "aiCodingDaily",
+      "value": 71.88,
+      "sourceLabel": "Opus 5.6 (Low)",
+      "effort": "low",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[claude-opus-5-6-low]",
+      "harness": "Claude Code",
+      "tested": "2026-12-22",
+      "components": {
+        "laravel": 9.5,
+        "react": 9.67,
+        "python": 18.77,
+        "speed": 13.94,
+        "edge": 20.0
+      },
+      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+      "diagnostics": {
+        "total": 91.12,
+        "bug": 19.24,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "claude-opus-5-6-medium",
+      "leaf": "aiCodingDaily",
+      "value": 72.26,
+      "sourceLabel": "Opus 5.6 (Medium)",
+      "effort": "medium",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[claude-opus-5-6-medium]",
+      "harness": "Claude Code",
+      "tested": "2026-12-22",
+      "components": {
+        "laravel": 9.58,
+        "react": 9.5,
+        "python": 19.0,
+        "speed": 14.18,
+        "edge": 20.0
+      },
+      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+      "diagnostics": {
+        "total": 91.63,
+        "bug": 19.37,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "claude-opus-5-6-high",
+      "leaf": "aiCodingDaily",
+      "value": 72.0,
+      "sourceLabel": "Opus 5.6 (High)",
+      "effort": "high",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[claude-opus-5-6-high]",
+      "harness": "Claude Code",
+      "tested": "2026-12-22",
+      "components": {
+        "laravel": 9.66,
+        "react": 9.5,
+        "python": 19.0,
+        "speed": 13.84,
+        "edge": 20.0
+      },
+      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+      "diagnostics": {
+        "total": 91.24,
+        "bug": 19.24,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
@@ -667,7 +664,7 @@
       "value": 52.86,
       "sourceLabel": "GPT-6.1-Terra (Medium)",
       "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6.1-terra-medium]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.1-terra-medium]",
       "harness": "Codex CLI",
       "tested": "2026-12-04",
       "components": {
@@ -678,10 +675,10 @@
         "edge": 12.2
       },
       "diagnostics": {
-        "total": 66.23,
-        "bug": 14.86,
+        "total": 68.5,
+        "bug": 17.13,
         "penalty": -1.49,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
@@ -690,9 +687,9 @@
       "value": 68.62,
       "sourceLabel": "GPT-6.2-Sol (Low)",
       "effort": "low",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6.2-sol-low]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.2-sol-low]",
       "harness": "Codex CLI",
-      "tested": "2026-12-04",
+      "tested": "2026-12-17",
       "components": {
         "laravel": 9.22,
         "react": 9.42,
@@ -701,33 +698,219 @@
         "edge": 19.5
       },
       "diagnostics": {
-        "total": 85.66,
-        "bug": 17.08,
-        "penalty": -0.04,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "total": 85.95,
+        "bug": 17.33,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
-      "modelId": "gpt-6.3-astra-medium",
+      "modelId": "claude-sonnet-5-6-low",
       "leaf": "aiCodingDaily",
-      "value": 72.46,
-      "sourceLabel": "GPT-6.3-Astra (Medium)",
-      "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6.3-astra-medium]",
-      "harness": "Codex CLI",
-      "tested": "2026-12-12",
+      "value": 64.81,
+      "sourceLabel": "Sonnet 5.6 (Low)",
+      "effort": "low",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[claude-sonnet-5-6-low]",
+      "harness": "Claude Code",
+      "tested": "2026-12-23",
       "components": {
-        "laravel": 9.51,
-        "react": 9.67,
+        "laravel": 9.14,
+        "react": 8.58,
+        "python": 18.77,
+        "speed": 8.82,
+        "edge": 19.5
+      },
+      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+      "diagnostics": {
+        "total": 83.79,
+        "bug": 18.98,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "claude-sonnet-5-6-medium",
+      "leaf": "aiCodingDaily",
+      "value": 67.11,
+      "sourceLabel": "Sonnet 5.6 (Medium)",
+      "effort": "medium",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[claude-sonnet-5-6-medium]",
+      "harness": "Claude Code",
+      "tested": "2026-12-23",
+      "components": {
+        "laravel": 9.47,
+        "react": 9.25,
+        "python": 18.83,
+        "speed": 10.56,
+        "edge": 19.0
+      },
+      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration).",
+      "diagnostics": {
+        "total": 86.35,
+        "bug": 19.24,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "gpt-6.3-astra-high",
+      "leaf": "aiCodingDaily",
+      "value": 73.1,
+      "sourceLabel": "GPT-6.3-Astra (High)",
+      "effort": "high",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.3-astra-high]",
+      "harness": "Codex CLI",
+      "tested": "2026-12-17",
+      "components": {
+        "laravel": 9.64,
+        "react": 9.92,
         "python": 18.5,
-        "speed": 14.78,
+        "speed": 15.04,
         "edge": 20.0
       },
       "diagnostics": {
-        "total": 88.83,
-        "bug": 16.37,
+        "total": 92.85,
+        "bug": 19.75,
         "penalty": 0.0,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "gemini-4-neon",
+      "leaf": "aiCodingDaily",
+      "value": 66.68,
+      "sourceLabel": "Gemini 4 Neon (Xhigh)",
+      "effort": "xhigh",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gemini-4-neon]",
+      "harness": "Antigravity",
+      "tested": "2026-12-19",
+      "components": {
+        "laravel": 9.04,
+        "react": 8.75,
+        "python": 15.8,
+        "speed": 14.34,
+        "edge": 18.75
+      },
+      "diagnostics": {
+        "total": 86.3,
+        "bug": 19.62,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "tencent-hy4-flash",
+      "leaf": "aiCodingDaily",
+      "value": 55.03,
+      "sourceLabel": "Tencent Hy4 Flash (High)",
+      "effort": "high",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[tencent-hy4-flash]",
+      "harness": "OpenCode",
+      "tested": "2026-12-06",
+      "components": {
+        "laravel": 8.81,
+        "react": 8.84,
+        "python": 16.73,
+        "speed": 7.5,
+        "edge": 13.15
+      },
+      "diagnostics": {
+        "total": 69.24,
+        "bug": 16.64,
+        "penalty": -2.43,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "gpt-6.1-terra-xhigh",
+      "leaf": "aiCodingDaily",
+      "value": 56.8,
+      "sourceLabel": "GPT-6.1-Terra (Xhigh)",
+      "effort": "xhigh",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.1-terra-xhigh]",
+      "harness": "Codex CLI",
+      "tested": "2026-12-05",
+      "components": {
+        "laravel": 8.12,
+        "react": 8.75,
+        "python": 15.57,
+        "speed": 10.46,
+        "edge": 13.9
+      },
+      "diagnostics": {
+        "total": 74.08,
+        "bug": 17.77,
+        "penalty": -0.49,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "gpt-6-luna-high",
+      "leaf": "aiCodingDaily",
+      "value": 56.63,
+      "sourceLabel": "GPT-6-Luna (High)",
+      "effort": "high",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6-luna-high]",
+      "harness": "Codex CLI",
+      "tested": "2026-12-05",
+      "components": {
+        "laravel": 8.45,
+        "react": 7.92,
+        "python": 15.53,
+        "speed": 9.78,
+        "edge": 14.95
+      },
+      "diagnostics": {
+        "total": 73.99,
+        "bug": 17.46,
+        "penalty": -0.1,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "gemini-4-neon-medium",
+      "leaf": "aiCodingDaily",
+      "value": 65.41,
+      "sourceLabel": "Gemini 4 Neon (Medium)",
+      "effort": "medium",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gemini-4-neon-medium]",
+      "harness": "Antigravity",
+      "tested": "2026-12-19",
+      "components": {
+        "laravel": 8.48,
+        "react": 9.0,
+        "python": 16.87,
+        "speed": 13.56,
+        "edge": 17.5
+      },
+      "diagnostics": {
+        "total": 83.76,
+        "bug": 18.35,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
+      }
+    },
+    {
+      "modelId": "gemini-4-neon-high",
+      "leaf": "aiCodingDaily",
+      "value": 65.06,
+      "sourceLabel": "Gemini 4 Neon (High)",
+      "effort": "high",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gemini-4-neon-high]",
+      "harness": "Antigravity",
+      "tested": "2026-12-19",
+      "components": {
+        "laravel": 8.9,
+        "react": 8.75,
+        "python": 15.8,
+        "speed": 12.86,
+        "edge": 18.75
+      },
+      "diagnostics": {
+        "total": 84.55,
+        "bug": 19.49,
+        "penalty": 0.0,
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
@@ -736,7 +919,7 @@
       "value": 71.03,
       "sourceLabel": "GPT-6.2-Astra (Medium)",
       "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6.2-astra-medium]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.2-astra-medium]",
       "harness": "Codex CLI",
       "tested": "2026-12-06",
       "components": {
@@ -747,33 +930,10 @@
         "edge": 20.0
       },
       "diagnostics": {
-        "total": 87.51,
-        "bug": 16.48,
+        "total": 71.03,
+        "bug": null,
         "penalty": 0.0,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
-      }
-    },
-    {
-      "modelId": "gemini-4-neon-medium",
-      "leaf": "aiCodingDaily",
-      "value": 65.41,
-      "sourceLabel": "Gemini 4 Neon (Medium)",
-      "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gemini-4-neon-medium]",
-      "harness": "Antigravity",
-      "tested": "2026-12-05",
-      "components": {
-        "laravel": 8.48,
-        "react": 9.0,
-        "python": 16.87,
-        "speed": 13.56,
-        "edge": 17.5
-      },
-      "diagnostics": {
-        "total": 81.45,
-        "bug": 16.04,
-        "penalty": 0.0,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
@@ -782,7 +942,7 @@
       "value": 71.58,
       "sourceLabel": "GPT-6.2-Astra (High)",
       "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6.2-astra-high]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=aicd].coverage[gpt-6.2-astra-high]",
       "harness": "Codex CLI",
       "tested": "2026-12-06",
       "components": {
@@ -793,126 +953,10 @@
         "edge": 20.0
       },
       "diagnostics": {
-        "total": 87.88,
-        "bug": 16.3,
+        "total": 71.58,
+        "bug": null,
         "penalty": 0.0,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
-      }
-    },
-    {
-      "modelId": "gemini-4-neon-high",
-      "leaf": "aiCodingDaily",
-      "value": 65.06,
-      "sourceLabel": "Gemini 4 Neon (High)",
-      "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gemini-4-neon-high]",
-      "harness": "Antigravity",
-      "tested": "2026-12-06",
-      "components": {
-        "laravel": 8.9,
-        "react": 8.75,
-        "python": 15.8,
-        "speed": 12.86,
-        "edge": 18.75
-      },
-      "diagnostics": {
-        "total": 83.11,
-        "bug": 18.54,
-        "penalty": -0.49,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
-      }
-    },
-    {
-      "modelId": "gemini-4-neon",
-      "leaf": "aiCodingDaily",
-      "value": 66.68,
-      "sourceLabel": "Gemini 4 Neon (Xhigh)",
-      "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gemini-4-neon]",
-      "harness": "Antigravity",
-      "tested": "2026-12-06",
-      "components": {
-        "laravel": 9.04,
-        "react": 8.75,
-        "python": 15.8,
-        "speed": 14.34,
-        "edge": 18.75
-      },
-      "diagnostics": {
-        "total": 86.52,
-        "bug": 19.84,
-        "penalty": 0.0,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
-      }
-    },
-    {
-      "modelId": "claude-haiku-5-5-medium",
-      "leaf": "aiCodingDaily",
-      "value": 57.72,
-      "sourceLabel": "Haiku 5.5 (Medium)",
-      "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[claude-haiku-5-5-medium]",
-      "harness": "Claude Code",
-      "tested": "2026-12-07",
-      "components": {
-        "laravel": 8.66,
-        "react": 8.5,
-        "python": 17.43,
-        "speed": 6.38,
-        "edge": 16.75
-      },
-      "diagnostics": {
-        "total": 71.9,
-        "bug": 14.18,
-        "penalty": 0.0,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
-      }
-    },
-    {
-      "modelId": "muse-ember",
-      "leaf": "aiCodingDaily",
-      "value": 51.91,
-      "sourceLabel": "Muse Ember 1.0 (Max)",
-      "effort": "max",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[muse-ember]",
-      "harness": "OpenCode",
-      "tested": "2026-12-06",
-      "components": {
-        "laravel": 7.98,
-        "react": 8.34,
-        "python": 14.33,
-        "speed": 7.76,
-        "edge": 13.5
-      },
-      "note": "The board names the model 'Muse Ember 1.0'; AA names this configuration 'Muse Ember' (no version). No other Muse Ember version appears on this board for this family, so '1.0' is read as the model's release name, not a second version (as at the 2026-12-03 read). Flag for the owner (O36 asks for the same model version).",
-      "diagnostics": {
-        "total": 60.12,
-        "bug": 10.62,
-        "penalty": -2.41,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
-      }
-    },
-    {
-      "modelId": "gpt-6-luna-xhigh",
-      "leaf": "aiCodingDaily",
-      "value": 59.6,
-      "sourceLabel": "GPT-6-Luna (Xhigh)",
-      "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=aicd].coverage[gpt-6-luna-xhigh]",
-      "harness": "Codex CLI",
-      "tested": "2026-12-06",
-      "components": {
-        "laravel": 8.51,
-        "react": 8.59,
-        "python": 16.0,
-        "speed": 10.5,
-        "edge": 16.0
-      },
-      "diagnostics": {
-        "total": 71.78,
-        "bug": 12.78,
-        "penalty": -0.6,
-        "note": "Bug Finding and the consistency penalty are not in the leaf (O236)."
+        "note": "The sixth project column and the consistency penalty are not in the leaf (O236); a blank sixth column is null here."
       }
     },
     {
@@ -923,7 +967,7 @@
       "sourceLabel": "GPT-6 Luna (low)",
       "effort": "low",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 106 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 106 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.16",
@@ -938,12 +982,42 @@
       "sourceLabel": "GPT-6 Luna (medium)",
       "effort": "medium",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 103 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 103 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.16",
       "combinedTimeoutsZero": 45.7192,
       "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html"
+    },
+    {
+      "modelId": "muse-ember-1-1-high",
+      "leaf": "vulcanBench",
+      "value": 85.5916,
+      "stderr": 1.2532,
+      "sourceLabel": "Muse Ember 1.1 (high)",
+      "effort": "high",
+      "harness": "Muse Code",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 65 (sha256 94d9c9b0929b)",
+      "tasks": 23,
+      "passed": 23,
+      "protocol": "code-quality-maintenance-v3.36",
+      "combinedTimeoutsZero": 85.5916,
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-muse-ember11-v336.html"
+    },
+    {
+      "modelId": "muse-ember-1-1-xhigh",
+      "leaf": "vulcanBench",
+      "value": 85.4352,
+      "stderr": 1.685,
+      "sourceLabel": "Muse Ember 1.1 (extra-high)",
+      "effort": "xhigh",
+      "harness": "Muse Code",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 66 (sha256 94d9c9b0929b)",
+      "tasks": 23,
+      "passed": 23,
+      "protocol": "code-quality-maintenance-v3.36",
+      "combinedTimeoutsZero": 85.4352,
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-muse-ember11-v336.html"
     },
     {
       "modelId": "muse-ember-1-1",
@@ -953,7 +1027,7 @@
       "sourceLabel": "Muse Ember 1.1 (max)",
       "effort": "max",
       "harness": "Muse Code",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 68 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 68 (sha256 94d9c9b0929b)",
       "tasks": 22,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.36",
@@ -970,21 +1044,7 @@
       "sourceLabel": "GPT-6.1 Terra (high)",
       "effort": "high",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 84 (sha256 94d9c9b0929b)",
-      "tasks": 23,
-      "passed": 23,
-      "protocol": "code-quality-maintenance-v3.29",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt61-terra-v329.html"
-    },
-    {
-      "modelId": "gpt-6.1-terra-xhigh",
-      "leaf": "vulcanBench",
-      "value": 83.6751,
-      "stderr": 2.0925,
-      "sourceLabel": "GPT-6.1 Terra (extra-high)",
-      "effort": "xhigh",
-      "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 75 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 84 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.29",
@@ -998,7 +1058,7 @@
       "sourceLabel": "GPT-6.2 Sol (medium)",
       "effort": "medium",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 32 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 32 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.31",
@@ -1012,7 +1072,7 @@
       "sourceLabel": "GPT-6.2 Sol (high)",
       "effort": "high",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 34 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 34 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.31",
@@ -1026,83 +1086,11 @@
       "sourceLabel": "GPT-6.2 Sol (extra-high)",
       "effort": "xhigh",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 31 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 31 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.31",
       "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-sol-v331.html"
-    },
-    {
-      "modelId": "gpt-6.2-sol",
-      "leaf": "vulcanBench",
-      "value": 88.7438,
-      "stderr": 0.4027,
-      "sourceLabel": "GPT-6.2 Sol (max)",
-      "effort": "max",
-      "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 36 (sha256 94d9c9b0929b)",
-      "tasks": 23,
-      "passed": 23,
-      "protocol": "code-quality-maintenance-v3.31",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-sol-v331.html"
-    },
-    {
-      "modelId": "gpt-6.2-astra-xhigh",
-      "leaf": "vulcanBench",
-      "value": 89.0531,
-      "stderr": 0.3556,
-      "sourceLabel": "GPT-6.2 Astra (extra-high)",
-      "effort": "xhigh",
-      "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 30 (sha256 94d9c9b0929b)",
-      "tasks": 23,
-      "passed": 23,
-      "protocol": "code-quality-maintenance-v3.33",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html"
-    },
-    {
-      "modelId": "gpt-6.2-astra",
-      "leaf": "vulcanBench",
-      "value": 89.4201,
-      "stderr": 0.4111,
-      "sourceLabel": "GPT-6.2 Astra (max)",
-      "effort": "max",
-      "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 24 (sha256 94d9c9b0929b)",
-      "tasks": 23,
-      "passed": 23,
-      "protocol": "code-quality-maintenance-v3.33",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html"
-    },
-    {
-      "modelId": "claude-fable-5-2",
-      "leaf": "vulcanBench",
-      "value": 93.846,
-      "stderr": 0.418,
-      "sourceLabel": "Fable 5.2 (max)",
-      "effort": "max",
-      "harness": "Claude Code",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 2 (sha256 94d9c9b0929b)",
-      "tasks": 23,
-      "passed": 23,
-      "protocol": "code-quality-maintenance-v3.30.2",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html",
-      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration)."
-    },
-    {
-      "modelId": "gpt-6-luna-high",
-      "leaf": "vulcanBench",
-      "value": 57.3514,
-      "stderr": 3.7954,
-      "sourceLabel": "GPT-6 Luna (high)",
-      "effort": "high",
-      "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 99 (sha256 94d9c9b0929b)",
-      "tasks": 23,
-      "passed": 23,
-      "protocol": "code-quality-maintenance-v3.16",
-      "combinedTimeoutsZero": 57.3514,
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html"
     },
     {
       "modelId": "gpt-6.1-terra-medium",
@@ -1112,7 +1100,7 @@
       "sourceLabel": "GPT-6.1 Terra (medium)",
       "effort": "medium",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 83 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 83 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.29",
@@ -1126,39 +1114,85 @@
       "sourceLabel": "GPT-6.2 Sol (low)",
       "effort": "low",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 39 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 39 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.31",
       "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-sol-v331.html"
     },
     {
-      "modelId": "gpt-6.1-sol",
+      "modelId": "gpt-6.2-sol",
       "leaf": "vulcanBench",
-      "value": 88.3478,
-      "stderr": 0.331,
-      "sourceLabel": "GPT-6.1 Sol (max)",
+      "value": 88.7438,
+      "stderr": 0.4027,
+      "sourceLabel": "GPT-6.2 Sol (max)",
       "effort": "max",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 42 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 36 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
-      "protocol": "code-quality-maintenance-v3.18",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt61-sol-v318.html"
+      "protocol": "code-quality-maintenance-v3.31",
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-sol-v331.html"
     },
     {
-      "modelId": "gpt-6.2-astra-medium",
+      "modelId": "gemini-4-neon",
       "leaf": "vulcanBench",
-      "value": 88.8873,
-      "stderr": 0.3333,
-      "sourceLabel": "GPT-6.2 Astra (medium)",
-      "effort": "medium",
-      "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 33 (sha256 94d9c9b0929b)",
+      "value": 87.7024,
+      "stderr": 0.5109,
+      "sourceLabel": "Gemini 4 Neon (extra-high)",
+      "effort": "xhigh",
+      "harness": "Antigravity",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 50 (sha256 94d9c9b0929b)",
+      "tasks": 22,
+      "passed": 23,
+      "protocol": "code-quality-maintenance-v3.32",
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-gemini4-neon-v332.html",
+      "flagNlt23": true,
+      "note": "E364: judged on 22 of the suite's 23 tasks; the headline combined score over judged tasks is the leaf value, with no timeouts-as-0 figure published."
+    },
+    {
+      "modelId": "claude-fable-5-2",
+      "leaf": "vulcanBench",
+      "value": 93.846,
+      "stderr": 0.418,
+      "sourceLabel": "Fable 5.2 (max)",
+      "effort": "max",
+      "harness": "Claude Code",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 2 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
-      "protocol": "code-quality-maintenance-v3.33",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html"
+      "protocol": "code-quality-maintenance-v3.30.2",
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html",
+      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration)."
+    },
+    {
+      "modelId": "gpt-6.1-terra-xhigh",
+      "leaf": "vulcanBench",
+      "value": 83.6751,
+      "stderr": 2.0925,
+      "sourceLabel": "GPT-6.1 Terra (extra-high)",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 75 (sha256 94d9c9b0929b)",
+      "tasks": 23,
+      "passed": 23,
+      "protocol": "code-quality-maintenance-v3.29",
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt61-terra-v329.html"
+    },
+    {
+      "modelId": "gpt-6-luna-high",
+      "leaf": "vulcanBench",
+      "value": 57.3514,
+      "stderr": 3.7954,
+      "sourceLabel": "GPT-6 Luna (high)",
+      "effort": "high",
+      "harness": "Codex",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 99 (sha256 94d9c9b0929b)",
+      "tasks": 23,
+      "passed": 23,
+      "protocol": "code-quality-maintenance-v3.16",
+      "combinedTimeoutsZero": 57.3514,
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html"
     },
     {
       "modelId": "gemini-4-neon-medium",
@@ -1168,25 +1202,11 @@
       "sourceLabel": "Gemini 4 Neon (medium)",
       "effort": "medium",
       "harness": "Antigravity",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 52 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 52 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.32",
       "url": "https://vulcanbench.com/benchmarks/swe-v4-gemini4-neon-v332.html"
-    },
-    {
-      "modelId": "gpt-6.2-astra-high",
-      "leaf": "vulcanBench",
-      "value": 89.2617,
-      "stderr": 0.3057,
-      "sourceLabel": "GPT-6.2 Astra (high)",
-      "effort": "high",
-      "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 26 (sha256 94d9c9b0929b)",
-      "tasks": 23,
-      "passed": 23,
-      "protocol": "code-quality-maintenance-v3.33",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html"
     },
     {
       "modelId": "gemini-4-neon-high",
@@ -1196,7 +1216,7 @@
       "sourceLabel": "Gemini 4 Neon (high)",
       "effort": "high",
       "harness": "Antigravity",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 48 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 48 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.32",
@@ -1210,28 +1230,12 @@
       "sourceLabel": "Fable 5.2 (high)",
       "effort": "high",
       "harness": "Claude Code",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 5 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 5 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.30.2",
       "url": "https://vulcanbench.com/benchmarks/swe-v4-fable52-v330.html",
       "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration)."
-    },
-    {
-      "modelId": "gemini-4-neon",
-      "leaf": "vulcanBench",
-      "value": 87.7024,
-      "stderr": 0.5109,
-      "sourceLabel": "Gemini 4 Neon (extra-high)",
-      "effort": "xhigh",
-      "harness": "Antigravity",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 50 (sha256 94d9c9b0929b)",
-      "tasks": 22,
-      "passed": 23,
-      "protocol": "code-quality-maintenance-v3.32",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-gemini4-neon-v332.html",
-      "flagNlt23": true,
-      "note": "E364: judged on 22 of the suite's 23 tasks; the headline combined score over judged tasks is the leaf value, with no timeouts-as-0 figure published."
     },
     {
       "modelId": "claude-fable-5-2-xhigh",
@@ -1241,7 +1245,7 @@
       "sourceLabel": "Fable 5.2 (extra-high)",
       "effort": "xhigh",
       "harness": "Claude Code",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 3 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 3 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.30.2",
@@ -1249,96 +1253,74 @@
       "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration)."
     },
     {
-      "modelId": "claude-haiku-5-5-low",
+      "modelId": "gpt-6.2-astra-xhigh",
       "leaf": "vulcanBench",
-      "value": 84.4242,
-      "stderr": 1.9742,
-      "sourceLabel": "Haiku 5.5 (low)",
-      "effort": "low",
-      "harness": "Claude Code",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 70 (sha256 94d9c9b0929b)",
+      "value": 89.0531,
+      "stderr": 0.3556,
+      "sourceLabel": "GPT-6.2 Astra (extra-high)",
+      "effort": "xhigh",
+      "harness": "Codex",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 30 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
-      "protocol": "code-quality-maintenance-v3.24",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-haiku55-v324.html"
+      "protocol": "code-quality-maintenance-v3.33",
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html"
     },
     {
-      "modelId": "claude-haiku-5-5-medium",
+      "modelId": "gpt-6.2-astra",
       "leaf": "vulcanBench",
-      "value": 84.03,
-      "stderr": 2.4972,
-      "sourceLabel": "Haiku 5.5 (medium)",
-      "effort": "medium",
-      "harness": "Claude Code",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 74 (sha256 94d9c9b0929b)",
-      "tasks": 22,
-      "passed": 23,
-      "protocol": "code-quality-maintenance-v3.24",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-haiku55-v324.html",
-      "flagNlt23": true,
-      "note": "E364: judged on 22 of the suite's 23 tasks; the headline combined score over judged tasks is the leaf value, with no timeouts-as-0 figure published."
-    },
-    {
-      "modelId": "gpt-6.1-sol-medium",
-      "leaf": "vulcanBench",
-      "value": 86.441,
-      "stderr": 0.7823,
-      "sourceLabel": "GPT-6.1 Sol (medium)",
-      "effort": "medium",
+      "value": 89.4201,
+      "stderr": 0.4111,
+      "sourceLabel": "GPT-6.2 Astra (max)",
+      "effort": "max",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 60 (sha256 94d9c9b0929b)",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 24 (sha256 94d9c9b0929b)",
+      "tasks": 23,
+      "passed": 23,
+      "protocol": "code-quality-maintenance-v3.33",
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html"
+    },
+    {
+      "modelId": "gpt-6.1-sol",
+      "leaf": "vulcanBench",
+      "value": 88.3478,
+      "stderr": 0.331,
+      "sourceLabel": "GPT-6.1 Sol (max)",
+      "effort": "max",
+      "harness": "Codex",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 42 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
       "protocol": "code-quality-maintenance-v3.18",
       "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt61-sol-v318.html"
     },
     {
-      "modelId": "claude-opus-5-5",
+      "modelId": "gpt-6.2-astra-medium",
       "leaf": "vulcanBench",
-      "value": 90.2197,
-      "stderr": 1.0241,
-      "sourceLabel": "Opus 5.5 (max)",
-      "effort": "max",
-      "harness": "Claude Code",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 18 (sha256 94d9c9b0929b)",
+      "value": 88.8873,
+      "stderr": 0.3333,
+      "sourceLabel": "GPT-6.2 Astra (medium)",
+      "effort": "medium",
+      "harness": "Codex",
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 33 (sha256 94d9c9b0929b)",
       "tasks": 23,
       "passed": 23,
-      "protocol": "code-quality-maintenance-v3.15",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-opus55-v315.html",
-      "note": "AA's pages name this configuration '(<Effort>, Default Fallback)' (its chart label shows only the effort); the source has no fallback qualifier (E214: the qualifier names AA's serving setting, not a second configuration)."
+      "protocol": "code-quality-maintenance-v3.33",
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html"
     },
     {
-      "modelId": "claude-haiku-5-5",
+      "modelId": "gpt-6.2-astra-high",
       "leaf": "vulcanBench",
-      "value": 91.8273,
-      "stderr": 0.3934,
-      "sourceLabel": "Haiku 5.5 (extra-high)",
-      "effort": "xhigh",
-      "harness": "Claude Code",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 13 (sha256 94d9c9b0929b)",
-      "tasks": 22,
-      "passed": 23,
-      "protocol": "code-quality-maintenance-v3.24",
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-haiku55-v324.html",
-      "flagNlt23": true,
-      "note": "E364: judged on 22 of the suite's 23 tasks; the headline combined score over judged tasks is the leaf value, with no timeouts-as-0 figure published."
-    },
-    {
-      "modelId": "gpt-6-luna-xhigh",
-      "leaf": "vulcanBench",
-      "value": 78.7864,
-      "stderr": 3.016,
-      "sourceLabel": "GPT-6 Luna (extra-high)",
-      "effort": "xhigh",
+      "value": 89.2617,
+      "stderr": 0.3057,
+      "sourceLabel": "GPT-6.2 Astra (high)",
+      "effort": "high",
       "harness": "Codex",
-      "locator": "research/2026-12-17-ember-1-1-admission/third-party/vulcan/swe-v4-board.csv line 86 (sha256 94d9c9b0929b)",
-      "tasks": 21,
+      "locator": "research/2026-12-27-refresh/third-party/vulcan/swe-v4-board.csv line 26 (sha256 94d9c9b0929b)",
+      "tasks": 23,
       "passed": 23,
-      "protocol": "code-quality-maintenance-v3.16",
-      "combinedTimeoutsZero": 71.9354,
-      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt6-luna-v316.html",
-      "flagNlt23": true,
-      "note": "E364: judged on 21 of the suite's 23 tasks; the headline combined score over judged tasks is the leaf value, and the board's timeouts-as-0 figure is 71.9354."
+      "protocol": "code-quality-maintenance-v3.33",
+      "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-astra-v333.html"
     },
     {
       "modelId": "gpt-6-luna-low",
@@ -1346,7 +1328,7 @@
       "value": 4.9796,
       "sourceLabel": "GPT-6 Luna Low",
       "effort": "low",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6-luna-low]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6-luna-low]",
       "solvedShare": 0.9524,
       "costPerTaskUsd": 0.0028
     },
@@ -1356,9 +1338,29 @@
       "value": 10.4613,
       "sourceLabel": "GPT-6 Luna Medium",
       "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6-luna-medium]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6-luna-medium]",
       "solvedShare": 1.9048,
       "costPerTaskUsd": 0.019
+    },
+    {
+      "modelId": "muse-ember-1-1-high",
+      "leaf": "argoBench",
+      "value": 33.2596,
+      "sourceLabel": "Muse Ember 1.1 High",
+      "effort": "high",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[muse-ember-1-1-high]",
+      "solvedShare": 13.8095,
+      "costPerTaskUsd": 0.109
+    },
+    {
+      "modelId": "muse-ember-1-1-xhigh",
+      "leaf": "argoBench",
+      "value": 38.0377,
+      "sourceLabel": "Muse Ember 1.1 Extra high",
+      "effort": "xhigh",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[muse-ember-1-1-xhigh]",
+      "solvedShare": 17.1429,
+      "costPerTaskUsd": 0.1384
     },
     {
       "modelId": "gpt-6.1-terra-high",
@@ -1366,19 +1368,19 @@
       "value": 41.4944,
       "sourceLabel": "GPT-6.1 Terra High",
       "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.1-terra-high]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.1-terra-high]",
       "solvedShare": 24.2857,
       "costPerTaskUsd": 0.1746
     },
     {
-      "modelId": "gpt-6.1-terra-xhigh",
+      "modelId": "gpt-6.3-astra-low",
       "leaf": "argoBench",
-      "value": 44.0251,
-      "sourceLabel": "GPT-6.1 Terra Extra high",
-      "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.1-terra-xhigh]",
-      "solvedShare": 23.8095,
-      "costPerTaskUsd": 0.27
+      "value": 44.41,
+      "sourceLabel": "GPT-6.3 Astra Low",
+      "effort": "low",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.3-astra-low]",
+      "solvedShare": 21.9048,
+      "costPerTaskUsd": 0.2726
     },
     {
       "modelId": "gpt-6.2-sol-medium",
@@ -1386,7 +1388,7 @@
       "value": 49.4149,
       "sourceLabel": "GPT-6.2 Sol Medium",
       "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.2-sol-medium]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.2-sol-medium]",
       "solvedShare": 28.5714,
       "costPerTaskUsd": 0.3115
     },
@@ -1396,7 +1398,7 @@
       "value": 52.8465,
       "sourceLabel": "GPT-6.2 Sol High",
       "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.2-sol-high]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.2-sol-high]",
       "solvedShare": 28.0952,
       "costPerTaskUsd": 0.4626
     },
@@ -1406,49 +1408,69 @@
       "value": 58.6177,
       "sourceLabel": "GPT-6.2 Sol Extra high",
       "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.2-sol-xhigh]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.2-sol-xhigh]",
       "solvedShare": 30,
       "costPerTaskUsd": 0.5802
     },
     {
-      "modelId": "gpt-6.3-astra-high",
+      "modelId": "gpt-6.3-astra-medium",
       "leaf": "argoBench",
-      "value": 65.2159,
-      "sourceLabel": "GPT-6.3 Astra High",
-      "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.3-astra-high]",
-      "solvedShare": 40,
-      "costPerTaskUsd": 2.049
-    },
-    {
-      "modelId": "gpt-6.2-astra-xhigh",
-      "leaf": "argoBench",
-      "value": 62.6049,
-      "sourceLabel": "GPT-6.2 Astra Extra high",
-      "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.2-astra-xhigh]",
+      "value": 61.7641,
+      "sourceLabel": "GPT-6.3 Astra Medium",
+      "effort": "medium",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.3-astra-medium]",
       "solvedShare": 33.8095,
-      "costPerTaskUsd": 2.1659
+      "costPerTaskUsd": 0.7782
     },
     {
-      "modelId": "gpt-6.3-astra-xhigh",
+      "modelId": "claude-sonnet-5-6-high",
       "leaf": "argoBench",
-      "value": 66.8305,
-      "sourceLabel": "GPT-6.3 Astra Extra high",
-      "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.3-astra-xhigh]",
-      "solvedShare": 39.0476,
-      "costPerTaskUsd": 3.3736
-    },
-    {
-      "modelId": "gpt-6-luna-high",
-      "leaf": "argoBench",
-      "value": 10.3732,
-      "sourceLabel": "GPT-6 Luna High",
+      "value": 49.7658,
+      "sourceLabel": "Claude Sonnet 5.6 High",
       "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6-luna-high]",
-      "solvedShare": 2.381,
-      "costPerTaskUsd": 0.0392
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[claude-sonnet-5-6-high]",
+      "solvedShare": 27.619,
+      "costPerTaskUsd": 1.0749
+    },
+    {
+      "modelId": "claude-opus-5-6-low",
+      "leaf": "argoBench",
+      "value": 62.949,
+      "sourceLabel": "Claude Opus 5.6 Low",
+      "effort": "low",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[claude-opus-5-6-low]",
+      "solvedShare": 35.2381,
+      "costPerTaskUsd": 1.4523
+    },
+    {
+      "modelId": "claude-opus-5-6-medium",
+      "leaf": "argoBench",
+      "value": 65.3475,
+      "sourceLabel": "Claude Opus 5.6 Medium",
+      "effort": "medium",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[claude-opus-5-6-medium]",
+      "solvedShare": 36.6667,
+      "costPerTaskUsd": 1.501
+    },
+    {
+      "modelId": "claude-opus-5-6-high",
+      "leaf": "argoBench",
+      "value": 64.0664,
+      "sourceLabel": "Claude Opus 5.6 High",
+      "effort": "high",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[claude-opus-5-6-high]",
+      "solvedShare": 38.0952,
+      "costPerTaskUsd": 1.984
+    },
+    {
+      "modelId": "claude-opus-5-6-xhigh",
+      "leaf": "argoBench",
+      "value": 68.9048,
+      "sourceLabel": "Claude Opus 5.6 Extra high",
+      "effort": "xhigh",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[claude-opus-5-6-xhigh]",
+      "solvedShare": 40.9524,
+      "costPerTaskUsd": 3.0385
     },
     {
       "modelId": "gpt-6.1-terra-medium",
@@ -1456,7 +1478,7 @@
       "value": 32.8742,
       "sourceLabel": "GPT-6.1 Terra Medium",
       "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.1-terra-medium]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.1-terra-medium]",
       "solvedShare": 17.619,
       "costPerTaskUsd": 0.1184
     },
@@ -1466,29 +1488,69 @@
       "value": 24.0983,
       "sourceLabel": "GPT-6.2 Sol Low",
       "effort": "low",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.2-sol-low]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.2-sol-low]",
       "solvedShare": 12.8571,
       "costPerTaskUsd": 0.1157
     },
     {
-      "modelId": "gpt-6.3-astra-medium",
+      "modelId": "claude-sonnet-5-6-low",
       "leaf": "argoBench",
-      "value": 61.7641,
-      "sourceLabel": "GPT-6.3 Astra Medium",
-      "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.3-astra-medium]",
-      "solvedShare": 33.8095,
-      "costPerTaskUsd": 0.7782
+      "value": 49.2176,
+      "sourceLabel": "Claude Sonnet 5.6 Low",
+      "effort": "low",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[claude-sonnet-5-6-low]",
+      "solvedShare": 25.2381,
+      "costPerTaskUsd": 0.4507
     },
     {
-      "modelId": "gpt-6.2-astra-medium",
+      "modelId": "claude-sonnet-5-6-medium",
       "leaf": "argoBench",
-      "value": 55.4064,
-      "sourceLabel": "GPT-6.2 Astra Medium",
+      "value": 45.3118,
+      "sourceLabel": "Claude Sonnet 5.6 Medium",
       "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.2-astra-medium]",
-      "solvedShare": 30.4762,
-      "costPerTaskUsd": 0.976
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[claude-sonnet-5-6-medium]",
+      "solvedShare": 25.2381,
+      "costPerTaskUsd": 0.5806
+    },
+    {
+      "modelId": "gpt-6.3-astra-high",
+      "leaf": "argoBench",
+      "value": 65.2159,
+      "sourceLabel": "GPT-6.3 Astra High",
+      "effort": "high",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.3-astra-high]",
+      "solvedShare": 40,
+      "costPerTaskUsd": 2.049
+    },
+    {
+      "modelId": "gpt-6.3-astra-xhigh",
+      "leaf": "argoBench",
+      "value": 66.8305,
+      "sourceLabel": "GPT-6.3 Astra Extra high",
+      "effort": "xhigh",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.3-astra-xhigh]",
+      "solvedShare": 39.0476,
+      "costPerTaskUsd": 3.3736
+    },
+    {
+      "modelId": "gpt-6.1-terra-xhigh",
+      "leaf": "argoBench",
+      "value": 44.0251,
+      "sourceLabel": "GPT-6.1 Terra Extra high",
+      "effort": "xhigh",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.1-terra-xhigh]",
+      "solvedShare": 23.8095,
+      "costPerTaskUsd": 0.27
+    },
+    {
+      "modelId": "gpt-6-luna-high",
+      "leaf": "argoBench",
+      "value": 10.3732,
+      "sourceLabel": "GPT-6 Luna High",
+      "effort": "high",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6-luna-high]",
+      "solvedShare": 2.381,
+      "costPerTaskUsd": 0.0392
     },
     {
       "modelId": "gemini-4-neon-medium",
@@ -1496,19 +1558,9 @@
       "value": 60.7171,
       "sourceLabel": "Gemini 4 Neon Medium",
       "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gemini-4-neon-medium]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gemini-4-neon-medium]",
       "solvedShare": 37.1429,
       "costPerTaskUsd": 2.1416
-    },
-    {
-      "modelId": "gpt-6.2-astra-high",
-      "leaf": "argoBench",
-      "value": 63.9006,
-      "sourceLabel": "GPT-6.2 Astra High",
-      "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.2-astra-high]",
-      "solvedShare": 35.2381,
-      "costPerTaskUsd": 1.8357
     },
     {
       "modelId": "gemini-4-neon-high",
@@ -1516,7 +1568,7 @@
       "value": 64.3894,
       "sourceLabel": "Gemini 4 Neon High",
       "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gemini-4-neon-high]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gemini-4-neon-high]",
       "solvedShare": 39.0476,
       "costPerTaskUsd": 5.7934
     },
@@ -1526,7 +1578,7 @@
       "value": 64.4619,
       "sourceLabel": "Claude Fable 5.2 High",
       "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[claude-fable-5-2-high]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[claude-fable-5-2-high]",
       "solvedShare": 35.2381,
       "costPerTaskUsd": 6.64
     },
@@ -1536,69 +1588,39 @@
       "value": 70.0108,
       "sourceLabel": "Claude Fable 5.2 Extra high",
       "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[claude-fable-5-2-xhigh]",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[claude-fable-5-2-xhigh]",
       "solvedShare": 40.4762,
       "costPerTaskUsd": 13.3183
     },
     {
-      "modelId": "claude-haiku-5-5-low",
+      "modelId": "gpt-6.2-astra-xhigh",
       "leaf": "argoBench",
-      "value": 12.6041,
-      "sourceLabel": "Claude Haiku 5.5 Low",
-      "effort": "low",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[claude-haiku-5-5-low]",
-      "solvedShare": 4.2857,
-      "costPerTaskUsd": 0.094
+      "value": 62.6049,
+      "sourceLabel": "GPT-6.2 Astra Extra high",
+      "effort": "xhigh",
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.2-astra-xhigh]",
+      "solvedShare": 33.8095,
+      "costPerTaskUsd": 2.1659
     },
     {
-      "modelId": "claude-haiku-5-5-medium",
+      "modelId": "gpt-6.2-astra-medium",
       "leaf": "argoBench",
-      "value": 15.4447,
-      "sourceLabel": "Claude Haiku 5.5 Medium",
+      "value": 55.4064,
+      "sourceLabel": "GPT-6.2 Astra Medium",
       "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[claude-haiku-5-5-medium]",
-      "solvedShare": 6.6667,
-      "costPerTaskUsd": 0.2272
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.2-astra-medium]",
+      "solvedShare": 30.4762,
+      "costPerTaskUsd": 0.976
     },
     {
-      "modelId": "gpt-6.1-sol-medium",
+      "modelId": "gpt-6.2-astra-high",
       "leaf": "argoBench",
-      "value": 34.4148,
-      "sourceLabel": "GPT-6.1 Sol Medium",
-      "effort": "medium",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6.1-sol-medium]",
-      "solvedShare": 18.0952,
-      "costPerTaskUsd": 0.2546
-    },
-    {
-      "modelId": "gemini-4-carbon",
-      "leaf": "argoBench",
-      "value": 62.2111,
-      "sourceLabel": "Gemini 4 Carbon High",
+      "value": 63.9006,
+      "sourceLabel": "GPT-6.2 Astra High",
       "effort": "high",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gemini-4-carbon]",
-      "solvedShare": 38.5714,
-      "costPerTaskUsd": 6.212
-    },
-    {
-      "modelId": "claude-haiku-5-5",
-      "leaf": "argoBench",
-      "value": 22.98,
-      "sourceLabel": "Claude Haiku 5.5 Extra high",
-      "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[claude-haiku-5-5]",
-      "solvedShare": 10.4762,
-      "costPerTaskUsd": 1.0188
-    },
-    {
-      "modelId": "gpt-6-luna-xhigh",
-      "leaf": "argoBench",
-      "value": 12.8048,
-      "sourceLabel": "GPT-6 Luna Extra high",
-      "effort": "xhigh",
-      "locator": "research/2026-12-17-ember-1-1-admission/coverage/coverage-2026-12-17.json benchmarks[key=argo-bench].coverage[gpt-6-luna-xhigh]",
-      "solvedShare": 5.7143,
-      "costPerTaskUsd": 0.0571
+      "locator": "research/2026-12-27-refresh/coverage/coverage-2026-12-27.json benchmarks[key=argo-bench].coverage[gpt-6.2-astra-high]",
+      "solvedShare": 35.2381,
+      "costPerTaskUsd": 1.8357
     }
   ]
 }

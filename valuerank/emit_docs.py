@@ -58,7 +58,7 @@ LEAF_TRANSFORMS = {
     "frontierPhysics": "z = 100 × score",  # E367: FrontierPhysics succeeds CritPt v2 (hard)
     "livebench2Overall": "z = LiveBench's weighted Overall of the seven category scores (release 2026-11-06, O67, O211)",
     "aiCodingDaily": "z = 100 × points / 80 (O236)",
-    "vulcanBench": "z = VulcanBench's combined score (Frontier v4, archived board; O230)",
+    "vulcanBench": "z = VulcanBench's combined score (Frontier v4 board, archived 2026-12-05; O230)",
     "argoBench": "z = Argo-Bench's mean task score out of 100 (v1.4.3; O231)",
 }
 SOURCE_LABELS = {"aa": "AA-run", "independent": "independent"}
@@ -1237,7 +1237,7 @@ Cost score S_C = 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–
 
 Quality is the weighted mean of the leaves observed for the exact configuration, each placed on fixed 0–100 anchors from its raw value (clipped, with saturation disclosed). Group shares of quality: {', '.join(f"{q.GROUP_LABELS[group]} {share_value:.0f}%" for group, share_value in q.GROUPS.items())}.
 
-**Three rankings (owner decisions O52–O55, O61, O121, O226).** ValueRank picks each ranking's benchmark set and ranks the configurations that have all of it, balancing the number of benchmarks against the number of configurations ranked. Outside AA, independent software-engineering benchmarks run few efforts per model, so no single set covers the cohort: LiveBench 2.0 runs each model once, normally at its top effort, and AI Coding Daily mostly at high and medium effort. The **{q.TRACK_NAMES['common']}** leads (O226): it scores every configuration with AA's leaves and Bug Hunt, at any effort, on the {len(q.TRACKS['common'])} leaves the other two share, at the O55 weights ({leaf_set_text(q.TRACKS['common'])}), so cheap efforts are ranked beside top ones. It was a diagnostic ranking from O121 (2026-10-29) until O226 (2026-12-04) gave it full status: it now earns labels and its gates can hold the release, like the others. The **{q.TRACK_NAMES['max']}** (the max-effort ranking until O226, renamed because since O225 not every row is at top effort) adds LiveBench 2.0 Overall, LiveBench's weighted mean of its seven categories (Long Agentic, Reasoning, Coding, Browser, Data Analysis, Research, Design; release 2026-10-23, O67; O61: all are needed in the SDLC, and as an uncontaminated benchmark it carries no less weight than any single AA leaf) (Vals Code Migration v1.1 and Vibe Code Bench v1.1 left it by owner decisions O221, 2026-12-02, and O225, 2026-12-04); the **{q.TRACK_NAMES['aicd']}** adds AI Coding Daily (its bug-finding column excluded because it overlaps Bug Hunt) and, by owner decision O231 (2026-12-08), Argo-Bench v1.4.3 (TextQL's enterprise data-science tasks, which test decisions made from data rather than code) as general professional work at 5 of that domain's 20 points, GDP.pdf and AutomationBench-AA sharing the other 15 in proportion; Argo-Bench runs each model at low to extra-high effort only, so a max-effort configuration has no Argo-Bench value and is not ranked there. By owner decision O230 (2026-12-08) every ranking adds VulcanBench Frontier v4 (23 coding tasks, each model in its vendor's own agent CLI) at 10 of the 60 software-engineering points, the ranking's other software-engineering leaves sharing the other 50 in proportion. VulcanBench archived its v4 board on 2026-12-05, when it launched v5, with every column as published, and runs v4 only on request; its v5 board is draft data, run at top effort only. Until a later owner decision moves the leaf to v5, a configuration with no v4 row cannot be ranked in any ranking. Each ranking has its own frozen anchors, quality bars, scenario run and diagnostics, so values are comparable within a ranking, not across; the {q.TRACK_NAMES['common']}'s bar answers are printed beside the other two rankings' so that a cheap effort they cannot rank is still compared (O172). Surge's Complex Constraints (instruction following, IFBench's successor) is dropped for now and CursorBench 4.0 and Surge sudo L7 are excluded by the owner; Epoch MirrorCode, SWE-bench-Live and SWE-PolyBench each cover too few cohort configurations at their exact effort (O53, O54; [research record](research/2026-10-23-swe-benchmarks/reports/SWE%20benchmark%20candidates.md)). While they were in the cohort (until 2026-11-26), MiMo-V2.6-Pro's results were taken at high, its AA configuration (O54), with Vals' level-less run read as the same single reasoning mode (E252), and Kimi K3.1 Pro's at max, its maximum and default effort (O66).
+**Three rankings (owner decisions O52–O55, O61, O121, O226).** ValueRank picks each ranking's benchmark set and ranks the configurations that have all of it, balancing the number of benchmarks against the number of configurations ranked. Outside AA, independent software-engineering benchmarks run few efforts per model, so no single set covers the cohort: LiveBench 2.0 runs each model once, normally at its top effort, and AI Coding Daily mostly at high and medium effort. The **{q.TRACK_NAMES['common']}** leads (O226): it scores every configuration with AA's leaves and Bug Hunt, at any effort, on the {len(q.TRACKS['common'])} leaves the other two share, at the O55 weights ({leaf_set_text(q.TRACKS['common'])}), so cheap efforts are ranked beside top ones. It was a diagnostic ranking from O121 (2026-10-29) until O226 (2026-12-04) gave it full status: it now earns labels and its gates can hold the release, like the others. The **{q.TRACK_NAMES['max']}** (the max-effort ranking until O226, renamed because since O225 not every row is at top effort) adds LiveBench 2.0 Overall, LiveBench's weighted mean of its seven categories (Long Agentic, Reasoning, Coding, Browser, Data Analysis, Research, Design; release 2026-10-23, O67; O61: all are needed in the SDLC, and as an uncontaminated benchmark it carries no less weight than any single AA leaf) (Vals Code Migration v1.1 and Vibe Code Bench v1.1 left it by owner decisions O221, 2026-12-02, and O225, 2026-12-04); the **{q.TRACK_NAMES['aicd']}** adds AI Coding Daily (the board's sixth project column, 'Bug Finding Test' until the 2026-12-17 capture and 'Bug Fixing Test' at 2026-12-26, and the consistency penalty are excluded, O236) and, by owner decision O231 (2026-12-08), Argo-Bench v1.4.3 (TextQL's enterprise data-science tasks, which test decisions made from data rather than code) as general professional work at 5 of that domain's 20 points, GDP.pdf and AutomationBench-AA sharing the other 15 in proportion; Argo-Bench runs each model at low to extra-high effort only, so a max-effort configuration has no Argo-Bench value and is not ranked there. By owner decision O230 (2026-12-08) every ranking adds VulcanBench Frontier v4 (23 coding tasks, each model in its vendor's own agent CLI) at 10 of the 60 software-engineering points, the ranking's other software-engineering leaves sharing the other 50 in proportion. VulcanBench archived its v4 board on 2026-12-05; at the 2026-12-26 capture the v4 page showed no archive notice, and at the 2026-12-27 v5-status read the live v5 page answered 307 to the v4 board. Until a later owner decision moves the leaf to v5, a configuration with no v4 row cannot be ranked in any ranking. Each ranking has its own frozen anchors, quality bars, scenario run and diagnostics, so values are comparable within a ranking, not across; the {q.TRACK_NAMES['common']}'s bar answers are printed beside the other two rankings' so that a cheap effort they cannot rank is still compared (O172). Surge's Complex Constraints (instruction following, IFBench's successor) is dropped for now and CursorBench 4.0 and Surge sudo L7 are excluded by the owner; Epoch MirrorCode, SWE-bench-Live and SWE-PolyBench each cover too few cohort configurations at their exact effort (O53, O54; [research record](research/2026-10-23-swe-benchmarks/reports/SWE%20benchmark%20candidates.md)). While they were in the cohort (until 2026-11-26), MiMo-V2.6-Pro's results were taken at high, its AA configuration (O54), with Vals' level-less run read as the same single reasoning mode (E252), and Kimi K3.1 Pro's at max, its maximum and default effort (O66).
 
 {markdown_table(['Leaf', 'Group'] + [f"Weight, {q.TRACK_NAMES[track]}" for track in q.TRACKS] + ['Raw unit', 'Score', 'Run by'], leaf_rows, numeric={2, 3})}
 
@@ -1506,6 +1506,36 @@ Admission: {measured['specification']['admission']}. Selection: {measured['speci
 """
 
 
+def _o127_carried_routes(facts, cells):
+    """O127: routes that keep counting after the 30-day window, beside their cell table.
+
+    Mirrors plan_admission.check_routes :513/:515/:520 exactly: REPORT_KINDS routes
+    only (:513); cohort models only (:515, here scores["models"]); named when any
+    remaining cohort model has no passing cell on the route's plan while every
+    report carries admittedOn (:520). Ids and admission dates come from the routes
+    document; one date per distinct admission date within a route.
+    """
+
+    cohort = {model["id"] for model in (getattr(facts, "scores", {}) or {}).get("models", [])}
+    families = {model["id"]: model.get("family") or model.get("name") or model["id"] for model in (getattr(facts, "scores", {}) or {}).get("models", [])}
+    passing = {(cell.get("plan"), cell.get("modelId")) for cell in cells if cell.get("status") == "passes" and cell.get("listed", True)}
+    named = []
+    for route in (getattr(facts, "routes_document", {}) or {}).get("routes", []):
+        if route.get("valueMultipleKind") not in plan_routes.REPORT_KINDS:
+            continue
+        reports = route.get("independentReports") or []
+        if not reports or not all(report.get("admittedOn") for report in reports):
+            continue
+        models = [model_id for model_id in route.get("modelIds") or [] if model_id in cohort]
+        if not models:
+            continue
+        if all((route.get("plan"), families.get(model_id, model_id)) in passing for model_id in models):
+            continue
+        dates = sorted({str(report["admittedOn"]) for report in reports})
+        named.append(f"{route['id']} (admitted {' and '.join(dates)})")
+    return named
+
+
 def report_cells_markdown(facts):
     """I78 L5: every O71 report cell's verdict, as the build computed it (O81-O87, O93)."""
 
@@ -1516,7 +1546,13 @@ def report_cells_markdown(facts):
     rows = [[cell["provider"], cell["plan"] + ("" if cell.get("listed", True) else " (not listed)"), cell["modelId"] or DASH, cell["unit"], cell["region"],
              str(sum(1 for report in cell["reports"] if report["excluded"] is None)) + f" of {len(cell['reports'])}", cell["status"]]
             for cell in sorted(cells, key=lambda item: (item["provider"], item["plan"], str(item["modelId"]), item["unit"], item["region"]))]
+    carried = _o127_carried_routes(facts, cells)
+    carried_sentence = (
+        f"Routes that keep counting after the 30-day window because their reports were admitted at an earlier release (O127): {series(carried)}.\n\n"
+        if carried else ""
+    )
     return (f"{len(cells)} cells; {passing} pass{'es' if passing == 1 else ''}. A cell on a plan the Plan ranking does not list is evidence only (O85).\n\n"
+            + carried_sentence
             + markdown_table(["Provider", "Plan", "Model", "Unit", "Region", "Eligible reports", "Verdict"], rows))
 
 

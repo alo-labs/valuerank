@@ -5,14 +5,14 @@ Brief: task prompt (WBS 4.1; templates `research/2026-12-17-ember-1-1-admission/
 Carry-forward from the 2026-12-17 template (re-tested in stage 2): Huryn (Max 5x × Fable 5.2, measured 2026-11-19/20, **before this window**), Apprehensive_Sky5123 (Ultra × Fable 5.2, 4-week fit ending 2026-12-02, **partly in window**), orwamahmoud (Ultra × Fable 5.2, provisional tier, 2026-12-13, **in window**). The 5.6 lane's archives borrow Part A: the 2026-12-21 holiday 2x limits and banked reset (re-fetched here fresh).
 
 ## Method and volume
-- Official pages fetched and hashed (`MANIFEST.tsv`, 32 rows): claude.com/pricing, API pricing, changelog, support articles 11145838 / 12429409 / 11647753 / 15424964 / 17007452 / 19096155 / 14552983 / 17506494 (Fable 5.2 launch offers, sitemap-found), anthropic.com/news index, status page, support sitemap (scanned for fable/haiku/limit/reset/launch/offer slugs).
+- Official pages fetched and hashed (`MANIFEST.tsv`, 33 rows: 32 fetched this lane + the carried Huryn copy, see the last section): claude.com/pricing, API pricing, changelog, support articles 11145838 / 12429409 / 11647753 / 15424964 / 17007452 / 19096155 / 14552983 / 17506494 (Fable 5.2 launch offers, sitemap-found), anthropic.com/news index, status page, support sitemap (scanned for fable/haiku/limit/reset/launch/offer slugs).
 - HN Algolia: 6 window queries (2 noise hits) + 3 freshness queries since 2026-12-17 (0 hits). Items quoted from the search JSON itself.
 - Reddit via Arctic Shift: **all four queries failed** (HTTP 500 ×3, HTTP 301 loop ×1). `not-reached.tsv`. reddit.com direct not attempted (no login/bypass per brief).
 - Bluesky (`api.bsky.app`): 4 queries (2 + 0 + 0 + 5 posts). GitHub API: 2 issue searches (1,200 / 54,839 totals; Haiku search needed one retry after a rate-limit 403). Trackers: Wokey, AI Coding Daily homepage. V2EX search (0 relevant); LINUX DO search HTTP 403.
 - Plain web search tool was not available in this session; curl/Algolia/Bluesky/GitHub fetches stand in for it and every query is in `queries.md` (same substitution as the template's stage 1).
 
 Reached: official Anthropic pages, HN, Bluesky, GitHub API (public), Wokey, AI Coding Daily, V2EX.
-Not reached: Reddit (Arctic Shift down — HTTP 500/301 loop), X search (no tool), LINUX DO (HTTP 403), reddit.com direct (not attempted). Stages 2–4 retry Reddit and hunt second observers specifically for these gaps.
+Not reached: Reddit (Arctic Shift down — HTTP 500/301 loop), X search (not attempted: no tool, no login), LINUX DO (HTTP 403), reddit.com direct (not attempted). Stages 2–4 retry Reddit and hunt second observers specifically for these gaps.
 
 ## Part A — plan terms and changes specific to Fable 5.2 / Haiku 5.5 since 2026-12-17 (O77/O83/O99/O105/O111)
 
@@ -43,7 +43,7 @@ Carried from the template (archives in the template lane; re-tested against the 
 | 3 | GitHub #114796 (Claude Max, Fable 5.2 98% + Haiku 2%) | Max (5x or 20x unstated) / Fable 5.2 | 2026-12-07 | 5-hour + week snapshot | "Five-hour limit: 100% · Weekly limit (all models): 15% · Weekly Fable limit: 28%" with "Estimated API cost: $81.86" (17-min session; ~100,200 output, ~4.2M cache reads, ~207,800 cache writes) | 5H/T/M: tier unstated (5x vs 20x), 98/2 model mix, five-hour exhaustion. The weekly snapshot (15% all-models at $81.86) is mixed-model and tier-unstated. Not a report for any cell. |
 | 4 | GitHub #119320 (runaway subagents) | unstated / Fable 5.2 | 2026-12-21 (event 2026-12-18) | week | "exhaustion of approximately 98–99% of my weekly Fable allowance in less than 48 minutes" (47 subagents, 2,571 calls) | L/T: no dollars/tokens, tier unstated. Exhaustion anecdote only. Not a report. |
 | 5 | GitHub #114399 (Ultra) | Ultra / Fable 5.2 | 2026-12-06 | week | "my Fable weekly limit hit 100% (51% of my overall all-models weekly limit)" within a day | L: no dollars/tokens priced. Corroborates the 50% Fable cap shape only. Not a report. |
-| 6 | GitHub #116550 / #113534 / #116642 | $200 plans / unstated or Fable | 2026-12-02..12 | various | fast-consumption complaints (percentages/eviction, some after resets) | T/M/L: no gauge+dollars pairing for one named Fable/Haiku model on one named tier. Not reports. |
+| 6 | GitHub #116550 / #113534 / #116642 (all three also in `reports.json:excludedCandidates`; digitalmatters, row 2, likewise) | $200 plans / unstated or Fable | 2026-12-02..12 | various | fast-consumption complaints (percentages/eviction, some after resets) | T/M/L: no gauge+dollars pairing for one named Fable/Haiku model on one named tier. Not reports. |
 | 7 | Wokey tracker (wokey.ai) | all plans (multi-account) | current week (terms text) | week | weekly API-$ medians by plan (model-mixed); terms text confirms the Dec-21 2x/reset | A: aggregator. Cross-check only (template rule). Not an observer report. |
 | 8 | HN (6 queries) + Bluesky remainder + GitHub Haiku remainder | various | 2026-11-27..12-27 | — | launch news, model-swap PRs (54,839 Haiku hits are routing noise), unpriced percentages | No gauge+dollars pairing for one named Fable 5.2/Haiku 5.5 model on one named tier beyond #1. Not reports. |
 
@@ -57,3 +57,7 @@ Carried from the template (archives in the template lane; re-tested against the 
 - Free (Haiku 5.5 listed, limited usage, no numeric allowance): 0 priced reports. Team standard/premium, Enterprise: 0 priced reports (Enterprise = usage at API rates, no allowance).
 
 Outcome line: Stage 1 confirmed Part A unchanged for Fable 5.2/Haiku 5.5 since 2026-12-17 (Dec-21 holiday terms carried, partition-relevant), re-found the carried orwamahmoud candidate, and found **no new eligible end-user report** for either model; Reddit unreachable (Arctic Shift down).
+
+## Carried-archive copy (Verifier H1, 2026-12-27)
+
+`stage1/supplement/huryn-x-2123650574373605874.json` (SHA-256 `1d71ce2661d8fd4cc06cb80c95bddcfe5fe7cc077053536eabb368630d6df4e7`, 2,993 bytes) was copied byte-identical from `research/2026-12-17-ember-1-1-admission/plan/anthropic/stage1/supplement/` (cmp identical; the source is itself a copy of the 2026-11-26 fxtwitter archive). It was NOT re-fetched; its MANIFEST row keeps the original 2026-11-26T03:32:13Z fetch instant. `reports.json:carriedOutsideWindow[huryn-max5x-fable52-month]` cites it.

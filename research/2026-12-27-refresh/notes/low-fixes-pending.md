@@ -8,3 +8,5 @@
 - v-w1c L1: parse_aicd.py _project_columns single-row branch: drop trailing Penalty header; add single-row test.
 - v-w1c L2: test_parse_aicd.py: add duplicate-header ValueError test.
 - v-w1c L3: notes/wbs1.5-notes.md: "the only descriptive <th> tooltip".
+
+**Status 2026-12-27T09:15Z: all items above verified applied (f-lows-1/1b and later lanes); nothing pending.**

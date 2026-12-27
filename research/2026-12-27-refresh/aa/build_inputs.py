@@ -6,7 +6,7 @@ Writes (research folder only; apply_aa.py writes data/):
   aa_mapping.json (proposal; full 38-row roster), aa_extract.json (proposal),
   coding_agents_manifest.json (proposal, O64) from coding_agents_capture.json,
   footnote-proposal.json + footnote_register.json (proposed register = current + new notes classified),
-  manifest-proposal.json (O64 diff vs data/aa/coding_agents_manifest.json),
+  manifest-proposal.json (O64 diff vs the pinned 303f73b8 manifest copy below),
   aa-leaves.json + missing-aa-leaves.md (step 6), configuration-map-proposal.json.
 Pattern: research/2026-12-17-ember-1-1-admission/aa/build_inputs.py (adapted: HERE-local outputs, no data/ writes).
 """
@@ -21,6 +21,49 @@ GAP = 3
 INDEX_VERSION = "5.1.1"
 BENCHMARK = "Artificial Analysis Intelligence Index v5.1.1"
 CLEAN_DATE = "2026-12-27"
+
+# WBS 2.3 M1 (post-apply, f-w22-post; pinning completed by the M1-rung2 lane, v-f-w22-post M1; moved from the
+# closed 2026-12-17 release folder to aa/pins/ by the Verifier-H fix): the previous-release inputs are pinned to
+# the exact bytes of `git show 303f73b8:<path>` (the committed v3.13.0 data/ blobs and the 2026-12-17 cohort),
+# extracted into aa/pins/ and sha256-asserted before any write. The closed release folder is never read or
+# edited. apply_aa.py has overwritten the data/ copies with the new release, so reading data/ as "previous" would
+# silently zero the O64 diff; pinning makes a rerun idempotent. Provenance note: the 2026-12-17 inventory at HEAD
+# is the pre-fixup proposal (sha256 aefa7170a57f82d7dbc994882007cae8ad12dc4d18c4bbab2f06990d676f7896; its 3
+# Gemini-4-Neon near rows named requiredFamilyModelId gemini-4-neon); the 303f73b8 data/ blob is the post-apply
+# post-fixup file (e64b8750...bf6; gemini-4-neon-medium) and is what is pinned now. Only the 5 inventory header
+# fields are read from the pin, and they are identical in both copies and in the current output, so the swap
+# changes no output byte (asserted in tests).
+PINS = HERE / "pins"
+PREV_MANIFEST_PATH = PINS / "coding_agents_manifest.json"
+PREV_MANIFEST_SHA256 = "b459d0d781fa4c22cc29b5e03c9b0f8e9cb17e1d163562a2018abd811cab5a36"
+PREV_INVENTORY_PATH = PINS / "aa_reconciliation_inventory.json"
+PREV_INVENTORY_SHA256 = "e64b87506cd39a1b9ea5cadfc55d0e71baec32bfa9d0b86f1d680cec88e95bf6"
+PREV_REGISTER_PATH = PINS / "footnote_register.json"
+PREV_REGISTER_SHA256 = "9d4f3f2f92ea8c86d2c7f68310d6f20e0bc29b2e9979d07950a98efc7c121eda"
+PREV_COHORT_PATH = PINS / "previous_cohort.json"
+PREV_COHORT_SHA256 = "5b52f23259ae9785394b9ccb0a61dd79df486410d499d966e7581f62b7446287"
+PINNED_PREVIOUS_INPUTS = ((PREV_MANIFEST_PATH, PREV_MANIFEST_SHA256),
+                          (PREV_INVENTORY_PATH, PREV_INVENTORY_SHA256),
+                          (PREV_REGISTER_PATH, PREV_REGISTER_SHA256),
+                          (PREV_COHORT_PATH, PREV_COHORT_SHA256))
+GENERATED_MANIFEST_REASONS = {
+    "several models in one row (E267)",
+    "another effort or variant of a cohort model, not a cohort configuration",
+    "model outside the cohort (O51)",
+}
+
+def manifest_other_reason(label: str, model: str, multi_model: bool, cohort_models, previous_reason=None) -> str:
+    """WBS 2.3 M1: an `other` row's reason recomputed from the *current* cohort (multi-model row, or a
+    cohort family's other effort/variant, or a model outside the cohort). A previous reason is kept only
+    when it is not one of the generated reasons (a hand-written reason); generated reasons are stale-prone
+    cohort facts and must never be reused across a cohort change."""
+    if previous_reason and previous_reason not in GENERATED_MANIFEST_REASONS:
+        return previous_reason
+    if multi_model:
+        return "several models in one row (E267)"
+    if any(model in (f, f.removeprefix("Claude ")) or model.startswith(f) for f in cohort_models):
+        return "another effort or variant of a cohort model, not a cohort configuration"
+    return "model outside the cohort (O51)"
 
 # WBS 1.2b (E368/E369/E367): the v5.1.1 leaf readers. FrontierCode 2.0 reads the new field
 # `frontiercode20` first, then the old `frontierCode20` (values identical); the bare `frontiercode`
@@ -61,16 +104,14 @@ def parse_tooltip(text: str) -> dict:
 
 
 def main() -> None:
-    # WBS 1.2b pre-flight guard (before any write): build_inputs.py runs only before 2.2's apply_aa.py
-    # applies the new rows to data/. If the data manifest already holds every capture id, the new state
-    # is already applied and rerunning would read it back as "previous" (manifest-proposal would show
-    # 0 new); exit non-zero with nothing written. Checks the data manifest, not the proposal on disk.
-    _data_manifest = json.loads((DATA / "aa" / "coding_agents_manifest.json").read_text())
-    _capture_ids = [row["id"] for row in json.loads((HERE / "coding_agents_capture.json").read_text())["configurations"]]
-    if _capture_ids and all(cid in _data_manifest.get("rows", {}) for cid in _capture_ids):
-        raise SystemExit("build_inputs.py: data/aa/coding_agents_manifest.json already holds every "
-                         "coding_agents_capture id (apply_aa.py has applied the new state); "
-                         "refusing to rerun (WBS 1.2b pre-flight guard)")
+    # WBS 1.2b pre-flight guard, superseded by the WBS 2.3 M1 pin above: the previous manifest is now the
+    # pinned 2026-12-17 copy, so a post-apply rerun is idempotent and the old guard (refuse when data/
+    # already holds every capture id) no longer applies. Before any write, assert the pin intact instead.
+    import hashlib as _hashlib
+    for _pin_path, _pin_sha in PINNED_PREVIOUS_INPUTS:
+        if _hashlib.sha256(_pin_path.read_bytes()).hexdigest() != _pin_sha:
+            raise SystemExit(f"build_inputs.py: pinned previous input {_pin_path.name} ({_pin_path}) "
+                             f"no longer has sha256 {_pin_sha}; refusing to rerun")
     capture = json.loads((HERE / "chart-capture.json").read_text())
     everyone = json.loads((HERE / "cohort.json").read_text())["configurations"]
     cohort = [i for i in everyone if i["chartTier"] != "retained"]
@@ -149,7 +190,7 @@ def main() -> None:
         "frontier": [{"order": i + 1, **strip(p)} for i, p in enumerate(frontier)],
         "near_frontier": [{"order": i + 1, **strip(p), "nearest_frontier_model_name": p["nearest_frontier"]["model_name"], "nearest_frontier_url": p["nearest_frontier"]["url"]} for i, p in enumerate(near)],
         "points": ordered, "rendered_pareto_svg_path": path}
-    prev_inv = json.loads((DATA / "aa_reconciliation_inventory.json").read_text())
+    prev_inv = json.loads(PREV_INVENTORY_PATH.read_text())  # pinned header fields (see PINS above)
 
     def variant(point):
         # Page effort (capture_aa model.effort.slug) where the chart name is bare but the page names an effort
@@ -221,7 +262,7 @@ def main() -> None:
     # ---- Coding Agent Index manifest proposal (O64) ----
     from valuerank import value_v3 as v
     cap = json.loads((HERE / "coding_agents_capture.json").read_text())
-    prev_mani = json.loads((DATA / "aa" / "coding_agents_manifest.json").read_text())
+    prev_mani = json.loads(PREV_MANIFEST_PATH.read_text())  # pinned manifest (sha256 asserted above)
     labels = [r["label"] for r in cap["configurations"]]
     exact = {}
     for item in mapping:
@@ -236,11 +277,11 @@ def main() -> None:
             rows[row["id"]] = {"label": row["label"], "classification": "exact", "configurationId": exact[row["label"]]}; continue
         parsed = v.parse_agent_label(row["label"]); model = (parsed or {}).get("model") or ""
         prev = prev_mani["rows"].get(row["id"]) or {}
-        reason = prev.get("reason")
-        if not reason or prev.get("classification") == "exact":
-            reason = ("several models in one row (E267)" if parsed is None else
-                      "another effort or variant of a cohort model, not a cohort configuration" if any(model in (f, f.removeprefix("Claude ")) or model.startswith(f) for f in cohort_models)
-                      else "model outside the cohort (O51)")
+        # WBS 2.3 M1: recompute from the current cohort for every non-exact row; a previous reason is kept
+        # only when hand-written (not one of the generated reasons). A previous *exact* registration that is
+        # now `other` carries no reason, so it recomputes too (previous_reason=None when prev was exact).
+        reason = manifest_other_reason(row["label"], model, parsed is None, cohort_models,
+                                       None if prev.get("classification") == "exact" else prev.get("reason"))
         rows[row["id"]] = {"label": row["label"], "classification": "other", "reason": reason}
     manifest_doc = {**prev_mani, "reviewedOn": cap["capturedAt"][:10], "rows": dict(sorted(rows.items(), key=lambda kv: kv[1]["label"]))}
     (HERE / "coding_agents_manifest.json").write_text(json.dumps(manifest_doc, indent=2, ensure_ascii=False) + "\n")
@@ -248,14 +289,14 @@ def main() -> None:
     vanished = [i for i in prev_mani["rows"] if i not in {r["id"] for r in cap["configurations"]}]
     relabelled = [{"id": r["id"], "oldLabel": prev_mani["rows"][r["id"]]["label"], "newLabel": r["label"]} for r in cap["configurations"] if r["id"] in prev_mani["rows"] and prev_mani["rows"][r["id"]]["label"] != r["label"]]
     (HERE / "manifest-proposal.json").write_text(json.dumps({
-        "basis": "data/aa/coding_agents_manifest.json compared with coding_agents_capture.json (2026-12-27)",
+        "basis": "pinned previous manifest research/2026-12-17-ember-1-1-admission/aa/coding_agents_manifest.json (sha256 b459d0d781fa4c22cc29b5e03c9b0f8e9cb17e1d163562a2018abd811cab5a36 = 303f73b8:data/aa/coding_agents_manifest.json) compared with coding_agents_capture.json (2026-12-27)",
         "newRows": [{"id": r["id"], "label": r["label"], "proposedClassification": manifest_doc["rows"][r["id"]]["classification"],
                      **({"configurationId": manifest_doc["rows"][r["id"]].get("configurationId")} if manifest_doc["rows"][r["id"]]["classification"] == "exact" else {"reason": manifest_doc["rows"][r["id"]].get("reason")})} for r in new_ids],
         "relabelledRows": relabelled, "vanishedRows": [{"id": i, **prev_mani["rows"][i]} for i in vanished],
         "exactRegistrations": {lab: cid for lab, cid in sorted(exact.items())}}, indent=2, ensure_ascii=False) + "\n")
 
     # ---- Footnotes / notes classification (O100, O103, O106, O108, O109) ----
-    register = json.loads((DATA / "aa" / "aa_footnote_register.json").read_text())
+    register = json.loads(PREV_REGISTER_PATH.read_text())  # pinned register (see PINS above)
     surface_notes = {}  # text -> list of surfaces
     def add(text, surface):
         if text: surface_notes.setdefault(text, []).append(surface)
@@ -290,7 +331,7 @@ def main() -> None:
                               "reason": "PROPOSED (unreviewed): names no pricing term; E4/editor must confirm classification before applying the register.",
                               "surfaces": sorted(set(surfaces))})
     (HERE / "footnote-proposal.json").write_text(json.dumps({
-        "basis": "Every distinct note text across chart footnotes/tooltips, cost-chart legend+rows, model pages (aa-pages.json) and Coding Agent Index (coding_agents_capture.json), classified by exact text against data/aa/aa_footnote_register.json.",
+        "basis": "Every distinct note text across chart footnotes/tooltips, cost-chart legend+rows, model pages (aa-pages.json) and Coding Agent Index (coding_agents_capture.json), classified by exact text against the pinned 303f73b8 footnote register research/2026-12-17-ember-1-1-admission/aa/footnote_register.json (sha256 9d4f3f2f92ea8c86d2c7f68310d6f20e0bc29b2e9979d07950a98efc7c121eda = 303f73b8:data/aa/aa_footnote_register.json).",
         "alreadyRegistered": sorted(surface_notes.keys() & known.keys()),
         "newNotes": new_notes,
         "allSurfaces": {t: sorted(set(s)) for t, s in sorted(surface_notes.items())}}, indent=2, ensure_ascii=False) + "\n")
@@ -317,7 +358,7 @@ def main() -> None:
     # configuration-map labels: use mapping displayName; check chart presence (Dec03 pattern)
     leaves_doc, missing_lines = {}, ["# Missing AA leaves and basket components per new configuration (2026-12-27)", "",
                                      f"New configurations = entered the cohort at this capture (not in the 2026-12-17 cohort). Page values are AA's published fractions/scores on aa-pages.json (captured {pages_doc['capturedAt'][:10]}).", ""]
-    new_ids = [r["id"] for r in everyone if r["id"] not in {c["id"] for c in json.loads((ROOT / "research" / "2026-12-17-ember-1-1-admission" / "aa" / "cohort.json").read_text())["configurations"]}]
+    new_ids = [r["id"] for r in everyone if r["id"] not in {c["id"] for c in json.loads(PREV_COHORT_PATH.read_text())["configurations"]}]
     for cid in new_ids:
         model = pages[cid]; item = next(r for r in everyone if r["id"] == cid)
         leaf_vals = {label: leaf_field_value(model, label) for label, _fields in leaves_cfg}

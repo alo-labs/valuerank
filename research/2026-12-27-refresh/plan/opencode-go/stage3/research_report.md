@@ -28,15 +28,15 @@ No (model × Go plan) cell has any eligible in-window report, let alone two conc
 No gauge+dollars pair for one named cohort model on one named Go tier exists in stages 1–3. Provider-published quotas (the $15/$60 limits) are terms, never measurements.
 
 ## 3. Per-cell verdicts [arith where shown]
-- GPT-6 Luna × Go / Go Plus / Go Teams: 0 eligible reports (O86 n/a). Published limits $15/$60/$20 stand as Part A terms.
-- Muse Ember 1.1 × Go / Go Plus / Go Teams: 0 eligible reports (O86 n/a). Model added 2026-12-16; published limits $60/$240/$65.
-- Disputed Hy4.1 flash row × Go / Go Plus / Go Teams: 0 eligible reports; row not credited to cohort Tencent Hy4 Flash (O8).
+- GPT-6 Luna × Go / Go Plus / Go Teams: 0 eligible reports among reached venues (Reddit via Arctic Shift HTTP 500, X, LINUX DO HTTP 403 unreachable) (O86 n/a). Published limits $15/$60/$20 stand as Part A terms.
+- Muse Ember 1.1 × Go / Go Plus / Go Teams: 0 eligible reports among reached venues (Reddit via Arctic Shift HTTP 500, X, LINUX DO HTTP 403 unreachable) (O86 n/a). Model added 2026-12-16; published limits $60/$240/$65.
+- Disputed Hy4.1 flash row × Go / Go Plus / Go Teams: 0 eligible reports among reached venues (Reddit via Arctic Shift HTTP 500, X, LINUX DO HTTP 403 unreachable); row not credited to cohort Tencent Hy4 Flash (O8).
 
 ## Introduction
-This report answers one question for the December ValueRank refresh: what do end users measurably get, at API list prices, for the cohort models OpenCode Go serves on each Go plan, and did OpenCode Go change any limit, price, metering or availability term since 2026-12-17? It is stage 3 (Silver Bullet Deep Research, deep mode) of a four-stage search; stages 1–2 archives are the retrieval base and every quote below was checked as an exact substring of its archived copy.
+This report answers one question for the December ValueRank refresh: what do end users measurably get, at API list prices, for the cohort models OpenCode Go serves on each Go plan, and did OpenCode Go change any limit, price, metering or availability term since 2026-12-17? It is stage 3 (Silver Bullet Deep Research, deep mode) of a four-stage search; stages 1–2 archives are the retrieval base and every quote below was checked against its archived copy (10/11 raw-exact; the 11th, the Bluesky rename quote, is JSON-escaped in the raw bytes and exact against the parsed post text, see README.md).
 
 ## Methodology
-Mode `deep`, research type `default`, all nine phases through DR-PACKAGE with two critique cycles (`critique.md`). search-cli was not installed, so retrieval fell back to curl against public endpoints (HN Algolia, Bluesky, OpenCode Go docs/API, GitHub), recorded in `run_manifest.json`. Quotes were verified as substrings of the stage-1/2 archived copies (11 of 11 after one correction to the archived bytes); claims were verified with the skill's `verify_claim_support.py` (log in `validation/`).
+Mode `deep`, research type `default`, all nine phases through DR-PACKAGE with two critique cycles (`critique.md`). search-cli was not installed, so retrieval fell back to curl against public endpoints (HN Algolia, Bluesky, OpenCode Go docs/API, GitHub), recorded in `run_manifest.json`. Quotes were verified against the stage-1/2 archived copies (10/11 raw-exact after one correction to the archived bytes; the 11th exact against the parsed text after JSON unescaping, see README.md); claims were verified with the skill's `verify_claim_support.py` (log in `validation/`).
 
 ## Main Analysis
 See sections 1–3 above: plan terms and the O8 dispute, in-window candidates and their screens, and per-cell verdicts.

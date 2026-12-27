@@ -99,12 +99,17 @@ def vanished_inspection_lines(rows):
     return lines
 
 def vanished_problems(rows, exact_registrations):
-    """Fail only a vanished exact registration of a cohort configuration with no recorded reason."""
+    """Fail a vanished exact registration with no recorded reason, and any malformed exact row
+    carrying no configurationId anywhere (v-w22-apply L2: neither on the row nor via
+    exactRegistrations) -- an unbound exact row cannot be inspected, reason or not."""
     problems=[]
     for r in rows:
         config_id=r.get("configurationId") or exact_registrations.get(r.get("label"))
         is_exact = r.get("classification")=="exact" or config_id is not None
-        if is_exact and config_id and not r.get("reason"):
+        if is_exact and not config_id:
+            problems.append(f"vanished malformed exact row id={r.get('id')} label={r.get('label')!r} "
+                            f"has no configurationId (row or exactRegistrations)")
+        elif is_exact and config_id and not r.get("reason"):
             problems.append(f"vanished exact registration id={r.get('id')} label={r.get('label')!r} "
                             f"configurationId={config_id} has no recorded reason")
     return problems

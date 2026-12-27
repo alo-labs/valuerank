@@ -111,6 +111,22 @@ def test_vanished_rows_inspected_and_reasoned_ones_pass():
     assert verify_aa.vanished_problems(rows, {}) == []
 
 
+def test_vanished_malformed_exact_row_without_any_configuration_id_fails():
+    """v-w22-apply L2: an exact row with no configurationId anywhere (not on the row, not via
+    exactRegistrations) is malformed and must be rejected, reason or not."""
+    rows = [{"id": "d", "label": "Agent - Ghost Model (Max)", "classification": "exact"}]
+    problems = verify_aa.vanished_problems(rows, {})
+    assert problems and any("Ghost Model" in p or "configurationId" in p for p in problems)
+    # an exact row bound via exactRegistrations but carrying no reason still fails (existing rule)
+    rows2 = [{"id": "e", "label": "Agent - Bound Model (Max)", "classification": "exact",
+              "reason": "agent retired"}]
+    assert verify_aa.vanished_problems(rows2, {})  # bound nowhere -> malformed, reason does not cure it
+    # and a well-formed exact row with a reason passes
+    rows3 = [{"id": "f", "label": "Agent - Bound Model (Max)", "classification": "exact",
+              "configurationId": "some-model", "reason": "agent retired"}]
+    assert verify_aa.vanished_problems(rows3, {}) == []
+
+
 def test_vanished_exact_registration_without_reason_fails():
     rows = [{"id": "b", "label": "Agent - Exact Model (Max)", "classification": "exact",
              "configurationId": "some-model"}]  # no reason recorded
@@ -167,6 +183,15 @@ def test_verify_source_has_no_count_literals_or_old_folder_paths():
                   '==["Muse Ember 1.1 (max)"]']:
         assert token not in source, token
     assert not re.search(r"\b164\b", source)
+    # v-w22-apply L1: the ban must also catch spaced equality and the chart-count word;
+    # prove the patterns bite on synthetic bad source (the old token list missed both).
+    synthetic = 'check(len(retained) == 13, "all 108 circles plotted")'
+    old_tokens = ["==13", "==164", "len(retained)==9"]
+    assert not any(t in synthetic for t in old_tokens)  # documents the old miss
+    assert re.search(r"==\s*13\b", synthetic) and re.search(r"\b108\b", synthetic)
+    assert not re.search(r"==\s*13\b", source), "spaced == 13 in verify_aa.py"
+    assert not re.search(r"\b108\b", source), "\\b108\\b in verify_aa.py"
+    assert not re.search(r"==\s*164\b|\b164\b", source)
 
 
 def test_apply_aa_docstring_names_2026_12_27_folder():

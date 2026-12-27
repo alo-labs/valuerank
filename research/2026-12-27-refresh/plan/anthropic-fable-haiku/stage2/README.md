@@ -37,3 +37,7 @@ Confirmed: **no second firm observer** for Ultra × Fable 5.2 exists in reached 
 - Free / Team / Enterprise rows: 0 priced reports (Enterprise remains usage-at-API-rates).
 
 Outcome line: Stage 2 re-tested the carried Fable readings against the new window and the Dec-21 split (all pre-split; Huryn drops out as pre-window; the Ultra pair stays discordant), confirmed no Haiku priced reading exists in reached venues, and found no new limit/price change. Ladder continues to stages 3–4 as briefed (all four stages run regardless).
+
+## MANIFEST note (Verifier L1, 2026-12-27)
+
+`MANIFEST.tsv` originally listed `gh-cc-issue-119320.json` and `gh-cc-issue-114796.json` twice (re-fetches of identical bytes at 07:51:44/07:51:49Z and 07:51:46/07:51:51Z). The later duplicate rows were removed; the first-fetch rows stay (20 distinct archive files, 20 rows, SHA-256 unchanged). Stage 4's MANIFEST lost 13 duplicated vault-note rows the same way (71 rows -> 58 distinct); the original 133-row total across stages therefore reads 119 rows (95 distinct SHA-256 values, since stages 2-4 carry byte-identical copies of stage-1/2 archives by design).

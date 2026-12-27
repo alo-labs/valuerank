@@ -36,20 +36,20 @@ Reached: Go docs + model-list API (fresh re-read unchanged), AA Hy4 page, t3code
 
 | # | Plan | Model | Verdict |
 |---|---|---|---|
-| 1 | OpenCode Go | GPT-6 Luna | 0 eligible; no route change (published $15 stands) |
-| 2 | Go Plus | GPT-6 Luna | 0 eligible; not Plan-basis |
-| 3 | Go Teams | GPT-6 Luna | 0 eligible; not Plan-basis |
-| 4 | OpenCode Go | Muse Ember 1.1 | 0 eligible; no route change (E378 routes are 4.3's) |
-| 5 | Go Plus | Muse Ember 1.1 | 0 eligible; not Plan-basis |
-| 6 | Go Teams | Muse Ember 1.1 | 0 eligible; not Plan-basis |
-| 7 | OpenCode Go | Tencent Hy4 Flash (disputed) | 0 eligible; O8 no route |
-| 8 | Go Plus | Tencent Hy4 Flash (disputed) | 0 eligible; O8 no route |
-| 9 | Go Teams | Tencent Hy4 Flash (disputed) | 0 eligible; O8 no route |
+| 1 | OpenCode Go | GPT-6 Luna | 0 eligible among reached venues; no route change (published $15 stands) |
+| 2 | Go Plus | GPT-6 Luna | 0 eligible among reached venues; not Plan-basis |
+| 3 | Go Teams | GPT-6 Luna | 0 eligible among reached venues; not Plan-basis |
+| 4 | OpenCode Go | Muse Ember 1.1 | 0 eligible among reached venues; no route change (E378 routes are 4.3's) |
+| 5 | Go Plus | Muse Ember 1.1 | 0 eligible among reached venues; not Plan-basis |
+| 6 | Go Teams | Muse Ember 1.1 | 0 eligible among reached venues; not Plan-basis |
+| 7 | OpenCode Go | Tencent Hy4 Flash (disputed) | 0 eligible among reached venues; O8 no route |
+| 8 | Go Plus | Tencent Hy4 Flash (disputed) | 0 eligible among reached venues; O8 no route |
+| 9 | Go Teams | Tencent Hy4 Flash (disputed) | 0 eligible among reached venues; O8 no route |
 
 ## What stage 4 added
 
-(1) A completed 16-step HyperResearch run through `run verify` + `run finish` (passed/done). (2) Independent re-verification that no eligible observer exists in reached venues, including a fresh HN/Bluesky sweep this run (0 hits; Arctic retry 500) and a fresh API/docs re-read (unchanged). (3) The contradiction between identical Hy4 token prices and different name/date recorded as the O8 dispute that decides the Hy4 cells. (4) Freshness re-confirmed: no new limit change since stage 1.
+(1) A completed 16-step HyperResearch run through `run verify` + `run finish` (passed/done). (2) Independent re-verification that no eligible observer exists among reached venues (Reddit via Arctic Shift HTTP 500, X, LINUX DO HTTP 403 unreachable), including a fresh HN/Bluesky sweep this run (0 hits; Arctic retry 500) and a fresh API/docs re-read (unchanged). (3) The contradiction between identical Hy4 token prices and different name/date recorded as the O8 dispute that decides the Hy4 cells. (4) Freshness re-confirmed: no new limit change since stage 1.
 
-**Qualifying reports found? No** (no eligible report in any cell; verdicts inherited from Stages 1–3 unchanged).
+**Qualifying reports found? No** (no eligible report among reached venues (Reddit via Arctic Shift HTTP 500, X, LINUX DO HTTP 403 unreachable) in any cell; verdicts inherited from Stages 1–3 unchanged).
 
 Outcome: HyperResearch full tier, 16 steps by hand, run verify PASSED and run finish status done; browser-fetcher skipped (no real browser). No `claude -p` used and no re-authentication attempted.

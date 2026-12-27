@@ -6,7 +6,7 @@ Lane: v3.14.0 refresh, provider Anthropic (slug `anthropic`), incremental cohort
 
 ## Stage outcomes (in order)
 
-1. **Plain web search**: done (`stage1/README.md`). 32 archives SHA-256 verified. Part A confirmed unchanged for these models; HN/Bluesky/GitHub sweeps re-found the carried orwamahmoud candidate, no new eligible report; Arctic Shift (Reddit) down, LINUX DO 403.
+1. **Plain web search**: done (`stage1/README.md`). 32 archives SHA-256 verified (plus the carried Huryn archive copied in under `stage1/supplement/`, see `stage1/README.md`). Part A confirmed unchanged for these models; HN/Bluesky/GitHub sweeps re-found the carried orwamahmoud candidate, no new eligible report; Arctic Shift (Reddit) down, LINUX DO 403.
 2. **Claude's Deep Research** (method by hand): done (`stage2/README.md`). Carried readings re-tested against the new window and the Dec-21 split (Huryn pre-window; Apprehensive partly in window; orwamahmoud provisional; Ultra pair discordant); SemiAnalysis O130 re-read (figures unchanged); five GitHub candidates screened. 0 admitting pairs.
 3. **Silver Bullet's Deep Research** (deep mode): done (`stage3/README.md`). 15/15 quotes substring-verified; 11/11 claims supported; `validate_report` PASSED with 2 warnings. 0 admitting pairs.
 4. **HyperResearch**: done (`stage4/README.md`). Full-tier 16-step run by hand (run `plan-allowance-anthropic-fable-haiku-334a6a`); `run verify` PASSED (14/14), `run finish` done; browser-fetcher skipped (no real browser). Fresh sweep 0 priced hits; Arctic retry 301 loop. No qualifying report added; verdicts unchanged.
@@ -28,9 +28,9 @@ Lane: v3.14.0 refresh, provider Anthropic (slug `anthropic`), incremental cohort
 
 Ten rows named (six Pro/Max cells and four plan-scope rows). No cell is admitted. Existing routes stand unchanged (Fable 5.2/Haiku 5.5 common-Opus-5.5 assumption routes).
 
-## Part A findings (typed change records proposed in `reports.json`; not written to `data/`)
+## Part A findings (change-record entry in `reports.json`; confirmation only, `proposeToRegistry: false`; not written to `data/`)
 
-- **No Fable-5.2- or Haiku-5.5-specific change since 2026-12-17.** Fable 5.2 on Pro remains usage-credits only (Max/Ultra/premium seats: included up to 50% of weekly limits); Haiku 5.5 listed included on Free/Pro/Max/Ultra with no numeric allowance. API prices unchanged (Fable 5.2 $8/$40, Haiku 5.5 tiered $0.10/$0.50 input per MTok, cache rates identical); plan prices unchanged (Pro $20/$17 annual, Max 5x $100, Ultra $200, Team $20/$100 per seat annual, Enterprise $20/seat + API-rate usage). One **confirmation** record is proposed (no change) so the build does not re-propose it.
+- **No Fable-5.2- or Haiku-5.5-specific change since 2026-12-17.** Fable 5.2 on Pro remains usage-credits only (Max/Ultra/premium seats: included up to 50% of weekly limits); Haiku 5.5 listed included on Free/Pro/Max/Ultra with no numeric allowance. API prices unchanged (Fable 5.2 $8/$40, Haiku 5.5 tiered $0.10/$0.50 input per MTok, cache rates identical); plan prices unchanged (Pro $20/$17 annual, Max 5x $100, Ultra $200, Team $20/$100 per seat annual, Enterprise $20/seat + API-rate usage). One **confirmation-only** entry is recorded (`proposeToRegistry: false`, no change; WBS 4.3 must not ingest it as a change record; its `plans` list covers only the Fable-credits scope, Pro / Team standard / Enterprise standard-legacy; `modelIds: [claude-fable-5-2]`, so applies() reaches Pro, Team standard and Enterprise standard-legacy x Fable 5.2 only) so the build does not re-propose it.
 - **Carried (typed by the 5.6 lane, re-fetched here): temporary 2x limits 2026-12-21 → 2027-01-03 16:00 PT** (limit, favourable): "usage counts half as much toward your five-hour and weekly limits" on Pro/Max/Ultra/Team/seat-Enterprise. Partition-relevant here too (O83): a reading measured after 2026-12-21 sits in the post-split partition (doubled limits) and cannot pair with pre-split readings. All carried Fable readings in this window are pre-split.
 - **Carried: one banked reset, usable to 2026-12-24 23:59 PT** (reset): readings using it in-span are excluded (O112); spanning-without-stated-use stays flagged (O111).
 
@@ -44,7 +44,7 @@ Ten rows named (six Pro/Max cells and four plan-scope rows). No cell is admitted
 
 ## Gaps and notes for the build (not changed here)
 
-- **Reddit unreachable in all four stages** (Arctic Shift HTTP 500 / 301 loop); X search unavailable; LINUX DO 403. A pre-Dec-21 priced Haiku reading or a second firm Fable observer on Reddit/X would have been missed — declared, venue-bounded.
+- **Reddit unreachable in all four stages** (Arctic Shift HTTP 500 / 301 loop); X search not attempted (no tool, no login); LINUX DO 403. A pre-Dec-21 priced Haiku reading or a second firm Fable observer on Reddit/X would have been missed — declared, venue-bounded.
 - **Post-split partition is empty**: re-run these cells after 2027-01-03 (standing limits resume) in the next refresh. Until then, existing assumption routes stand; no new route is proposed by this lane.
 - No WebSearch tool in this Pi session; stage 1 used direct HTTP/API fetches (same substitution as the template lanes). Stage-4 `claude -p` not used; no re-authentication.
 - Numerators for future repricing are in `reports.json` notes (archived API pricing page, SHA-256 verified).

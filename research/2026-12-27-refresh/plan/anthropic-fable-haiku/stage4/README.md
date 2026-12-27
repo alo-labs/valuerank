@@ -4,7 +4,7 @@ Vault `stage4/hr-vault` (inside the owned lane folder), tag `plan-allowance-anth
 
 ## Method and volume
 
-Headless fetches only (direct HTTP + venue APIs), no cookies/tokens/logins, no Cloudflare bypass. The vault holds 14 notes tagged with this run: 10 imported evidence notes (claude.com pricing, API pricing, Fable-on-plan article, Holiday 2026 promotion article, GitHub #114796/#119769/#119320/#114399, Bluesky orwamahmoud, Wokey cross-check) plus 3 fresh-sweep notes and the final report. **Raw pages archived** in `archive/` (10 imports + 5 fresh) plus 14 vault notes in `notes/`, the final report and the run artifacts, all hashed in `MANIFEST.tsv` (71 rows); unreachable items in `not-reached.tsv`; queries in `queries.md`. Honest volume note: the full profile's 55–80 source target was **not met by padding** — the cardinality rule caps primary fetches at 15 (10 imports + 5 fresh) and this is a thin corpus; coverage gaps are declared in `run/temp/coverage-gaps.md`, not hidden. Non-HyperResearch search: `hyperresearch research` returns `NO_SEARCH` under the builtin provider ("Use your agent's built-in search, then pipe URLs into fetch"); this Pi lane has no WebSearch tool, so URLs came from the stage-1–3 API sweeps plus the fresh stage-4 sweep, disclosed in `run/temp/search-plan.md`.
+Headless fetches only (direct HTTP + venue APIs), no cookies/tokens/logins, no Cloudflare bypass. The vault holds 14 notes tagged with this run: 10 imported evidence notes (claude.com pricing, API pricing, Fable-on-plan article, Holiday 2026 promotion article, GitHub #114796/#119769/#119320/#114399, Bluesky orwamahmoud, Wokey cross-check) plus 3 fresh-sweep notes and the final report. **Raw pages archived** in `archive/` (10 imports + 5 fresh) plus 14 vault notes in `notes/`, the final report and the run artifacts, all hashed in `MANIFEST.tsv` (58 distinct rows after the Verifier-L1 dedupe of 13 duplicated vault-note rows; 71 before); unreachable items in `not-reached.tsv`; queries in `queries.md`. Honest volume note: the full profile's 55–80 source target was **not met by padding** — the cardinality rule caps primary fetches at 15 (10 imports + 5 fresh) and this is a thin corpus; coverage gaps are declared in `run/temp/coverage-gaps.md`, not hidden. Non-HyperResearch search: `hyperresearch research` returns `NO_SEARCH` under the builtin provider ("Use your agent's built-in search, then pipe URLs into fetch"); this Pi lane has no WebSearch tool, so URLs came from the stage-1–3 API sweeps plus the fresh stage-4 sweep, disclosed in `run/temp/search-plan.md`.
 
 Two pipeline repairs were needed and are recorded here rather than hidden: the first `run verify` failed quote-integrity on one verbatim pricing-page span (the vault note paraphrased it), corrected by quoting the span verbatim in the note and re-syncing — verify then PASSED 14/14; and the first `levers render` call missed its required vault_tag argument, supplied on retry. The `levers render` step was run, as verify requires the shims.
 
@@ -45,8 +45,9 @@ Reached: claude.com pricing (Pro $20/Fable credits, Max 5x $100, Ultra $200/10x,
 | 5 | Max 5x | Haiku 5.5 | 0 eligible; no route change |
 | 6 | Max 20x (Ultra) | Haiku 5.5 | 0 eligible; no route change |
 | 7 | Free | Haiku 5.5 (listed) | 0 priced reports; no Plan row |
-| 8 | Team standard / premium | Fable 5.2, Haiku 5.5 | 0 priced reports; no route change |
-| 9 | Enterprise | both | Usage at API rates; no Plan basis |
+| 8 | Team standard seat ($20) | Fable 5.2 (credits only), Haiku 5.5 | 0 priced reports; no Plan route (O224) |
+| 9 | Team premium seat ($100) | Fable 5.2, Haiku 5.5 | 0 priced reports; no route change |
+| 10 | Enterprise | both | Usage at API rates; no Plan basis |
 
 ## What stage 4 added
 
@@ -55,3 +56,8 @@ Reached: claude.com pricing (Pro $20/Fable credits, Max 5x $100, Ultra $200/10x,
 **Qualifying reports found? No** (no admitting pair in any cell; verdicts inherited from Stages 1–3 unchanged).
 
 Outcome: HyperResearch full tier, 16 steps by hand, run verify PASSED and run finish status done; browser-fetcher skipped (no real browser). No `claude -p` used and no re-authentication attempted.
+
+## Verifier-fix notes (2026-12-27)
+
+- L2: the per-cell table above now uses the 10-row standard (Team standard seat and Team premium seat separate, as in `reports.json` cells and the root README). `final_report.md` and its vault/notes copies are hashed pipeline artifacts (run-verify passed on them) and were deliberately NOT edited: their table keeps one combined "Team standard / premium seats" row, which carries the same two verdicts ("0 priced reports"; Fable on standard seats credits-only).
+- L1: `MANIFEST.tsv` now lists 58 distinct rows (13 duplicated vault-note rows removed; no file or hash changed).
