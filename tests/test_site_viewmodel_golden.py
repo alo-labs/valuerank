@@ -389,7 +389,12 @@ def test_plans_document(bundle, v3, synthetic):
     assert unrouted["notRanked"] and unrouted["routeId"] is None and unrouted["planUsd"] is None and unrouted["rank"]["plan"] is None
     opus = next(c for c in plans["candidates"] if c["slug"] == "claude-opus-5-5")
     assert opus["measuredOnly"]["status"] == "measured, target-workload unmatched" and "workload-unmatched" in opus["flags"]
-    assert plans["workedExample"] == {"slugs": ["claude-opus-5-5", "gpt-6-1-sol"]}
+    # Derived, not hardcoded (blocker 1): measured/estimate-routed rows first, then Plan rank (ties by slug).
+    eligible = [m for m in bundle.rankings["models"] if m["rankingEligible"] and m["rank"]["plan"] is not None and m["cost"]["route"] is not None]
+    preferred = [m for m in eligible if m["cost"]["route"]["grade"] in ("measured", "estimate")]
+    ordered = sorted(preferred or eligible, key=lambda m: (m["rank"]["plan"], m["slug"]))
+    expected_slugs = [ordered[0]["slug"], next(m["slug"] for m in ordered[1:] if m["developer"] != ordered[0]["developer"])] if ordered else []
+    assert plans["workedExample"] == {"slugs": expected_slugs}
 
 
 def test_benchmarks_document(bundle, v3):
@@ -468,12 +473,34 @@ def test_model_page(bundle):
     assert all(r["developer"] == "OpenAI" and r["slug"] != "gpt-6-1-sol" for r in page["related"])
 
 
+
+def _scored_multiple(bundle, slug, route):
+    """The multiple a row's Plan cost is scored at: the registry route's comparison multiple (E74 lower bound when a
+    range is recorded), or, for a pooled report group (``#m<n>`` candidate, O87/E102), the geometric-mean pool of its
+    surviving independent reports, read from the score document's own plan row and bounded by those reports."""
+
+    selected = next(r for r in json.loads((bundle.data / "scores.json").read_text())["v3"]["rows"] if r["id"].replace(".", "-") == slug)["plan"]
+    if "#" not in selected["routeId"]:
+        assert selected["multiple"] == plan_routes.comparison_multiple(route)
+        return plan_routes.comparison_multiple(route)
+    reports = [report["multiple"] for report in route["independentReports"]]
+    assert min(reports) <= selected["multiple"] <= max(reports)
+    return selected["multiple"]
+
+
 def test_plans_page(bundle):
     page = viewmodel.plans_page(bundle)
     assert page["plansJson"] is bundle.plans
-    opus, sol = page["workedExample"]["models"]
-    assert (opus["slug"], sol["slug"]) == ("claude-opus-5-5", "gpt-6-1-sol")
-    assert opus["planUsd"] == pytest.approx(opus["apiUsd"] / opus["valueMultiple"])
+    assert [m["slug"] for m in page["workedExample"]["models"]] == bundle.plans["workedExample"]["slugs"]
+    # x-72b rework: unconditional, over every worked-example model, at the multiple the cost is scored at (E74 lower bound).
+    registry = {route["id"]: route for route in json.loads((bundle.data / "plan_cost_routes.json").read_text())["routes"]}
+    by_slug = {m["slug"]: m for m in bundle.rankings["models"]}
+    assert page["workedExample"]["models"]
+    for model in page["workedExample"]["models"]:
+        route = registry[by_slug[model["slug"]]["cost"]["route"]["id"]]
+        assert model["comparisonMultiple"] == _scored_multiple(bundle, model["slug"], route)
+        assert model["planUsd"] == pytest.approx(model["apiUsd"] / model["comparisonMultiple"])
+        assert model["valueMultipleLower"] == route.get("valueMultipleLower")
     assert list(page["routesByProvider"]) == sorted(page["routesByProvider"])
 
 

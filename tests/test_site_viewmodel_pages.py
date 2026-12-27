@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from valuerank import plan_routes
 from valuerank.paths import DATA
 from valuerank.site import export, viewmodel
 
@@ -133,12 +134,99 @@ def test_rankings_columns_use_the_script_catalogue_keys(bundle):
     assert [c["key"] for c in columns if c["default"]] == keys[:7]
 
 
+def _expected_worked_example_slugs(models):
+    """The documented derivation rule, recomputed independently of the implementation.
+
+    Prefer rows whose route grade is measured or estimate over assumption-graded rows,
+    then order by Plan rank (ties by slug); take the first row, then the first later row
+    from a different developer."""
+    def ordered(rows):
+        preferred = [m for m in rows if m["cost"]["route"]["grade"] in ("measured", "estimate")]
+        pool = preferred or rows
+        return sorted(pool, key=lambda m: (m["rank"]["plan"], m["slug"]))
+    eligible = [m for m in models if m["rankingEligible"] and m["rank"]["plan"] is not None and m["cost"]["route"] is not None]
+    ranked = ordered(eligible)
+    if not ranked:
+        return []
+    first = ranked[0]
+    second = next((m for m in ranked[1:] if m["developer"] != first["developer"]), None)
+    return [first["slug"]] + ([second["slug"]] if second else [])
+
+
+
+def _scored_multiple(bundle, slug, route):
+    """The multiple a row's Plan cost is scored at: the registry route's comparison multiple (E74 lower bound when a
+    range is recorded), or, for a pooled report group (``#m<n>`` candidate, O87/E102), the geometric-mean pool of its
+    surviving independent reports, read from the score document's own plan row and bounded by those reports."""
+
+    selected = next(r for r in json.loads((bundle.data / "scores.json").read_text())["v3"]["rows"] if r["id"].replace(".", "-") == slug)["plan"]
+    if "#" not in selected["routeId"]:
+        assert selected["multiple"] == plan_routes.comparison_multiple(route)
+        return plan_routes.comparison_multiple(route)
+    reports = [report["multiple"] for report in route["independentReports"]]
+    assert min(reports) <= selected["multiple"] <= max(reports)
+    return selected["multiple"]
+
+
 def test_plans_worked_example_has_a_models_list(bundle):
     example = viewmodel.plans_page(bundle)["workedExample"]
-    assert [m["slug"] for m in example["models"]] == ["claude-opus-5-5", "gpt-6-1-sol"]
-    sol = example["models"][1]
-    assert set(sol) >= {"slug", "name", "apiUsd", "valueMultiple", "planUsd", "routeLabel", "grade", "evidenceLabel", "planFeeUsd"}
-    assert sol["planUsd"] == pytest.approx(sol["apiUsd"] / sol["valueMultiple"])
+    expected = _expected_worked_example_slugs(bundle.rankings["models"])
+    assert [m["slug"] for m in example["models"]] == expected
+    assert bundle.plans["workedExample"] == {"slugs": expected}
+    assert {"slug", "name", "apiUsd", "valueMultiple", "planUsd", "routeLabel", "grade", "evidenceLabel", "planFeeUsd"} <= set(example["models"][0])
+    # x-72b rework: the identity is asserted for EVERY worked-example row, unconditionally. The cost is scored at the
+    # route's comparison multiple (its E74 lower bound when a range is recorded), so that multiple is what is exposed.
+    registry = {route["id"]: route for route in json.loads((bundle.data / "plan_cost_routes.json").read_text())["routes"]}
+    by_slug = {m["slug"]: m for m in bundle.rankings["models"]}
+    assert example["models"]
+    for model in example["models"]:
+        route = registry[by_slug[model["slug"]]["cost"]["route"]["id"]]
+        assert model["comparisonMultiple"] == _scored_multiple(bundle, model["slug"], route)
+        assert model["planUsd"] == pytest.approx(model["apiUsd"] / model["comparisonMultiple"])
+        assert model["valueMultipleLower"] == route.get("valueMultipleLower")
+        if "valueMultipleLower" in route:
+            assert model["comparisonMultiple"] == route["valueMultipleLower"] <= model["valueMultiple"]
+
+
+def test_model_page_selected_route_row_is_scored_at_the_plan_row_multiple(bundle):
+    """v-72b2 Medium: a model page's selected route row shows the multiple its Plan cost was scored at (the plan row's
+    own multiple, a pooled ``#m<n>`` multiple included) and that cost; every row divides out at its displayed multiple."""
+
+    rows = {r["id"].replace(".", "-"): r for r in json.loads((bundle.data / "scores.json").read_text())["v3"]["rows"]}
+    selected_rows = 0
+    for slug, page in bundle.models.items():
+        for plan in page["plans"]:
+            if plan["usdPerRun"] is not None:
+                assert plan["usdPerRun"] == pytest.approx(page["cost"]["apiUsd"] / plan["comparisonMultiple"])
+            if not plan["selected"]:
+                continue
+            selected_rows += 1
+            scored = rows[slug]["plan"]
+            assert plan["comparisonMultiple"] == scored["multiple"], (slug, scored["routeId"])
+            assert plan["usdPerRun"] == pytest.approx(page["cost"]["planUsd"]), (slug, scored["routeId"])
+    assert selected_rows
+
+
+def test_plans_page_survives_removal_of_the_first_worked_example_slug(bundle):
+    """Blocker 1: the example is derived, so un-ranking the first-chosen slug cannot KeyError."""
+    first_slug = bundle.plans["workedExample"]["slugs"][0]
+    rankings = json.loads(json.dumps(bundle.rankings))
+    plans = json.loads(json.dumps(bundle.plans))
+    removed = next(m for m in rankings["models"] if m["slug"] == first_slug)
+    assert removed["cost"]["route"] is not None and removed["rank"]["plan"] is not None
+    # Remove the row from the ranking entirely, and clear its route elsewhere, as a cohort exit would.
+    rankings["models"] = [m for m in rankings["models"] if m["slug"] != first_slug]
+    for candidate in plans["candidates"]:
+        if candidate["slug"] == first_slug:
+            candidate["routeId"] = None
+    shrunk = viewmodel.Bundle(**{**bundle.__dict__, "rankings": rankings, "plans": plans})
+    models = viewmodel.plans_page(shrunk)["workedExample"]["models"]
+    by_slug = {m["slug"]: m for m in shrunk.rankings["models"]}
+    assert models, "expected a derived worked example after removing the first-chosen slug"
+    assert all(m["slug"] in by_slug for m in models)
+    assert all(by_slug[m["slug"]]["rank"]["plan"] is not None for m in models)
+    assert all(by_slug[m["slug"]]["cost"]["route"] is not None for m in models)
+    assert [m["slug"] for m in models] == _expected_worked_example_slugs(shrunk.rankings["models"])
 
 
 def test_methodology_worked_example_lists_steps_and_priorities(bundle):

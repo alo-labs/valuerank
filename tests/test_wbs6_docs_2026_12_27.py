@@ -41,14 +41,15 @@ def test_previous_coverage_is_v3130_and_matches_commit_ranking_coverage():
     assert "#46" in pin["source"]
 
 
-def test_changelog_v3140_entry_with_forecast_marker():
+def test_changelog_v3140_entry_with_rehearsal_figures():
     note = changelog.RELEASE_NOTES["v3.14.0"]
     for text in ("2026-12-27", "v5.1.1", "a15", "FrontierPhysics", "E368", "E370",
-                 "18-20 of 41", "29 of 38", "5 of 41", "withheld", "O187", "10"):
+                 "20 of 41", "29", "5 of 41", "withheld", "O187", "10 of 41", "14"):
         assert text in note, text
     source = (ROOT / "valuerank/site/changelog.py").read_text()
-    assert "# FORECAST: 7.2a replaces these figures and the a15 wording" in source
-    assert "will be re-frozen as a15" in note
+    assert "# FORECAST" not in source
+    assert "will be re-frozen as a15" not in note
+    assert "anchors re-frozen as a15" in note
     assert "(a15 re-freeze)" not in note
     assert "v3.14.0" not in changelog.VERSION_DATES
 

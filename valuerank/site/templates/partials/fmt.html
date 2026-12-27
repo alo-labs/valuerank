@@ -1,3 +1,6 @@
 {%- macro num(v, d=1) -%}{%- if v is none -%}<span class="na" title="No value">&ndash;</span>{%- else -%}{{ ("%." ~ d ~ "f") | format(v) }}{%- endif -%}{%- endmacro -%}
 {%- macro usd(v, d=2) -%}{%- if v is none -%}<span class="na" title="No value">&ndash;</span>{%- else -%}${{ ("{:,.%df}" % d).format(v) }}{%- endif -%}{%- endmacro -%}
 {%- macro rank(v) -%}{%- if v is none -%}<span class="na" title="Not ranked">&ndash;</span>{%- else -%}{{ v }}{%- endif -%}{%- endmacro -%}
+{#- E74: a route with a recorded range is scored at its lower bound; ``central`` is shown when it is the multiple being listed;
+    ``scored`` says so where a cost is computed beside it (not in a table that shows no cost). -#}
+{%- macro range_note(r, central=none, scored=true) -%}{%- if r.get("valueMultipleLower") is not none -%}{{ " " }}<span class="muted small">(range {{ num(r.valueMultipleLower, 2) }}&ndash;{% if r.get("valueMultipleUpper") is not none %}{{ num(r.valueMultipleUpper, 2) }}{% else %}no recorded upper bound{% endif %}{% if central is not none %}, central {{ num(central, 2) }}{% endif %}{% if scored %}; scored at the lower bound, E74{% endif %})</span>{%- endif -%}{%- endmacro -%}

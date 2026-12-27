@@ -201,7 +201,16 @@ def dimensions() -> list[dict]:
     return rows
 
 
-def _route_view(route: dict | None, grade: str | None = None) -> dict | None:
+def _range_fields(route: dict) -> dict:
+    """The recorded E74 range of a route, present only when one is recorded, so a listed central multiple can be labelled."""
+
+    return {key: route[key] for key in ("valueMultipleLower", "valueMultipleUpper") if key in route}
+
+
+def _route_view(route: dict | None, grade: str | None = None, scored_multiple: float | None = None) -> dict | None:
+    """``scored_multiple`` is the multiple the row's Plan cost was divided by (the plan row's own ``multiple``): it differs
+    from the registry route's comparison multiple when the selected candidate is a pooled report group (``#m1``)."""
+
     if route is None:
         return None
     return {
@@ -209,6 +218,10 @@ def _route_view(route: dict | None, grade: str | None = None) -> dict | None:
         "planLabel": route.get("planLabel"),
         "planFeeUsd": route.get("planPriceUsd"),
         "valueMultiple": route["valueMultiple"],
+        # E74: the multiple the Plan cost is scored at (the lower bound when a range is recorded), and that range.
+        "comparisonMultiple": scored_multiple if scored_multiple is not None else plan_routes.comparison_multiple(route),
+        "valueMultipleLower": route.get("valueMultipleLower"),
+        "valueMultipleUpper": route.get("valueMultipleUpper"),
         # O97: a same-model route following its donor's replacing report pair is graded as that pair.
         "grade": ROUTE_GRADES[grade] if grade else evidence.route_grade("user_reported_projection" if route.get("followsReportPair") else route.get("evidenceClass"),
                                                                        bool(route.get("sameModelAcrossEfforts"))),
@@ -351,7 +364,7 @@ def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, 
             "apiUsd": row["api"]["costUsd"],
             "planUsd": row["planScore"]["costUsd"],
             "notRanked": plan.get("notRanked"),
-            "route": _route_view(route, plan.get("grade")),
+            "route": _route_view(route, plan.get("grade"), plan.get("multiple")),
             "subset": row["cost"]["subset"],
             "partialComponents": row["cost"]["partialComponents"],
             "workload": row["cost"]["workload"],
@@ -547,7 +560,7 @@ def _plan_models(v3: dict, entries: dict, routes: dict, shares: dict, bands: dic
             "rank": {**entry["rank"], "plan": item["rank"]},
             "overall": {**entry["overall"], "plan": item["value"]},
             "costDims": {**entry["costDims"], "plan": item["costScore"]},
-            "cost": {**entry["cost"], "planUsd": item["costUsd"], "notRanked": None, "route": _route_view(routes.get(item["routeId"] or ""), item["grade"]),
+            "cost": {**entry["cost"], "planUsd": item["costUsd"], "notRanked": None, "route": _route_view(routes.get(item["routeId"] or ""), item["grade"], item["multiple"]),
                      "planFlags": item["flags"]},
             "band": {**entry["band"], "plan": bands["plan"].get(item["id"])},
             "bandExcludesTransfer": item["id"] in transferred,
@@ -670,9 +683,12 @@ def _plan_rows(row: dict | None, routes: dict, plan_rows: list | None = None) ->
     result = []
     for item in row["plan"]["admission"]:
         route = routes[item["routeId"].split("#")[0]]
-        multiple = plan_routes.comparison_multiple(route)
+        # v-72b2: a route this model's plan row ranks on is shown, and costed, at the multiple that row was scored at (a
+        # pooled ``#m<n>`` multiple included); an admission row with no plan row keeps the registry comparison multiple.
+        view = _route_view(route, scored_multiple=(ranked.get(item["routeId"]) or {}).get("multiple"))
+        multiple = view["comparisonMultiple"]
         result.append({
-            **{k: v for k, v in _route_view(route).items() if k != "sourceModel"},
+            **{k: v for k, v in view.items() if k != "sourceModel"},
             "case": item["case"],
             "officialDisplayEligible": item["officialDisplayEligible"],
             "planIntervalEligible": item["planIntervalEligible"],
@@ -775,13 +791,13 @@ def _allowance_evidence(inputs: dict) -> list[dict]:
             "routeIds": route_ids_for_plan(plan, inputs["routes"]),
             # The exact controlled measurements ValueRank prices on this plan (not O88 same-model transfers).
             "measuredRoutes": [
-                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"]}
+                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"], **_range_fields(routes[route_id])}
                 for route_id in route_ids_for_plan(plan, inputs["routes"])
                 if routes[route_id].get("evidenceClass") in plan_routes.CONTROLLED_KINDS
             ],
             # O235: the owner-admitted routes (Wokey's gateway medians, the O234 owner reading) the plan is priced on.
             "ownerAdmittedRoutes": [
-                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"]}
+                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"], **_range_fields(routes[route_id])}
                 for route_id in route_ids_for_plan(plan, inputs["routes"])
                 if routes[route_id].get("ownerMeasurementReportPair")
             ],
@@ -815,6 +831,30 @@ def _allowance_evidence(inputs: dict) -> list[dict]:
     ]
 
 
+def _worked_example_slugs(entries: dict) -> list[str]:
+    """Deterministic derivation of the plans-page worked-example slugs from the bundle entries.
+
+    Candidates are ranking-eligible rows with a Plan rank and a Plan route
+    (``cost.route`` not ``None``). Rows whose route grade is measured (controlled
+    measurement) or estimate (concordant reports) are preferred over
+    assumption-graded rows when any such row exists; within the preferred pool
+    rows are ordered by Plan rank, ties by slug. The first row is taken, then
+    the first later row from a different developer. If fewer than two qualify,
+    as many as qualify are returned (zero allowed): ``plans_page`` then renders
+    an empty example instead of raising ``KeyError`` for a departed slug."""
+    eligible = [
+        entry for entry in entries.values()
+        if entry["rankingEligible"] and entry["rank"]["plan"] is not None and entry["cost"]["route"] is not None
+    ]
+    preferred = [e for e in eligible if e["cost"]["route"]["grade"] in ("measured", "estimate")]
+    ordered = sorted(preferred or eligible, key=lambda e: (e["rank"]["plan"], e["slug"]))
+    if not ordered:
+        return []
+    first = ordered[0]
+    second = next((e for e in ordered[1:] if e["developer"] != first["developer"]), None)
+    return [first["slug"]] + ([second["slug"]] if second else [])
+
+
 def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
     routes = inputs["routes"]
     scores = inputs["scores"]
@@ -831,6 +871,7 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
                 "planLabel": route.get("planLabel"),
                 "planFeeUsd": route.get("planPriceUsd"),
                 "valueMultiple": route["valueMultiple"],
+                **_range_fields(route),
                 "apiEquivalentUsd": route.get("apiEquivalentUsd"),
                 "grade": evidence.route_grade(route.get("evidenceClass"), bool(route.get("sameModelAcrossEfforts")), route),
                 "evidenceLabel": plan_evidence_label(route),
@@ -857,7 +898,7 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
             for slug, entry in sorted(entries.items())
             if entry["rankingEligible"]
         ],
-        "workedExample": {"slugs": ["claude-opus-5-5", "gpt-6-1-sol"]},
+        "workedExample": {"slugs": _worked_example_slugs(entries)},
         "allowanceEvidence": _allowance_evidence(inputs),
     }
 
@@ -1166,9 +1207,20 @@ def model_page(bundle: Bundle, slug: str) -> dict:
 
 
 def plans_page(bundle: Bundle) -> dict:
+    # The slugs are derived in _plans from the same entries the rankings are built
+    # from, so a slug present there is present here. Re-derive against this
+    # bundle's rankings anyway (a bundle assembled from documents of different
+    # vintages must not KeyError on a departed slug), and fall back to any
+    # still-valid document slugs only when derivation finds none. A document
+    # slug that is present but unrouted still raises below, as before.
     by_slug = {m["slug"]: m for m in bundle.rankings["models"]}
+    derived = _worked_example_slugs(by_slug)
+    document_slugs = bundle.plans.get("workedExample", {}).get("slugs", [])
+    # A hand-set document slug naming a present but unrouted row keeps the old
+    # guard (raise below); absent slugs fall back to the derivation.
+    slugs = document_slugs if any(s in by_slug and by_slug[s]["cost"]["route"] is None for s in document_slugs) else (derived or [s for s in document_slugs if s in by_slug])
     example = []
-    for slug in bundle.plans["workedExample"]["slugs"]:
+    for slug in slugs:
         entry = by_slug[slug]
         route = entry["cost"]["route"]
         if route is None:
@@ -1180,6 +1232,9 @@ def plans_page(bundle: Bundle) -> dict:
                 "routeLabel": route["planLabel"],
                 "planFeeUsd": route["planFeeUsd"],
                 "valueMultiple": route["valueMultiple"],
+                "comparisonMultiple": route["comparisonMultiple"],
+                "valueMultipleLower": route["valueMultipleLower"],
+                "valueMultipleUpper": route["valueMultipleUpper"],
                 "grade": route["grade"],
                 "evidenceLabel": route["evidenceLabel"],
                 "apiUsd": entry["cost"]["apiUsd"],
