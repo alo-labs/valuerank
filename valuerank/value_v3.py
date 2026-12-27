@@ -357,7 +357,7 @@ def check_open_web(model_id: str, leaf: str, step: dict | None, registry: list) 
 def row_components(page: dict, cai_record: dict | None, chart_rows: dict) -> tuple[dict, dict]:
     """Basket components for one configuration: seven Index evaluations, the Coding Agent Index and chart totals."""
 
-    components, reconciliation = basket.index_components(page.get("intelligenceIndexEvaluations") or [], (page.get("intelligenceIndexCost") or {}).get("total"))
+    components, reconciliation = basket.index_components(basket.page_evaluations(page), (page.get("intelligenceIndexCost") or {}).get("total"))
     agent_index = basket.coding_agent_component(cai_record)
     if agent_index is not None:
         components[basket.CODING_AGENT_INDEX] = agent_index
@@ -388,7 +388,7 @@ def demand_registry(page: dict, admitted: list[str]) -> dict:
     telemetry for it). Output token fields are inclusive of reasoning and answer.
     """
 
-    evaluations = {item.get("slug"): item for item in page.get("intelligenceIndexEvaluations") or []}
+    evaluations = {item.get("slug"): item for item in basket.page_evaluations(page)}
     outputs = {
         slug: evaluations[slug]["outputTokensPerTask"] * tasks
         for slug, tasks in INDEX_COMPONENTS.items()

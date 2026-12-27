@@ -197,7 +197,7 @@ def matched_cost(rows: list[dict], main_workload: str) -> dict:
         return {**result, "status": "unidentified (priced quality weight below 40%)", "rows": {}, "reversals": [], "warnings": []}
     matched, reference, feasibility = {}, {}, {}
     for row in rows:
-        costs = {item["slug"]: item.get("costPerTask") for item in row["page"].get("intelligenceIndexEvaluations") or []}
+        costs = {item["slug"]: item.get("costPerTask") for item in basket.page_evaluations(row["page"])}
         passes = {leaf: costs[slug] * tasks for leaf, (slug, tasks) in MATCHED_FAMILIES.items() if isinstance(costs.get(slug), (int, float))}
         observations = row["evidence"]["observations"]
         feasibility[row["id"]] = {

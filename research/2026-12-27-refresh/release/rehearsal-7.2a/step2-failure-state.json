@@ -1,0 +1,97 @@
+{
+  "scratch": "/private/tmp/claude-501/s/456862339440/scratchpad/rh72a2",
+  "pin": "2026-12-28T00:30:00Z",
+  "step2_command": "PYTHONPATH=. python3 research/2026-12-27-refresh/release/refreeze.py --rehearsal --pin 2026-12-28T00:30:00Z",
+  "step2_exit": 1,
+  "step2_error": "ValueError: the main workload has 0 measured Plan anchor references; at least 2 are required (O157)",
+  "after_failure_frozen": {
+    "v3_frozen.json": {
+      "anchorVersion": "v3-2026-12-17-a14",
+      "mainWorkload": "2774ca1a24867d8c"
+    },
+    "v3_frozen_aicd.json": {
+      "anchorVersion": "v3-2026-12-17-a14-aicd",
+      "mainWorkload": "9c122a3ecb672aae"
+    },
+    "v3_frozen_common.json": {
+      "anchorVersion": "v3-2026-12-17-a14-common",
+      "mainWorkload": "9c122a3ecb672aae"
+    }
+  },
+  "after_failure_ranking_summary": {
+    "observedAt": "2026-12-17T08:32:22Z",
+    "version": "v3.13.0"
+  },
+  "forensic_common": {
+    "track": "common (first track; q.TRACKS iteration order common, max, aicd)",
+    "rows": 20,
+    "incomplete": 21,
+    "admitted": [],
+    "mainWorkload_computed": "4f53cda18c2baa0c",
+    "anchor_population_main": 17,
+    "plan_variants_in_population": 17,
+    "measured_plan_refs": 0,
+    "all_plan_grades": "None (20/20)",
+    "all_row_costs": "costUsd=None (20/20)",
+    "admission_components": {
+      "coding-agent-index": {
+        "covered": 11,
+        "available": 11,
+        "ranked": 20
+      },
+      "itbench-aa": {
+        "covered": 0,
+        "available": 0,
+        "ranked": 20
+      },
+      "aa-briefcase": {
+        "covered": 0,
+        "available": 20,
+        "ranked": 20
+      },
+      "gdp-pdf": {
+        "covered": 0,
+        "available": 20,
+        "ranked": 20
+      },
+      "automationbench-aa": {
+        "covered": 0,
+        "available": 20,
+        "ranked": 20
+      },
+      "terminalbench-4-1": {
+        "covered": 0,
+        "available": 20,
+        "ranked": 20
+      },
+      "frontiercode-2-0": {
+        "covered": 0,
+        "available": 20,
+        "ranked": 20
+      },
+      "terminal-bench-science": {
+        "covered": 0,
+        "available": 20,
+        "ranked": 20
+      }
+    },
+    "sdlc_completeness": {
+      "confirmed-complete": 0,
+      "unresolved": "all SDLC components on all 20 rows"
+    },
+    "selected_route_grades_present": {
+      "reports": [
+        "gemini-4-neon",
+        "gemini-4-neon-high",
+        "gemini-4-neon-medium",
+        "gpt-6.2-sol",
+        "gpt-6.2-sol-high",
+        "gpt-6.2-sol-low",
+        "gpt-6.2-sol-medium",
+        "gpt-6.2-sol-xhigh",
+        "muse-ember-1-1"
+      ]
+    },
+    "root_cause": "frontierphysics costPerTask missing on 41/41 snapshot pages (indexWeight null in stored intelligenceIndexEvaluations) -> basket.index_components complete_set False (8/9) -> relativeError None -> status unresolved for every SDLC component -> admission_panel admitted=[] -> row_cost costUsd None -> plan_cost early-return without grade -> plan_measured False for all -> freeze() O157 ValueError. Anchor population still 17 because components=[] makes all() vacuously true."
+  }
+}

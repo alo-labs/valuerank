@@ -366,7 +366,7 @@ def main() -> None:
         if model.get("omniscienceAccuracy") is not None and model.get("omniscienceHallucinationRate") is not None:
             omni = model["omniscienceAccuracy"] - model["omniscienceHallucinationRate"]
         leaf_vals["AA-Omniscience (index = accuracy - hallucination rate)"] = omni
-        comps, recon = basket.index_components(model.get("intelligenceIndexEvaluations") or [], (model.get("intelligenceIndexCost") or {}).get("total"))
+        comps, recon = basket.index_components(basket.page_evaluations(model), (model.get("intelligenceIndexCost") or {}).get("total"))
         cfg = {"id": cid, "name": next(m["displayName"] for m in mapping if m["id"] == cid),
                "family": next(m["family"] for m in mapping if m["id"] == cid), "effort": next(m["aaVariant"] for m in mapping if m["id"] == cid)}
         exact_labels = v.exact_agent_records(cfg, labels)

@@ -18,6 +18,7 @@ incomplete by AA (FullCost, owner decision O27).
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import itertools
 import json
@@ -68,6 +69,52 @@ def evaluations_from_weighted(model: dict) -> list[dict]:
         if weight and isinstance(weighted, (int, float)):
             row["costPerTask"] = weighted / weight
         rows.append(row)
+    return rows
+
+# Cost fields of a derived evaluation row; every other stored key (score, outputTokensPerTask, ...)
+# is carried over by slug when the derivation is refreshed at read time.
+_DERIVED_COST_FIELDS = frozenset({"weightedCostPerTask", "indexWeight", "derivedFrom", "costPerTask"})
+
+def page_evaluations(model: dict) -> list[dict]:
+    """The page's per-evaluation rows as readers should see them: derived at read time, never mutating the page.
+
+    ``intelligenceIndexEvaluations`` is a capture-time cache of ``evaluations_from_weighted`` under whatever
+    weight table existed then, so it can go stale when a slug is registered afterwards (the pinned
+    2026-12-26 snapshot's stored ``frontierphysics`` rows predate its 0.10 weight and lack ``costPerTask``).
+    When the page carries a non-empty raw ``intelligenceIndexCostPerTask.evaluations`` list, the rows are
+    ``evaluations_from_weighted(model)`` with any other stored keys carried over by slug; a stored
+    ``costPerTask`` with no ``derivedFrom`` marker is an AA-published value (pre-v5.0.2 page) and is kept,
+    not overwritten, and stored rows whose slug is absent from the raw list are kept as-is at the end.
+    An unregistered raw slug stays without ``costPerTask``. Without a raw list the stored rows are
+    returned unchanged (a copy). The pinned snapshot file is never rewritten by this derivation.
+    """
+
+    model = model or {}
+    stored = model.get("intelligenceIndexEvaluations") or []
+    raw = ((model.get("intelligenceIndexCostPerTask") or {}).get("evaluations")) or []
+    if not raw:
+        return copy.deepcopy(list(stored))
+    stored_by_slug = {}
+    for row in stored:
+        if isinstance(row, dict):
+            stored_by_slug[row.get("slug")] = row
+    rows = []
+    for derived_row in evaluations_from_weighted(model):
+        slug = derived_row.get("slug")
+        merged = copy.deepcopy(derived_row)
+        stored_row = stored_by_slug.get(slug)
+        if stored_row is not None:
+            for key, value in stored_row.items():
+                if key not in _DERIVED_COST_FIELDS:
+                    merged[key] = copy.deepcopy(value)
+            if "costPerTask" in stored_row and "derivedFrom" not in stored_row:
+                merged["costPerTask"] = copy.deepcopy(stored_row["costPerTask"])
+        rows.append(merged)
+    derived_slugs = {row.get("slug") for row in rows}
+    for row in stored:
+        slug = row.get("slug") if isinstance(row, dict) else None
+        if slug not in derived_slugs:
+            rows.append(copy.deepcopy(row))
     return rows
 # Owner decision O50 (2026-10-23): AA's Coding Agent Index v2.0 replaced DeepSWE v1.1 with FrontierCode v1.1 Main. On 2026-11-26 the
 # index is v2.1 (FrontierCode 2.0's 132 tasks, SWE-Atlas QnA's 124 and Terminal-Bench v4's 66: 322 required tasks, three attempts each).

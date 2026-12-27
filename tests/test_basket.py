@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import copy
+
 import pytest
 
 from valuerank import basket as b
@@ -268,3 +270,92 @@ def test_index_evaluation_weights_sum_to_one_and_derive_cost_per_task():
     assert rows["omniscience"]["costPerTask"] == pytest.approx(3.0 / 0.15)
     assert "costPerTask" not in rows["unknown-eval"] and rows["unknown-eval"]["indexWeight"] is None
     assert "costPerTask" not in rows["hle-diamond"] and b.evaluations_from_weighted({}) == []
+
+
+def test_evaluation_weight_table_covers_exactly_the_index_tasks_and_sums_to_one():
+    """Retrospective/characterisation (Advisor report §5.1): the invariant whose absence let the
+    frontierphysics weight enter INDEX_EVALUATION_WEIGHTS after the snapshot was derived."""
+    assert set(b.INDEX_EVALUATION_WEIGHTS) == set(b.INDEX_SDLC_TASKS) | set(b.INDEX_RESIDUAL_TASKS)
+    assert sum(b.INDEX_EVALUATION_WEIGHTS.values()) == pytest.approx(1.0)
+
+
+def raw_weighted(cost_per_task: float = 0.5) -> list[dict]:
+    return [{"slug": slug, "weightedCostPerTask": cost_per_task * weight}
+            for slug, weight in b.INDEX_EVALUATION_WEIGHTS.items()]
+
+
+def stale_page(**stored_extra) -> dict:
+    """A page shaped like the pinned snapshot: stored rows derived before frontierphysics was
+    registered (indexWeight None, no costPerTask for it), plus the raw weighted list."""
+    stored = []
+    for slug, weight in b.INDEX_EVALUATION_WEIGHTS.items():
+        row = {"slug": slug, "weightedCostPerTask": 0.5 * weight, "indexWeight": weight,
+               "derivedFrom": "intelligenceIndexCostPerTask.evaluations[].weightedCostPerTask / Index weight",
+               "costPerTask": 0.5}
+        if slug == "frontierphysics":
+            del row["costPerTask"]
+            row["indexWeight"] = None
+        row.update(stored_extra.get(slug, {}))
+        stored.append(row)
+    return {"intelligenceIndexEvaluations": stored,
+            "intelligenceIndexCostPerTask": {"evaluations": raw_weighted()}}
+
+
+def test_page_evaluations_rederives_stale_frontierphysics_and_keeps_other_stored_keys():
+    model = stale_page(frontierphysics={"score": 0.21, "outputTokensPerTask": 123})
+    rows = {row["slug"]: row for row in b.page_evaluations(model)}
+    assert rows["frontierphysics"]["costPerTask"] == pytest.approx(0.5)
+    assert rows["frontierphysics"]["indexWeight"] == pytest.approx(0.10)
+    assert rows["frontierphysics"]["score"] == 0.21
+    assert rows["frontierphysics"]["outputTokensPerTask"] == 123
+    assert all(rows[slug]["costPerTask"] == pytest.approx(0.5) for slug in b.INDEX_EVALUATION_WEIGHTS)
+
+
+def test_page_evaluations_without_a_raw_list_returns_the_stored_list_unchanged():
+    stored = [{"slug": "aa-briefcase", "costPerTask": 0.5, "score": 0.4}]
+    model = {"intelligenceIndexEvaluations": stored}
+    result = b.page_evaluations(model)
+    assert result == stored and result is not stored
+    assert b.page_evaluations({}) == []
+
+
+def test_page_evaluations_never_overwrites_a_published_cost_per_task():
+    """A stored costPerTask with no derivedFrom marker is AA-published (pre-v5.0.2 page), kept verbatim."""
+    model = stale_page()
+    for row in model["intelligenceIndexEvaluations"]:
+        if row["slug"] == "frontierphysics":
+            row["costPerTask"] = 2.0
+            del row["derivedFrom"]
+    rows = {row["slug"]: row for row in b.page_evaluations(model)}
+    assert rows["frontierphysics"]["costPerTask"] == 2.0
+
+
+def test_page_evaluations_keeps_an_unregistered_slug_without_a_cost():
+    model = stale_page()
+    model["intelligenceIndexCostPerTask"]["evaluations"].append(
+        {"slug": "unknown-eval", "weightedCostPerTask": 1.0})
+    model["intelligenceIndexEvaluations"].append(
+        {"slug": "unknown-eval", "weightedCostPerTask": 1.0, "indexWeight": None,
+         "derivedFrom": "intelligenceIndexCostPerTask.evaluations[].weightedCostPerTask / Index weight",
+         "score": 0.3})
+    rows = {row["slug"]: row for row in b.page_evaluations(model)}
+    assert "unknown-eval" in rows and "costPerTask" not in rows["unknown-eval"]
+    assert rows["unknown-eval"]["score"] == 0.3
+
+
+def test_page_evaluations_keeps_stored_rows_absent_from_the_raw_list():
+    model = stale_page()
+    model["intelligenceIndexEvaluations"].append({"slug": "critpt-v2-hard", "costPerTask": 0.2})
+    rows = b.page_evaluations(model)
+    by_slug = {row["slug"]: row for row in rows}
+    assert by_slug["critpt-v2-hard"] == {"slug": "critpt-v2-hard", "costPerTask": 0.2}
+    assert rows[-1]["slug"] == "critpt-v2-hard"
+
+
+def test_page_evaluations_does_not_mutate_the_input_page():
+    model = stale_page(frontierphysics={"score": 0.21})
+    before = copy.deepcopy(model)
+    result = b.page_evaluations(model)
+    assert model == before
+    result[0]["costPerTask"] = 999.0
+    assert model == before

@@ -221,6 +221,21 @@ def test_components_and_restricted_cost():
     assert v.restricted_cost(components, ["terminal-bench-science", basket.CODING_AGENT_INDEX]) is None
 
 
+def test_row_components_rederives_a_stale_stored_frontierphysics_row():
+    """The pinned-snapshot defect: stored frontierphysics lacks costPerTask but the raw weighted
+    list prices it; components must come back confirmed-complete (was: all unresolved)."""
+    model = page("a-max", 1.0)["model"]
+    for row in model["intelligenceIndexEvaluations"]:
+        if row["slug"] == "frontierphysics":
+            row.pop("costPerTask", None)
+    model["intelligenceIndexCostPerTask"] = {"evaluations": [
+        {"slug": slug, "weightedCostPerTask": 1.0 * basket.INDEX_EVALUATION_WEIGHTS[slug]} for slug in ALL_TASKS]}
+    components, reconciliation = v.row_components(model, None, {})
+    assert reconciliation["reconciled"] is True
+    assert set(components) == set(basket.INDEX_SDLC_TASKS)
+    assert all(item["completeness"] == basket.COMPLETE for item in components.values())
+
+
 def test_assemble_admission_subset_rows_and_plan_costs():
     result = assembled()
     assert result["admitted"] == [basket.CODING_AGENT_INDEX, *basket.INDEX_SDLC_TASKS]

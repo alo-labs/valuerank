@@ -111,6 +111,36 @@ def test_matched_cost_without_a_panel_has_no_median():
     assert empty["status"] == "evaluated" and empty["panel"] == [] and empty["medianRatio"] is None and empty["unidentified"] == ["s"]
 
 
+def make_stale_row(row_id: str, *, index_cost=1.0):
+    """A row whose stored frontierphysics evaluation lacks costPerTask (the pinned-snapshot
+    shape) but whose raw weighted list prices all nine evaluations."""
+    row = make_row(row_id, index_cost=index_cost)
+    stored = []
+    for item in row["page"]["intelligenceIndexEvaluations"]:
+        entry = dict(item)
+        if entry["slug"] == "frontierphysics":
+            entry.pop("costPerTask", None)
+        stored.append(entry)
+    row["page"] = {
+        "intelligenceIndexEvaluations": stored,
+        "intelligenceIndexCostPerTask": {"evaluations": [
+            {"slug": slug, "weightedCostPerTask": index_cost * weight}
+            for slug, weight in basket.INDEX_EVALUATION_WEIGHTS.items()]},
+    }
+    return row
+
+
+def test_matched_cost_panel_includes_a_row_with_a_stale_stored_frontierphysics_row():
+    """Red-first (Advisor §5.4): matched_cost reads page_evaluations, so FrontierPhysics prices
+    from the raw list when the stored row is stale; the matched panel is not empty."""
+    rows = [make_stale_row("a", index_cost=1.0), make_stale_row("b", index_cost=2.0)]
+    with q.active_track("max"):
+        result = cd.matched_cost(rows, MAIN)
+    assert result["panel"] == ["a", "b"]
+    assert result["feasibility"]["a"]["frontierPhysics"]["passCostUsd"] == pytest.approx(54.0)
+    assert result["feasibility"]["b"]["frontierPhysics"]["passCostUsd"] == pytest.approx(108.0)
+
+
 def test_frontierphysics_is_a_matched_family_but_not_a_solved_fraction_leaf():
     """WBS 1.3 (E367): `frontierPhysics` prices through the `frontierphysics` residual slug (54 tasks)
     like CritPt did, but FrontierPhysics is a partial-credit leaf, so no cost-per-solved-task."""
