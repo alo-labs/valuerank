@@ -1,0 +1,7 @@
+# Stage 3: Silver Bullet Deep Research (deep mode) — Anthropic 5.6 (2026-12-27)
+
+Skill: `silver-deep-research` (deep, default) from `/Users/shafqat/projects/silver-bullet/sb-optimax/skills/silver-deep-research`, run by hand in this lane folder per brief (no sandbox outside the owned folder; working files here). search-cli absent → curl fallback recorded in `run_manifest.json`. Human checkpoints skipped (no user to ask), recorded.
+
+Artifacts: `scope.md`, `research-plan.md`, `sources.jsonl` (8), `evidence.jsonl` (12 quotes, each verified as an exact substring of its stage-1/2 archived copy — 12/12 after one apostrophe correction to the archived bytes), `claims.jsonl` (10 factual claims; `verify_claim_support.py`: 10 supported, 0 unsupported — JSON in `validation/`), `research_report.md` (`validate_report.py` PASSED with 1 warning: recommended sections), `triangulation.md`, `critique.md` (2 cycles), `decision-record.md`, `handoff.md`, `vloop-rollup.json`. Archives: `archive/` (8 relied pages, byte-identical copies, hashed in `MANIFEST.tsv`).
+
+Outcome: triangulates stages 1–2 without admitting any cell — 0 eligible reports in all six 5.6 cells (the one priced measurement is mixed-model and reset-spanning, O112-excluded); freshness: three typed records proposed (temporary 2x limits, banked reset, 5.6 availability incl. Pro), API prices unchanged, no standing change since 2026-12-17.

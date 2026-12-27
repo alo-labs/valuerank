@@ -1,0 +1,52 @@
+# Stage 1: plain web search + O167 freshness check — Anthropic 5.6 (2026-12-27)
+
+Brief: task prompt (template `research/2026-12-17-ember-1-1-admission/plan/anthropic/`). Window: **2026-11-27..2026-12-27** (30 days ending at the 2026-12-27 as-of date; readings dated after 2026-12-27 queued, none used). Cells (efforts pool, O87): Claude Opus 5.6, Claude Sonnet 5.6 × Claude Pro ($20), Claude Max 5x ($100, "Max"), Claude Max 20x ($200, "Ultra") = 6 cells, plus plan-scope rows Free, Team standard ($20/seat annual), Team premium ($100/seat annual), Enterprise (seat + usage at API rates) for these two models.
+
+## Method and volume
+- Official pages fetched and hashed (`MANIFEST.tsv`, 31 rows): claude.com/pricing, API pricing, release notes (changelog), support articles 11145838 / 12429409 / 11647753 / 15424964, anthropic.com/news index, status page, support sitemap (5,208 URLs scanned), and the 5.6 launch post (slug probe, HTTP 200).
+- HN Algolia: 6 window queries (2 irrelevant hits) + 3 freshness queries since 2026-12-17 (1 restatement hit). Items quoted from the search JSON itself.
+- Reddit via Arctic Shift: **all four queries failed** (HTTP 500 "Technical difficulties"; host 301-loops). `not-reached.tsv`. reddit.com direct not attempted (no login/bypass per brief).
+- Bluesky (`api.bsky.app`): 4 queries (3 + 63 + 0 + 48 posts). GitHub API: 2 issue searches (1,722 / 33,274 totals, noise). Trackers: Wokey, AI Coding Daily homepage. V2EX search (0 "5.6" hits); LINUX DO search HTTP 403.
+- Plain web search tool was not available in this session; curl/Algolia/Bluesky/GitHub fetches stand in for it and every query is in `queries.md` (same substitution as the template's stage 1).
+
+Reached: official Anthropic pages, HN, Bluesky, GitHub API (public), Wokey, AI Coding Daily, V2EX.
+Not reached: Reddit (Arctic Shift down — HTTP 500/301 loop), X search (no tool), LINUX DO (HTTP 403), reddit.com direct (not attempted). Stages 2–4 retry Reddit and hunt second observers specifically for these gaps.
+
+## Part A — plan terms and changes with/since the 5.6 launch and since 2026-12-17 (O77/O83/O99/O101/O105/O111)
+
+Launch: **2026-12-21**, "Introducing Claude Opus 5.6 and Claude Sonnet 5.6" (archived `anthropic-news-opus56-probe1.html`, HTTP 200; canonical `https://www.anthropic.com/news/claude-opus-5-6`, the Sonnet slug serves the same page).
+
+| Date | Plans | Type | Verbatim / summary | Source (archived) | Effect |
+|---|---|---|---|---|---|
+| 2026-12-21 | Pro, Max, Ultra, Team, seat-based Enterprise | **limit (temporary 2x)** | "We're offering up to twice the usage on eligible Pro, Max, Ultra, Team, and seat-based Enterprise plans from today (December 21) until January 3 at 4 p.m. PT." Account/plan eligibility cutoff: created before Dec 21, 10 a.m. PT. | launch post (above) | **Typed change record proposed:** favourable limit change, temporary (to 2027-01-03 16:00 PT); partition-relevant. Any meter reading spanning Dec 21 2026–Jan 3 2027 is on doubled limits; a reading that also uses the banked reset is excluded under O112 (see below). Corroborated by Wokey tracker text (aggregator, cross-check only). |
+| 2026-12-21 | Pro, Max, Ultra, Team, seat-based Enterprise | **reset (bundled grant)** | "Most users who were already on an eligible plan by then will also get one free banked reset of their usage limits today, to be used by December 24 at 11:59 p.m. PT." | launch post (above) | **Typed change record proposed:** reset-type. A reading whose span uses this reset is excluded (O112); a reading spanning the grant date without stated use stays flagged (O111). HN comment 50997753 (2026-12-21) and Bluesky posts (fur1os, 2026-12-22, "70% of my weekly limit, with a free reset just sitting there") corroborate existence; the grant itself is provider-announced. |
+| 2026-12-21 | all paid plans + Free (Sonnet) | availability | "…models are available on all paid plans and surfaces, and free users have access to Sonnet 5.6 by default." "We've made it the new default model on our Free plan…" (Sonnet 5.6) | launch post (above) | **Both models available on Pro** (fixes the O217-style Fable-on-Pro problem: no credits-only restriction stated for either 5.6 model). Sonnet 5.6 also on Free. Opus 5.6 not stated for Free. Typed availability record proposed (favourable). |
+| 2026-12-21 | API (all surfaces) | price (numerator) | "Both models are priced the same as their predecessors: Opus 5.6 costs $4 per million input tokens and $20 per million output tokens; Sonnet 5.6 costs $2 per million input tokens and $10 per million output tokens." | launch post + API pricing page | **No API price change.** Verified on `anthropic-api-pricing.html`: Opus 5.6 $4/$20 (read $0.20, 5m write $5, 1h write $8); Sonnet 5.6 $2/$10 (read $0.10, 5m write $2.50, 1h write $4) — identical to Opus/Sonnet 5.5 rows. Fast mode for Opus 5.6 listed separately ($8/$40, Google Cloud) — not a standard-rate change. No typed price record. Safeguard note (metering-adjacent): requests in guarded areas redirect to an earlier model — a reading's metered tokens may not all be 5.6-priced; flagged where relevant. |
+| 2026-12-21 | — | metering | "thinking is always on" for both models | launch post + changelog | Behavioural metering note: thinking cannot be disabled, so 5.6 readings are not comparable to thinking-off 5.5 readings. No typed record proposed (no limit/price/meter change to plan allowances). |
+| Standing (re-read 2026-12-26) | Pro $20/mo ($17 annual); Max 5x $100 ("5x Pro usage every 5 hours and every week"); Max 20x/Ultra $200 ("No 5-hour limit [verified]", "10x Pro usage every week", $200/mo API credits); Team standard $20/seat (annual; "more usage than Pro*"); Team premium $100/seat ("5x more usage than standard seats*"); Enterprise US$20/seat/month + usage at API rates ("Usage cost scales with model and task") | price | Unchanged vs the 2026-12-17 template record. Pricing page (`claude-pricing.html`) also lists Opus 5.6 $4/$20 and Sonnet 5.6 $2/$10 under "More Claude models". | `claude-pricing.html` | **No plan price change since 2026-12-17.** No typed record. |
+| Since 2026-12-17, other | Pro, Max, Ultra | — | Changelog 2026-12-17..26 shows 5.6 launch items only (time estimates, data retention — "Consumer plans don't change", structured outputs, thinking-always-on); status page shows no limit incident in window. HN freshness queries: 0 new limit/price changes (1 restatement of the holiday 2x/reset). | `anthropic-release-notes.html`, `anthropic-status.html`, `fresh-hn-*.json` | **Freshness verdict: the only limit/credit/availability changes with or since the 5.6 launch (and since 2026-12-17) are the temporary 2x holiday limits, the one banked reset, and the two models' availability (incl. Sonnet 5.6 as Free default). No standing limit, price or metering change.** |
+
+Note on the template's 2026-12-07 purchased-credit expiry: still in force (usage-credits page re-fetched, `anthropic-usage-credits.html`); it predates this lane's Part A window ("since the launch, or since 2026-12-17") and is not re-proposed here.
+
+## Part B — end-user reports found (window 2026-11-27..2026-12-27)
+
+Flags: T tier unstated, M model unstated/mixed, D derived/not measured, A aggregator, L lower-bound only, 5H five-hour (never converts, O80/O82), X spans the Dec-21 2x/reset without separation (O112 risk), Q queued (after window).
+
+Critical timing fact: **both 5.6 models launched 2026-12-21.** A dated 5.6 reading can therefore exist only from 2026-12-21 to the 2026-12-27 cutoff — and every such reading falls inside the temporary 2x holiday limits (to 2027-01-03), with the banked reset usable to 2026-12-24. Under O112 a reading spanning a global reset is excluded; under the Part A limit record, a 2x-window reading measures doubled limits, not the standing allowance.
+
+| # | Observer | Plan / model | Report date | Window | Quoted figures | Flags / disposition |
+|---|---|---|---|---|---|---|
+| 1 | fur1os (Bluesky) | unstated / 5.6 (launch context) | 2026-12-22 | week | "on monday I was at 70% of my weekly claude limit, with a free reset just sitting there" | T/M/L: no tier, no model-token pairing, no dollars. Not a report. Corroborates reset existence only. |
+| 2 | noz.am (Bluesky) | unstated / "opus/sonnet 5.6 xhigh" | 2026-12-22 | week (implied) | "usage has only gone down 2%" under holiday 2x | T/M/L/D: mixed models, no dollars/tokens. Not a report. |
+| 3 | carlsenares (HN comment 50997753) | n/a (announcement) | 2026-12-21 | — | "Use your free Claude limit reset until December 24. Also take advantage of the 2x usage until January 3rd." | A: restatement of Anthropic's announcement, no measurement. Used for Part A corroboration only. |
+| 4 | Wokey tracker (wokey.ai) | all plans (multi-account) | week of 2026-12-07..14 (figures) | week | Weekly API-$ medians by plan (model mix incl. Opus 5.5/Fable 5.2/Sonnet 5.5, no 5.6 split); text confirms the Dec-21 2x/reset terms | A: aggregator, mixed-model, pre-5.6 figures. Cross-check only (template rule). Not an observer report. |
+| 5 | Bluesky remainder (110+ posts) + GitHub remainder | various | 2026-12-21..26 | — | Launch news, eval costs (API-paid, e.g. nextjs.org evals $2.84/$1.48 — not plan meters), safeguard complaints, pricing restatements; one unpriced Pro-weekly anecdote (j4ck.xyz, hit limit before launch) | No gauge+dollars pairing for one named 5.6 model on one named tier. Not reports. |
+
+**Stage-1 Part B outcome: 0 eligible reports in every cell.** No reading ties a plan meter to API-priced dollars/tokens for one named 5.6 model on one named tier. The 5.6 models existed only Dec 21–27 inside the lanes, Reddit (Arctic Shift) was unreachable, and the only meter percentages found are unpriced/anecdotal. Stages 2–4 must (a) retry Reddit, (b) hunt specifically for a Dec 21–27 priced 5.6 reading and test it against the 2x/reset screen, (c) re-check GitHub claude-code issues and X mirrors.
+
+## Per-cell verdicts (stage 1 only)
+- Opus 5.6 × Pro / Max 5x / Max 20x: 0 eligible reports.
+- Sonnet 5.6 × Pro / Max 5x / Max 20x: 0 eligible reports.
+- Free (Sonnet 5.6 default; Opus 5.6 not stated): 0 priced reports. Team standard/premium, Enterprise: 0 priced reports (Enterprise = usage at API rates, no allowance).
+
+Outcome line: Stage 1 found the launch terms (2x holiday limits + banked reset + both models on all paid plans incl. Pro, API prices unchanged) and **no eligible end-user report** for either 5.6 model; freshness otherwise negative since 2026-12-17.

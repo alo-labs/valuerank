@@ -1,0 +1,31 @@
+{
+  "locus_official_terms": {
+    "focus": "Provider-stated terms: prices, availability, holiday offer",
+    "sources": [
+      "plans-pricing-claude-by-anthropic",
+      "pricing-claude-platform-docs",
+      "introducing-claude-opus-56-and-sonnet-56",
+      "holiday-2026-usage-promotion-claude-help-center"
+    ],
+    "finding": "Both 5.6 models on all paid plans incl. Pro; Sonnet 5.6 Free default; API prices unchanged; temporary 2x to 2027-01-03 + banked reset to 2026-12-24. No standing change since 2026-12-17."
+  },
+  "locus_enduser_measurements": {
+    "focus": "End-user meter-tied measurements for one named 5.6 model on one named tier",
+    "sources": [
+      "github-119769-mixed-model-measurement",
+      "github-119994-stale-meter",
+      "github-119229-meter-anomaly",
+      "bluesky-fur1os-reset-note",
+      "stage4-fresh-hn-sweeps",
+      "stage4-fresh-bluesky-sweep"
+    ],
+    "finding": "0 eligible: #119769 mixed+reset-spanning (O112), #119994 unpriced, #119229 broken meter/split unstated; fresh sweeps 0 hits."
+  },
+  "locus_aggregators": {
+    "focus": "Tracker medians (cross-check only, never observer reports)",
+    "sources": [
+      "wokey-claude-usage-limits-crosscheck"
+    ],
+    "finding": "Wokey confirms offer terms; its $-medians are model-mixed and pre-5.6, so no cell value can be read from it."
+  }
+}

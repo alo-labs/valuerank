@@ -1,0 +1,17 @@
+Round-9 review complete. I diffed rev9→rev10 (changes confined to E372, E375, WBS 4.3), re-read t8/r8, and verified every rev10 claim against the code and registry by simulation (flags derivation, report admission, clone grading/candidates, `check_freshness` matching). No files written; nothing re-raised from rejected objections.
+
+**Round-8 verdicts (t8 narrowed fixes):**
+
+- **#1 fixed** — WBS 4.3 now enumerates exactly three Claude records (`meterFamily: "Claude"`, 2026-12-21: limit/benign, reset/no-direction, availability = the Anthropic O105 record, "not added twice"), only (a)+(b) in `changesFound`, directions never copied from the lane. E375's reset-as-`limit` reading is gone. Simulated: `check_directions`, `check_change_records` (all routes) pass with the five new records.
+- **#2 fixed** — 4.3 red test reworded exactly as t8 required (SemiAnalysis flags stay 2026-09-28 / 2026-10-09 Pro / 2026-10-07 Max; Wokey/assumption carry no flag; DECISIONS-PENDING note declared superseded). Verified: earliest-applicable derivation (`plan_admission.py:196-200`) reproduces every stored flag with the new records present; zero admission flips.
+- **#3 fixed (narrowed)** — E372 puts the caution in `assumptionScope` + `notes`, copies every remaining donor field (listed parenthetically), excludes `measurementCapacityStatus`, drops route-level `asOf`; the rejected part (copying `sourceEvidenceClass`) is correctly not done — simulated clones grade `assumption` in both graders, fresh, never rebased.
+
+**New objections:**
+
+1. **Location:** E375 + WBS 4.1/4.3 (OpenCode staged entry). **Problem:** `check_freshness` tests list membership — `provider in entry["providers"]` (value_v3.py:843-848) — but the record's provider is `"OpenCode"` while the staged entry names `"OpenCode Go (O198)"`; `"OpenCode" ∉ ["OpenCode Go (O198)"]`, so the build fails its own O167 check as written. (Anthropic/`"Kimi"` match exactly; past OpenCode strings are harmless only in all-provider entries.) **Breaks:** "found a {provider} change with no three-stage search after it (O167)". **Fix:** set the `changesFound` provider (a free label, distinct from the record's `provider: "OpenCode"` used by `applies()`) to `"OpenCode Go"` and the staged entry's `providers` to `["OpenCode Go"]` — or add `"OpenCode"` to that entry's list; note `providers` is a list in every existing entry, not a string. **Severity: High** (build-breaking as written; caught by the plan's own positive test).
+
+2. **Location:** E372 (copied fields). **Problem:** two inherited donor fields still misdescribe the clones — `planLabel` copied verbatim reads "owner measurement counted as a concordant report pair (O234)" on assumption routes for high/xhigh, and "every remaining donor field copied" inherits the donor's missing `sourceUrls` (238/239 routes carry both `sourceUrl` and `sourceUrls`; the donor is the sole exception). **Breaks:** "record the observation date and source inside each file" (runbook §1). **Fix:** rewrite each clone's `planLabel` (effort + labelled assumption + donor id, as on `claude-max5x-claude-fable-5-1-common-wokey-assumption`) and set `sourceUrls: [donor sourceUrl]`. **Severity: Low** (display/completeness only; grades and candidates verified correct).
+
+Tiers unchanged and unobjectionable (4.0 low, 4.2 medium, 4.3 high); no other gaps, contradictions, or rev10-introduced problems found — the Claude limit split's partition effect and the Google O105 record were simulated and are benign.
+
+<!-- tool calls: {"ctx_read": 12, "bash": 21} -->
