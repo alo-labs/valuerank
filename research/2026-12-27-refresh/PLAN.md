@@ -1,4 +1,4 @@
-# ValueRank v3.14.0 refresh plan (2026-12-27 AEDT; UTC day 2026-12-26), revision 50
+# ValueRank v3.14.0 refresh plan (2026-12-27 AEDT; UTC day 2026-12-26), revision 51
 
 Owner request (Shafqat, 2026-12-26 22:39Z): continue from the handoff and refresh all ValueRank benchmarks, autonomously.
 Base: origin/main 88771952 (v3.13.0 data, methodology 3.11.0, anchors a14, cutoff 2026-12-17T08:32:22Z). Branch: claude/project-thread-tepg88.
@@ -15,6 +15,7 @@ Revision 4 applies R-loop round 2 (Reviewer r2-plan, Ember Max; Triager t2-plan,
 with scenarios and per-ranking dual runs; carried-entry merge mechanism; per-file builder/clock substeps; AA version strings; searchLog
 entries and route tests; 26 new manifest rows; runbook preflight; canonical cost-chart legend; deadline instant and VALUERANK_NOW pin
 rule; E369 narrowed; CSV rows per run.
+Revision 51 applies the WBS 7.2 tooling V-loop round 4 plan text (Triager t-w72-r4, Opus Medium, triage/t-w72-r4.report.md; docs only, no logic): 7.2b's re-pin clause adds the anchorVersion literals, the previous-anchors path names research/2026-12-27-refresh/release/previous-anchors/ at all three places, and the before-stamp failure includes a crash part-way through the freeze, with the (a15,a15,truncated) case on the README's manual fallback.
 Revision 50 applies A-loop round 12 (Advisor a13-plan, Fable Medium, triage/a13-advice.md; Triager ta13-plan, Opus Medium, triage/ta13.md: Low only, 1/1 accepted narrowed; the second consecutive clean A-loop round, so the A-loop closes and execution (step 4) starts): the slip path and Risks say a cutoff day after 2027-01-04 hard-expires the SemiAnalysis routes and their transfers.
 Revision 49 applies A-loop round 11 (Advisor a12-plan, Fable Medium, triage/a12-advice.md; Triager ta12-plan, Opus Medium, triage/ta12.md: Low only, 4/4 accepted, three narrowed; a clean round, the first of the two needed to close the A-loop; Low-only fixes need no R-loop re-entry): 7.2a's rehearsal runs refreeze, the per-ranking dual runs against a14, the bar bridge, `value_v3 scenarios` and a rebuild before it reads `releaseHold.hold`, records each ranking's main workload hash beside a14's and its measured Plan reference count, and gains an E184 no-dual-run branch; the copied coverage builder keeps the 80-point AI Coding Daily value when the excluded sixth column is blank; emit_docs.py:1240 and r248:28 and :79 state the aicd exclusion as dated facts, the leaf label is kept; E379's alternative records that removal would stop the O157 freeze.
 Revision 48 applies R-loop round 37 (Reviewer r37-plan, Ember Max, triage/r37-objections.md; Triager t37-plan, Opus Medium, triage/t37.md: Low only, 1/1 accepted narrowed; the second consecutive clean round, so the R-loop re-entry ends and A-loop round 11 follows): the AA-leaf search path bypasses the board-cell lookup and the dict claim excepts terminalBench.
@@ -83,7 +84,7 @@ target build day and go/no-go day.
   regen.sh pattern).
 - O59: every non-AA capture is at most 30 days before the cutoff (all are 2026-12-26 except Cognition's FrontierCode 2.0 `data.json`, captured 2026-12-03, which WBS 3d re-captures before the build: a dated new capture, since `check_source_clocks` judges O59 on `capturedOn` alone, value_v3.py:966-981).
 - Anchors: freeze **a15** at the new cutoff (O65: AA re-captured after the 2026-12-17 cutoff; workload redefined by E367/E368; reference rows left or lost cost); unconditional. Mechanism (2026-12-17 precedent e4c/refreeze.py + regen.sh): copy the three a14 files
-  (`v3_frozen.json`, `v3_frozen_common.json`, `v3_frozen_aicd.json`) to research/2026-12-27-refresh/previous-anchors/, bump
+  (`v3_frozen.json`, `v3_frozen_common.json`, `v3_frozen_aicd.json`) to research/2026-12-27-refresh/release/previous-anchors/, bump
   `ANCHOR_POLICY` 14→15, freeze each ranking inside the cutoff build before tracks are built, then the O12/O120 dual run per ranking
   against a14, the old-to-new bar bridge, and `value_v3 scenarios` regenerated pinned to the stamp. Own high-tier task (WBS 7.2).
 
@@ -463,7 +464,7 @@ The Anthropic holiday promotion is a benign temporary limit change; the O235 Wok
    7.2 a15 refreeze-in-build (high): create research/2026-12-27-refresh/release/refreeze.py (calls `refreeze_then_build`, e4c pattern) and
        regen.sh (pinned regen, e4c pattern), because value_v3.build loads the frozen files on disk (value_v3.py:4699); refreeze.py runs
        once on the real clock (the only exceptions are the 7.2a rehearsal and the 7.2b recovery paths), and refuses to run if any on-disk frozen anchor file already carries `-a15` (`freeze()` stamps
-       `a{ANCHOR_POLICY['version']}` at runtime, value_v3.py:1853, so the bump comes first); copy the three a14 files to previous-anchors/;
+       `a{ANCHOR_POLICY['version']}` at runtime, value_v3.py:1853, so the bump comes first); copy the three a14 files to research/2026-12-27-refresh/release/previous-anchors/;
        bump `ANCHOR_POLICY` to 15; one unpinned cutoff
        build that freezes each ranking before building tracks (stamps the cutoff);
        7.2a rehearsal first: the same refreeze.py with `--rehearsal`, pinned to the planned cutoff instant, in a scratch worktree built from a committed WBS 1–7.1 checkpoint on the task branch (into which the uncommitted `ANCHOR_POLICY` bump and
@@ -505,13 +506,15 @@ The Anthropic holiday promotion is a benign temporary limit change; the O235 Wok
        regenerates the docs and before 7.5; no what-if runs in this release (O230). A check asserts the real data/swe_tracks.json still names v4 after the rehearsals. v3.14.0 ships v4; the note informs a
        later release unless the owner answers before the real 7.2 run. It goes to the coordinator before merge (7.7), saying the
        comparison could not be computed and stating the v4 banner removal;
-       7.2b recovery: a failure before the stamp restores the three a14 files from previous-anchors/ and reruns unpinned; a failure
+       7.2b recovery: a failure before the stamp, including a crash part-way through the freeze, restores the three a14 files from
+       research/2026-12-27-refresh/release/previous-anchors/ and reruns unpinned (the (a15,a15,truncated) case, where every readable
+       file is `-a15`, uses the release README's manual fallback); a failure
        after the stamp re-freezes in place pinned to the stamp, with a ledger entry (E366 precedent); the `-a15` guard admits exactly
        these two paths, each only by an explicit flag (`--recover-before-stamp`, `--recover-after-stamp <stamp>`), under red tests first:
        a plain rerun with an `-a15` file on disk is refused, each recovery flag is admitted in its own state, and either flag in the other
        state, or any other bypass, is refused; then, pinned to the stamp, the dual run per ranking
        against a14, the bar bridge, `value_v3 scenarios`, and a rebuild; then pin tests/conftest.py `pinned_clock` and every test literal
-       asserting it;
+       asserting it, and the anchorVersion literals (e.g. tests/test_e4c_release.py:179);
    7.3 (merged into 7.2);
    7.4 export one `VALUERANK_NOW` read from data/ranking_summary.json `observedAt` and run, under it, `npm run reconcile:aa`
        (aa_reconciliation calls utcnow() at :153), `npm run build:publication`, `draft_figures render` and `draft_figures check`;

@@ -136,7 +136,7 @@ def test_f1_departed_carbon_sentence_is_generic():
 
 def test_f2_pinned_facts_present():
     _, body = _body()
-    assert "FrontierPhysics" in body and re.search(r"FrontierPhysics[^|\n]{0,80}\b54\b", body)
+    assert "FrontierPhysics (54 tasks" in body
     assert "AutomationBench-AA v1.5 (100 tasks" in body
     # no max-effort attemptCheck.tau placeholder (it is None when labels are withheld; fmt(None) raises)
     assert not re.search(r"\{\{max:diagnostics\.workloadCrossCheck\.attemptCheck\.tau", body)
