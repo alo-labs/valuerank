@@ -1807,6 +1807,7 @@ ANCHOR_POLICY = {
     "version": 15,  # a15: re-frozen for the 2026-12-26/27 re-capture (v3.14.0; cohort 41 ids from research/2026-12-27-refresh/aa/cohort.json; the previous a14 objects are kept in research/2026-12-27-refresh/release/previous-anchors/ for the O12 dual run); a14: re-frozen for the 2026-12-17 re-capture (the 38-row cohort: Muse Ember 1.1, GPT-6.3 Astra and Tencent Hy4 Flash enter, nine O145-retained rows stay listed, and the AI Coding Daily leaf follows the board weights at 80 points, O236; the previous a13 objects are kept in research/2026-12-17-ember-1-1-admission/e4c/previous-anchors/ for the O12 dual run); a13: re-frozen for O230 and O231 (VulcanBench joins every ranking and Argo-Bench the AI Coding Daily ranking, so leaf weights and the ranked populations change); a12: re-frozen for O227 and O228 (Claude Fable 5.2 (max) enters the LiveBench leaf from its site note, and the AI Coding Daily leaf becomes 90 points with Improve-Speed, so leaf scores and the ranked populations change); a11: re-frozen for O225 (Vibe Code Bench leaves the max-effort ranking, whose leaf weights and ranked population change); a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
+    "gateRule": "on each basis, the clip-gate population G (E312) also excludes a ranked row whose configuration fails the valuation part of anchor eligibility: E170 outcome 3 or 4 (valuationGate.outcome not in GATE_SCORED: GATE_NOT_IN_FORCE or GATE_UNVERIFIED) and, from the anchor freeze that applies it, an O94 pricing omission (aa_cost_caveat(row) true). No re-freeze can take such a row as a reference (E184), so the O120 remedy cannot reach it (analog of O157 and O29); O120's remedy applies to anchor-eligible rows (E380). The row stays ranked, is scored on the frozen anchors with its cost score clipped to 0-100, and keeps its flags and its E183/E222 blocker treatment unchanged. It is listed per gate entry in valuationOutsideGate with its reason, cost, side (above/below), factor to the anchor, whether it exceeds the factor-2 limit, its unclipped cost score and value, and the rank it would have without clipping. A non-holding review flag fires when the valuation-outside rows beyond an anchor exceed max(1, 10% of the ranking's ranked rows on that basis), or when any such row's clipped and unclipped ranks differ; it never holds a release. Partial-evidence rows (E37) stay in G.",
     "minimumReferences": 2,
     "belowMinimum": "anchors unavailable: configurations on that workload get no cost score (the main workload must meet the minimum)",
     "lifetime": "reference IDs and costs are frozen; a population or rule change is a new anchor version with an old/new bridge, and evidence lost after freezing never rebuilds an anchor",
@@ -1834,6 +1835,40 @@ def anchor_eligibility(assembled: dict, components: list[str]) -> list[dict]:
         table.append({"row": row["id"], "completeEvidence": complete, "valuationGate": outcome, "eligible": reason is None, "reason": reason,
                       "leavesAtNextFreeze": "AA cost omits a pricing term (O94)" if reason is None and aa_cost_caveat(row) else None})
     return table
+
+
+# E380: the O94 part of the valuation gate applies only from the anchor freeze that
+# applies it — a freeze with freezing=True (anchor_population leaves O94 rows out only
+# then), recorded on a15-and-later freezes by the anchorVersion's aN suffix. No frozen
+# object records `freezing` today, so detection is the version at/after a15 carried on
+# the frozen object, or an explicit "freezing": True if a future freeze records it.
+O94_GATE_FROM_VERSION = 15
+
+
+def _freeze_applies_o94(frozen: dict) -> bool:
+    """E380: whether the freeze that produced ``frozen`` already leaves O94 rows out of
+    its references (``anchor_population(..., freezing=True)``), so no later re-freeze can
+    take such a row either. Detected from the frozen object: an explicit ``freezing``
+    record, else its ``anchorVersion`` aN suffix at or after ``O94_GATE_FROM_VERSION``
+    (a15 is the first freeze whose policy leaves O94 rows out); no version, no application."""
+
+    if frozen.get("freezing") is True:
+        return True
+    match = re.search(r"-a(\d+)(?:-|$)", frozen.get("anchorVersion") or "")
+    return match is not None and int(match.group(1)) >= O94_GATE_FROM_VERSION
+
+
+def valuation_outside_reason(row: dict, *, o94_applies: bool) -> str | None:
+    """E380: why a ranked row is outside the clip gate on the valuation part of anchor
+    eligibility, or None when it is anchor-eligible and stays in G (E37 partial rows
+    included). On the Plan basis the row carries its configuration's valuationGate."""
+
+    outcome = (row.get("valuationGate") or {}).get("outcome")
+    if outcome is not None and outcome not in GATE_SCORED:
+        return outcome
+    if o94_applies and aa_cost_caveat(row):
+        return "AA cost omits a pricing term (O94)"
+    return None
 
 
 def anchor_population(assembled: dict, components: list[str], *, freezing: bool = False) -> list[str]:
@@ -1884,6 +1919,8 @@ def freeze(assembled: dict, *, frozen_at: str) -> dict:
         "workloads": workloads,
         "barReferences": references,
         "anchorPolicy": ANCHOR_POLICY,
+        # E380: recorded so score() need not infer the O94 gate from the version alone.
+        "freezing": True,
         "barPolicy": {**BAR_POLICY, "selectionCutoff": frozen_at, "population": sorted(population), "bars": [{key: item[key] for key in ("id", "level", "levelConfiguration")} for item in references]},
     }
 
@@ -2952,6 +2989,50 @@ def _rule(rule: str, status: str, detail: str) -> dict:
     return {"rule": rule, "status": status, "detail": detail}
 
 
+def _valuation_outside_entries(members: list[dict], basis: str, anchors: dict, scores_of: dict,
+                               workload_values: dict, ranks_main: dict, ranks_within: dict,
+                               main: str, *, o94_applies: bool) -> list[dict]:
+    """E380: the valuation-outside rows of one gate entry, each with its reason, cost, side,
+    factor to the anchor, factor-limit breach, unclipped cost score and value, and the rank
+    it would have without clipping (competition rank of that unclipped value among the other
+    rows' published values on the same panel/workload; None when it has no quality). Rows
+    inside the anchors are listed too (factor 1.0); only beyond-anchor rows count toward
+    the review flag. Scoring itself is untouched: these rows keep their clipped figures."""
+
+    entries = []
+    for row in members:
+        reason = valuation_outside_reason(row, o94_applies=o94_applies)
+        if reason is None:
+            continue
+        cost = _basis_cost(row, basis)
+        if cost is None or cost <= 0:
+            continue
+        factor = anchor_math.beyond_factor(cost, anchors)
+        unclipped_score = anchor_math.unclipped_score(cost, anchors)
+        unclipped_value = anchor_math.value_score(unclipped_score, row["summary"].displayed, BETA)
+        if row["cost"]["workload"] == main:
+            clipped_rank = ranks_main.get(row["id"])
+        else:
+            clipped_rank = ranks_within.get(row["id"])
+        unclipped_rank = None
+        if unclipped_value is not None:
+            unclipped_rank = 1 + sum(1 for other_id, value in workload_values.items()
+                                     if other_id != row["id"] and value is not None and value > unclipped_value)
+        entries.append({
+            "row": row["id"],
+            "reason": reason,
+            "costUsd": cost,
+            "side": "above" if cost > anchors["high"] else "below" if factor > 1.0 else "inside",
+            "beyondFactor": factor,
+            "exceedsFactorLimit": factor > anchor_math.BEYOND_FACTOR_LIMIT,
+            "unclippedCostScore": unclipped_score,
+            "unclippedValue": unclipped_value,
+            "unclippedRank": unclipped_rank,
+            "clippedRank": clipped_rank,
+        })
+    return sorted(entries, key=lambda entry: entry["row"])
+
+
 # O144, O146 (2026-11-01): route brackets. A Claude transfer (an Opus 5.5 multiple applied to another Claude model) and a
 # same-model cross-effort route (O88) assume one API-dollar multiple; a plan meter counting tokens makes the multiple scale
 # with the target's price per metered token. Each such Plan row is rescored at M x min(1, r) and M x max(1, r), the others
@@ -3191,17 +3272,65 @@ def score(assembled: dict, frozen: dict) -> dict:
     ranks = {"api": api_ranks, "plan": {row_id: plan_ranks[plan_id] for row_id, plan_id in representative.items() if plan_id in plan_ranks},
              "apiWithin": api_within, "planWithin": {row_id: plan_within[plan_id] for row_id, plan_id in representative.items() if plan_id in plan_within}}
     gates, influence, exchange = {}, {}, {}
+    o94_applies = _freeze_applies_o94(frozen)
+    valuation_flag = {"status": "vacuous", "detail": "no valuation-outside ranked rows on either basis (E380)"}
     for basis in BASES:
         basis_rows, scores_of = (rows, per_row) if basis == "api" else (plan_rows, per_plan)
+        basis_ranks_main, basis_ranks_within = (api_ranks, api_within) if basis == "api" else (plan_ranks, plan_within)
         clip = []
         for workload in frozen["workloads"]:
             # O157: assumed plan rows are scored and flagged but outside the Plan clip-gate population.
+            # E380: a row failing the valuation part of anchor eligibility is likewise scored and
+            # flagged but outside G on each basis and never holds the gate, because no re-freeze
+            # can take it as a reference (E184), so O120's remedy cannot reach it. It stays in
+            # `members` for scoring and is disclosed in valuationOutsideGate. E37 partial rows stay.
             members = [row for row in basis_rows if row["cost"]["workload"] == workload]
-            costs = {row["id"]: _basis_cost(row, basis) for row in members if basis == "api" or plan_measured(row)}
+            outside_reasons = {row["id"]: valuation_outside_reason(row, o94_applies=o94_applies) for row in members}
+            costs = {row["id"]: _basis_cost(row, basis) for row in members
+                     if outside_reasons[row["id"]] is None and (basis == "api" or plan_measured(row))}
             anchors = frozen["workloads"][workload]["anchors"][basis]
-            if costs and anchors:
-                outside = sorted(row["id"] for row in members if basis == "plan" and not plan_measured(row))
-                clip.append({"workload": workload, **anchor_math.clip_gate(costs, anchors), **({"outsideGate": outside} if basis == "plan" else {})})
+            if anchors:
+                workload_values = {row["id"]: scores_of[row["id"]][basis]["value"] for row in members}
+                outside_entries = _valuation_outside_entries(
+                    members, basis, anchors, scores_of, workload_values, basis_ranks_main, basis_ranks_within, main,
+                    o94_applies=o94_applies)
+                if costs:
+                    outside = sorted(row["id"] for row in members if basis == "plan" and not plan_measured(row))
+                    clip.append({"workload": workload, **anchor_math.clip_gate(costs, anchors),
+                                 **({"outsideGate": outside} if basis == "plan" else {}),
+                                 "valuationOutsideGate": outside_entries})
+                elif outside_entries:
+                    # G is empty here (every ranked row on this workload is valuation-outside or,
+                    # on Plan, assumed): the gate tests nothing and cannot hold, but the
+                    # disclosure and the review flag still publish.
+                    entry = {"workload": workload, "basis": basis, "rows": 0, "clipped": [],
+                             "allowance": max(1.0, anchor_math.CLIP_SHARE_LIMIT * 0),
+                             "beyondFactorLimit": [], "hold": False, "remedy": None,
+                             "valuationOutsideGate": outside_entries}
+                    if basis == "plan":
+                        entry["outsideGate"] = sorted(row["id"] for row in members if not plan_measured(row))
+                    clip.append(entry)
+                # E380 review flag (informational, never holds): fired when the valuation-outside
+                # rows beyond an anchor exceed max(1, 10% of the ranking's ranked rows on this
+                # basis), or any such row's clipped and unclipped ranks differ.
+                beyond = [e for e in outside_entries if e["beyondFactor"] > 1.0]
+                ranked_on_basis = sum(1 for row in basis_rows if scores_of[row["id"]][basis]["value"] is not None)
+                allowance = max(1.0, anchor_math.CLIP_SHARE_LIMIT * ranked_on_basis)
+                rank_differs = [e for e in outside_entries
+                                if e["unclippedValue"] is not None and e["clippedRank"] != e["unclippedRank"]]
+                if beyond or rank_differs:
+                    fire = len(beyond) > allowance or bool(rank_differs)
+                    if fire:
+                        detail = (f"valuation-outside rows beyond an anchor on {basis}: "
+                                  + ", ".join(e["row"] for e in beyond)
+                                  + f" ({len(beyond)} beyond; allowance max(1, 10% of {ranked_on_basis} ranked rows on the basis) = {allowance:g}); "
+                                  + ("clipped and unclipped ranks differ for: " + ", ".join(e["row"] for e in rank_differs) if rank_differs else "no rank differs under clipping")
+                                  + "; informational review only (E380), never holds a release")
+                        if valuation_flag["status"] != "fired":
+                            valuation_flag = {"status": "fired", "detail": detail}
+                    elif valuation_flag["status"] == "vacuous":
+                        valuation_flag = {"status": "passed",
+                                          "detail": f"{len(beyond)} valuation-outside row(s) beyond an anchor within the allowance on the {basis} basis; clipped and unclipped ranks agree; informational only (E380), never holds"}
         gates[basis] = clip
         influence[basis] = anchor_math.panel_cost_influence(
             [{"id": row["id"], "workloadId": row["cost"]["workload"], "costScore": scores_of[row["id"]][basis]["costScore"], "qualityScore": row["summary"].displayed} for row in basis_rows],
@@ -3232,7 +3361,8 @@ def score(assembled: dict, frozen: dict) -> dict:
     caveated = sorted((row for row in rows if aa_cost_caveat(row)), key=lambda row: row["id"])
     coverage = ranking_coverage(len(rows), len(assembled.get("incomplete", [])), assembled.get("previousRankingCoverage"))
     manifest = [
-        _rule("clip gate (E20)", "fired" if hold else "passed", f"release held; remedy: {anchor_math.CLIP_REMEDY}" if hold else "no basis exceeds the clipping allowance"),
+        _rule("clip gate (E20)", "fired" if hold else "passed", f"release held; remedy: {anchor_math.CLIP_REMEDY}" if hold else f"no anchor-eligible row exceeds the clipping allowance (E380: valuation-outside rows are outside G and never hold; see valuationOutsideGate)"),
+        _rule("valuation outside gate (E380)", valuation_flag["status"], valuation_flag["detail"]),
         _rule("cost influence flag (E91)", "fired" if influence["api"]["flag"] or influence["plan"]["flag"] else "passed", "cost not discriminating (< 10%); informational only; beta never changes (O2)"),
         _rule("realised influence (E272)", "fired" if offsetting(influence) else "passed",
               "; ".join(offsetting(influence)) + "; informational only, beta never changes (O2)" if offsetting(influence)
@@ -3295,7 +3425,8 @@ def score(assembled: dict, frozen: dict) -> dict:
         "anchorVersion": frozen["anchorVersion"],
         "barPolicy": frozen["barPolicy"],
         # I73 L1: the frozen anchor policy with the current wording of its Plan panel rule (the rule itself is unchanged).
-        "anchorPolicy": {**frozen["anchorPolicy"], "planRule": ANCHOR_POLICY["planRule"]},
+        # E380: likewise the gate rule's current wording (a15 is unreleased; its refreeze regenerates the text).
+        "anchorPolicy": {**frozen["anchorPolicy"], "planRule": ANCHOR_POLICY["planRule"], "gateRule": ANCHOR_POLICY["gateRule"]},
         "costBoundary": {
             "label": COST_LABEL,
             "source": COST_BOUNDARY_SOURCE,
