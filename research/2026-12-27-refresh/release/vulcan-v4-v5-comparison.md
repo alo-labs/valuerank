@@ -182,4 +182,12 @@ v4 row.
 
 ## 7.2a ranked/listed figures
 
-TBD-7.2a
+7.2a rehearsal, pinned 2026-12-28T00:30:00Z; the real cutoff build replaces these if they differ. Source commit 2533d740. Full record: `release/rehearsal-7.2a/record.md`.
+
+| Ranking | Ranked | Listed | Cohort | `labelGate` | `releaseHold.hold` |
+|---|---|---|---|---|---|
+| ValueRank (common) | 20 | 21 | 41 | none withheld (null) | **true** (API clip gate; Claude Fable 5.2 clipped beyond factor limit) |
+| Frontier Leaders (max) | 5 | 36 | 41 | withheld (O187: like-for-like check cannot be computed below the 8-row floor) | **true** (API clip gate; Claude Fable 5.2 clipped beyond factor limit) |
+| AI Coding Daily (aicd) | 10 | 31 | 41 | none withheld (null) | false |
+
+Top-level `releaseHold` is `{"hold": true, "heldRankings": ["common", "max"]}`. The rehearsal's `regen.sh` stopped at `build:docs` (`KeyError: 'claude-opus-5-5'` in the site worked example, which left the cohort); figures above are from the rebuilt `data/scores.json` before that failure. No v5 row exists for any of the 16 configurations above, so none ranks via VulcanBench in this release.
