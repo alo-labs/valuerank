@@ -5,3 +5,9 @@
 - v-e380fu (Verifier, Ember 1.1 Max): both adequate 5/5; red reproduced on a scratch copy, Plan-hull mutation caught (2 failed). One Low kept (direct key indexing on bounds that the only producer always fills).
 - Why: cheap, accurate disclosure of the outcome-3 tariff range; the Low on owner-facing "can only fire on ineligible rows" wording needs no change because no owner-facing text makes that claim. Alternative (defer to v3.15) rejected: the change is small, tested and shipped with E380 if the owner picks A, removed with it if B.
 - Next: rehearsal re-run w-72d on this commit; old record kept as record-rh72b.md.
+
+### 2026-12-27 13:56Z — Rehearsal 7.2a re-run passes with E380 (owner-pending)
+- w-72d (Executor high, Ember 1.1 Max) on d5178b1b, pin 2026-12-28T00:30:00Z: regen CHECK_OK; releaseHold false on all three rankings; ranked 20/5/10 of 41; Frontier Leaders labels withheld (O187); Claude Fable 5.2 rows disclosed valuation-outside (E170 outcome 4) with non-holding review flags on ValueRank and Frontier Leaders. Changelog coverage, Frontier Leaders and E380 sentences TRUE.
+- v-72d (Verifier, Ember 1.1 Max): adequate 5/5; three Lows, all brief wording, none on the work.
+- Without E380 (owner option B) the ValueRank and Frontier Leaders holds of rh72b return, so the release cannot ship until the owner answers or Fable's valuation is verified.
+- Next: 7.2c readiness note to the coordinator; real build on the 2026-12-28 UTC day.
