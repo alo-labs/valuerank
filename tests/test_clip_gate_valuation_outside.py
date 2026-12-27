@@ -444,6 +444,84 @@ def test_o94_and_valuation_failure_is_outside_at_any_version():
 
 # --- partial (E37) rows stay in G ---------------------------------------------------
 
+# --- current-tariff hull disclosure (outcome 3, E170) -------------------------------
+
+def test_current_tariff_hull_on_api_and_plan_for_not_in_force_row():
+    """Outcome 3 with available bounds: ``currentTariffCostUsd`` is the applied cost
+    scaled by the basis's ratio bounds — apiCost on the API basis, planCost on Plan."""
+    result = _dear_result(route_multiple=0.2)
+    d = _row(result, "d")
+    d["valuationGate"] = {**d["valuationGate"], "outcome": v.GATE_NOT_IN_FORCE,
+                          "bounds": {"status": "available", "apiCost": [0.5, 2.0], "planCost": [0.25, 4.0]}}
+    frozen = _freeze_without(result, "d")
+    output = v.score(result, frozen)
+    main = result["mainWorkload"]
+    (api_item,) = _gate(output, "api", main)["valuationOutsideGate"]
+    assert api_item["row"] == "d" and api_item["reason"] == v.GATE_NOT_IN_FORCE
+    assert api_item["currentTariffCostUsd"] == pytest.approx(
+        [api_item["costUsd"] * 0.5, api_item["costUsd"] * 2.0])
+    (plan_item,) = _gate(output, "plan", main)["valuationOutsideGate"]
+    assert plan_item["row"] == "d@plan-d" and plan_item["reason"] == v.GATE_NOT_IN_FORCE
+    assert plan_item["currentTariffCostUsd"] == pytest.approx(
+        [plan_item["costUsd"] * 0.25, plan_item["costUsd"] * 4.0])
+
+def test_current_tariff_hull_plan_upper_end_open_when_plan_bound_is_none():
+    """A planCost upper bound of None (no finite upper end) stays None in the hull."""
+    result = _dear_result(route_multiple=0.2)
+    d = _row(result, "d")
+    d["valuationGate"] = {**d["valuationGate"], "outcome": v.GATE_NOT_IN_FORCE,
+                          "bounds": {"status": "available", "apiCost": [0.5, 2.0], "planCost": [0.25, None]}}
+    frozen = _freeze_without(result, "d")
+    output = v.score(result, frozen)
+    main = result["mainWorkload"]
+    (plan_item,) = _gate(output, "plan", main)["valuationOutsideGate"]
+    assert plan_item["currentTariffCostUsd"] == pytest.approx(
+        [plan_item["costUsd"] * 0.25, None])
+
+def test_current_tariff_hull_is_none_for_unverified_row():
+    """Outcome 4 (GATE_UNVERIFIED) carries point costs only: no tariff hull, even if
+    a bounds object were present."""
+    result = _dear_result(route_multiple=0.2)
+    d = _row(result, "d")
+    d["valuationGate"] = {**d["valuationGate"], "outcome": v.GATE_UNVERIFIED,
+                          "bounds": {"status": "available", "apiCost": [0.5, 2.0], "planCost": [0.25, 4.0]}}
+    frozen = _freeze_without(result, "d")
+    output = v.score(result, frozen)
+    main = result["mainWorkload"]
+    (api_item,) = _gate(output, "api", main)["valuationOutsideGate"]
+    assert api_item["row"] == "d" and api_item["reason"] == v.GATE_UNVERIFIED
+    assert api_item["currentTariffCostUsd"] is None
+    (plan_item,) = _gate(output, "plan", main)["valuationOutsideGate"]
+    assert plan_item["currentTariffCostUsd"] is None
+
+def test_current_tariff_hull_is_none_when_bounds_unavailable():
+    """Outcome 3 without available bounds (E185) has no tariff hull to disclose."""
+    result = _dear_result(route_multiple=0.2)
+    d = _row(result, "d")
+    d["valuationGate"] = {**d["valuationGate"], "outcome": v.GATE_NOT_IN_FORCE,
+                          "bounds": {"status": v.BOUND_UNAVAILABLE}}
+    frozen = _freeze_without(result, "d")
+    output = v.score(result, frozen)
+    main = result["mainWorkload"]
+    (api_item,) = _gate(output, "api", main)["valuationOutsideGate"]
+    assert api_item["row"] == "d" and api_item["reason"] == v.GATE_NOT_IN_FORCE
+    assert api_item["currentTariffCostUsd"] is None
+    (plan_item,) = _gate(output, "plan", main)["valuationOutsideGate"]
+    assert plan_item["currentTariffCostUsd"] is None
+
+def test_current_tariff_hull_is_none_for_o94_only_row():
+    """A row outside G only through its O94 caveat (scored valuation outcome) has no
+    tariff hull: the hull belongs to outcome-3 rows alone."""
+    result = _dear_result(route_multiple=10.0)
+    d = _caveat(_row(result, "d"))
+    assert d["valuationGate"]["outcome"] in v.GATE_SCORED
+    frozen = _freeze_without(result, "d")
+    output = v.score(result, frozen)
+    main = result["mainWorkload"]
+    (api_item,) = _gate(output, "api", main)["valuationOutsideGate"]
+    assert api_item["row"] == "d" and "O94" in api_item["reason"]
+    assert api_item["currentTariffCostUsd"] is None
+
 def test_partial_evidence_row_stays_in_gate_population():
     """E37: a partial-evidence row (anchor-ineligible for completeness, valuation
     scored) stays in G; E380 excludes only the valuation part."""

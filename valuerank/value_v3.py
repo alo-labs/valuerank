@@ -1839,9 +1839,9 @@ def anchor_eligibility(assembled: dict, components: list[str]) -> list[dict]:
 
 # E380: the O94 part of the valuation gate applies only from the anchor freeze that
 # applies it — a freeze with freezing=True (anchor_population leaves O94 rows out only
-# then), recorded on a15-and-later freezes by the anchorVersion's aN suffix. No frozen
-# object records `freezing` today, so detection is the version at/after a15 carried on
-# the frozen object, or an explicit "freezing": True if a future freeze records it.
+# then). freeze() now records "freezing": True on its frozen objects, so freezes written
+# from this change record it; older a15 files (written before the record) are recognised
+# instead by the anchorVersion's aN suffix at or after a15.
 O94_GATE_FROM_VERSION = 15
 
 
@@ -2997,7 +2997,11 @@ def _valuation_outside_entries(members: list[dict], basis: str, anchors: dict, s
     it would have without clipping (competition rank of that unclipped value among the other
     rows' published values on the same panel/workload; None when it has no quality). Rows
     inside the anchors are listed too (factor 1.0); only beyond-anchor rows count toward
-    the review flag. Scoring itself is untouched: these rows keep their clipped figures."""
+    the review flag. Scoring itself is untouched: these rows keep their clipped figures.
+    An outcome-3 row (GATE_NOT_IN_FORCE) with available bounds also carries
+    ``currentTariffCostUsd``: its applied cost scaled by the basis's current-tariff ratio
+    bounds (apiCost on the API basis, planCost on Plan, whose upper end stays None when
+    the bound is open); None for outcome-4 rows, O94-only rows and unavailable bounds."""
 
     entries = []
     for row in members:
@@ -3018,10 +3022,17 @@ def _valuation_outside_entries(members: list[dict], basis: str, anchors: dict, s
         if unclipped_value is not None:
             unclipped_rank = 1 + sum(1 for other_id, value in workload_values.items()
                                      if other_id != row["id"] and value is not None and value > unclipped_value)
+        gate = row.get("valuationGate") or {}
+        bounds = gate.get("bounds") or {}
+        tariff = None
+        if gate.get("outcome") == GATE_NOT_IN_FORCE and bounds.get("status") == "available":
+            low, high = bounds["apiCost" if basis == "api" else "planCost"]
+            tariff = [cost * low, None if high is None else cost * high]
         entries.append({
             "row": row["id"],
             "reason": reason,
             "costUsd": cost,
+            "currentTariffCostUsd": tariff,
             "side": "above" if cost > anchors["high"] else "below" if factor > 1.0 else "inside",
             "beyondFactor": factor,
             "exceedsFactorLimit": factor > anchor_math.BEYOND_FACTOR_LIMIT,
