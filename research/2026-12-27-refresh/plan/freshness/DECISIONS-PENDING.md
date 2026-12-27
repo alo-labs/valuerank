@@ -4,7 +4,7 @@ Source: plan/freshness/README.md + freshness.json (lane x4-fresh, Ember XHigh, h
 - Google 2026-12-18: Gemini Helium on all plans, no limit/fee change -> O105 availability record on Google plans.
 - OpenCode Go (page undated; API release dates to 12-22): Gemini 4 Argon limit $30->$15 (non-cohort, no route); Ember 1.1 added at $60 (12-16, already known at v3.13.0); DeepSeek relabel same $100. Classify: per-model dollar limit of a non-cohort model -> logged limit-change record; decide in 4.2 whether O83 split applies to the OpenCode Go partition (per-model limits are separate meters, so expected: logged, no split for cohort models).
 - Kimi (undated): weekly quota removed on all plans -> limit change; O84 splits every Kimi plan. No Kimi Plan route, so logged only; date unknown -> record "undated, observed 2026-12-26".
-- OpenAI, Meta, Tencent, xAI: none. Xiaomi, Z.AI: not reached (JS shell) -> recorded as not reached, not as no change.
+- OpenAI, Meta, Tencent, xAI: none. Xiaomi, Z.AI: no change. Not reached by the freshness lane (JS shell); read in the built-in browser 2026-12-27T07:48-07:50Z. Xiaomi Token Plan page (now mimo.mi.com) last updated 2026-11-19, fees and quotas equal the O46 ceilings' inputs; Z.AI Coding Plan Lite $18 / Pro $80 / Max $168 monthly, unchanged, no dated change shown; GLM is not in the 41-id cohort. Archive: archive/xiaomi-rendered-2026-12-27.txt, archive/zai-subscribe-rendered-2026-12-27.txt, archive/xiaomi-mimo-tokenplan-subscription-2.html.
 - O130 SemiAnalysis re-read 2026-12-26T23:45:56Z, sha256 b3a07ebe...74f0: no change; no models added; no new article.
 
 ## From lane x4-claude56 (verified 2026-12-27 ~00:05Z; manifests 31/19/8/5 rows, every hash OK)

@@ -55,13 +55,14 @@ def page(slug: str, cost_per_task: float, **fields) -> dict:
         "intelligenceIndexCost": {"total": cost_per_task * sum(ALL_TASKS.values())},
         "gdpval": 1500.0,
         "gdpPdfAllPass": 0.5,
-        "automationBenchPartialScore": 0.5,
-        "frontierCode20": 0.45,
+        "automationbenchPartialScore": 0.5,
+        "frontiercode20": 0.45,
         "terminalBench41": 0.5,
         "lcr": 0.8,
         "hleDiamond": 0.3,
         "terminalBenchScience": 0.4,
         "critptAgenticHard": 0.2,
+        "frontierphysics": 0.21,
         "omniscience": 30.0,
         "omniscienceAccuracy": 0.5,
         "omniscienceHallucinationRate": 0.4,
@@ -84,7 +85,7 @@ REGISTRY = {leaf.key: ["Registered party"] for leaf in FIXTURE_LEAVES}
 
 def documents(**overrides) -> dict:
     base = {
-        "snapshot": {"pages": [page("a-max", 1.0), page("b-max", 4.0, automationBenchPartialScore=0.5625, gdpPdfAllPass=0.75), page("c-max", 0.5, frontierCode20=None)]},
+        "snapshot": {"pages": [page("a-max", 1.0), page("b-max", 4.0, automationbenchPartialScore=0.5625, gdpPdfAllPass=0.75), page("c-max", 0.5, frontiercode20=None)]},
         "bugHunt": {"models": [
             {"modelId": "a", "matched": True, "effort": "max", "fixedOf105": 52.0, "extras": 0.0, "sampleN": 3},
             {"modelId": "b", "matched": False, "fixedOf105": None},
@@ -252,10 +253,11 @@ def test_freeze_anchors_and_bar_reference():
     assert main["role"] == "main" and main["anchors"]["api"]["referenceIds"] == ["a", "b"]
     subset = next(entry for entry in frozen["workloads"].values() if entry["role"] == "subset")
     assert subset["anchors"]["api"]["referenceIds"] == ["a", "b", "c"]
-    # E192: the bar is the lower-median displayed quality of the population (c 46.50, a 48.55, b 49.25 at the O220 weights; O36
+    # E192: the bar is the lower-median displayed quality of the population (a 48.5833 at the O220 weights; E367 moved
+    # it from 48.55 by the fixture page's frontierphysics 0.21 vs critptAgenticHard 0.20 at 10/3% weight, +1/30; O36
     # makes every row complete; O163: a's Bug Hunt leaf is its 52 bugs fixed, unrescaled).
     assert frozen["barReferences"][0]["id"] == v.BAR_ID and frozen["barReferences"][0]["levelConfiguration"] == "a"
-    assert frozen["barReferences"][0]["level"] == pytest.approx(48.55, abs=1e-4) and frozen["barPolicy"]["population"] == ["a", "b", "c"]
+    assert frozen["barReferences"][0]["level"] == pytest.approx(48.5833, abs=1e-4) and frozen["barPolicy"]["population"] == ["a", "b", "c"]
     assert frozen["anchorPolicy"]["policyId"] == "complete-evidence-panel" and main["anchorStatus"] == "frozen"
     # E160: the main workload needs at least two complete-evidence references.
     lone = v.assemble(CONFIGURATIONS[:1], documents(), release_day=DAY)
@@ -411,8 +413,8 @@ def test_partial_component_rows_are_flagged():
 
 
 def test_cost_influence_flag_fires_when_quality_dominates():
-    pages = [page("a-max", 1.0, hleDiamond=0.0, terminalBenchScience=0.0, critptAgenticHard=0.0),
-             page("b-max", 1.0001, hleDiamond=1.0, terminalBenchScience=1.0, critptAgenticHard=1.0), page("c-max", 0.5)]
+    pages = [page("a-max", 1.0, hleDiamond=0.0, terminalBenchScience=0.0, frontierphysics=0.0),
+             page("b-max", 1.0001, hleDiamond=1.0, terminalBenchScience=1.0, frontierphysics=1.0), page("c-max", 0.5)]
     agents = documents()["codingAgents"]
     agents["configurations"][1]["meanCostPerTaskUsd"] = 2.0
     result, frozen = scored(snapshot={"pages": pages}, codingAgents=agents)
@@ -824,13 +826,13 @@ def test_abstention_sensitivity_and_demand_registry():
     stability = output["diagnostics"]["anchorStability"]
     assert stability["exchangeRateSeries"][0]["anchorVersion"] == frozen["anchorVersion"]
     tokens = v.demand_registry(
-        {"intelligenceIndexEvaluations": [{"slug": "terminal-bench-science", "outputTokensPerTask": 10.0}, {"slug": "critpt-v2-hard", "outputTokensPerTask": 1.0}],
+        {"intelligenceIndexEvaluations": [{"slug": "terminal-bench-science", "outputTokensPerTask": 10.0}, {"slug": "frontierphysics", "outputTokensPerTask": 1.0}],
          "canonicalIntelligenceIndexTokenCount": {"input": 9, "output": 5, "reasoning": 3, "answer": 2}},
         ["terminal-bench-science", "gdp-pdf"],
     )
     population = tokens["populations"]["intelligence-index"]
     # Residual (excluded) evaluations keep their demand outside W; the Coding Agent Index is not admitted here.
-    assert population["componentOutputTokens"] == {"terminal-bench-science": 700.0, "critpt-v2-hard": 40.0}
+    assert population["componentOutputTokens"] == {"terminal-bench-science": 700.0, "frontierphysics": 54.0}
     assert population["scoredComponents"] == ["gdp-pdf", "terminal-bench-science"]
     assert population["outputEqualsReasoningPlusAnswer"] is True and set(tokens["populations"]) == {"intelligence-index"}
     assert tokens["tokenOntology"]["canonicalIntelligenceIndexTokenCount.output"]["mapping"] == "inclusive"
@@ -856,7 +858,7 @@ def test_deletion_branches_renormalise_the_remaining_observed_leaves():
     branches = {item["id"]: item for item in v.deletion_branches()}
     assert len(branches) == len(q.LEAVES) + 2
     # E178: the basket-scope branch removes the leaves of the benchmarks O15 excludes from the cost basket.
-    assert sorted(branches["basket-scope"]["removed"]) == ["critpt", "hle", "omniscience"] and len(basket.INDEX_RESIDUAL_TASKS) == 3
+    assert sorted(branches["basket-scope"]["removed"]) == ["frontierPhysics", "hle", "omniscience"] and len(basket.INDEX_RESIDUAL_TASKS) == 3
     assert branches["leave-out:bugHunt"]["labels"] == ["leave-one-benchmark-out", "leave-one-source-out"]
     assert branches["leave-out:frontierCode"]["labels"] == ["leave-one-benchmark-out"]
     observations = {"frontierCode": q.Observation(80.0), "bugHunt": q.Observation(20.0)}
@@ -869,7 +871,7 @@ def test_deletion_branches_renormalise_the_remaining_observed_leaves():
     assert aa_out["status"] == "not identifiable under the coverage rule" and aa_out["retainedNominalWeight"] == pytest.approx(0.15)
     deep = sensitivity["leave-out:frontierCode"]
     assert deep["status"] == "evaluated" and deep["retainedNominalWeight"] == pytest.approx(0.75)
-    assert sensitivity["basket-scope"]["status"] == "evaluated" and sensitivity["basket-scope"]["retainedNominalWeight"] == pytest.approx(0.8333, abs=1e-4)  # O220: Omniscience 10 + HLE-Diamond and CritPt 10/3 each removed
+    assert sensitivity["basket-scope"]["status"] == "evaluated" and sensitivity["basket-scope"]["retainedNominalWeight"] == pytest.approx(0.8333, abs=1e-4)  # O220: Omniscience 10 + HLE-Diamond and FrontierPhysics 10/3 each removed
     assert deep["bases"]["api"]["rankChanges"]["panel"] == ["a", "b", "c"] and deep["unevaluableRows"] == []
     rows = [{"id": "x", "evidence": {"observations": {"frontierCode": q.Observation(50.0)}}}]
     per_row = {"x": {"api": {"value": 40.0, "costScore": 20.0}, "plan": {"value": None, "costScore": None}}}
@@ -1288,7 +1290,7 @@ def gated_world(gate_page, records):
 
 def gated_world_documents(gate_page, records):
     # O49: b's FrontierCode (25%) keeps it the highest-quality row, as its DeepSWE did before.
-    pages = [gate_page, page("b-max", 4.0, frontierCode20=0.75), page("c-max", 0.5), page("d-max", 2.0)]
+    pages = [gate_page, page("b-max", 4.0, frontiercode20=0.75), page("c-max", 0.5), page("d-max", 2.0)]
     agents = documents()["codingAgents"]
     agents["configurations"].append({"label": "Agent - D (max)", "meanCostPerTaskUsd": 3.0, "totalCostUsd": 900.0, "components": []})
     mapping = documents()["configurationMap"]
@@ -1425,9 +1427,10 @@ def test_scenario_labels_never_go_to_or_past_an_unsafe_blocker(monkeypatch):
     record = {"id": "old", "aaSlug": "a-max", "prices": PRICES, "tariffStatus": "superseded"}
     flagged = gated_world(priced_page("a-max", 1.0, PRICES, price1mOutputTokens=15.0), [record])
     frozen = v.freeze(flagged, frozen_at="2026-10-19")
-    # At level 48.55 (inside the blocker a's reporting-precision bounds, 48.5425-48.5575, at the O220 weights) b is cheapest
-    # whenever a falls short, and a can reach the level and undercut it; d (48.25) falls short.
-    frozen["barReferences"] = [{"id": v.BAR_ID, "level": 48.55, "levelConfiguration": "b", "rule": "x"}]
+    # At level 48.5833 (inside the blocker a's reporting-precision bounds, 48.5758-48.5908, at the fixture weights;
+    # E367 moved a from 48.55 by +1/30) b is cheapest whenever a falls short, and a can reach the level and undercut
+    # it; d (48.2833) falls short.
+    frozen["barReferences"] = [{"id": v.BAR_ID, "level": 48.5833, "levelConfiguration": "b", "rule": "x"}]
     monkeypatch.setattr(v.scenarios, "kernel_robust_cheapest", lambda *args, **kwargs: {"label": True, "reading": "supported"})
     (bar,) = v.bar_labels(flagged, frozen, seed=1, batch=20)
     assert sorted(bar["candidates"]) == ["b"]
@@ -1858,7 +1861,7 @@ def test_sampling_noise_per_leaf_and_rank_separability():
     jeffreys = 1800.5 / 3001
     assert v.sampling_sd("omniscience", q.Observation(60.0), {}) == pytest.approx(100 * (jeffreys * (1 - jeffreys) / 3000) ** 0.5)
     # I28: a 0% or 100% score keeps a positive spread under the (k + 1/2) / (n + 1) proportion.
-    assert v.sampling_sd("critpt", q.Observation(0.0), {}) == pytest.approx(100 * ((0.5 / 41) * (40.5 / 41) / 40) ** 0.5)  # CritPt v2's 40 problems
+    assert v.sampling_sd("frontierPhysics", q.Observation(0.0), {}) == pytest.approx(100 * ((0.5 / 55) * (54.5 / 55) / 54) ** 0.5)  # FrontierPhysics's 54 tasks (n=54 approximation, E367)
     result, frozen = scored()
     output = v.score(result, frozen)
     separability = output["diagnostics"]["rankSeparability"]
@@ -3013,3 +3016,38 @@ def test_a_flagged_plan_blocker_that_an_adverse_change_postdates_competes_over_a
     assert found[2] == 15.0 and hull is None
     row["routeSelection"]["selected"] = None
     assert v.adverse_hull({"rows": [row], "changeRecords": [adverse]}, row) is None
+
+
+def test_leaf_evidence_reads_v511_fields_and_never_critpt_or_bare_frontiercode():
+    """WBS 1.2/1.3 (E367-E369): FrontierCode 2.0 reads `frontiercode20` first, old `frontierCode20` as
+    fallback, never bare `frontiercode` (FrontierCode 1.x); AutomationBench reads the new
+    `automationbenchPartialScore` only (an old-only page misses the leaf); a CritPt-only page
+    leaves `frontierPhysics` missing; GPT-6 Luna low's `frontierphysics` 0 scores exactly 0."""
+    model = page("a-max", 1.0)["model"]
+    # New fields only (the 2026-12-27 page shape), CritPt present but unscored.
+    assert model["frontiercode20"] == 0.45 and model["frontierphysics"] == 0.21
+    evidence = v.leaf_evidence("a", "max", model, [], None)
+    obs = evidence["observations"]
+    assert obs["frontierCode"].z == pytest.approx(45.0) and obs["frontierPhysics"].z == pytest.approx(21.0)
+    assert obs["automationBench"].z == pytest.approx(50.0)
+    assert "critpt" not in obs
+    # Old FrontierCode spelling still fills (E369 fallback); bare `frontiercode` never does.
+    old_only = {**model, "frontiercode20": None, "frontierCode20": 0.45, "frontiercode": 0.99}
+    assert v.leaf_evidence("a", "max", old_only, [], None)["observations"]["frontierCode"].z == pytest.approx(45.0)
+    bare_only = {**model, "frontiercode20": None, "frontierCode20": None, "frontiercode": 0.99}
+    assert "frontierCode" not in v.leaf_evidence("a", "max", bare_only, [], None)["observations"]
+    # AutomationBench: the new field only — an old-only page is missing the leaf (red behaviour, E368).
+    ab_old_only = {**model, "automationbenchPartialScore": None, "automationBenchPartialScore": 0.5}
+    assert "automationBench" not in v.leaf_evidence("a", "max", ab_old_only, [], None)["observations"]
+    # CritPt-only page: frontierPhysics missing even though critptAgenticHard is present (E367).
+    critpt_only = {**model, "frontierphysics": None}
+    assert critpt_only["critptAgenticHard"] == 0.2
+    assert "frontierPhysics" not in v.leaf_evidence("a", "max", critpt_only, [], None)["observations"]
+    # GPT-6 Luna low on the 2026-12-26/27 page: frontierphysics 0 counts, scoring exactly 0.
+    luna = {**model, "slug": "gpt-6-luna-low", "frontierphysics": 0}
+    assert v.leaf_evidence("gpt-6-luna-low", "low", luna, [], None)["observations"]["frontierPhysics"].z == 0.0
+    assert v.SAMPLING_TASKS["frontierPhysics"] == 54 and v.SAMPLING_TASKS["automationBench"] == 100
+    assert v.FRACTION_LEAVES["frontierPhysics"] == "frontierphysics"
+    assert v.FRACTION_LEAVES["automationBench"] == "automationbenchPartialScore"
+    assert "critpt" not in v.FRACTION_LEAVES and "critpt" not in v.SAMPLING_TASKS
+    assert "frontierPhysics" in v.BASKET_SCOPE_EXCLUDED and "critpt" not in v.BASKET_SCOPE_EXCLUDED

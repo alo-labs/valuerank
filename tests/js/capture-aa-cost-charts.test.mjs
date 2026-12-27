@@ -1,5 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { REPO_ROOT, runScriptWithFakePlaywright } from './helpers/run-script.mjs';
@@ -64,9 +65,10 @@ describe('pure helpers', () => {
   });
 
   test('buildCaptureDocument, serializeCapture and summarizeCapture', () => {
-    const capture = charts.buildCaptureDocument({ capturedAt: CAPTURED_AT, evaluations: [{ slug: 's', rows: [1, 2] }] });
+    const capture = charts.buildCaptureDocument({ capturedAt: CAPTURED_AT, evaluations: [{ slug: 's', notes: [NOTE], rows: [1, 2] }] });
     assert.deepEqual(Object.keys(capture), ['schemaVersion', 'capturedAt', 'precision', 'declinedTasksMarker', 'evaluations']);
     assert.equal(capture.declinedTasksMarker.marker, '*');
+    assert.equal(capture.declinedTasksMarker.meaning, NOTE);
     assert.ok(charts.serializeCapture(capture).endsWith('}\n'));
     assert.deepEqual(charts.summarizeCapture('o.json', capture), { out: 'o.json', evaluations: [{ slug: 's', bars: 2 }] });
   });
@@ -100,12 +102,23 @@ class FakeMouseEvent {
   }
 }
 
-function inPage(elements, action) {
-  const documentStub = { querySelectorAll: (selector) => (selector === '*' ? elements : []) };
+function inPage(elements, action, boxes = []) {
+  const documentStub = {
+    querySelectorAll: (selector) => (selector === '*' ? elements : selector === 'button[role=combobox]' ? boxes : []),
+  };
   return withGlobals(
-    { document: documentStub, location: { href: 'https://example.test/page' }, MouseEvent: FakeMouseEvent },
+    { document: documentStub, location: { href: 'https://example.test/page' }, MouseEvent: FakeMouseEvent, Node: { DOCUMENT_POSITION_FOLLOWING: 4 } },
     action,
   );
+}
+
+// Playwright serializes a page.evaluate function via toString and runs it in the page, where
+// Node module scope does not exist. Rebuild the function from its source text in a fresh vm
+// context exposing only the page globals it legitimately needs, so any module-scope free
+// variable fails here exactly as it would live.
+function evaluateSerialized(fn, arg, globals) {
+  const rebuilt = vm.runInContext(`(${fn.toString()})`, vm.createContext({ ...globals }));
+  return rebuilt(arg);
 }
 
 describe('in-page functions', () => {
@@ -140,11 +153,133 @@ describe('in-page functions', () => {
     const orphan = element({ text: 'A: Total Cost to Run' });
     assert.equal(inPage([orphan], () => charts.readTotalCostChart(': Total Cost to Run')), null);
   });
+
+  test('clickTotalCostTab is self-contained when serialized into a fresh page-like context', () => {
+    const parent = element({ text: 'Total Cost to Run', children: [{}] });
+    const leaf = element({ text: '  Total Cost to Run ' });
+    const other = element({ text: 'Cost per Task' });
+    const documentStub = { querySelectorAll: (selector) => (selector === '*' ? [parent, other, leaf] : []) };
+    assert.equal(evaluateSerialized(charts.clickTotalCostTab, 'Total Cost to Run', { document: documentStub, MouseEvent: FakeMouseEvent }), true);
+    assert.equal(leaf.scrolled.block, 'center');
+    assert.deepEqual(leaf.events, ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']);
+    assert.deepEqual(parent.events, []);
+    const emptyStub = { querySelectorAll: (selector) => (selector === '*' ? [other] : []) };
+    assert.equal(evaluateSerialized(charts.clickTotalCostTab, 'Total Cost to Run', { document: emptyStub, MouseEvent: FakeMouseEvent }), false);
+  });
+
+  test('readTotalCostChart is self-contained when serialized into a fresh page-like context', () => {
+    const container = element({ text: 'Model X: Total Cost to Run  chart', svgTexts: 3, outerHTML: '<div>chart</div>' });
+    const wrapper = element({ text: 'Section Model X: Total Cost to Run' });
+    const title = element({ text: 'Model X: Total Cost to Run' });
+    title.parentElement = wrapper;
+    wrapper.parentElement = container;
+    const documentStub = { querySelectorAll: (selector) => (selector === '*' ? [wrapper, title] : []) };
+    const globals = { document: documentStub, location: { href: 'https://example.test/page' } };
+    const result = evaluateSerialized(charts.readTotalCostChart, ': Total Cost to Run', globals);
+    assert.equal(result.title, 'Model X: Total Cost to Run');
+    assert.equal(result.html, '<div>chart</div>');
+    assert.equal(result.finalUrl, 'https://example.test/page');
+    const noTitle = { document: { querySelectorAll: () => [element({ text: 'nothing' })] }, location: globals.location };
+    assert.equal(evaluateSerialized(charts.readTotalCostChart, ': Total Cost to Run', noTitle), null);
+    const orphanStub = { querySelectorAll: (selector) => (selector === '*' ? [element({ text: 'A: Total Cost to Run' })] : []) };
+    assert.equal(evaluateSerialized(charts.readTotalCostChart, ': Total Cost to Run', { document: orphanStub, location: globals.location }), null);
+  });
+});
+
+describe('modelSelectorIndex', () => {
+  function titled(title) {
+    const node = element({ text: title });
+    node.following = [];
+    node.compareDocumentPosition = (other) => (node.following.includes(other) ? 4 : 0);
+    return node;
+  }
+
+  function box(text) {
+    return element({ text });
+  }
+
+  test('finds the first combobox after the smallest chart title, among model-count boxes', () => {
+    const title = titled('Model X: Total Cost to Run');
+    const withoutText = element({ text: undefined });
+    const longer = titled('Model X: Total Cost to Run (all models)');
+    const laterLonger = titled('Another Longer Model: Total Cost to Run');
+    const before = box('competitor selector, not a model count');
+    const early = box('27 of 83 models');
+    const chosen = box(' 27 of 83 models ');
+    const late = box('46 of 46 models');
+    title.following = [chosen, late];
+    longer.following = [late];
+    laterLonger.following = [late];
+    // The longer title comes first, so the minimum must replace it, and the still-longer title after
+    // it must not; 'before' is not a model-count box, so the filtered list is [early, chosen, late]
+    // and 'chosen' is index 1.
+    assert.equal(inPage([longer, early, withoutText, title, laterLonger, before, chosen, late], () => charts.modelSelectorIndex(), [early, before, chosen, late]), 1);
+  });
+
+  // The direct isShorter retrospective test was removed with the helper in the C1 fix; the
+  // smallest-title search it described is covered (red-first) by the in-page tests above and the
+  // vm serialization test below.
+
+  test('returns -1 when no model-count combobox follows the chart title, or without a title', () => {
+    const title = titled('Model X: Total Cost to Run');
+    const early = box('27 of 83 models');
+    assert.equal(inPage([early, title], () => charts.modelSelectorIndex(), [early]), -1);
+    assert.equal(inPage([early], () => charts.modelSelectorIndex(), [early]), -1);
+  });
+
+  test('modelSelectorIndex is self-contained when serialized into a fresh page-like context', () => {
+    const title = titled('Model X: Total Cost to Run');
+    const longer = titled('Model X: Total Cost to Run (all models)');
+    const laterLonger = titled('Another Longer Model: Total Cost to Run');
+    const before = box('competitor selector, not a model count');
+    const early = box('27 of 83 models');
+    const chosen = box(' 27 of 83 models ');
+    const late = box('46 of 46 models');
+    title.following = [chosen, late];
+    longer.following = [late];
+    laterLonger.following = [late];
+    const elements = [longer, early, title, laterLonger, before, chosen, late];
+    const boxes = [early, before, chosen, late];
+    const documentStub = { querySelectorAll: (selector) => (selector === '*' ? elements : selector === 'button[role=combobox]' ? boxes : []) };
+    const globals = { document: documentStub, Node: { DOCUMENT_POSITION_FOLLOWING: 4 } };
+    assert.equal(evaluateSerialized(charts.modelSelectorIndex, undefined, globals), 1);
+    title.following = [];
+    assert.equal(evaluateSerialized(charts.modelSelectorIndex, undefined, globals), -1);
+    const noTitleStub = { querySelectorAll: (selector) => (selector === '*' ? [early] : selector === 'button[role=combobox]' ? [early] : []) };
+    assert.equal(evaluateSerialized(charts.modelSelectorIndex, undefined, { document: noTitleStub, Node: globals.Node }), -1);
+  });
+
+  // retrospective coverage (added green-phase): exercises the three evaluated functions through the fake page.evaluate, which runs them in-process and therefore cannot catch a serialization failure (see the vm serialization tests).
+  test('the in-page functions return their empty results under the fake-browser DOM', async () => {
+    const { createFakeChromium } = require('./helpers/fake-playwright.cjs');
+    const calls = [];
+    const chromium = createFakeChromium({ scenario: { page: {} }, record: (entry) => calls.push(entry) });
+    const browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
+    await browser.close();
+    assert.equal(await page.evaluate(charts.modelSelectorIndex), -1);
+    assert.equal(await page.evaluate(charts.readTotalCostChart, ': Total Cost to Run'), null);
+    assert.equal(await page.evaluate(charts.clickTotalCostTab, 'Total Cost to Run'), false);
+    assert.ok(calls.some((entry) => entry.call === 'page.evaluate'));
+  });
 });
 
 // A scripted page: each goto consumes the next outcome for the in-page calls.
 function scriptedPage(outcomes, calls) {
   let current = null;
+  let selectorReads = 0;
+  const selectorHandle = {
+    async innerText() {
+      calls.push(['selector.innerText']);
+      const texts = [current.before ?? '27 of 83 models', current.after ?? '83 of 83 models'];
+      const text = texts[Math.min(selectorReads, 1)];
+      selectorReads += 1;
+      return ` ${text} `;
+    },
+    async click() {
+      calls.push(['selector.click']);
+    },
+  };
   return {
     setDefaultTimeout(ms) {
       calls.push(['setDefaultTimeout', ms]);
@@ -152,6 +287,7 @@ function scriptedPage(outcomes, calls) {
     async goto(url) {
       calls.push(['goto', url]);
       current = outcomes.shift();
+      selectorReads = 0;
       if (current.gotoError) {
         throw new Error(current.gotoError);
       }
@@ -161,7 +297,70 @@ function scriptedPage(outcomes, calls) {
     },
     async evaluate(fn) {
       calls.push(['evaluate', fn.name]);
-      return fn.name === 'clickTotalCostTab' ? current.tab : current.chart;
+      if (fn.name === 'clickTotalCostTab') {
+        return current.tab;
+      }
+      return fn.name === 'modelSelectorIndex' ? (current.selectorIndex ?? 0) : current.chart;
+    },
+    getByRole(role, options) {
+      calls.push(['getByRole', role, options.name.source]);
+      if (role === 'button') {
+        return {
+          async count() {
+            calls.push(['cookie.count']);
+            return current.cookieCount ?? 1;
+          },
+          first() {
+            calls.push(['cookie.first']);
+            return {
+              async click() {
+                calls.push(['cookie.click']);
+                if (current.cookieError) {
+                  throw new Error(current.cookieError);
+                }
+              },
+            };
+          },
+        };
+      }
+      return {
+        or(other) {
+          calls.push(['option.or']);
+          return other;
+        },
+      };
+    },
+    getByText(text) {
+      calls.push(['getByText', text.source]);
+      return {
+        first() {
+          calls.push(['selectAll.first']);
+          return {
+            async click() {
+              calls.push(['selectAll.click']);
+            },
+          };
+        },
+      };
+    },
+    locator(selector) {
+      calls.push(['locator', selector]);
+      return {
+        filter(options) {
+          calls.push(['filter', options.hasText.source]);
+          return {
+            nth(index) {
+              calls.push(['nth', index]);
+              return selectorHandle;
+            },
+          };
+        },
+      };
+    },
+    keyboard: {
+      async press(key) {
+        calls.push(['keyboard', key]);
+      },
     },
     async content() {
       calls.push(['content']);
@@ -188,12 +387,78 @@ function fakeChromium(page, calls) {
 
 const NOTE = 'The model or provider declined some tasks on safety grounds';
 const GOOD = { tab: true, chart: { title: 'X: Total Cost to Run', html: CHART_HTML, finalUrl: 'https://final' }, content: `x "* ${NOTE}" y "* ${NOTE}"` };
+const SELECT_ALL_CALLS = [
+  ['getByRole', 'button', 'Decline optional'],
+  ['cookie.count'],
+  ['cookie.first'],
+  ['cookie.click'],
+  ['evaluate', 'modelSelectorIndex'],
+  ['locator', 'button[role=combobox]'],
+  ['filter', 'of \\d+ models'],
+  ['nth', 0],
+  ['selector.innerText'],
+  ['selector.click'],
+  ['wait', 1500],
+  ['getByRole', 'option', '^Select all$'],
+  ['getByText', '^Select all$'],
+  ['option.or'],
+  ['selectAll.first'],
+  ['selectAll.click'],
+  ['wait', 3000],
+  ['keyboard', 'Escape'],
+  ['wait', 4000],
+  ['selector.innerText'],
+];
 
 describe('printedNotes', () => {
   test('reads each "* <text>" note AA prints once, in page order, and nothing else', () => {
     assert.deepEqual(charts.printedNotes(`a "* ${NOTE}" b "* Second note on the page here" "* ${NOTE}" "* short" "* lower case is not a note"`),
       [NOTE, 'Second note on the page here']);
     assert.deepEqual(charts.printedNotes('<html>no notes</html>'), []);
+  });
+});
+
+describe('selectAllModels and the declined-tasks legend', () => {
+  test('selectAllModels declines the cookies, clicks Select all on the chart selector and reports before/after', async () => {
+    const calls = [];
+    const page = scriptedPage([{ selectorIndex: 1, before: '27 of 83 models', after: '83 of 83 models' }], calls);
+    await page.goto('https://fc');
+    const selection = await charts.selectAllModels(page);
+    assert.deepEqual(selection, { before: '27 of 83 models', after: '83 of 83 models' });
+    assert.ok(calls.some((entry) => entry[0] === 'nth' && entry[1] === 1));
+    assert.ok(calls.some((entry) => entry[0] === 'cookie.click'));
+    assert.ok(calls.some((entry) => entry[0] === 'selectAll.click'));
+  });
+
+  test('selectAllModels tolerates a missing cookie banner and a failing cookie click', async () => {
+    const calls = [];
+    const page = scriptedPage([{ cookieCount: 0, before: '46 of 46 models', after: '46 of 46 models' }], calls);
+    await page.goto('https://fc');
+    assert.deepEqual(await charts.selectAllModels(page), { before: '46 of 46 models', after: '46 of 46 models' });
+    const failing = scriptedPage([{ cookieError: 'banner moved', before: '46 of 46 models', after: '46 of 46 models' }], []);
+    await failing.goto('https://fc');
+    assert.deepEqual(await charts.selectAllModels(failing), { before: '46 of 46 models', after: '46 of 46 models' });
+  });
+
+  test('selectAllModels fails when no model selector follows the chart title', async () => {
+    const calls = [];
+    const page = scriptedPage([{ selectorIndex: -1 }], calls);
+    await page.goto('https://fc');
+    await assert.rejects(charts.selectAllModels(page), /no model selector after the cost chart title/);
+    assert.ok(calls.some((entry) => entry[0] === 'cookie.click'));
+  });
+
+  test('declinedTasksMeaning returns the note printed on every chart, in the first chart order, or null', () => {
+    assert.equal(charts.declinedTasksMeaning([{ notes: [NOTE, 'Other chart note text here'] }, { notes: [NOTE] }]), NOTE);
+    assert.equal(charts.declinedTasksMeaning([{ notes: [] }, { notes: [NOTE] }]), null);
+    assert.equal(charts.declinedTasksMeaning([{ notes: ['Only on the first chart here'] }, { notes: [NOTE] }]), null);
+    assert.equal(charts.declinedTasksMeaning([]), null);
+    // A real page never prints an empty note (printedNotes requires 15+ capital-led chars); '' tightens to null.
+    assert.equal(charts.declinedTasksMeaning([{ notes: [''] }]), null);
+    // Evaluations without a notes key (shape tolerated before the legend was derived) must not throw.
+    assert.equal(charts.declinedTasksMeaning([{ slug: 'x' }]), null);
+    assert.equal(charts.declinedTasksMeaning([{ slug: 'x' }, { notes: [NOTE] }]), null);
+    assert.equal(charts.declinedTasksMeaning([{ notes: [NOTE] }, { slug: 'y' }]), null);
   });
 });
 
@@ -208,9 +473,14 @@ describe('captureEvaluation and run', () => {
     const result = await charts.captureEvaluation(page, { slug: 'fc', url: 'https://fc' }, { attempts: 5, log: (line) => logs.push(line) });
     assert.equal(result.slug, 'fc');
     assert.equal(result.chartTitle, 'X: Total Cost to Run');
+    assert.deepEqual(Object.keys(result), ['slug', 'url', 'finalUrl', 'chartTitle', 'selection', 'notes', 'rows']);
+    assert.deepEqual(result.selection, { before: '27 of 83 models', after: '83 of 83 models' });
     assert.equal(result.rows.length, 3);
     // O103: the page's printed notes on the chart, and none on a bar.
     assert.deepEqual(result.notes, [NOTE]);
+    // The second attempt failed at the chart, before Select all; the successful attempt runs it after the tab wait.
+    const goodAttempt = calls.slice(calls.findLastIndex((entry) => entry[0] === 'goto' && entry[1] === 'https://fc'));
+    assert.deepEqual(goodAttempt, [['goto', 'https://fc'], ['wait', 8000], ['evaluate', 'clickTotalCostTab'], ['wait', 4000], ...SELECT_ALL_CALLS, ['evaluate', 'readTotalCostChart'], ['content']]);
     assert.ok(result.rows.every((row) => Array.isArray(row.notes) && row.notes.length === 0));
     assert.deepEqual(logs, [
       'attempt 1 for fc failed: upstream request failed',
@@ -255,7 +525,13 @@ describe('captureEvaluation and run', () => {
       log: (line) => logs.push(line),
     });
     assert.equal(capture.capturedAt, CAPTURED_AT);
+    // The legend verbatim: the note printed on both charts, not a hard-coded string.
+    assert.equal(capture.declinedTasksMarker.meaning, NOTE);
     assert.deepEqual(capture.evaluations.map((evaluation) => evaluation.slug), ['frontiercode', 'itbench-aa']);
+    assert.deepEqual(capture.evaluations.map((evaluation) => evaluation.selection), [
+      { before: '27 of 83 models', after: '83 of 83 models' },
+      { before: '27 of 83 models', after: '83 of 83 models' },
+    ]);
     assert.deepEqual(written.dir, ['/tmp/out', { recursive: true }]);
     assert.equal(written.file[0], '/tmp/out/costs.json');
     assert.deepEqual(JSON.parse(logs.at(-1)).evaluations, [{ slug: 'frontiercode', bars: 3 }, { slug: 'itbench-aa', bars: 3 }]);
@@ -300,6 +576,39 @@ describe('main', () => {
     });
     assert.deepEqual(errors, ['launch failed']);
     assert.equal(code, 1);
+  });
+
+  // retrospective coverage (added green-phase): covers the loadChromium() helper extraction; behaviour was already equivalent inline.
+  test('main resolves the real playwright module lazily when no chromium is injected', async () => {
+    const originalLoad = require.cache[require.resolve('playwright')];
+    let called = false;
+    require.cache[require.resolve('playwright')] = {
+      exports: {
+        chromium: {
+          launch: async () => {
+            called = true;
+            throw new Error('lazy launch sentinel');
+          },
+        },
+      },
+    };
+    try {
+      await charts.main({
+        error: () => {},
+        exit: () => {},
+        evaluations: [{ slug: 'only', url: 'u' }],
+        argv: ['n', 's', '/tmp/x.json'],
+        filesystem: { mkdirSync() {}, writeFileSync() {} },
+        log: () => {},
+      });
+    } finally {
+      if (originalLoad) {
+        require.cache[require.resolve('playwright')] = originalLoad;
+      } else {
+        delete require.cache[require.resolve('playwright')];
+      }
+    }
+    assert.equal(called, true);
   });
 
   test('the CLI resolves the real playwright module and exits 1 when the page has no chart', () => {

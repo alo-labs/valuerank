@@ -1,0 +1,40 @@
+{
+  "version": "3.0.0",
+  "workflow_id": "WF-SILVER-DEEP-RESEARCH",
+  "atomic_flow": "AF-DECIDE",
+  "flow_step": "FS-SILVER_DEEP_RESEARCH",
+  "question": "What measured end-user allowance do the cohort models OpenCode Go serves (GPT-6 Luna, Muse Ember 1.1, disputed Tencent Hy4 Flash) get on OpenCode Go, Go Plus and Go Teams from reports measured 2026-11-27..2026-12-27, and did OpenCode Go change any limit, price, metering or availability term since 2026-12-17?",
+  "mode": "deep",
+  "research_type": "default",
+  "started_at": "2026-12-27T07:50:58+00:00",
+  "search_cli": {
+    "status": "not_installed",
+    "providers_available": [],
+    "fallback_reason": "search-cli ('search') not installed in this Pi session (checked 2026-12-27); fallback to curl against public endpoints (HN Algolia, Bluesky api.bsky.app, OpenCode Go docs/API, GitHub API), recorded per brief"
+  },
+  "fallback_reason": "search-cli not installed; curl fallback",
+  "provider_config": {
+    "primary": "curl fallback (search-cli unavailable)",
+    "scholarly": null
+  },
+  "assumptions": [
+    {
+      "assumption_id": "asm_00000001",
+      "text": "Qualifying report = dated meter fraction tied to API-priced dollars/tokens for one named cohort model on one named Go tier, measured at least partly in 2026-11-27..2026-12-27",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000002",
+      "text": "Five-hour readings never convert (O80/O82); weekly to monthly x52/12; efforts pool (O87); concordance O86 1.20x; a reading spanning a global reset is excluded (O112)",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000003",
+      "text": "OpenCode Go publishes per-model dollar limits and a shared allowance across models; provider-published quotas never count as end-user measurements",
+      "materiality": "high",
+      "status": "user_confirmed"
+    }
+  ]
+}

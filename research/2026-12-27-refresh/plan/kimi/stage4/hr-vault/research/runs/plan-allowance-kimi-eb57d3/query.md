@@ -1,0 +1,1 @@
+What measured end-user allowance does Kimi K3.1 Pro get on every Kimi plan (legacy Moderato/Allegretto/Allegro/Vivace and new Plus/Pro/Max/Ultra, efforts pooled) from reports measured 2026-11-27..2026-12-27, in the post-removal partition; and did Kimi change any limit, price, metering, credit or availability term since 2026-12-17, including the weekly-quota removal?

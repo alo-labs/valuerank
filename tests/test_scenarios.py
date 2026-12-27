@@ -13,7 +13,7 @@ from valuerank.scenarios import Kernel, RowInputs
 ANCHORS = {"low": 10.0, "high": 1000.0}
 # O220: the three knowledge leaves (10/3% each) are the fixtures' missing block; a bar 80/30 above their 90% coverage
 # reproduces the E112 frequencies (P(U1 + U2 + U3 >= 80) on uniform and arcsine draws).
-KNOWLEDGE = {"hle", "tbScience", "critpt"}
+KNOWLEDGE = {"hle", "tbScience", "frontierPhysics"}
 BAR = 90.0 + 80.0 / 30.0
 
 
@@ -161,7 +161,7 @@ def test_missing_ranges_use_observed_values_and_default_to_the_domain():
     ranges = sc.missing_ranges(rows)
     assert ranges["frontierCode"] == (40.0, 70.0)
     assert ranges["bugHunt"] == (40.0, 40.0)
-    assert ranges["critpt"] == (0.0, 100.0)
+    assert ranges["frontierPhysics"] == (0.0, 100.0)
     assert sc.missing_ranges(rows[1:])["bugHunt"] == (0.0, 100.0)  # O170
 
 
@@ -348,7 +348,7 @@ def test_only_the_full_composite_s1_core_branch_authorises_the_label():
 
 
 def test_kernel_robust_label_needs_every_kernel():
-    """E112 fixture: 90% coverage, three missing 10/3% leaves (HLE-Diamond, Terminal-Bench-Science, CritPt v2; O220),
+    """E112 fixture: 90% coverage, three missing 10/3% leaves (HLE-Diamond, Terminal-Bench-Science, FrontierPhysics; O220/E367),
     reference at 90 + 80/30.
 
     The candidate qualifies when 90 + (U1 + U2 + U3) / 30 >= 90 + 80/30: about 91.5% of
@@ -448,3 +448,9 @@ def test_e331_weight_draws_keep_the_nominal_composite_with_leaf_values_fixed():
     rng = random.Random(331)
     draws = [sum(weights[key] * value for key, value in values.items()) / 100.0 for weights in (sc.hierarchical_weights(rng) for _ in range(4000))]
     assert abs(sum(draws) / len(draws) - nominal) < 0.5
+
+
+def test_missing_ranges_frontierphysics_default():
+    """WBS 1.3 (E367): the renamed knowledge leaf keeps the 0-100 missing-range default."""
+    rows = [RowInputs("b", {"frontierCode": Kernel("fixed", (70.0,))}, Kernel("fixed", (1.0,)))]
+    assert sc.missing_ranges(rows)["frontierPhysics"] == (0.0, 100.0)

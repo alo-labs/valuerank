@@ -1,0 +1,130 @@
+{
+  "sub_questions": [
+    "What measured end-user allowance do Fable 5.2 and Haiku 5.5 get on Pro, Max 5x and Max 20x in window 2026-11-27..2026-12-27 (efforts pooled)?",
+    "Did Anthropic announce any limit, price, metering, credit or availability change specific to Fable 5.2 or Haiku 5.5 since 2026-12-17?",
+    "Is Fable 5.2 available as an included allowance on Pro? Haiku 5.5 included everywhere? Free/Team/Enterprise standing terms?",
+    "Does any concordant pair (O86) exist in any cell? What are the per-cell verdicts?"
+  ],
+  "entities": [
+    {
+      "name": "Claude Fable 5.2",
+      "type": "model",
+      "required_fields": [
+        "API price",
+        "plan availability",
+        "eligible reports per tier",
+        "verdict"
+      ]
+    },
+    {
+      "name": "Claude Haiku 5.5",
+      "type": "model",
+      "required_fields": [
+        "API price",
+        "plan availability",
+        "eligible reports per tier",
+        "verdict"
+      ]
+    },
+    {
+      "name": "Claude Pro",
+      "type": "plan",
+      "required_fields": [
+        "price",
+        "standing terms",
+        "Fable availability"
+      ]
+    },
+    {
+      "name": "Claude Max 5x (Max)",
+      "type": "plan",
+      "required_fields": [
+        "price",
+        "standing ratio",
+        "Fable availability"
+      ]
+    },
+    {
+      "name": "Claude Max 20x (Ultra)",
+      "type": "plan",
+      "required_fields": [
+        "price",
+        "standing ratio",
+        "Fable availability"
+      ]
+    },
+    {
+      "name": "Claude Free / Team / Enterprise",
+      "type": "plan-scope",
+      "required_fields": [
+        "standing terms",
+        "priced reports"
+      ]
+    },
+    {
+      "name": "Holiday 2026 2x offer + banked reset",
+      "type": "change",
+      "required_fields": [
+        "dates",
+        "eligibility",
+        "typed record"
+      ]
+    }
+  ],
+  "required_formats": [
+    "per-cell verdict table (eligible reports, O86 pair test, verdict)",
+    "Part A change table with verbatim quotes"
+  ],
+  "required_sections": [
+    "## 1. Executive Summary",
+    "## 2. Plan Terms and Changes (Part A)",
+    "## 3. End-User Reports (Part B)",
+    "## 4. Per-Cell Verdicts",
+    "## 5. Gaps, Risks and What Would Change the Verdict"
+  ],
+  "required_section_headings": [
+    "## 1. Executive Summary",
+    "## 2. Plan Terms and Changes (Part A)",
+    "## 3. End-User Reports (Part B)",
+    "## 4. Per-Cell Verdicts",
+    "## 5. Gaps, Risks and What Would Change the Verdict"
+  ],
+  "time_horizons": [
+    "2026-12-21 partition split",
+    "temporary offer to 2027-01-03"
+  ],
+  "time_periods": [
+    {
+      "period": "2026-11-27..2026-12-27",
+      "type": "reporting-window",
+      "primary_source": "end-user measurement posts (dated, archived)",
+      "issuer": "Anthropic plan users"
+    },
+    {
+      "period": "2026-12-21..2027-01-03",
+      "type": "offer-window",
+      "primary_source": "Holiday 2026 promotion help article",
+      "issuer": "Anthropic"
+    },
+    {
+      "period": "since 2026-12-17",
+      "type": "freshness",
+      "primary_source": "claude.com/pricing, API pricing, changelog, status page re-reads",
+      "issuer": "Anthropic"
+    }
+  ],
+  "scope_conditions": [
+    "efforts pool (O87)",
+    "five-hour never converts (O80/O82)",
+    "weekly->monthly x52/12",
+    "concordant iff largest lower <= 1.20 x smallest upper (O86)",
+    "reset-spanning reading excluded (O112); archived SHA-256 copy required (O165)",
+    "Dec-21 limit record splits the partition (O83); post-split readings form a new partition",
+    "provider marketing never counts as a measurement",
+    "primary-source fetch cap 15 (cardinality rule); thin corpus declared, not padded",
+    "window 2026-11-27..2026-12-27; later readings queued"
+  ],
+  "pipeline_tier": "full",
+  "response_format": "structured",
+  "citation_style": "wikilink"
+}

@@ -55,7 +55,7 @@ LEAF_TRANSFORMS = {
     "omniscience": "z = (I + 100) / 2 on AA's Omniscience Index I (O28)",
     "hle": "z = 100 × accuracy",
     "tbScience": "z = 100 × resolution rate",
-    "critpt": "z = 100 × score",
+    "frontierPhysics": "z = 100 × score",  # E367: FrontierPhysics succeeds CritPt v2 (hard)
     "livebench2Overall": "z = LiveBench's weighted Overall of the seven category scores (release 2026-11-06, O67, O211)",
     "aiCodingDaily": "z = 100 × points / 80 (O236)",
     "vulcanBench": "z = VulcanBench's combined score (Frontier v4, archived board; O230)",
@@ -542,7 +542,7 @@ def sampling_counts_text():
     """O39, O142: each binomial leaf's published task count, from the engine's table (never restated by hand)."""
 
     labels = {"frontierCode": "FrontierCode 2.0", "terminalBench": "Terminal-Bench 4.1", "gdpPdf": "GDP.pdf", "automationBench": "AutomationBench-AA",
-              "tbScience": "Terminal-Bench-Science", "hle": "HLE-Diamond", "critpt": "CritPt v2 (hard subset)"}
+              "tbScience": "Terminal-Bench-Science", "hle": "HLE-Diamond", "frontierPhysics": "FrontierPhysics"}
     counts = ", ".join(f"{label} {value_v3.SAMPLING_TASKS[key]:,}" for key, label in labels.items())
     return f"{counts}, Bug Hunt's {value_v3.SAMPLING_TASKS['bugHunt']} bugs"
 

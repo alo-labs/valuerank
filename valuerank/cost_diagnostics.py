@@ -33,7 +33,7 @@ LEAF_FAMILIES = {
     "omniscience": "omniscience",
     "hle": "hle-diamond",
     "tbScience": "terminal-bench-science",
-    "critpt": "critpt-v2-hard",
+    "frontierPhysics": "frontierphysics",  # E367: FrontierPhysics succeeds CritPt v2 at this slot
     # O53-O55: leaves run outside AA, whose task families no AA cost component prices.
     "livebench2Overall": "livebench-2-overall",
     "aiCodingDaily": "ai-coding-daily",
@@ -58,7 +58,7 @@ MATCHED_FAMILIES = {
     "gdpPdf": ("gdp-pdf", basket.INDEX_SDLC_TASKS["gdp-pdf"]),
     "tbScience": ("terminal-bench-science", basket.INDEX_SDLC_TASKS["terminal-bench-science"]),
     "hle": ("hle-diamond", basket.INDEX_RESIDUAL_TASKS["hle-diamond"]),
-    "critpt": ("critpt-v2-hard", basket.INDEX_RESIDUAL_TASKS["critpt-v2-hard"]),
+    "frontierPhysics": ("frontierphysics", basket.INDEX_RESIDUAL_TASKS["frontierphysics"]),
     "omniscience": ("omniscience", basket.INDEX_RESIDUAL_TASKS["omniscience"]),
 }
 UNPRICED_REASONS = {
@@ -68,8 +68,9 @@ UNPRICED_REASONS = {
     "vulcanBench": "run by VulcanBench in vendor agents, outside every AA cost component",
     "argoBench": "run on Argo-Bench's own reference agent, outside every AA cost component",
 }
-# Leaves whose score is a solved fraction, so a cost per solved task is defined (not the Omniscience index).
-SOLVED_FRACTION_LEAVES = {"frontierCode", "terminalBench", "hle", "tbScience", "critpt"}
+# Leaves whose score is a solved fraction, so a cost per solved task is defined (not the Omniscience index;
+# FrontierPhysics is a partial-credit leaf, so it stays out however it is scored).
+SOLVED_FRACTION_LEAVES = {"frontierCode", "terminalBench", "hle", "tbScience"}
 MATCHED_MIN_PRICED_WEIGHT = 0.40
 MATCHED_RATIO_LIMIT = 1.5
 MATCHED_RANK_LIMIT = 3

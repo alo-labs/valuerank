@@ -57,10 +57,12 @@ COMMON_LEAVES = (
     # LiveBench instruction following is retired (owner decision O26): Omniscience takes the group's 10%.
     Leaf("omniscience", "AA-Omniscience v1.1", "reliability", 10.0, "aa"),
     # O136 (2026-10-30): AA Intelligence Index v5 replaced HLE, SciCode and CritPt; each slot takes its successor (SciCode's
-    # goes to Terminal-Bench-Science). O220: AA-LCR's 5 points are split equally over the three.
+    # goes to Terminal-Bench-Science). O220: AA-LCR's 5 points are split equally over the three. E367 (2026-12-27):
+    # FrontierPhysics succeeds CritPt v2 (hard) in this slot at the same weight, under the new key; CritPt v2 stays
+    # in the raw AA data, unscored.
     Leaf("hle", "HLE-Diamond", "knowledge", 10.0 / 3.0, "aa"),
     Leaf("tbScience", "Terminal-Bench-Science 0.1", "knowledge", 10.0 / 3.0, "aa"),
-    Leaf("critpt", "CritPt v2 (hard subset)", "knowledge", 10.0 / 3.0, "aa"),
+    Leaf("frontierPhysics", "FrontierPhysics", "knowledge", 10.0 / 3.0, "aa"),
 )
 # O230 (2026-12-08): VulcanBench Frontier v4, a software-engineering leaf in every ranking, read from the archived v4 board
 # (archived 2026-12-05 when Frontier v5 launched; its last update 2026-11-24 stays as published). O231: Argo-Bench, a
@@ -323,7 +325,7 @@ LEAF_DOMAINS = {
     "omniscience": ("AA Omniscience Index", -100.0, 100.0),
     "hle": ("fraction", 0.0, 1.0),
     "tbScience": ("fraction", 0.0, 1.0),
-    "critpt": ("fraction", 0.0, 1.0),
+    "frontierPhysics": ("fraction", 0.0, 1.0),
     "livebench2Overall": ("percent", 0.0, 100.0),
     "aiCodingDaily": ("points of 80", 0.0, AICD_POINTS),
     "vulcanBench": ("percent", 0.0, 100.0),

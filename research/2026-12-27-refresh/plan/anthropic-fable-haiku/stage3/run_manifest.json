@@ -1,0 +1,40 @@
+{
+  "version": "3.0.0",
+  "workflow_id": "WF-SILVER-DEEP-RESEARCH",
+  "atomic_flow": "AF-DECIDE",
+  "flow_step": "FS-SILVER_DEEP_RESEARCH",
+  "question": "What measured end-user allowance do Claude Fable 5.2 and Claude Haiku 5.5 get on Claude Pro, Max 5x and Max 20x from reports measured 2026-11-27..2026-12-27, and did Anthropic change any limit, price, metering, credit or availability term specific to Fable 5.2 or Haiku 5.5 since 2026-12-17 (the Dec-21 holiday 2x limits and banked reset carried from the 5.6 lane apply to these plans too)?",
+  "mode": "deep",
+  "research_type": "default",
+  "started_at": "2026-12-27T07:52:45+00:00",
+  "search_cli": {
+    "status": "not_installed",
+    "providers_available": [],
+    "fallback_reason": "search-cli ('search') not installed in this Pi session (checked 2026-12-26/27); fallback to curl against public endpoints (HN Algolia, Bluesky api.bsky.app, Anthropic pages, GitHub API), recorded per brief"
+  },
+  "fallback_reason": "search-cli not installed; curl fallback",
+  "provider_config": {
+    "primary": "curl fallback (search-cli unavailable)",
+    "scholarly": null
+  },
+  "assumptions": [
+    {
+      "assumption_id": "asm_00000001",
+      "text": "Qualifying report = dated meter fraction tied to API-priced dollars/tokens for one named Fable 5.2 or Haiku 5.5 model on one named tier, measured at least partly in 2026-11-27..2026-12-27",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000002",
+      "text": "Five-hour readings never convert (O80/O82); weekly to monthly x52/12; efforts pool (O87); concordant iff largest lower <= 1.20 x smallest upper (O86); a reading spanning a global reset is excluded (O112)",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000003",
+      "text": "The 2026-12-21 limit record splits the partition (O83): post-Dec-21 readings sit in the new partition and measure doubled limits; the carried pre-split Fable readings stay in the old partition; Fable 5.2 on Pro is credits-only (no included allowance)",
+      "materiality": "high",
+      "status": "user_confirmed"
+    }
+  ]
+}

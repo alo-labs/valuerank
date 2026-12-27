@@ -366,3 +366,12 @@ def test_the_generated_docs_are_held_to_the_assumption_list_rule(tmp_path):
     problems = f.assumption_list_problems(tmp_path)
     assert len(problems) == 1 and problems[0].startswith("methodology.md: line 1:")
     assert f.assumption_list_problems(ROOT) == []
+
+
+def test_known_names_allowlist_includes_intelligence_index_v5_1_1():
+    """The versioned-name allow-list consumed by lint (via check -> known_names) names the current
+    Intelligence Index v5.1.1 beside the historical v5.0.2, and lint does not flag the string."""
+    names = f.known_names(SCORES)
+    assert "Intelligence Index v5.1.1" in names
+    assert "Intelligence Index v5.0.2" in names  # historical captures in published drafts
+    assert f.lint("Today the Intelligence Index v5.1.1 rows lead.", names, f.configuration_names(SCORES), "2026-12-27") == []

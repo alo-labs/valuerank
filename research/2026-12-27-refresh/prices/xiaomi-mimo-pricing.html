@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <!-- 声明仅支持浅色，避免小米/Chromium「网页强制深色」自动反色 -->
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light" />
+    <script>
+      // 与 BANNER_STORAGE_KEY（announce_banner_dismissed）保持一致；首帧前写入，避免关闭态 Banner 闪入
+      (function () {
+        try {
+          if (localStorage.getItem('announce_banner_dismissed')) {
+            document.documentElement.setAttribute('data-banner-dismissed', '1')
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <style>
+      html[data-banner-dismissed='1'] [data-announce-banner] {
+        display: none !important;
+      }
+    </style>
+    
+    <title>Xiaomi MiMo API Open Platform</title>
+    <meta
+      name="description"
+      content="Flagship performance · Full modality · Built for professional workflows | Team Token Plan · Batch Inference (Batch API) now powered by V2.6 models."
+    />
+    <meta property="og:title" content="Xiaomi MiMo-V2.6 Series: 3 New Models Officially Released" />
+    <meta
+      property="og:description"
+      content="Flagship performance · Full modality · Built for professional workflows | Team Token Plan · Batch Inference (Batch API) now powered by V2.6 models."
+    />
+    <meta
+      property="twitter:title"
+      content="Xiaomi MiMo-V2.6 Series: 3 New Models Officially Released"
+    />
+    <meta
+      property="twitter:description"
+      content="Flagship performance · Full modality · Built for professional workflows | Team Token Plan · Batch Inference (Batch API) now powered by V2.6 models."
+    />
+
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <meta property="og:image" content="https://platform.xiaomimimo.com/og-image.jpg" />
+    <meta name="twitter:image" content="https://platform.xiaomimimo.com/og-image.jpg" />
+    
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="google-site-verification" content="fApb5wSvB0DyjGLkmMp1PESdGrmfOtPfyhdYUboSJzE" />
+    <style id="mimo-document-css-before"></style>
+  <link rel="icon" href="/platform/favicon.png"><link rel="preload" href="/platform/static/main.5915bf9b130d0dc3.chunk.js" as="script"><link rel="preload" href="/platform/static/main.25ce7605.chunk.css" as="style"><link rel="preload" href="/platform/static/max.dc77b7f93e688db3.svg" as="image" type="image/svg+xml" fetchpriority="high"><link rel="preload" href="/platform/static/MiSans-Medium.90bf93063efa3ccb.woff2" as="font" type="font/woff2" crossorigin><style id="mimo-font-misans">@font-face{font-family:'MiSans Fallback';src:local('Arial');size-adjust:106%;ascent-override:92%;descent-override:24%;line-gap-override:0%;}@font-face{font-family:'MiSans';src:url('/platform/static/MiSans-Medium.90bf93063efa3ccb.woff2') format('woff2');font-weight:500;font-style:normal;font-display:optional;}</style></head>
+  <body>
+    <div id="root"></div>
+  <script>!function(){var e,t,n,r,o,c,a,f={58828:function(e,t,n){Promise.all([n.e(185),n.e(889)]).then(n.bind(n,59353))}},i={};function u(e){var t=i[e];if(void 0!==t)return t.exports;var n=i[e]={exports:{}};return f[e].call(n.exports,n,n.exports,u),n.exports}if(u.m=f,u.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return u.d(t,{a:t}),t},t=Object.getPrototypeOf?function(e){return Object.getPrototypeOf(e)}:function(e){return e.__proto__},u.t=function(n,r){if(1&r&&(n=this(n)),8&r||"object"==typeof n&&n&&(4&r&&n.__esModule||16&r&&"function"==typeof n.then))return n;var o=Object.create(null);u.r(o);var c={};e=e||[null,t({}),t([]),t(t)];for(var a=2&r&&n;("object"==typeof a||"function"==typeof a)&&!~e.indexOf(a);a=t(a))Object.getOwnPropertyNames(a).forEach(function(e){c[e]=function(){return n[e]}});return c.default=function(){return n},u.d(o,c),o},u.d=function(e,t,n){var r=function(t,n){for(var r in t)if(u.o(t,r)&&!u.o(e,r)){var o={enumerable:!0};o[n]=t[r],Object.defineProperty(e,r,o)}};r(t,"get"),r(n,"value")},u.f={},u.e=function(e){return Promise.all(Object.keys(u.f).reduce(function(t,n){return u.f[n](e,t),t},[]))},u.u=function(e){return"static/"+(889===e?"main":e)+"."+({119:"f0f9e3eae88a1739",121:"bfeee712d1c58871",138:"cd6527d73c4a7676",146:"95af5a296f1fc1cb",147:"46bc9db7bfcb542d",185:"715f111f184966e5",195:"2f209c66417bb6e9",215:"c590920e91eef8a9",220:"8dc94c7e69024ba4",221:"825e3c7d51b3d184",244:"e661d34fc18a0c6e",246:"1ec396f5dc6dbe4e",258:"0b3fcfa5dc70f802",289:"e062bca1f96a4093",331:"9b71d099f4a4bcfe",354:"4a53b9360a5f5532",383:"514819ec9bff814f",389:"225e6040f002f6fd",427:"2e3556341959605c",447:"f48c586977d46b8e",455:"ada49e39af6b802b",531:"32abda86e545c44e",536:"07d58b8bead4d3fd",543:"4b2cfafe141e0eaa",548:"b8859c536334aa2e",583:"cf83b41e66a84a11",669:"5e178ec6ab43d26d",681:"9ebe24b46557f9aa",712:"b239cc1ac93d06da",725:"ff3fdb1877ec868e",73:"b87ce9e8b90ca4b2",758:"eee0caf7b27eb020",796:"297c80aa68c3bbe0",8:"f59e29bac50cbc6b",810:"0f3c9bd67a050427",825:"51ffd3ef8309e2c6",838:"6eb058da6b7fdda9",871:"5bb36abbc657a866",876:"d016e341ee2fe28a",889:"5915bf9b130d0dc3",919:"eef9310db73beb30",951:"50b77bcd78848325"})[e]+".chunk.js"},u.miniCssF=function(e){return"static/"+(889===e?"main":e)+"."+({119:"584127eb",138:"52d79193",146:"998b2d0d",147:"367b01fb",185:"0cf50271",195:"b7f84fd7",221:"a7457a33",244:"8ad56155",289:"0b565d8f",536:"bf0ffe88",548:"ab70b621",669:"d054edaa",681:"000ed697",725:"2ab558cb",825:"b7b3336a",838:"e9705927",871:"48b2a35f",889:"25ce7605",919:"7334ae37",951:"d9c3a7b7"})[e]+".chunk.css"},u.g=function(){if("object"==typeof globalThis)return globalThis;try{return this||Function("return this")()}catch(e){if("object"==typeof window)return window}}(),u.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},n={},r="mimo_document:",u.l=function(e,t,o,c){if(n[e])return void n[e].push(t);if(void 0!==o)for(var a,f,i=document.getElementsByTagName("script"),d=0;d<i.length;d++){var l=i[d];if(l.getAttribute("src")==e||l.getAttribute("data-rspack")==r+o){a=l;break}}a||(f=!0,(a=document.createElement("script")).timeout=120,u.nc&&a.setAttribute("nonce",u.nc),a.setAttribute("data-rspack",r+o),a.src=e,0!==a.src.indexOf(window.location.origin+"/")&&(a.crossOrigin="anonymous")),n[e]=[t];var b=function(t,r){a.onerror=a.onload=null,clearTimeout(s);var o=n[e];if(delete n[e],a.parentNode&&a.parentNode.removeChild(a),o&&o.forEach(function(e){return e(r)}),t)return t(r)},s=setTimeout(b.bind(null,void 0,{type:"timeout",target:a}),12e4);a.onerror=b.bind(null,a.onerror),a.onload=b.bind(null,a.onload),f&&document.head.appendChild(a)},u.r=function(e){"u">typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},u.p="/platform/","u">typeof document){var d=function(e,t,n,r,o,c){var a=document.createElement("link");return a.rel="stylesheet",a.type="text/css",u.nc&&(a.nonce=u.nc),a.href=t,0!==a.href.indexOf(window.location.origin+"/")&&(a.crossOrigin="anonymous"),a.onerror=a.onload=function(n){if(a.onerror=a.onload=null,"load"===n.type)r();else{var c=n&&("load"===n.type?"missing":n.type),f=n&&n.target&&n.target.href||t,i=Error("Loading CSS chunk "+e+" failed.\\n("+f+")");i.code="CSS_CHUNK_LOAD_FAILED",i.type=c,i.request=f,a.parentNode&&a.parentNode.removeChild(a),o(i)}},n?n.parentNode.insertBefore(a,n.nextSibling):document.head.appendChild(a),a},l=function(e,t){for(var n=document.getElementsByTagName("link"),r=0;r<n.length;r++){var o=n[r],c=o.getAttribute("data-href")||o.getAttribute("href");if(c&&(c=c.split("?")[0]),"stylesheet"===o.rel&&(c===e||c===t))return o}for(var a=document.getElementsByTagName("style"),r=0;r<a.length;r++){var o=a[r],c=o.getAttribute("data-href");if(c===e||c===t)return o}},b={474:0};u.f.miniCss=function(e,t,n){if(b[e])t.push(b[e]);else 0!==b[e]&&({119:1,138:1,146:1,147:1,185:1,195:1,221:1,244:1,289:1,536:1,548:1,669:1,681:1,725:1,825:1,838:1,871:1,889:1,919:1,951:1})[e]&&t.push(b[e]=new Promise(function(t,r){var o=u.miniCssF(e),c=u.p+o;if(l(o,c))return t();d(e,c,null,t,r,n)}).then(function(){b[e]=0},function(t){throw delete b[e],t}))}}o={474:0},u.f.j=function(e,t){var n=u.o(o,e)?o[e]:void 0;if(0!==n)if(n)t.push(n[2]);else{var r=new Promise(function(t,r){n=o[e]=[t,r]});t.push(n[2]=r);var c=u.p+u.u(e),a=Error();u.l(c,function(t){if(u.o(o,e)&&(0!==(n=o[e])&&(o[e]=void 0),n)){var r=t&&("load"===t.type?"missing":t.type),c=t&&t.target&&t.target.src;a.message="Loading chunk "+e+" failed.\n("+r+": "+c+")",a.name="ChunkLoadError",a.type=r,a.request=c,n[1](a)}},"chunk-"+e,e)}},c=function(e,t){var n,r,c=t[0],a=t[1],f=t[2],i=0;if(c.some(function(e){return 0!==o[e]})){for(n in a)u.o(a,n)&&(u.m[n]=a[n]);f&&f(u)}for(e&&e(t);i<c.length;i++)r=c[i],u.o(o,r)&&o[r]&&o[r][0](),o[r]=0},(a=self.rspackChunkmimo_document=self.rspackChunkmimo_document||[]).forEach(c.bind(null,0)),a.push=c.bind(null,a.push.bind(a)),u(58828)}();</script></body>
+</html>

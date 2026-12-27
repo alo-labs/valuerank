@@ -4516,6 +4516,7 @@
    "SWE-2",
    "Beam 1.0",
    "DeepSeek V4.1 Flash 1017",
+   "DeepSeek V4.1 Flash 1214",
    "Claude Fable 5.1",
    "Claude Fable 5.2",
    "GLM 5.3",
@@ -4528,8 +4529,10 @@
    "GPT-6.1 Sol",
    "GPT-6.2 Astra",
    "GPT-6.2 Sol",
+   "GPT-6.3 Astra",
    "Gemini 4 Argon",
    "Gemini 4 Carbon",
+   "Gemini Helium",
    "Gemini 4 Hydrogen",
    "Gemini 4 Neon",
    "Grok 4.7",
@@ -4543,7 +4546,9 @@
    "Claude Opus 4.8",
    "Claude Opus 5",
    "Claude Opus 5.5",
+   "Claude Opus 5.6",
    "Claude Sonnet 5.5",
+   "Claude Sonnet 5.6",
    "SWE-1.6",
    "SWE-1.7",
    "SWE-2 Flash",
@@ -4554,6 +4559,7 @@
    "SWE-2": "#7CD0F0D9",
    "Beam 1.0": "#264841D9",
    "DeepSeek V4.1 Flash 1017": "#5E0E36D9",
+   "DeepSeek V4.1 Flash 1214": "#5E0E36D9",
    "Claude Fable 5.1": "#EC6442D9",
    "Claude Fable 5.2": "#EC6442D9",
    "GLM 5.3": "#B8B2F9D9",
@@ -4566,8 +4572,10 @@
    "GPT-6.1 Sol": "#6FC986D9",
    "GPT-6.2 Astra": "#6FC986D9",
    "GPT-6.2 Sol": "#6FC986D9",
+   "GPT-6.3 Astra": "#6FC986D9",
    "Gemini 4 Argon": "#D1A700D9",
    "Gemini 4 Carbon": "#D1A700D9",
+   "Gemini Helium": "#D1A700D9",
    "Gemini 4 Hydrogen": "#D1A700D9",
    "Gemini 4 Neon": "#D1A700D9",
    "Grok 4.7": "#6F5C1AD9",
@@ -4580,7 +4588,9 @@
    "Claude Opus 4.8": "#EC6442D9",
    "Claude Opus 5": "#EC6442D9",
    "Claude Opus 5.5": "#EC6442D9",
+   "Claude Opus 5.6": "#EC6442D9",
    "Claude Sonnet 5.5": "#EC6442D9",
+   "Claude Sonnet 5.6": "#EC6442D9",
    "SWE-1.6": "#8AD9F6D9",
    "SWE-1.7": "#8AD9F6D9",
    "SWE-2 Flash": "#A3E0F7D9",
@@ -4604,6 +4614,7 @@
    "SWE-2": "Devin CLI",
    "Beam 1.0": "Devin CLI",
    "DeepSeek V4.1 Flash 1017": "Devin CLI",
+   "DeepSeek V4.1 Flash 1214": "Devin CLI",
    "Claude Fable 5.1": "Claude Code",
    "Claude Fable 5.2": "Claude Code",
    "GLM 5.3": "Devin CLI",
@@ -4616,8 +4627,10 @@
    "GPT-6.1 Sol": "Codex",
    "GPT-6.2 Astra": "Codex",
    "GPT-6.2 Sol": "Codex",
+   "GPT-6.3 Astra": "Codex",
    "Gemini 4 Argon": "Devin CLI",
    "Gemini 4 Carbon": "Antigravity CLI",
+   "Gemini Helium": "Antigravity CLI",
    "Gemini 4 Hydrogen": "Antigravity CLI",
    "Gemini 4 Neon": "Antigravity CLI",
    "Grok 4.7": "Grok Build",
@@ -4630,7 +4643,9 @@
    "Claude Opus 4.8": "Claude Code",
    "Claude Opus 5": "Claude Code",
    "Claude Opus 5.5": "Claude Code",
+   "Claude Opus 5.6": "Claude Code",
    "Claude Sonnet 5.5": "Claude Code",
+   "Claude Sonnet 5.6": "Claude Code",
    "SWE-1.6": "Devin CLI",
    "SWE-1.7": "Devin CLI",
    "SWE-2 Flash": "Devin CLI",
@@ -4666,6 +4681,11 @@
     "max"
    ],
    "DeepSeek V4.1 Flash 1017": [
+    "low",
+    "high",
+    "max"
+   ],
+   "DeepSeek V4.1 Flash 1214": [
     "low",
     "high",
     "max"
@@ -4742,6 +4762,13 @@
     "xhigh",
     "max"
    ],
+   "GPT-6.3 Astra": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+   ],
    "Gemini 4 Argon": [
     "low",
     "medium",
@@ -4751,6 +4778,12 @@
     "low",
     "medium",
     "high"
+   ],
+   "Gemini Helium": [
+    "low",
+    "medium",
+    "high",
+    "xhigh"
    ],
    "Gemini 4 Hydrogen": [
     "low",
@@ -4823,7 +4856,21 @@
     "xhigh",
     "max"
    ],
+   "Claude Opus 5.6": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+   ],
    "Claude Sonnet 5.5": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+   ],
+   "Claude Sonnet 5.6": [
     "low",
     "medium",
     "high",
@@ -5064,6 +5111,35 @@
       "tokens": 82220,
       "cost": 0.384,
       "flagged_rate": 0.0025
+     }
+    }
+   },
+   "DeepSeek V4.1 Flash 1214": {
+    "low": {
+     "main": {
+      "correct": 0.2564,
+      "new_score": 0.2285,
+      "tokens": 43946,
+      "cost": 0.248,
+      "flagged_rate": 0.0015
+     }
+    },
+    "high": {
+     "main": {
+      "correct": 0.2948,
+      "new_score": 0.2616,
+      "tokens": 60594,
+      "cost": 0.371,
+      "flagged_rate": 0.0015
+     }
+    },
+    "max": {
+     "main": {
+      "correct": 0.3374,
+      "new_score": 0.3003,
+      "tokens": 87007,
+      "cost": 0.555,
+      "flagged_rate": 0.003
      }
     }
    },
@@ -5539,6 +5615,53 @@
      }
     }
    },
+   "GPT-6.3 Astra": {
+    "low": {
+     "main": {
+      "correct": 0.2064,
+      "new_score": 0.1829,
+      "tokens": 2989,
+      "cost": 0.74,
+      "flagged_rate": 0.0
+     }
+    },
+    "medium": {
+     "main": {
+      "correct": 0.3905,
+      "new_score": 0.353,
+      "tokens": 5964,
+      "cost": 1.34,
+      "flagged_rate": 0.0031
+     }
+    },
+    "high": {
+     "main": {
+      "correct": 0.4345,
+      "new_score": 0.3934,
+      "tokens": 11067,
+      "cost": 2.22,
+      "flagged_rate": 0.0046
+     }
+    },
+    "xhigh": {
+     "main": {
+      "correct": 0.4799,
+      "new_score": 0.439,
+      "tokens": 17918,
+      "cost": 2.89,
+      "flagged_rate": 0.0
+     }
+    },
+    "max": {
+     "main": {
+      "correct": 0.4838,
+      "new_score": 0.4412,
+      "tokens": 37728,
+      "cost": 4.56,
+      "flagged_rate": 0.0
+     }
+    }
+   },
    "Gemini 4 Argon": {
     "low": {
      "main": {
@@ -5594,6 +5717,44 @@
       "tokens": 127641,
       "cost": 5.057,
       "flagged_rate": 0.0026
+     }
+    }
+   },
+   "Gemini Helium": {
+    "low": {
+     "main": {
+      "correct": 0.0894,
+      "new_score": 0.0791,
+      "tokens": 10767,
+      "cost": 0.274,
+      "flagged_rate": 0.0
+     }
+    },
+    "medium": {
+     "main": {
+      "correct": 0.2485,
+      "new_score": 0.2227,
+      "tokens": 25207,
+      "cost": 0.625,
+      "flagged_rate": 0.0015
+     }
+    },
+    "high": {
+     "main": {
+      "correct": 0.3636,
+      "new_score": 0.3289,
+      "tokens": 50601,
+      "cost": 1.113,
+      "flagged_rate": 0.0015
+     }
+    },
+    "xhigh": {
+     "main": {
+      "correct": 0.4091,
+      "new_score": 0.3696,
+      "tokens": 60572,
+      "cost": 1.242,
+      "flagged_rate": 0.003
      }
     }
    },
@@ -6044,6 +6205,53 @@
      }
     }
    },
+   "Claude Opus 5.6": {
+    "low": {
+     "main": {
+      "correct": 0.6106,
+      "new_score": 0.5621,
+      "tokens": 23854,
+      "cost": 1.277,
+      "flagged_rate": 0.0
+     }
+    },
+    "medium": {
+     "main": {
+      "correct": 0.6106,
+      "new_score": 0.5599,
+      "tokens": 25485,
+      "cost": 1.348,
+      "flagged_rate": 0.0015
+     }
+    },
+    "high": {
+     "main": {
+      "correct": 0.6091,
+      "new_score": 0.5574,
+      "tokens": 34495,
+      "cost": 1.822,
+      "flagged_rate": 0.0045
+     }
+    },
+    "xhigh": {
+     "main": {
+      "correct": 0.6227,
+      "new_score": 0.576,
+      "tokens": 60472,
+      "cost": 3.116,
+      "flagged_rate": 0.0
+     }
+    },
+    "max": {
+     "main": {
+      "correct": 0.6106,
+      "new_score": 0.5604,
+      "tokens": 269536,
+      "cost": 12.682,
+      "flagged_rate": 0.0032
+     }
+    }
+   },
    "Claude Sonnet 5.5": {
     "low": {
      "main": {
@@ -6088,6 +6296,53 @@
       "tokens": 514722,
       "cost": 19.941,
       "flagged_rate": 0.0121
+     }
+    }
+   },
+   "Claude Sonnet 5.6": {
+    "low": {
+     "main": {
+      "correct": 0.4621,
+      "new_score": 0.4212,
+      "tokens": 17236,
+      "cost": 0.477,
+      "flagged_rate": 0.0
+     }
+    },
+    "medium": {
+     "main": {
+      "correct": 0.5076,
+      "new_score": 0.466,
+      "tokens": 21447,
+      "cost": 0.59,
+      "flagged_rate": 0.0
+     }
+    },
+    "high": {
+     "main": {
+      "correct": 0.5379,
+      "new_score": 0.4949,
+      "tokens": 37306,
+      "cost": 0.96,
+      "flagged_rate": 0.0
+     }
+    },
+    "xhigh": {
+     "main": {
+      "correct": 0.5652,
+      "new_score": 0.5206,
+      "tokens": 67032,
+      "cost": 1.608,
+      "flagged_rate": 0.0
+     }
+    },
+    "max": {
+     "main": {
+      "correct": 0.5659,
+      "new_score": 0.5201,
+      "tokens": 159688,
+      "cost": 3.791,
+      "flagged_rate": 0.0
      }
     }
    },
@@ -6245,30 +6500,50 @@
    "effort": "xhigh",
    "harness": "Claude Code"
   },
-  "claude-haiku-5-5": {
-   "model": "Claude Haiku 5.5",
-   "effort": "xhigh",
-   "harness": "Claude Code"
-  },
-  "claude-haiku-5-5-low": {
-   "model": "Claude Haiku 5.5",
-   "effort": "low",
-   "harness": "Claude Code"
-  },
-  "claude-haiku-5-5-medium": {
-   "model": "Claude Haiku 5.5",
-   "effort": "medium",
-   "harness": "Claude Code"
-  },
-  "claude-opus-5-5": {
-   "model": "Claude Opus 5.5",
+  "claude-opus-5-6": {
+   "model": "Claude Opus 5.6",
    "effort": "max",
    "harness": "Claude Code"
   },
-  "gemini-4-carbon": {
-   "model": "Gemini 4 Carbon",
+  "claude-opus-5-6-high": {
+   "model": "Claude Opus 5.6",
    "effort": "high",
-   "harness": "Antigravity CLI"
+   "harness": "Claude Code"
+  },
+  "claude-opus-5-6-low": {
+   "model": "Claude Opus 5.6",
+   "effort": "low",
+   "harness": "Claude Code"
+  },
+  "claude-opus-5-6-medium": {
+   "model": "Claude Opus 5.6",
+   "effort": "medium",
+   "harness": "Claude Code"
+  },
+  "claude-opus-5-6-xhigh": {
+   "model": "Claude Opus 5.6",
+   "effort": "xhigh",
+   "harness": "Claude Code"
+  },
+  "claude-sonnet-5-6": {
+   "model": "Claude Sonnet 5.6",
+   "effort": "max",
+   "harness": "Claude Code"
+  },
+  "claude-sonnet-5-6-high": {
+   "model": "Claude Sonnet 5.6",
+   "effort": "high",
+   "harness": "Claude Code"
+  },
+  "claude-sonnet-5-6-low": {
+   "model": "Claude Sonnet 5.6",
+   "effort": "low",
+   "harness": "Claude Code"
+  },
+  "claude-sonnet-5-6-medium": {
+   "model": "Claude Sonnet 5.6",
+   "effort": "medium",
+   "harness": "Claude Code"
   },
   "gemini-4-neon": {
    "model": "Gemini 4 Neon",
@@ -6300,20 +6575,9 @@
    "effort": "medium",
    "harness": "Codex"
   },
-  "gpt-6-luna-xhigh": {
-   "model": "GPT-6 Luna",
-   "effort": "xhigh",
-   "harness": "Codex"
-  },
   "gpt-6.1-sol": {
    "model": "GPT-6.1 Sol",
    "effort": "max",
-   "harness": "Codex",
-   "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
-  },
-  "gpt-6.1-sol-medium": {
-   "model": "GPT-6.1 Sol",
-   "effort": "medium",
    "harness": "Codex",
    "caveat": "Cognition's board JS lists this model under another model's lineage (shown in the lineage animation on hover, excluded from the default list); its row is in data.json."
   },
@@ -6359,6 +6623,31 @@
   },
   "gpt-6.2-sol-xhigh": {
    "model": "GPT-6.2 Sol",
+   "effort": "xhigh",
+   "harness": "Codex"
+  },
+  "gpt-6.3-astra": {
+   "model": "GPT-6.3 Astra",
+   "effort": "max",
+   "harness": "Codex"
+  },
+  "gpt-6.3-astra-high": {
+   "model": "GPT-6.3 Astra",
+   "effort": "high",
+   "harness": "Codex"
+  },
+  "gpt-6.3-astra-low": {
+   "model": "GPT-6.3 Astra",
+   "effort": "low",
+   "harness": "Codex"
+  },
+  "gpt-6.3-astra-medium": {
+   "model": "GPT-6.3 Astra",
+   "effort": "medium",
+   "harness": "Codex"
+  },
+  "gpt-6.3-astra-xhigh": {
+   "model": "GPT-6.3 Astra",
    "effort": "xhigh",
    "harness": "Codex"
   }

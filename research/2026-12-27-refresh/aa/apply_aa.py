@@ -1,6 +1,6 @@
-"""Apply the 2026-12-17 AA research files to data/ (E4 runs this; brief step 5).
+"""Apply the 2026-12-27 AA research files to data/ (E4 runs this; brief step 5).
 
-    python3 research/2026-12-17-ember-1-1-admission/aa/apply_aa.py [--root DIR] [--dry-run]
+    python3 research/2026-12-27-refresh/aa/apply_aa.py [--root DIR] [--dry-run]
 
 Root defaults to the repo root (3 levels up from this file). Writes, from the research folder:
   data/aa_frontier_capture.json            <- aa_frontier_capture.json

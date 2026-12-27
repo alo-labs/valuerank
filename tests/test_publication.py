@@ -38,6 +38,12 @@ def test_benchmark_urls_share_the_source_constants():
     assert pub.BENCHMARK_URLS["Bug Hunt Bench"] == pub.BUG_HUNT_URL
 
 
+def test_frontierphysics_url_registered_alongside_critpt():
+    """WBS 1.3 (E367): FrontierPhysics has its AA evaluation URL; CritPt v2's stays for raw references."""
+    assert pub.BENCHMARK_URLS["FrontierPhysics"] == "https://artificialanalysis.ai/evaluations/frontierphysics"
+    assert pub.BENCHMARK_URLS["CritPt v2"] == "https://artificialanalysis.ai/evaluations/critpt-v2"
+
+
 class TestModelInclusion:
     def test_absent_selection_has_only_the_rules(self):
         inclusion = pub.model_inclusion(None, [])

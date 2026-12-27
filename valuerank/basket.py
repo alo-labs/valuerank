@@ -5,7 +5,7 @@ basket components of an exact configuration: the six SDLC evaluations of the
 AA Intelligence Index v5 (owner decision O137: AA-Briefcase, AutomationBench-AA,
 GDP.pdf, FrontierCode 2.0, Terminal-Bench 4.1 and Terminal-Bench-Science), the
 Coding Agent Index total (O50) and, once admitted, the chart-captured ITBench-AA
-total. HLE-Diamond, AA-Omniscience and CritPt v2 are excluded from C_W; together
+total. HLE-Diamond, AA-Omniscience and FrontierPhysics are excluded from C_W; together
 with the six they reconcile to AA's published total Index cost, which stays a
 diagnostic.
 
@@ -24,24 +24,30 @@ import json
 import math
 from fractions import Fraction
 
-# Fixed task counts of the AA Intelligence Index v5.0 evaluations (AA total = sum of cost per task x count; AA's
-# Intelligence Benchmarking methodology, read 2026-10-30). O137: v5 no longer prices GDPval-AA, SciCode or AA-LCR.
+# Fixed task counts of the AA Intelligence Index v5.1.1 evaluations (AA total = sum of cost per task x count; AA's
+# Intelligence Benchmarking methodology, read 2026-10-30, updated for v5.1.1 on the 2026-12-26 pages). O137: v5 no longer prices GDPval-AA, SciCode or AA-LCR.
+# E368: AutomationBench-AA v1.5 runs 100 private tasks three times each (was 657 once); AA's evaluation page states the
+# score (mean across tasks) and the per-task cost both cover those 100 (research/2026-12-27-refresh/aa/automationbench-v1.5.md).
 INDEX_SDLC_TASKS = {
     "aa-briefcase": 91,
     "gdp-pdf": 100,
-    "automationbench-aa": 657,
+    "automationbench-aa": 100,
     "terminalbench-4-1": 66,
     "frontiercode-2-0": 132,
     "terminal-bench-science": 70,
 }
-INDEX_RESIDUAL_TASKS = {"hle-diamond": 1000, "critpt-v2-hard": 40, "omniscience": 3000}
-# AA's Intelligence Index v5 evaluation weights (fractions of the Index; AA's Intelligence Benchmarking methodology). Since Index v5.0.2
+# E367: FrontierPhysics (54 tasks) succeeds CritPt v2 hard subset (40) in the residual at the same 0.10 Index weight;
+# CritPt v2 remains on AA pages as raw, unscored data and is not priced here.
+INDEX_RESIDUAL_TASKS = {"hle-diamond": 1000, "frontierphysics": 54, "omniscience": 3000}
+# AA's Intelligence Index v5.1.1 evaluation weights (fractions of the Index; AA's Intelligence Benchmarking methodology). Since Index v5.0.2
 # (read 2026-11-26) a model page no longer lists each evaluation's cost per task: it lists `weightedCostPerTask`, the evaluation's cost per
-# task times its Index weight, and the weighted values sum to the Index's cost per task. Dividing by the weight recovers the cost per task,
-# which reproduces every published Index total (relative error below 1e-6 except the Claude Opus 5.5 and Fable 5.2 rows, 0.02-0.07%).
+# task times its Index weight, and the weighted values sum to the Index's cost per task. Dividing by the weight recovers the cost per task.
+# On the 2026-12-26 pages (36 current configurations) every published total reproduces within O175's 1e-3 band: 24 of 36
+# exactly (relative error at source precision) and the 12 Claude pages (Opus 5.6 x5, Sonnet 5.6 x4, Fable 5.2 x3) within
+# 8.75e-4 of the published total; no sign is claimed for those residuals.
 INDEX_EVALUATION_WEIGHTS = {
     "aa-briefcase": 0.15, "automationbench-aa": 0.05, "gdp-pdf": 0.05, "frontiercode-2-0": 0.15, "terminalbench-4-1": 0.10,
-    "terminal-bench-science": 0.15, "hle-diamond": 0.10, "critpt-v2-hard": 0.10, "omniscience": 0.15,
+    "terminal-bench-science": 0.15, "hle-diamond": 0.10, "frontierphysics": 0.10, "omniscience": 0.15,
 }
 
 

@@ -1638,3 +1638,72 @@ def test_a_retained_configuration_is_a_left_cohort_row(world):
     row = model_rows(world)[OFF_COHORT_ID]
     assert row["aaFrontierTier"] == "left cohort" and row["aaFrontierConfiguration"] == "Claude Sonnet 5.5 (high)"
     assert row["rankingInclusionReasons"][0].startswith("Left AA's rendered frontier and near gap at this release")
+
+
+def test_frontierphysics_dimension_replaces_critpt():
+    """E367: the legacy scoreboard scores FrontierPhysics from aa_metrics["frontierPhysics"];
+    no dimension reads the raw critptV2Hard value."""
+    keys = [key for key, _label, _higher, _priority in build_scores.CANDIDATES]
+    assert "frontierPhysics" in keys and "critpt" not in keys
+    assert dict((key, label) for key, label, _h, _p in build_scores.CANDIDATES)["frontierPhysics"] == "FrontierPhysics"
+
+
+def test_frontierphysics_row_reads_new_field_and_never_critpt(world):
+    """E367: aa_metrics frontierPhysics 0.31 beside critptV2Hard 0.29 publishes 0.31 and no scored critpt."""
+
+    def fn(document):
+        for model in document["models"].values():
+            model["metrics"]["frontierPhysics"] = 0.5
+            model["metrics"]["critptV2Hard"] = 0.29
+        document["models"]["gpt-6.1-sol"]["metrics"]["frontierPhysics"] = 0.31
+
+    def cognition(document):
+        # Isolate the legacy row read from the WBS 3d re-capture clock (2026-12-27) still in the
+        # copied leaf_evidence: with the pinned 2026-12-17 clock the v3 tracks stop at O60 before
+        # any row is written. This is fixture setup only; it cites no behaviour under test.
+        document["cognitionCapture"]["capturedOn"] = "2026-12-17"
+
+    edit(world, "aa", fn)
+    edit(world, "leaves", cognition)
+    run_main(world)
+    row = model_rows(world)["gpt-6.1-sol"]
+    assert row["frontierPhysics"] == 0.31
+    assert "critpt" not in row and row.get("critpt") is None
+    assert "critpt" not in row["dims"]
+    out = outputs(world)
+    weight_keys = [w["key"] for w in out["scores.json"]["weights"]]
+    assert "frontierPhysics" in weight_keys and "critpt" not in weight_keys
+    fields = out["coverage_matrix.json"]["scoring"]["fields"]
+    assert "frontierPhysics" in fields and "critpt" not in fields
+
+
+def test_critpt_only_aa_metrics_leaves_frontierphysics_missing(world):
+    """E367: CritPt-only aa_metrics (no frontierPhysics) leaves the dimension missing and out of availableN."""
+
+    def fn(document):
+        for model in document["models"].values():
+            model["metrics"]["frontierPhysics"] = 0.5
+            model["metrics"]["critptV2Hard"] = 0.29
+        target = document["models"]["gpt-6.1-sol"]["metrics"]
+        target.pop("frontierPhysics", None)
+        target["critptV2Hard"] = 0.99
+
+    def cognition(document):
+        # Isolate the legacy row read from the WBS 3d re-capture clock (2026-12-27) still in the
+        # copied leaf_evidence: with the pinned 2026-12-17 clock the v3 tracks stop at O60 before
+        # any row is written. This is fixture setup only; it cites no behaviour under test.
+        document["cognitionCapture"]["capturedOn"] = "2026-12-17"
+
+    edit(world, "aa", fn)
+    edit(world, "leaves", cognition)
+    run_main(world)
+    row = model_rows(world)["gpt-6.1-sol"]
+    assert row.get("frontierPhysics") is None
+    assert "frontierPhysics" in row["missingFields"]
+    assert "critpt" not in row["missingFields"]
+    fields = outputs(world)["coverage_matrix.json"]["scoring"]["fields"]
+    assert "critpt" not in fields
+    field = fields["frontierPhysics"]
+    assert row["name"] in field["missingModels"]
+    assert field["availableN"] == field["cohortN"] - 1
+    assert field["sourceAvailableN"] == field["sourceCohortN"] - 1

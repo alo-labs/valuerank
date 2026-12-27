@@ -380,3 +380,12 @@ def test_the_vulcanbench_note_states_the_recorded_timeouts_as_zero_figure():
     luna = next(r for r in records if r["leaf"] == "vulcanBench" and r["modelId"] == "gpt-6-luna-xhigh")
     assert luna["tasks"] == 21 and f"({luna['combinedTimeoutsZero']:.2f})" in viewmodel.LEAF_NOTES["vulcanBench"]
     assert "judged on 21 of 23" in viewmodel.LEAF_NOTES["vulcanBench"]
+
+
+def test_leaf_info_frontierphysics_and_v511_aa_source():
+    """WBS 1.2a/1.3 (E367): the site leaf table carries `frontierPhysics` at AA's FrontierPhysics page
+    (no `critpt` leaf entry), and the AA source line names Intelligence Index v5.1.1."""
+    assert viewmodel.LEAF_INFO["frontierPhysics"] == {
+        "unit": "score (0-1)", "url": "https://artificialanalysis.ai/evaluations/frontierphysics"}
+    assert "critpt" not in viewmodel.LEAF_INFO
+    assert viewmodel.AA_SOURCE == "Artificial Analysis model page (Intelligence Index v5.1.1)"

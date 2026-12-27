@@ -54,15 +54,32 @@ BASES = ("api", "plan")
 TB4_HALF_WIDTH_PCT = 0.05  # tbench.ai resolution rates are published to 0.1 percentage point
 BUG_HUNT_PLANTED = 105.0  # O163: the planted bugs, the binomial part of the leaf's sampling noise
 BUG_HUNT_HALF_WIDTH = 0.05  # owner means of bugs fixed are published to 0.1 bug
-# O136: the v5 successors' page fields (FrontierCode 2.0, HLE-Diamond, CritPt v2 hard subset, Terminal-Bench-Science).
+# O136: the v5 successors' page fields (FrontierCode 2.0, HLE-Diamond, Terminal-Bench-Science). E367-E369
+# (2026-12-27): FrontierCode 2.0 reads `frontiercode20` first with the old `frontierCode20` as fallback (see
+# `aa_fraction_leaves`); AutomationBench-AA v1.5 reads `automationbenchPartialScore` only (the old spelling never
+# fills it); FrontierPhysics reads AA's `frontierphysics` field only — CritPt v2's `critptAgenticHard` is raw,
+# unscored data and never fills the leaf.
 FRACTION_LEAVES = {
-    "frontierCode": "frontierCode20",
+    "frontierCode": "frontiercode20",
     "gdpPdf": "gdpPdfAllPass",
-    "automationBench": "automationBenchPartialScore",
+    "automationBench": "automationbenchPartialScore",
     "hle": "hleDiamond",
     "tbScience": "terminalBenchScience",
-    "critpt": "critptAgenticHard",
+    "frontierPhysics": "frontierphysics",
 }
+# E369: FrontierCode 2.0's pre-rename page field, kept only as a fallback so older captures stay readable.
+# The bare `frontiercode` field (FrontierCode 1.x) is never read for the 2.0 leaf.
+FRONTIERCODE20_FALLBACK_FIELD = "frontierCode20"
+
+
+def aa_fraction_leaves(page: dict) -> dict:
+    """The AA page fields filling each fraction leaf for one page (E368/E369): the new spellings, with
+    FrontierCode 2.0 alone falling back to its old spelling when the new one is absent."""
+
+    fields = dict(FRACTION_LEAVES)
+    if page.get(FRACTION_LEAVES["frontierCode"]) is None and page.get(FRONTIERCODE20_FALLBACK_FIELD) is not None:
+        fields["frontierCode"] = FRONTIERCODE20_FALLBACK_FIELD
+    return fields
 CHART_SOURCES = {slug: f"AA {basket.COMPONENT_LABELS[slug]} total cost chart (labels rounded to USD 1)" for slug in basket.CHART_COMPONENTS}
 DEFAULT_TB_HARNESS = "mini-SWE-agent"  # E125/O37: AA's Terminal-Bench harness; a leaf on any other agent is a gap fill
 OMNISCIENCE_TOLERANCE = 0.05  # index points: half of AA's displayed 0.1-point precision (reviewer 78)
@@ -76,7 +93,9 @@ SAMPLING_TASKS = {
     "frontierCode": basket.INDEX_SDLC_TASKS["frontiercode-2-0"], "terminalBench": basket.INDEX_SDLC_TASKS["terminalbench-4-1"], "gdpPdf": basket.INDEX_SDLC_TASKS["gdp-pdf"],
     "bugHunt": 105, "automationBench": basket.INDEX_SDLC_TASKS["automationbench-aa"],
     "tbScience": basket.INDEX_SDLC_TASKS["terminal-bench-science"], "hle": basket.INDEX_RESIDUAL_TASKS["hle-diamond"],
-    "critpt": basket.INDEX_RESIDUAL_TASKS["critpt-v2-hard"], "omniscience": basket.INDEX_RESIDUAL_TASKS["omniscience"],
+    # E367: FrontierPhysics's 54 tasks (x3 repeats), read as a binomial share — an approximation, since the leaf
+    # is a partial-credit score. AutomationBench above follows its v1.5 count (100) automatically.
+    "frontierPhysics": basket.INDEX_RESIDUAL_TASKS["frontierphysics"], "omniscience": basket.INDEX_RESIDUAL_TASKS["omniscience"],
     # O53-O55, O228: AI Coding Daily's eight graded projects (judged points read as a binomial share, an assumption). Vals
     # publishes a standard error per record, which the stream reads instead; LiveBench 2.0 Overall is read per category.
     "aiCodingDaily": 8,
@@ -239,7 +258,7 @@ def leaf_evidence(model_id: str, effort: str | None, page: dict, tb4_rows: list[
             {"source": "tbench.ai Terminal-Bench 4.1 leaderboard", "configuration": tb4["model"], "agent": tb4.get("agent"),
              "ci95HalfWidthPct": tb4.get("uncertaintyPct")},
             "tb4", f"rows[model={tb4['model']}, agent={tb4.get('agent')}].resolutionRatePct")
-    for key, field in FRACTION_LEAVES.items():
+    for key, field in aa_fraction_leaves(page).items():
         if page.get(field) is not None:
             add(key, page[field], q.fraction_z(page[field]), {"source": f"AA field {field}"}, "snapshot", f"{page_path}.{field}")
     if page.get("omniscience") is not None:
@@ -1197,7 +1216,9 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
     # I89 L4, I90 L6: the editorial roster (the cohort roster O51, the same in every command), not every configuration-map row.
     check_register_subjects(documents.get("aaFootnotes"), {item["id"] for item in documents.get("roster") or []} | {item["id"] for item in configurations})
     check_shared_labels(mapping)
-    check_regime_bounds(documents["planRoutes"]["routes"], {item["id"]: pages.get(item["aaSlug"]) for item in configurations}, change_records)
+    carried_ids = {page["id"] for page in documents["snapshot"]["pages"] if page.get("carried")}  # the snapshot's carried page wrappers
+    check_regime_bounds(documents["planRoutes"]["routes"], {item["id"]: pages.get(item["aaSlug"]) for item in configurations}, change_records,
+                        carried_ids=carried_ids)
     check_surface_notes(documents, documents.get("aaFootnotes"))
     for configuration in configurations:
         model_id, effort = configuration["id"], configuration.get("effort")
@@ -1477,14 +1498,17 @@ def check_shared_labels(mapping: dict) -> None:
                 raise ValueError(f"{slug}: {seen[label]} and {model_id} share the label {label!r} (I90 L5)")
 
 
-def check_regime_bounds(routes: list[dict], pages: dict, records: list[dict]) -> None:  # pages keyed by configuration ID
+def check_regime_bounds(routes: list[dict], pages: dict, records: list[dict], carried_ids: frozenset | set = frozenset()) -> None:  # pages keyed by configuration ID
     """O110, I90 L1: a route's ``modelLaunchedOn`` equals AA's release date for its model, and its ``scheduleFrom`` is the
-    date of a recorded change for its provider (the schedule's start); the build stops otherwise."""
+    date of a recorded change for its provider (the schedule's start); the build stops otherwise. Only configuration
+    IDs in ``carried_ids`` (E370 carried stubs, which fold no release date) are exempt from the date check."""
 
     for route in routes:
         launched = route.get("modelLaunchedOn")
         model = (route.get("modelIds") or [None])[0]
-        if launched is not None and model in pages:
+        # E370/WBS 2.1: a carried stub page (slug/effort/notes only) folds no release date, so modelLaunchedOn cannot
+        # be checked against it; only ids the snapshot marks carried are exempt, any other page is checked exactly.
+        if launched is not None and model in pages and model not in carried_ids:
             page = pages[model]
             if page is None or page.get("releaseDate") != launched:
                 raise ValueError(f"route {route['id']}: modelLaunchedOn {launched} is not AA's release date {(page or {}).get('releaseDate')} (I90 L1)")
@@ -2161,7 +2185,7 @@ def source_leaves() -> dict:
 
 
 # E178: the leaves whose benchmarks O15 excludes from the cost basket (basket.INDEX_RESIDUAL_TASKS), removed jointly.
-BASKET_SCOPE_EXCLUDED = ("hle", "critpt", "omniscience")
+BASKET_SCOPE_EXCLUDED = ("hle", "frontierPhysics", "omniscience")
 # E327 (reviewer 88): the branch removes three recall/science leaves; it is not an execution-matched quality-cost comparison.
 BASKET_SCOPE_LABEL = "recall/science-leaf removal sensitivity (not an execution-matched quality-cost comparison; see the matched-cost diagnostic)"
 

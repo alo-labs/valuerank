@@ -770,3 +770,12 @@ def test_a_site_note_leaf_is_marked_in_the_leaf_cell():
     assert ed.leaf_cell({"z": 84.2, "recordType": "siteNote"}) == "84.2 (site note)"
     assert ed.leaf_cell({"z": 84.9}) == "84.9"
     assert ed.SITE_NOTE_FOOTNOTE.startswith(ed.SITE_NOTE_MARK.strip())
+
+
+def test_frontierphysics_transform_and_sampling_label():
+    """WBS 1.3 (E367): emit_docs carries the `frontierPhysics` transform and names its 54 tasks in the
+    sampling-counts sentence (no `critpt` leaf entries remain)."""
+    assert ed.LEAF_TRANSFORMS["frontierPhysics"] == "z = 100 × score"
+    assert "critpt" not in ed.LEAF_TRANSFORMS
+    text = ed.sampling_counts_text()
+    assert "FrontierPhysics 54" in text and "CritPt" not in text

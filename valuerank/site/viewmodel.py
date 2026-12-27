@@ -93,10 +93,10 @@ LEAF_INFO = {
     "automationBench": {"unit": "AA score (0-1)", "url": BENCHMARK_URLS["AutomationBench-AA"]},
     "omniscience": {"unit": "AA Omniscience Index (-100 to 100)", "url": BENCHMARK_URLS["AA-Omniscience Accuracy"]},
     "lcr": {"unit": "accuracy (0-1)", "url": BENCHMARK_URLS["AA-LCR v1.1"]},
-    # O136: the AA Intelligence Index v5 successors.
+    # O136: the AA Intelligence Index v5 successors. E367: FrontierPhysics succeeds CritPt v2 (hard).
     "hle": {"unit": "accuracy (0-1)", "url": BENCHMARK_URLS["HLE-Diamond"]},
     "tbScience": {"unit": "% resolved (0-1)", "url": BENCHMARK_URLS["Terminal-Bench-Science"]},
-    "critpt": {"unit": "score (0-1)", "url": BENCHMARK_URLS["CritPt v2"]},
+    "frontierPhysics": {"unit": "score (0-1)", "url": BENCHMARK_URLS["FrontierPhysics"]},
     # O53-O55: the leaves the two rankings add.
     "vibeCode": {"unit": "% of test workflows passed", "url": "https://www.vals.ai/benchmarks/vibe-code"},
     "codeMigration": {"unit": "% of hidden tests passed", "url": "https://www.vals.ai/benchmarks/code-migration-v1-1"},
@@ -107,7 +107,7 @@ LEAF_INFO = {
     "argoBench": {"unit": "mean task score (0-100)", "url": "https://argo-bench.com/#leaderboard"},
 }
 # Public source names (the engine's provenance strings are internal and stay in scores.json).
-AA_SOURCE = "Artificial Analysis model page (Intelligence Index v5.0.2)"
+AA_SOURCE = "Artificial Analysis model page (Intelligence Index v5.1.1)"
 SOURCE_NAMES = {
     "deepswe": "AA Coding Agent Index (DeepSWE v1.1)",
     "bugHunt": "Bug Hunt Bench published runs",

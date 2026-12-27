@@ -68,6 +68,9 @@ BUG_HUNT_NAMES: dict[str, tuple[str, str]] = {
     "Opus 4.8": ("Claude Opus 4.8", "claude-opus-4.8"),
     "Opus 5": ("Claude Opus 5", "claude-opus-5"),
     "Opus 5.5": ("Claude Opus 5.5", "claude-opus-5-5"),
+    # WBS 1.4 (2026-12-27 cohort): Bug Hunt lists Claude Opus 5.6 and Sonnet 5.6 at every effort (Claude Code).
+    "Opus 5.6": ("Claude Opus 5.6", "claude-opus-5-6"),
+    "Sonnet 5.6": ("Claude Sonnet 5.6", "claude-sonnet-5-6"),
     "Ox Alpha (stealth)": ("Ox Alpha (stealth)", "ox-alpha-stealth"),
     "Pareto (ex-Union Alpha)": ("Pareto (ex-Union Alpha)", "pareto-ex-union-alpha"),
     "Qwen3.8-27B": ("Qwen3.8-27B", "qwen3.8-27b"),

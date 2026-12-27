@@ -22,6 +22,29 @@ INDEX_VERSION = "5.1.1"
 BENCHMARK = "Artificial Analysis Intelligence Index v5.1.1"
 CLEAN_DATE = "2026-12-27"
 
+# WBS 1.2b (E368/E369/E367): the v5.1.1 leaf readers. FrontierCode 2.0 reads the new field
+# `frontiercode20` first, then the old `frontierCode20` (values identical); the bare `frontiercode`
+# field (FrontierCode 1.x) is never read. AutomationBench-AA v1.5 reads `automationbenchPartialScore`
+# only; the old spelling never fills the leaf.
+LEAF_FIELD_FALLBACKS = {"FrontierCode 2.0": ["frontiercode20", "frontierCode20"],
+                      "AutomationBench-AA": ["automationbenchPartialScore"],
+                      "Terminal-Bench 4.x (AA run, 4.1)": ["terminalBench41"],
+                      "GDP.pdf": ["gdpPdfAllPass"],
+                      "AA-Omniscience (accuracy)": ["omniscienceAccuracy"],
+                      "AA-Omniscience (hallucination rate)": ["omniscienceHallucinationRate"],
+                      "HLE-Diamond": ["hleDiamond"],
+                      "Terminal-Bench-Science": ["terminalBenchScience"],
+                      "FrontierPhysics": ["frontierphysics"]}
+
+
+def leaf_field_value(model: dict, label: str):
+    """One leaf's value on a page payload under the 1.2b rule for that label (new field, then the
+    FrontierCode-only old-spelling fallback; never the bare `frontiercode`)."""
+    for field in LEAF_FIELD_FALLBACKS.get(label, []):
+        if model.get(field) is not None:
+            return model[field]
+    return None
+
 
 def parse_tooltip(text: str) -> dict:
     lines = [l.strip() for l in text.split("\n") if l.strip()]
@@ -38,16 +61,34 @@ def parse_tooltip(text: str) -> dict:
 
 
 def main() -> None:
+    # WBS 1.2b pre-flight guard (before any write): build_inputs.py runs only before 2.2's apply_aa.py
+    # applies the new rows to data/. If the data manifest already holds every capture id, the new state
+    # is already applied and rerunning would read it back as "previous" (manifest-proposal would show
+    # 0 new); exit non-zero with nothing written. Checks the data manifest, not the proposal on disk.
+    _data_manifest = json.loads((DATA / "aa" / "coding_agents_manifest.json").read_text())
+    _capture_ids = [row["id"] for row in json.loads((HERE / "coding_agents_capture.json").read_text())["configurations"]]
+    if _capture_ids and all(cid in _data_manifest.get("rows", {}) for cid in _capture_ids):
+        raise SystemExit("build_inputs.py: data/aa/coding_agents_manifest.json already holds every "
+                         "coding_agents_capture id (apply_aa.py has applied the new state); "
+                         "refusing to rerun (WBS 1.2b pre-flight guard)")
     capture = json.loads((HERE / "chart-capture.json").read_text())
     everyone = json.loads((HERE / "cohort.json").read_text())["configurations"]
     cohort = [i for i in everyone if i["chartTier"] != "retained"]
     retained = [i for i in everyone if i["chartTier"] == "retained"]
     by_url = {i["url"]: i for i in everyone}
     URLS = json.loads((HERE / "urls.json").read_text())
-    pages = {p["id"]: p["model"] for p in json.loads((HERE / "aa-pages.json").read_text())["pages"] if "model" in p}
-    PREV_PAGES = {p["id"]: p["model"] for p in json.loads((ROOT / "research" / "2026-12-17-ember-1-1-admission" / "aa" / "aa-pages.json").read_text())["pages"] if "model" in p}
-    CARRIED = sorted(k for k in PREV_PAGES if k not in pages)
-    for k in CARRIED: pages[k] = PREV_PAGES[k]
+    pages_doc = json.loads((HERE / "aa-pages.json").read_text())
+    pages = {p["id"]: p["model"] for p in pages_doc["pages"] if "model" in p}
+    # WBS 2.1 (E370): no Dec-17 `model` payload enters `pages`. The five carried ids are exact stubs
+    # written into aa-pages.json by write_carried_stubs.py before apply_aa.py runs; assert that here.
+    CARRIED_IDS = ["gpt-6.2-astra-xhigh", "gpt-6.2-astra", "gpt-6.1-sol", "gpt-6.2-astra-medium", "gpt-6.2-astra-high"]
+    assert all(item["id"] in pages for item in everyone), "every aa/cohort.json id (cohort and retained) must be in pages"
+    raw_by_id = {p["id"]: p for p in pages_doc["pages"]}
+    for cid in CARRIED_IDS:
+        stub = raw_by_id.get(cid) or {}
+        assert stub.get("carried") is True, f"{cid}: aa-pages.json entry is not a carried stub (run write_carried_stubs.py)"
+        assert set(stub.get("model") or {}) == {"slug", "effort", "notes"} and set((stub.get("model") or {}).get("effort") or {}) == {"slug"}, f"{cid}: stub model shape"
+        assert set(stub) == {"id", "url", "requestedName", "carried", "capture", "model"}, f"{cid}: stub page shape"
     path = capture["paretoPaths"][0]["d"]
     vertices = [tuple(map(float, p)) for p in re.findall(r"([\d.]+)[ ,]([\d.]+)", path)]
     points = []
@@ -253,26 +294,33 @@ def main() -> None:
         "alreadyRegistered": sorted(surface_notes.keys() & known.keys()),
         "newNotes": new_notes,
         "allSurfaces": {t: sorted(set(s)) for t, s in sorted(surface_notes.items())}}, indent=2, ensure_ascii=False) + "\n")
-    new_register = {**register, "reviewedOn": CLEAN_DATE, "notes": [*register["notes"], *[{k: e[k] for k in ("text", "kind", "factor", "reason")} for e in new_notes]]}
+    # WBS 1.2b: the register header date is the aa-pages.json capture date, not the CLEAN_DATE literal
+    # (CLEAN_DATE changes only if the footnote register is reviewed again).
+    new_register = {**register, "reviewedOn": pages_doc["capturedAt"][:10], "notes": [*register["notes"], *[{k: e[k] for k in ("text", "kind", "factor", "reason")} for e in new_notes]]}
     (HERE / "footnote_register.json").write_text(json.dumps(new_register, indent=2, ensure_ascii=False) + "\n")
 
     # ---- AA leaves + basket components (step 6) ----
     from valuerank import basket
-    leaves_cfg = [("FrontierCode 2.0", "frontierCode20"), ("Terminal-Bench 4.x (AA run, 4.1)", "terminalBench41"),
-                  ("GDP.pdf", "gdpPdfAllPass"), ("AutomationBench-AA", "automationBenchPartialScore"),
+    # WBS 1.2b: v5.1.1 field names (E368/E369); the dead CritPt v2 entry is dropped (E367 keeps
+    # `critptAgenticHard` raw and unscored, FrontierPhysics is already listed). FrontierCode 2.0's
+    # old-spelling fallback is read through leaf_field_value, never the bare `frontiercode`.
+    leaves_cfg = [("FrontierCode 2.0", "frontiercode20"), ("Terminal-Bench 4.x (AA run, 4.1)", "terminalBench41"),
+                  ("GDP.pdf", "gdpPdfAllPass"), ("AutomationBench-AA", "automationbenchPartialScore"),
                   ("AA-Omniscience (accuracy)", "omniscienceAccuracy"), ("AA-Omniscience (hallucination rate)", "omniscienceHallucinationRate"),
-                  ("HLE-Diamond", "hleDiamond"), ("Terminal-Bench-Science", "terminalBenchScience"), ("CritPt v2 (hard)", "critptAgenticHard"), ("FrontierPhysics", "frontierphysics")]
+                  ("HLE-Diamond", "hleDiamond"), ("Terminal-Bench-Science", "terminalBenchScience"), ("FrontierPhysics", "frontierphysics")]
+    leaves_cfg = [(label, LEAF_FIELD_FALLBACKS.get(label, [field])) for label, field in leaves_cfg]
+    # every v5.1.1 leaf label reads through leaf_field_value (single-field labels included)
     agent_by_label = {r["label"]: r for r in cap["configurations"]}
     chart_rows = {}
     for ev in cost.get("evaluations", []):
         chart_rows[ev["slug"]] = {r["model"]: r for r in ev.get("rows", [])}
     # configuration-map labels: use mapping displayName; check chart presence (Dec03 pattern)
     leaves_doc, missing_lines = {}, ["# Missing AA leaves and basket components per new configuration (2026-12-27)", "",
-                                     "New configurations = entered the cohort at this capture (not in the 2026-12-17 cohort). Page values are AA's published fractions/scores on aa-pages.json (captured 2026-12-17).", ""]
+                                     f"New configurations = entered the cohort at this capture (not in the 2026-12-17 cohort). Page values are AA's published fractions/scores on aa-pages.json (captured {pages_doc['capturedAt'][:10]}).", ""]
     new_ids = [r["id"] for r in everyone if r["id"] not in {c["id"] for c in json.loads((ROOT / "research" / "2026-12-17-ember-1-1-admission" / "aa" / "cohort.json").read_text())["configurations"]}]
     for cid in new_ids:
         model = pages[cid]; item = next(r for r in everyone if r["id"] == cid)
-        leaf_vals = {label: model.get(f) for label, f in leaves_cfg}
+        leaf_vals = {label: leaf_field_value(model, label) for label, _fields in leaves_cfg}
         omni = None
         if model.get("omniscienceAccuracy") is not None and model.get("omniscienceHallucinationRate") is not None:
             omni = model["omniscienceAccuracy"] - model["omniscienceHallucinationRate"]

@@ -30,6 +30,8 @@ BENCHMARK_URLS = {
     "FrontierCode 2.0": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "HLE-Diamond": "https://artificialanalysis.ai/evaluations/hle-diamond",
     "CritPt v2": "https://artificialanalysis.ai/evaluations/critpt-v2",
+    # E367: FrontierPhysics, the v5.1.1 Index evaluation succeeding CritPt v2 (hard).
+    "FrontierPhysics": "https://artificialanalysis.ai/evaluations/frontierphysics",
     "Terminal-Bench-Science": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
     "Humanity's Last Exam": "https://artificialanalysis.ai/evaluations/humanitys-last-exam",
     "HLE": "https://artificialanalysis.ai/evaluations/humanitys-last-exam",

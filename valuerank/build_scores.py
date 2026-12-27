@@ -120,7 +120,7 @@ DEVELOPER = {
     "Claude Sonnet 5.5 (low)": "Anthropic",
     "Muse Spark 1.3 (xhigh)": "Meta",
     "Grok 4.6 (xhigh)": "xAI",
-    # 2026-11-26 cohort (AA Intelligence Index v5.0.2): the new GPT-6.2, Claude Fable 5.2, Gemini 4 Neon and Muse Ember rows.
+    # 2026-11-26 cohort (captured at AA Intelligence Index v5.0.2; read at v5.1.1 since the 2026-12-27 refresh): the new GPT-6.2, Claude Fable 5.2, Gemini 4 Neon and Muse Ember rows.
     "Muse Ember (xhigh)": "Meta",
     "Muse Ember (max)": "Meta",
     "GPT-6.2 Sol (low)": "OpenAI",
@@ -138,6 +138,21 @@ DEVELOPER = {
     "Gemini 4 Neon (high)": "Google DeepMind",
     "GPT-6.2 Astra (medium)": "OpenAI",
     "Gemini 4 Neon (medium)": "Google DeepMind",
+    # WBS 1.4 (2026-12-27 cohort, PLAN.md): Claude Opus 5.6 (5 efforts), Sonnet 5.6 (4), Muse Ember 1.1 high/xhigh
+    # (muse-ember-1-1 is now "Muse Ember 1.1 (max)"), GPT-6.3 Astra (low). Keys are the aa_mapping displayNames.
+    "Claude Opus 5.6 (low)": "Anthropic",
+    "Claude Opus 5.6 (medium)": "Anthropic",
+    "Claude Opus 5.6 (high)": "Anthropic",
+    "Claude Opus 5.6 (xhigh)": "Anthropic",
+    "Claude Opus 5.6 (max)": "Anthropic",
+    "Claude Sonnet 5.6 (low)": "Anthropic",
+    "Claude Sonnet 5.6 (medium)": "Anthropic",
+    "Claude Sonnet 5.6 (high)": "Anthropic",
+    "Claude Sonnet 5.6 (max)": "Anthropic",
+    "Muse Ember 1.1 (high)": "Meta",
+    "Muse Ember 1.1 (xhigh)": "Meta",
+    "Muse Ember 1.1 (max)": "Meta",
+    "GPT-6.3 Astra (low)": "OpenAI",
     # 2026-12-17 cohort (E4a): Muse Ember 1.1, GPT-6.3 Astra (incl. persistent), Tencent Hy4 Flash.
     "Muse Ember 1.1": "Meta",
     "GPT-6.3 Astra (medium)": "OpenAI",
@@ -223,7 +238,7 @@ SHORT = {
     "Muse Spark 1.3 (xhigh)": "Muse Spark 1.3 (xhigh)",
     "Grok 4.6 (xhigh)": "Grok 4.6 (xhigh)",
     "Claude Haiku 5.5 (xhigh)": "Haiku 5.5 xhigh",
-    # 2026-11-26 cohort (AA Intelligence Index v5.0.2).
+    # 2026-11-26 cohort (captured at AA Intelligence Index v5.0.2; read at v5.1.1 since the 2026-12-27 refresh).
     "Muse Ember (xhigh)": "Muse Ember (xhigh)",
     "Muse Ember (max)": "Muse Ember (max)",
     "GPT-6.2 Sol (low)": "GPT-6.2 Sol (low)",
@@ -241,6 +256,20 @@ SHORT = {
     "Gemini 4 Neon (high)": "Gem 4 Neon (high)",
     "GPT-6.2 Astra (medium)": "GPT-6.2 Astra (medium)",
     "Gemini 4 Neon (medium)": "Gem 4 Neon (medium)",
+    # WBS 1.4 (2026-12-27 cohort): display names per aa_mapping; short names drop the "Claude " prefix as for 5.5.
+    "Claude Opus 5.6 (low)": "Opus 5.6 (low)",
+    "Claude Opus 5.6 (medium)": "Opus 5.6 (medium)",
+    "Claude Opus 5.6 (high)": "Opus 5.6 (high)",
+    "Claude Opus 5.6 (xhigh)": "Opus 5.6 (xhigh)",
+    "Claude Opus 5.6 (max)": "Opus 5.6 (max)",
+    "Claude Sonnet 5.6 (low)": "Sonnet 5.6 (low)",
+    "Claude Sonnet 5.6 (medium)": "Sonnet 5.6 (medium)",
+    "Claude Sonnet 5.6 (high)": "Sonnet 5.6 (high)",
+    "Claude Sonnet 5.6 (max)": "Sonnet 5.6 (max)",
+    "Muse Ember 1.1 (high)": "Muse Ember 1.1 (high)",
+    "Muse Ember 1.1 (xhigh)": "Muse Ember 1.1 (xhigh)",
+    "Muse Ember 1.1 (max)": "Muse Ember 1.1 (max)",
+    "GPT-6.3 Astra (low)": "GPT-6.3 Astra (low)",
     # 2026-12-17 cohort (E4a).
     "Muse Ember 1.1": "Muse Ember 1.1",
     "GPT-6.3 Astra (medium)": "GPT-6.3 Astra (medium)",
@@ -268,10 +297,11 @@ CANDIDATES = [
     ("aaLcr", "AA-LCR v1.1", True, 4),
     ("omniAccuracy", "AA-Omniscience Accuracy", True, 4),
     # O136: the AA Intelligence Index v5 successors (HLE-Diamond, Terminal-Bench-Science for SciCode, CritPt v2).
+    # E367: FrontierPhysics succeeds CritPt v2 (hard) at its priority; CritPt v2 stays raw, unscored.
     ("hle", "HLE-Diamond", True, 4),
     ("gpqaDiamond", "GPQA Diamond (legacy)", True, 4),
     ("terminalBenchScience", "Terminal-Bench-Science", True, 4),
-    ("critpt", "CritPt v2 (hard subset)", True, 3),
+    ("frontierPhysics", "FrontierPhysics", True, 3),
     ("intelligenceIndex", "AA Intelligence Index", True, 6),
     ("speed", "Speed", True, 5),
 ]
@@ -1058,7 +1088,7 @@ def main(*, root: Path = ROOT, data: Path = DATA) -> int:
             "aaLcr": aa_metrics.get("aaLcr"),
             "hle": aa_metrics.get("hleDiamond"),
             "gpqaDiamond": aa_metrics.get("gpqaDiamond"),
-            "critpt": aa_metrics.get("critptV2Hard"),
+            "frontierPhysics": aa_metrics.get("frontierPhysics"),
             "omniAccuracy": aa_metrics.get("omniAccuracy"),
             "omniNonHallucination": aa_metrics.get("omniNonHallucination"),
             "speed": aa_metrics.get("speed"),

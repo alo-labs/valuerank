@@ -1,0 +1,108 @@
+{
+  "asOf": "2026-12-27",
+  "lane": "v3.14.0 WBS 4.1 four-stage plan search, provider Kimi, model Kimi K3.1 Pro (efforts pool, O87); owned folder research/2026-12-27-refresh/plan/kimi/",
+  "window": {
+    "start": "2026-11-27",
+    "end": "2026-12-27",
+    "rule": "30 days ending at the 2026-12-27 as-of date. Readings dated after 2026-12-27 are queued, not used. A reading after a registered limit change on that plan sits in a new partition (O83/O84); the weekly-quota removal (bracketed 2026-12-13..2026-12-26, observed 2026-12-26) splits every Kimi plan."
+  },
+  "stageStatus": {
+    "stage1": "done (plain web search via direct HTTP/API fetches; no WebSearch tool in this Pi session; Part A freshness + Wayback bracket)",
+    "stage2": "done (Claude's Deep Research method run by hand)",
+    "stage3": "done (Silver Bullet Deep Research, deep mode; search-cli not installed, curl fallback; validate_report PASSED with 1 warning; verify_claim_support 10/10 supported)",
+    "stage4": "done (HyperResearch 0.13.3 full tier, 16 steps by hand, run plan-allowance-kimi-eb57d3; run verify PASSED, run finish shipped; browser-fetcher skipped, no real browser; see stage4/README.md)"
+  },
+  "admittedCells": [],
+  "cells": [
+    {"cell": "Kimi legacy Moderato x Kimi K3.1 Pro", "plan": "Kimi Moderato (legacy; K3.1 Pro threshold tier)", "model": "kimi-k3-1-pro", "inWindowReports": [], "o86": "not applicable (no report)", "verdict": "0 eligible reports in window (new partition). K3.1 Pro access from Moderato and above (membership table; What's New 2026-10-23). No route change.", "existingRoute": "no Kimi Plan route for Moderato (provider-level evidence only at v3.13.0)"},
+    {"cell": "Kimi legacy Allegretto x Kimi K3.1 Pro", "plan": "Kimi Allegretto (legacy, CN ¥199 in Oct reports)", "model": "kimi-k3-1-pro", "inWindowReports": [], "o86": "not applicable (no in-window report)", "verdict": "0 eligible in window. October registry reports (fcten, Astralyn) are pre-window and pre-partition; weekly-unit ones measure a removed meter (O84). No route change.", "existingRoute": "kimi-old-allegretto-k3-256-user-projection is K3-256, not K3.1 Pro; untouched"},
+    {"cell": "Kimi legacy Allegro x Kimi K3.1 Pro", "plan": "Kimi Allegro (legacy, CN ¥699 in Oct reports)", "model": "kimi-k3-1-pro", "inWindowReports": [], "o86": "not applicable (no in-window report)", "verdict": "0 eligible in window. kojimako-allegro-5h-1025 ($33.5/5h, 2026-10-25, derived) and siblings are pre-window/pre-partition (O84). No route change.", "existingRoute": "none for Allegro x K3.1 Pro"},
+    {"cell": "Kimi legacy Vivace x Kimi K3.1 Pro", "plan": "Vivace (legacy; $199 in kimi-vivace-community-scaled label)", "model": "kimi-k3-1-pro", "inWindowReports": [], "o86": "not applicable (no report)", "verdict": "0 eligible reports. Vivace is above the Moderato threshold so K3.1 Pro access holds by the table, but no priced reading was reached. No route change.", "existingRoute": "kimi-vivace-community-scaled is model kimi-k3 (community-scaled sensitivity), not K3.1 Pro; untouched"},
+    {"cell": "Kimi legacy Andante x Kimi K3.1 Pro", "plan": "Kimi Andante (legacy; below K3.1 Pro threshold)", "model": "kimi-k3-1-pro", "inWindowReports": [], "o86": "not applicable", "verdict": "No cell: Kimi Code needs Andante+ but K3.1 Pro needs Moderato+ (membership table), so Andante has no K3.1 Pro Kimi Code allowance to measure.", "existingRoute": "none"},
+    {"cell": "Kimi new Go x Kimi K3.1 Pro", "plan": "Kimi Go (new; no coding quota)", "model": "kimi-k3-1-pro", "inWindowReports": [], "o86": "not applicable", "verdict": "No cell: 'The Go tier has no coding quota; Plus and above can use Kimi Code' (2026-12-13 snapshot text, same table family). No route.", "existingRoute": "none"},
+    {"cell": "Kimi new Plus x Kimi K3.1 Pro", "plan": "Kimi Plus (new; $19 global in Oct lane)", "model": "kimi-k3-1-pro", "inWindowReports": [], "o86": "not applicable (no in-window report)", "verdict": "0 eligible in window. waximabbax-plus ($1.37/5h, 2026-10-24) is pre-window; in the new partition for legacy it would also be pre-removal, and for new plans the weekly removal restates an already-absent weekly limit while the partition still splits on the registered change (O84, every Kimi plan). No route change.", "existingRoute": "none (Plus is a listedPlan with no admitted report pair)"},
+    {"cell": "Kimi new Pro x Kimi K3.1 Pro", "plan": "Kimi Pro (new)", "model": "kimi-k3-1-pro", "inWindowReports": [], "o86": "not applicable", "verdict": "0 eligible reports in window. No route change.", "existingRoute": "none for Kimi Pro x K3.1 Pro (OpenCode Go kimi-k3-1-pro route is a different provider/plan, E375)"},
+    {"cell": "Kimi new Max x Kimi K3.1 Pro", "plan": "Kimi Max (new, CN ¥699 in Oct reports)", "model": "kimi-k3-1-pro", "inWindowReports": [], "o86": "not applicable", "verdict": "0 eligible in window. okarin/weibo October readings are pre-window/pre-partition. No route change.", "existingRoute": "none"},
+    {"cell": "Kimi new Ultra x Kimi K3.1 Pro", "plan": "Kimi Ultra (new, CN ¥1,399 in Oct reports)", "model": "kimi-k3-1-pro", "inWindowReports": [], "o86": "not applicable", "verdict": "0 eligible in window. weibo-ultra (Oct) pre-window/pre-partition. No route change.", "existingRoute": "none"}
+  ],
+  "reports": [],
+  "excludedCandidates": [
+    {
+      "id": "hn-50840650-wideband-resale",
+      "cell": "none (resale gateway, no named Kimi tier)",
+      "observer": "valliveeti (Wideband.dev/Baudwell, HN comment 50840650)",
+      "provider": "Kimi",
+      "plan": "none stated (third-party gateway subscription)",
+      "model": "kimi-k3-1-pro (advertised availability)",
+      "reportDate": "2026-12-10",
+      "value": {"lower": null, "upper": null},
+      "url": "https://news.ycombinator.com/item?id=50840649",
+      "archive": [{"file": "stage1/archive/hn-item-kimi300.json", "sha256": "f0a138fb8eb6300e9cf719fb5f3d2ce8d0902cef327596bb2766b687c5285e08", "fetchedAt": "2026-12-27T07:48:00Z", "note": "HN Algolia item JSON; comment text contains 'triple the included usage you pay for'"}],
+      "eligibleInWindow": false,
+      "reason": "Provider/gateway marketing, not an end-user meter measurement: no named Kimi plan tier, no meter fraction, no API-priced dollars/tokens for the observer's own subscription (brief: only end-user measurements priced at API rates count; never provider marketing)."
+    },
+    {
+      "id": "gh-kimi-code-6318-pro-rejected",
+      "cell": "Kimi new Pro (access bug; model not tied)",
+      "observer": "GitHub reporter (MoonshotAI/kimi-code #6318)",
+      "provider": "Kimi",
+      "plan": "International Pro (stated active on subscription page)",
+      "model": "not tied to a meter reading",
+      "reportDate": "2026-12-13",
+      "value": {"lower": null, "upper": null},
+      "url": "https://github.com/MoonshotAI/kimi-code/issues/6318",
+      "archive": [{"file": "stage2/archive/gh-6318-pro-rejected.json", "sha256": "a343793102f719285f7420ad03874b7519706bb0d17b19aaf702a0ba378f61d8", "fetchedAt": "2026-12-27T07:50:59Z", "note": "GitHub API issue JSON; 403 provider.auth_error, /usage 'No usage data available'"}],
+      "eligibleInWindow": false,
+      "reason": "Support/bug report with no meter fraction valued at API prices for one named model; corroborates quota errors were live, not a report."
+    },
+    {
+      "id": "gh-kimi-code-6597-third-party-429",
+      "cell": "none (third-party client / API-key confusion; no Kimi Code plan tier tied)",
+      "observer": "GitHub reporter (MoonshotAI/kimi-code #6597)",
+      "provider": "Kimi",
+      "plan": "none stated (Kimi open-platform sk-ms- API key used from a third-party client, DeepSeek Harness 0.3.0-rc.4; not Kimi Code CLI)",
+      "model": "not tied to a meter reading (tried kimi-for-coding, k3.1-pro-highspeed, kimi-k3)",
+      "reportDate": "2026-12-18",
+      "value": {"lower": null, "upper": null},
+      "url": "https://github.com/MoonshotAI/kimi-code/issues/6597",
+      "archive": [{"file": "stage2/archive/gh-6597-cn-429.json", "sha256": "33e0912577a6a0fcc649d847197fa57cc79e8d871171864f641d5f01f3cf9392", "fetchedAt": "2026-12-27T07:50:53Z", "note": "GitHub API issue JSON (created 2026-12-18T15:33:41Z): 401 on coding/v1, HTTP 429 exceeded_current_quota_error 'insufficient balance' on moonshot.cn/v1"}],
+      "eligibleInWindow": false,
+      "reason": "Support/bug report of an open-platform key used against the wrong service (401 on coding/v1; 429 insufficient balance on moonshot.cn/v1, the pay-as-you-go account balance, not a Kimi Code plan meter); no named plan tier and no meter fraction valued at API prices for one model. Corroborates only that quota errors were live in window."
+    },
+    {
+      "id": "registry-october-kimi-reports-retest",
+      "cell": "all Kimi x K3.1 Pro (27 registry reports, 2026-10-23..25)",
+      "observer": "waximabbax, fcten, Astralyn, kojimako, hanashiro, choulei, raymondchau, okarin, weibo table et al. (data/plan_reports.json)",
+      "provider": "Kimi",
+      "plan": "legacy Allegretto/Allegro CN, new Plus/Pro/Max/Ultra CN, Plus global",
+      "model": "kimi-k3-1-pro",
+      "reportDate": "2026-10-23..2026-10-25",
+      "value": {"lower": null, "upper": null},
+      "eligibleInWindow": false,
+      "reason": "Re-test: every registry Kimi report ends 2026-10-25 at latest, i.e. before the 2026-11-27 window start AND before the weekly-removal partition (legacy weekly still present 2026-12-13). Weekly-unit reports (fcten week, astralyn week, kojimako weeks) measure a removed meter; 5h/month reports sit in the old partition (O83/O84). E.g. kojimako-allegro-5h-1025 ($33.5, 2026-10-25) does not count after the change. None deleted/edited here (data/ not owned)."
+    }
+  ],
+  "changeRecords": [
+    {
+      "id": "kimi-weekly-quota-removed-2026-12-26",
+      "provider": "Kimi",
+      "type": "limit",
+      "direction": "benign",
+      "date": "2026-12-26",
+      "basis": "O84: splits every Kimi plan. Weekly quota limit removed for both legacy and new plans (only the rolling 5-hour rate window applies beside the monthly total quota); no price change ('Kimi membership tiers have been renamed, with pricing unchanged.', same page). Undated on page, bracketed (2026-12-13, 2026-12-26], first-seen 2026-12-26 (E375/E365 style); source sha 05cfc37e61a46c27121669fa8c5930f2ec7950b33f8fa4093d7fa3ade2bbad99 (current membership page), bracket sha 46d26c03fe8024b439d529aac0fb98eceb61522447a64e00552733706c089c8f (Wayback 2026-12-13 snapshot still shows legacy weekly: 'Existing subscribers on legacy plans are not affected:' / 'Weekly rate window Yes No'). Provider statement and the 2026-12-13 snapshot are the evidence for 'pricing unchanged' and for Go having no coding quota; the CN/global price pages are JS shells and were not independently re-read.",
+      "change": "Exact wording (current membership page): 'The weekly quota limit is removed for both legacy and new plans . Only the rolling 5-hour rate window applies: too many requests in a short time trigger rate limiting, which recovers automatically once the window rolls over.' Heading: 'Quota updates for legacy and new plans / 1. Weekly quota limit removed for legacy plans ... We have decided to remove the weekly quota limit for legacy plans.'",
+      "effect": "O84 splits every Kimi plan partition; earlier reports (incl. all 27 registry Kimi reports, Oct 2026) do not count after it. Weekly-unit readings measure a removed meter.",
+      "sourceSha256": "05cfc37e61a46c27121669fa8c5930f2ec7950b33f8fa4093d7fa3ade2bbad99",
+      "sourceFile": "stage1/archive/kimi-code-membership.html",
+      "bracketSourceSha256": "46d26c03fe8024b439d529aac0fb98eceb61522447a64e00552733706c089c8f",
+      "bracketSourceFile": "stage1/archive/wayback-membership-2026-12-13-dec.html",
+      "status": "Proposed typed record only (reports.json); provider-only like the existing Kimi 2026-10-24 split (no plans, no meterFamily: plan_admission.applies() then covers every Kimi plan label and profile_records() needs no new family). WBS 4.3 writes the registry partitionSplits entry from the six registry keys provider/type/direction/date/basis (id, change, effect, source* and status are lane-side only)."
+    }
+  ],
+  "notes": [
+    "No Kimi cell is admitted. Every K3.1 Pro-access cell has 0 eligible in-window reports in the new partition; Andante/Go have no K3.1 Pro cell.",
+    "Part A since 2026-12-17: only the weekly removal (above) and K3.2 Flash availability/quota increase (2026-12-21, non-cohort model). No price, metering-denomination, credit-expiry or reset change found. Monthly pool: refreshes on subscription cycle, no rollover (help page).",
+    "Stale tension: error reference still lists 'reached your weekly (7-day) usage limit' 429 (stage2/archive/kimi-code-error-ref.html sha 0e091d62...). Normative membership/help pages state no weekly limit; treated as stale catalogue, no verdict depends on it.",
+    "No reading dated after 2026-12-27 used. Reddit (Arctic 500/301), X (shell), LINUX DO/Zhihu (403) unreached in stages 1-2, Arctic retried stage 4."
+  ]
+}

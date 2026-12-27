@@ -46,7 +46,7 @@ def test_index_components_unresolved_when_totals_disagree():
 
 
 def test_index_components_without_a_full_set_or_published_total_cannot_reconcile():
-    components, reconciliation = b.index_components(evaluations(skip="critpt-v2-hard"), published_total())
+    components, reconciliation = b.index_components(evaluations(skip="frontierphysics"), published_total())
     assert reconciliation["relativeError"] is None and reconciliation["reconciled"] is False
     assert len(components) == 6
     components, reconciliation = b.index_components(evaluations(skip="terminal-bench-science"), None)
@@ -243,8 +243,22 @@ def test_admission_units_are_the_named_targets_whatever_the_accounting_represent
         b.admission_panel(children, ranked)
 
 
+def test_index_v511_task_counts_and_frontierphysics_successor():
+    """WBS 1.1 (E367/E368): AutomationBench-AA v1.5 runs 100 tasks (was 657) and FrontierPhysics
+    (54 tasks, weight 0.10) succeeds CritPt v2 hard (40) in the residual; reconciliation over a
+    2026-12-27-shaped page (new slugs and counts, cost per task 0.5) is exact."""
+
+    assert b.INDEX_SDLC_TASKS["automationbench-aa"] == 100
+    assert b.INDEX_RESIDUAL_TASKS == {"hle-diamond": 1000, "frontierphysics": 54, "omniscience": 3000}
+    assert b.INDEX_EVALUATION_WEIGHTS["frontierphysics"] == 0.10
+    assert "critpt-v2-hard" not in b.INDEX_EVALUATION_WEIGHTS and "critpt-v2-hard" not in b.INDEX_RESIDUAL_TASKS
+    components, reconciliation = b.index_components(evaluations(), published_total())
+    assert reconciliation["reconciled"] is True and reconciliation["exact"] is True
+    assert components["automationbench-aa"]["detail"]["tasks"] == 100
+
+
 def test_index_evaluation_weights_sum_to_one_and_derive_cost_per_task():
-    """Index v5.0.2 prints each evaluation's weighted cost per task; dividing by the registered weight gives the cost per task."""
+    """Index v5.1.1 prints each evaluation's weighted cost per task; dividing by the registered weight gives the cost per task."""
 
     assert sum(b.INDEX_EVALUATION_WEIGHTS.values()) == pytest.approx(1.0)
     listed = {"intelligenceIndexCostPerTask": {"evaluations": [

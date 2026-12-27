@@ -1,0 +1,40 @@
+{
+  "searchedOn": "2026-12-27",
+  "targetedCells": true,
+  "scope": "OpenCode Go cohort models it serves (GPT-6 Luna efforts, Muse Ember 1.1 efforts, disputed Tencent Hy4 Flash/Hy4.1 row; efforts pooled, O87) x OpenCode Go, Go Plus, Go Teams in the four O222 stages, plus Part A limit/price/availability freshness since 2026-12-17 (E375). Window 2026-11-27..2026-12-27.",
+  "record": "research/2026-12-27-refresh/plan/opencode-go/",
+  "providers": ["OpenCode Go (O198)"],
+  "models": ["GPT-6 Luna (low, medium, high, xhigh, max efforts pooled)", "Muse Ember 1.1 (max, high, xhigh efforts pooled)", "Tencent Hy4 Flash (disputed: API row hy4-flash Hy4.1 flash, O8 no route)"],
+  "plans": ["OpenCode Go", "OpenCode Go Plus", "OpenCode Go Teams"],
+  "reached": "OpenCode Go docs (HTML+markdown) and model-list API (three reads: 2026-11-26, 2026-12-26 freshness, 2026-12-27 stage-1/stage-4); AA Tencent Hy4 Flash page; Bing (3 forms, generic); Hacker News Algolia window+targeted sweeps; Bluesky public search; GitHub API (public issue searches + 6 candidate bodies opened + sst/opencode releases scan).",
+  "unreachable": "No WebSearch tool in this Pi session (direct HTTP/API fetches stand in, as in the template lane). Arctic Shift (Reddit) DOWN in all four stages: HTTP 500 on r/opencode and r/ClaudeAI incl. stage-4 retry. X search not available. LINUX DO HTTP 403. reddit.com direct not attempted (no login/bypass). GitHub repo: search HTTP 422 (plain-query fallback used). Stage 4 by hand: fresh HN/Bluesky sweep 0 hits; browser-fetcher skipped (no real browser).",
+  "changesFound": "research/2026-12-27-refresh/plan/opencode-go/reports.json changeRecords: (1) Gemini 4 Argon limit $30->$15 adverse, non-cohort, first seen 2026-12-26 (typed limit, E375); (2) Kimi K3.1 Pro limit $15->$60 benign carried over, non-cohort (typed limit, E375); (3) Muse Ember 1.1 availability 2026-12-16 at Go $60 (typed availability, E378); (4) DeepSeek V4.1 Flash 1214 relabel supersession note, no transfer (O8, E375); (5) Hy4.1 flash O8 disposition — no route (alternative E378-style route). No cohort model's limit changed since 2026-12-17; plan fees ($10/$40/$20) and 20%/50% windows unchanged; no global reset found.",
+  "qualifyingNewReports": 0,
+  "qualifyingNewReportsNote": "Eligible in-window reports: none in any of the nine cells. Reached candidates all screened out: GitHub tracker tools (t3code/OpenUsage/agent-orchestrator/CLIProxyAPI/smooth — endpoint readers, no single-model priced pairing), jcode catalogue bug (no meter), HN Ember relative-pricing remark (unpriced, mixed-provider), Bluesky DeepSeek anecdote (unpriced, non-cohort), Bluesky Hy4.1 rename (announcement). Published per-model dollar limits are Part A terms (O198), never measurements. Readings dated after 2026-12-27 were not used.",
+  "stages": [
+    {
+      "stage": "plain web search",
+      "actualStage": "plain web search (direct HTTP and API fetches; no WebSearch tool in this Pi session)",
+      "record": "research/2026-12-27-refresh/plan/opencode-go/stage1/README.md",
+      "outcome": "18 archived files, SHA-256 verified; fresh docs+API re-read confirms freshness findings (Argon $15 adverse non-cohort; Ember 1.1 added $60 on 2026-12-16; DeepSeek 1214 relabel; Kimi $60 carried over; Hy4.1 disputed O8 no route); HN/Bluesky/GitHub sweeps 0 eligible reports; Arctic Shift (Reddit) down, LINUX DO 403."
+    },
+    {
+      "stage": "Claude's Deep Research",
+      "actualStage": "Claude's Deep Research (anthropic-skills:deep-research method run by hand; no Agent tool)",
+      "record": "research/2026-12-27-refresh/plan/opencode-go/stage2/README.md",
+      "outcome": "Three lanes (official/social/code); 17 archived files, SHA-256 verified; six GitHub tracker/catalogue candidates opened and screened — all tooling/bug/unpriced, none a single-model priced reading; sst/opencode 30 release bodies scanned (no Go-limit announcement, limits are server-side API values); Bluesky rename post corroborates Hy4.1 O8 dispute; Reddit retries failed (500/403)."
+    },
+    {
+      "stage": "Silver Bullet's Deep Research",
+      "actualStage": "Silver Bullet's Deep Research (silver-deep-research, deep mode; search-cli not installed, curl fallback)",
+      "record": "research/2026-12-27-refresh/plan/opencode-go/stage3/README.md",
+      "outcome": "6 sources; 11 evidence quotes (11/11 substring-verified against archived copies); 11 factual claims (11 supported, 0 unsupported); validate_report PASSED with 1 warning; triangulates stages 1-2: 0 eligible reports in all nine cells, 5 Part A records proposed, no cohort limit changed since 2026-12-17."
+    },
+    {
+      "stage": "HyperResearch",
+      "actualStage": "HyperResearch (hyperresearch 0.13.3; vault stage4/hr-vault; run plan-allowance-opencode-go-16590c; 16 steps by hand, browser-fetcher skipped)",
+      "record": "research/2026-12-27-refresh/plan/opencode-go/stage4/README.md",
+      "outcome": "Completed: full-tier 16-step run by hand (no claude -p, no re-authentication); run verify PASSED and run finish done; MANIFEST rows (raw archives + vault notes + run artifacts) hashed; fresh HN (0x3) + Bluesky (0) sweep, Arctic retry HTTP 500, fresh API re-read unchanged. No qualifying report added; verdicts unchanged."
+    }
+  ]
+}
