@@ -63,3 +63,12 @@ Round clean at this rung: YES.
 ### Rung 6, ember-max (03:22–03:25Z): no findings. OQ1 (E380 owner-pending) REJECTED, not a finding. Triager 03:26Z. Clean; rung adequate.
 
 **Round 2 result: CLEAN** (accepted findings Low only: CF1, R2-5F1, R2-5F2). With round 1 clean, the Review ladder ends (two consecutive clean rounds). Accepted Lows are fixed now, between rounds: CF1 by x-r2fix (test-only), R2-5F1/F2 by x-r2e380 (E380 bundle, revertable with it), each checked by the Verifier.
+
+## Round-2 Low fixes verified (v-r2fix, Verifier Ember 1.1 Max, 03:37:44–03:50:34Z)
+
+Served model and effort proven: 140 ember-1.1-free events; 35 OmniRoute calls carrying the brief's unique line, all reasoning_effort max. Report: v-r2fix.md.
+Criteria 1, 2, 3 and 6 PASS with its own evidence: CF1 is insertion-only and a rename mutant fails the key-set pin; both new E380 tests fail against 3898f5fb's value_v3.py for the intended reasons; the regen re-run ends CHECK_OK with a clean tree and exactly one leaf moved; 234 passed across the five named files.
+Orchestrator ratings (outside a Triager loop; the Verifier's verdict goes to the Orchestrator):
+1. Missing Executor reports (Low) — rejected: the brief gave lane-relative paths; the reports exist at ~/projects/valuerank-lanes/run/x-r2fix.report.md:3 ("retrospective coverage") and x-r2e380.report.md:7 and :26 (red first for F1 and F2). Criterion 4 met; brief wording to use absolute lane paths from now on.
+2. E380 commits do not revert as one mechanical set (Low) — accepted, no code change: 7523d824, cc3fb87b and 33441daa revert cleanly; d5178b1b conflicts only in docs, the CSV and a renamed release record (code files auto-merge). If the owner answers B, the drop is a hand-resolved revert followed by a re-plan (claude-fable-5-2 then holds common/API at a beyond-factor of 2.266), recorded in the decision list.
+Assessor: x-r2fix adequate, x-r2e380 adequate. Ladder fixes accepted.
