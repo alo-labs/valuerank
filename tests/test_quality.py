@@ -13,6 +13,15 @@ def full_observations(z: float = 50.0) -> dict:
     return {leaf.key: q.Observation(z) for leaf in q.LEAVES}
 
 
+def test_default_track_leaf_key_set_is_pinned_literally():
+    # CF1: pin the exact key set so a leaf add/remove/rename in the default ranking fails loudly,
+    # rather than silently flowing into derived counts elsewhere.
+    assert {leaf.key for leaf in q.TRACKS[q.DEFAULT_TRACK]} == {
+        "frontierCode", "terminalBench", "bugHunt", "vulcanBench", "gdpPdf",
+        "automationBench", "omniscience", "hle", "tbScience", "frontierPhysics",
+    }
+
+
 def test_leaf_weights_sum_to_the_group_shares_and_to_100():
     assert sum(leaf.weight for leaf in q.LEAVES) == pytest.approx(100.0)
     for group, share in q.GROUPS.items():

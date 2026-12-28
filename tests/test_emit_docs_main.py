@@ -594,6 +594,8 @@ def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
     # F1 (review ladder round 1): counts are derived from the leading ranking's leaf list, not a stale literal.
     leading = q.TRACKS[q.DEFAULT_TRACK]
     aa_leaves = sum(1 for leaf in leading if leaf.source == "aa")
+    assert (aa_leaves, len(leading)) == (8, 10)  # O220, O226, O230
+    assert "8 of the ValueRank ranking's 10 quality leaves" in note
     assert "v5.1.1" in note and f"{aa_leaves} of the ValueRank ranking's {len(leading)} quality leaves" in note and "2026-12-28" in note
     for text in (readme, methodology):
         assert positioning.PLAN_UNIT_CLAIM in text and positioning.FAILURE_RATE_CAVEAT in text and note in text
