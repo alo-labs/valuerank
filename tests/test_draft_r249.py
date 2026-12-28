@@ -209,7 +209,9 @@ def test_o209_m7_e380_marked_pending_editor_proposal():
     assert "E380 (editor proposal, pending owner ratification at v3.14.0; if the owner declines, these rows return to G and this release holds) takes valuation-outside rows" in full
     assert "as amended by E380" not in full
     assert body.count("; E380 proposes to limit that remedy to anchor-eligible rows") == 2
-    assert "At the 2026-12-26 capture, Claude Fable 5.2 (max) stands 2.27× past the factor-2 limit in the ValueRank ranking and 2.62× in Frontier Leaders, and its clipped and unclipped ValueRank API ranks differ (10 against 14)" in body
+    assert "At the 2026-12-26 capture, Claude Fable 5.2 (max) stands 2.27× above the API high anchor in the ValueRank ranking and 2.62× in Frontier Leaders, both past the factor-2 limit, and its clipped and unclipped ValueRank API ranks differ (10 against 14)" in body
+    assert "stands 2.27× past the factor-2 limit" not in body
+    assert "(10 against 14). on each basis" not in body
 
 def test_o209_m8_banded_rows_split_ranked_from_listed():
     _, body = _body()
@@ -250,13 +252,18 @@ def test_o209_l5_bare_name_examples_are_current_cohort_members():
 
 def test_o209_l6_carbon_offered_until_it_left():
     _, body = _body()
-    assert "Carbon was later offered on Google AI Ultra and Pro, and had no admitted route until it left the cohort (O230)" in body
+    assert "Carbon was later offered on Google AI Ultra and Pro, and had no admitted route until it left the cohort at the 2026-12-26 capture (it had left every ranking at O230, and became a retained row at the 2026-12-17 re-capture, kept one release under O145)" in body
+    assert "left the cohort (O230)" not in body
     assert "Carbon is now offered on Google AI Ultra and Pro, but no concordant pair of reports admits a route, so it is not ranked on the Plan basis, O224" not in body
 
 def test_o209_l7_label_chronology_in_order():
     _, body = _body()
     assert "withheld from the O223 re-capture to O227; issued from O227 to O230; withheld from O230 to the 2026-12-17 re-capture; issued at v3.13.0 with the panel at the floor; withheld again from this re-capture" in body
     assert "withheld from O230, as between the O223 re-capture and O227" not in body
+    assert "withheld withheld" not in body
+    assert "O187; At the 2026-12-26 capture" not in body
+    assert "configurations. (below E41" not in body
+    assert "withheld, O187. At the 2026-12-26 capture the panel fell" in body
 
 def test_o209_l8_claude_pages_named_and_only_fable_rows_ranked():
     _, body = _body()
@@ -268,3 +275,41 @@ def test_o209_l9_can_but_need_not_example_limited_to_aicd():
     _, body = _body()
     assert "a row that can but need not qualify is typically the bar's own configuration in the AI Coding Daily ranking ({{aicd:intervals.api.bars[0].reference.levelConfiguration|name}})" in body
     assert "a row that can but need not qualify is typically the bar's own configuration ({{max:intervals.api.bars[0].reference.levelConfiguration|name}}" not in body
+
+# --- O209 confirmation round 3 of r249 (T-CONFIRM2-r249: M1, L1-L6) --------
+
+def test_o209_r3_m1_announced_change_in_force_since_2026_12_14():
+    _, body = _body()
+    assert "Announced change, in force since 2026-12-14 (reviewer 78)" in body
+    assert "OpenAI's release notes of 2026-12-14 put it in force, still without per-plan sizes, so it is recorded as a metering change, which splits and flags nothing (O77, O99), and is re-typed at a later release if sizes are published (registry `reportEligibilityProfile.partitionSplits`; the announcement itself in `evidencePolicy.announcedChanges`)" in body
+    assert "takes effect after this release's cutoff" not in body
+    assert "Announced change, not yet in force" not in body
+
+def test_o209_r3_l1_carbon_left_cohort_at_2026_12_26_capture():
+    _, body = _body()
+    assert "had no admitted route until it left the cohort at the 2026-12-26 capture (it had left every ranking at O230, and became a retained row at the 2026-12-17 re-capture, kept one release under O145)" in body
+    assert "left the cohort at the 2026-12-17 re-capture" not in body
+
+def test_o209_r3_l2_eighty_point_columns():
+    _, body = _body()
+    assert "AI Coding Daily's 80-point columns (Laravel, React-TS, Python, Improve-Speed and Edge-case at the board's maxima, O236)" in body
+    assert "90-point columns" not in body
+
+def test_o209_r3_l3_eighty_point_binomial_reading():
+    _, body = _body()
+    assert "80-point binomial reading" in body
+    assert "90-point binomial" not in body
+
+def test_o209_r3_l4_harness_list_antigravity_muse_code():
+    _, body = _body()
+    assert "Claude Code, Codex CLI, OpenCode, Antigravity or Muse Code" in body
+    assert "Devin or DeepSeek's harness" not in body
+
+def test_o209_r3_l5_frontiercode_weight_in_valuerank_ranking():
+    rendered = (Path(__file__).resolve().parents[1] / "research" / "2026-10-19-methodology-codesign" / "draft-r249.md").read_text()
+    assert "(none in the max-effort or AI Coding Daily ranking; FrontierCode, 20.83%, in the ValueRank ranking)" in rendered
+    assert "FrontierCode in the AI Coding Daily ranking" not in rendered
+
+def test_o209_r3_l6_search_cutoff_excludes_targeted_cells():
+    _, body = _body()
+    assert "not marked `singleProvider` or `targetedCells`" in body
