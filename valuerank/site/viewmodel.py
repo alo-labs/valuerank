@@ -1280,7 +1280,8 @@ def tb4_page(bundle: Bundle) -> dict:
 
 
 def changelog_page(bundle: Bundle) -> dict:
-    return {"changelogJson": bundle.changelog}
+    # O8: rank history names models that have since left the roster; the page links only the slugs that have a model page.
+    return {"changelogJson": bundle.changelog, "modelSlugs": sorted(bundle.models)}
 
 
 FAQ_TEMPLATE = (

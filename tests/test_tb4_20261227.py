@@ -1,12 +1,19 @@
 """WBS 3c (2026-12-27 refresh): data/tb4.json built from the 2026-12-26 scrape."""
+import hashlib
 import json
 from pathlib import Path
 from valuerank.build_tb4 import EXACT_ALIAS
 ROOT = Path(__file__).resolve().parents[1]
+# data/tb4-scrape.json is a gitignored local working copy (.gitignore: "Refresh scratch and browser captures"; it is the default
+# output of `npm run capture:tb4`, so a clean checkout never has it). The canonical evidence is this tracked capture; the
+# test reads it and proves it is the very capture data/tb4.json was built from by its sha256.
+CAPTURE = ROOT / "research/2026-12-27-refresh/third-party/tbench/tbench-scrape-2026-12-26.json"
 
 def test_tb4_20261227():
     doc = json.loads((ROOT/"data/tb4.json").read_text())
-    scrape = json.loads((ROOT/"data/tb4-scrape.json").read_text())
+    raw = CAPTURE.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == doc["source"]["captureSha256"]  # the committed capture is the build input
+    scrape = json.loads(raw)
     assert len(scrape["rows"]) - 1 == 63
     assert doc["source"]["capturePath"] == "data/tb4-scrape.json"
     assert doc["source"]["capturedAt"].startswith("2026-12-26")

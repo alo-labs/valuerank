@@ -40,6 +40,7 @@ from valuerank.paths import ROOT
 SNAPSHOT = ROOT / "data/aa/aa_v432_snapshot.json"
 PRICE_RECORDS = ROOT / "data/price_records.json"
 E4E = ROOT / "research/2026-12-17-ember-1-1-admission/e4e"
+E377_EVIDENCE = ROOT / "research/2026-12-27-refresh/prices/banded-price-records.json"
 
 # The 2026-12-26 snapshot's Luna-medium expectation (banded record; Luna-low reconciles flat there).
 LUNA_MEDIUM_BAND = {"input": 166637333, "output": 207783}
@@ -276,10 +277,20 @@ def test_registered_records_match_the_archived_provider_pages():
     # Muse Ember 1.1 has no long-context rates on the archived Meta page: no record scopes it.
     assert "muse-ember-1-1" not in by_slug
     assert not any("fable" in s for s in by_slug)
-    # The evidence file registers the same lines with thresholds and scopes (the 2026-12-17 E4e file
-    # predates the E377 Astra record, which is registered only in data/price_records.json).
-    evidence = json.loads((E4E / "banded-price-records.json").read_text())
-    assert {r["id"]: r for r in evidence["bandedRecords"]} == {k: v for k, v in records.items() if k in {r["id"] for r in evidence["bandedRecords"]}}
+    # The evidence files register the same lines with thresholds and scopes: full registry == evidence equality (an extra
+    # registry record without evidence, or an evidence record absent from the registry, fails). The four E366 records are
+    # evidenced in the closed 2026-12-17 e4e file (not editable: test_dec17_release_folder_has_no_diff_from_head); the E377 Astra
+    # record by the archived 2026-12-27 OpenAI module, registered in research/2026-12-27-refresh/prices/banded-price-records.json.
+    e366 = json.loads((E4E / "banded-price-records.json").read_text())["bandedRecords"]
+    e377 = json.loads((E377_EVIDENCE).read_text())["bandedRecords"]
+    assert len(e366) == 4 and [r["id"] for r in e377] == ["openai-gpt-6-3-astra-banded-2026-12-27"]
+    evidence = {"bandedRecords": e366 + e377}
+    assert {r["id"]: r for r in evidence["bandedRecords"]} == records
+    assert len(evidence["bandedRecords"]) == len(records) == 5
+    # Every evidence record's source file exists and carries the recorded sha256 (the archived provider page is the evidence).
+    import hashlib
+    for r in evidence["bandedRecords"]:
+        assert hashlib.sha256((ROOT / r["source"]["file"]).read_bytes()).hexdigest() == r["source"]["sha256"], r["id"]
 
 
 def test_assemble_scopes_a_banded_record_to_every_slug_on_its_line():

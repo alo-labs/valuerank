@@ -192,15 +192,27 @@ def test_banded_rows_are_anchor_references_and_fable_52_is_not():
             refs.update(entry["anchors"]["api"]["referenceIds"] if entry["anchors"]["api"] else [])
     for row in banded:
         assert row in refs, row
-    # Every ranked banded row is compatible as captured; the Luna rows the banded
-    # record applies to (medium/high in data/scores.json) carry whole band tokens,
-    # while Luna (low) reconciles flat at the short tariff (appliedRecord None).
-    for section in _sections(scores).values():
+    # Every ranked banded row is compatible as captured, and each listed (ranking, row) has an explicit expectation read from
+    # data/scores.json: an applied record carries its exact whole band tokens; a row is "flat" only where it is named so
+    # (Luna (low) reconciles at the short tariff, appliedRecord None, in the common ranking). A row that stops applying its
+    # record, gains/loses a ranking, or changes tokens fails here instead of being skipped.
+    flat = "flat"
+    luna_medium = {"input": 166637333, "output": 207783}
+    luna_high = {"input": 683690117, "output": 1024483}
+    expected = {
+        ("common", "gpt-6-luna-low"): flat, ("common", "gpt-6-luna-medium"): luna_medium, ("common", "gpt-6-luna-high"): luna_high,
+        ("aicd", "gpt-6-luna-medium"): luna_medium, ("aicd", "gpt-6-luna-high"): luna_high,
+    }
+    seen = {}
+    for track, section in _sections(scores).items():
         for row in section["rows"]:
-            if row["id"] in banded + ["muse-ember", "muse-ember-xhigh"]:
-                assert row["valuationGate"]["outcome"] == "compatible as captured", row["id"]
-                if row["valuationGate"].get("appliedRecord"):
-                    assert row["valuationGate"].get("impliedBandTokens"), row["id"]
+            if row["id"] in banded:
+                gate = row["valuationGate"]
+                assert gate["outcome"] == "compatible as captured", (track, row["id"])
+                seen[(track, row["id"])] = flat if not gate.get("appliedRecord") else gate.get("impliedBandTokens")
+                if seen[(track, row["id"])] == flat:
+                    assert not gate.get("impliedBandTokens"), (track, row["id"])
+    assert seen == expected
     for fable in ("claude-fable-5-2", "claude-fable-5-2-high", "claude-fable-5-2-xhigh"):
         assert fable not in refs
     # ... and Fable 5.2 keeps the unverified outcome wherever it is ranked.

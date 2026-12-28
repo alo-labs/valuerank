@@ -306,6 +306,22 @@ def test_answer_page(pages):
     assert "Alpha <b>x</b> One" in "".join(n.all_text() for n in table.walk())
 
 
+def test_changelog_links_only_models_with_a_page_and_names_the_rest_as_plain_text(pages):
+    """O8: a rank change names a model that left the roster (no /models/<slug>/ page); it must not link a 404."""
+
+    _, dom, page = pages["changelog"]
+    assert page["modelSlugs"] == ["alpha-one"] and [c["slug"] for c in page["changelogJson"]["versions"][0]["rankChanges"]] == ["alpha-one", "departed-two"]
+    items = dom.one("ul", **{"class": "delta-list"}).children
+    assert len(items) == 2
+    linked, plain = items
+    anchor = [n for n in linked.walk() if n.tag == "a"]
+    assert [(n.attrs["href"], n.all_text()) for n in anchor] == [("/models/alpha-one/", "Alpha <b>x</b> One")]
+    assert not [n for n in plain.walk() if n.tag == "a"]
+    assert "Departed <i>Two</i>" in plain.all_text() and "#5 → #4" in plain.all_text().replace("\u2192", "→")
+    assert "/models/departed-two/" not in "".join(n.attrs.get("href", "") for n in dom.root.walk())
+    assert "<i>Two</i>" not in "".join(n.tag for n in plain.walk())  # the name stays escaped text, never markup
+
+
 def test_badge_partial(env):
     t = env.from_string('{% from "partials/badge.html" import badge %}{{ badge("claim") }}{{ badge("missing") }}')
     dom = Dom()

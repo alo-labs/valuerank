@@ -74,18 +74,23 @@ def log_entries():
     return copy.deepcopy(PLAN["evidencePolicy"]["searchLog"])
 
 
-def test_the_committed_log_sets_the_cutoff_by_its_latest_staged_search():
+def test_the_committed_log_names_the_cutoff_day_freshness_check_as_the_setter_and_the_2026_12_17_staged_search_as_the_source_of_the_stage_figures():
     # v3.14.0 committed log: the latest staged all-provider search is 2026-12-17 (the 2026-12-26/27 entries are
     # single-provider or freshness checks), so it does not set the 2026-12-26 cutoff; the 2026-12-26 freshness
     # check on the cutoff day sets it.
     cutoff = PLAN["evidencePolicy"]["searchCutoff"]
     figures = f.registry_figures(CAPTURE, PLAN, "2026-12-03")
     staged = max(entry["searchedOn"] for entry in log_entries() if value_v3.staged(entry) and value_v3.all_provider(entry))
-    assert staged == "2026-12-17"
+    assert staged == "2026-12-17" and cutoff == "2026-12-26" and staged < cutoff
     assert figures["evidence.stagedSearch"] == staged
     assert figures["evidence.cutoffSetBy"] == FRESHNESS.replace("2026-12-03", cutoff)
     # The stage figures come from that staged search (four stages), never the stageless freshness check.
     assert figures["evidence.searchStageCount"] == 4
+    # The staged-search scenario of the old name stays asserted on the same committed log: with the freshness checks removed the
+    # latest staged all-provider search (2026-12-17) is what the figures name, and it sets the cutoff ("that search").
+    without_check = figures_with_log([entry for entry in log_entries() if not entry.get("freshnessCheck")])
+    assert without_check["evidence.stagedSearch"] == "2026-12-17" and without_check["evidence.cutoffSetBy"] == "that search"
+    assert without_check["evidence.searchStageCount"] == figures["evidence.searchStageCount"]
 
 
 def test_a_freshness_check_after_the_latest_staged_search_is_named_as_the_cutoff_setter():

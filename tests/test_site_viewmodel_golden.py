@@ -291,12 +291,15 @@ def test_model_document_leaves_components_routes_and_scenarios(bundle, v3_rows):
     assert keys == [leaf.key for leaf in sorted(q.LEAVES, key=lambda leaf: -leaf.weight)]
     leaves = {d["key"]: d for d in doc["dimensions"]}
     frontiercode = leaves["frontierCode"]
-    assert frontiercode["value"] == pytest.approx(frontiercode["value"]) and frontiercode["grade"] == "measured"  # Gemini 4 Neon (high) frontierCode leaf in data/scores.json (value pinned by the z-equality below)
+    # Absolute pin: the committed AA snapshot's frontiercode20 for claude-fable-5-2-high (data/aa/aa_v432_snapshot.json pages[model.slug].model.frontiercode20).
+    assert frontiercode["value"] == pytest.approx(0.4913, abs=1e-4) and frontiercode["grade"] == "measured"
     assert frontiercode["normalized"] == row["quality"]["leaves"]["frontierCode"]["z"] and frontiercode["source"]["url"].startswith("https://artificialanalysis.ai")
     # O163/O170: the Bug Hunt leaf is planted plus unplanted bugs fixed, as a percentage of the board's scale
     # (64.7 + 149.0 = 213.7, data/scores.json v3.bugHuntScale); value read from the probe row's leaf.
-    assert leaves["bugHunt"]["normalized"] == row["quality"]["leaves"]["bugHunt"]["z"] == pytest.approx(100 * leaves["bugHunt"]["value"] / 213.7)  # Bug Hunt sum over the 213.7 scale (data/scores.json v3.bugHuntScale)
-    assert leaves["bugHunt"]["evaluatedVariant"]
+    # Absolute pin: data/bug_hunt.json claude-fable-5-2-high fixedOf105 43 + extras 16.5 = 59.5, evaluated as "Fable 5.2 (high effort) - mean of 2".
+    assert leaves["bugHunt"]["value"] == pytest.approx(59.5)
+    assert leaves["bugHunt"]["normalized"] == row["quality"]["leaves"]["bugHunt"]["z"] == pytest.approx(100 * 59.5 / 213.7)  # 213.7 = data/scores.json v3.bugHuntScale
+    assert "Fable 5.2 (high effort)" in leaves["bugHunt"]["evaluatedVariant"]
     assert leaves["omniscience"]["unit"].startswith("AA Omniscience Index")
     components = {c["key"]: c for c in doc["cost"]["components"]}
     # O137: the v5 basket prices FrontierCode 2.0 inside the v5 Index; FrontierCode's O116 chart stand-in retired, so no
@@ -384,8 +387,18 @@ def test_plans_document(bundle, v3, synthetic):
     # A row no route names is not ranked on the Plan basis (O224; the synthetic copy removes Opus's routes).
     unrouted = next(c for c in synthetic.plans["candidates"] if c["slug"] == "gpt-6-2-sol-low")
     assert unrouted["notRanked"] and unrouted["routeId"] is None and unrouted["planUsd"] is None and unrouted["rank"]["plan"] is None
-    opus56 = next(c for c in plans["candidates"] if c["slug"] == "claude-opus-5-6") if any(c["slug"] == "claude-opus-5-6" for c in plans["candidates"]) else None
-    assert opus56 is None or opus56["measuredOnly"]["status"] == "measured, target-workload unmatched"  # Claude Opus 5.6 is unranked in v3.14.0, hence no candidate; guard kept literal
+    # Old pin (claude-opus-5-5: measuredOnly "measured, target-workload unmatched" + "workload-unmatched" flag), re-pointed to GPT-6.2 Sol (max):
+    # unconditional, the subject is a ranked v3.14.0 candidate on a measured ChatGPT Plus report route (data/scores.json v3 planRows).
+    solmax = next(c for c in plans["candidates"] if c["slug"] == "gpt-6-2-sol")
+    assert solmax["measuredOnly"]["status"] == "measured, target-workload unmatched" and "workload-unmatched" in solmax["flags"]
+    assert solmax["routeId"] == "chatgpt-plus-gpt-6.2-sol-user-reports"
+    # The property is a data fact of the whole release, so its exact holders are pinned: 8 of the 20 candidates (the Gemini 4 Neon and
+    # GPT-6.2 Sol families); every other candidate is "no measured route" (11) or workload-identified (1), so a row losing it fails here.
+    unmatched = {c["slug"] for c in plans["candidates"] if c["measuredOnly"]["status"] == "measured, target-workload unmatched"}
+    assert unmatched == {"gemini-4-neon", "gemini-4-neon-high", "gemini-4-neon-medium", "gpt-6-2-sol", "gpt-6-2-sol-high", "gpt-6-2-sol-low",
+                         "gpt-6-2-sol-medium", "gpt-6-2-sol-xhigh"}
+    assert all("workload-unmatched" in c["flags"] for c in plans["candidates"] if c["slug"] in unmatched)
+    assert not [c for c in plans["candidates"] if c["slug"] == "claude-opus-5-6"]  # Claude Opus 5.6 is unranked in v3.14.0, so it has no candidate
     # Derived, not hardcoded (blocker 1): measured/estimate-routed rows first, then Plan rank (ties by slug).
     eligible = [m for m in bundle.rankings["models"] if m["rankingEligible"] and m["rank"]["plan"] is not None and m["cost"]["route"] is not None]
     preferred = [m for m in eligible if m["cost"]["route"]["grade"] in ("measured", "estimate")]
@@ -431,6 +444,30 @@ def test_tb4_document(bundle, data, synthetic):
     assert doc["cohortMapping"]["gpt-6-2-astra"]["evaluatedModel"] == "GPT-6.2 Astra (max)"
     assert doc["cohortMapping"]["gpt-6-2-astra-high"]["status"] == doc["cohortMapping"]["gpt-6-2-astra-xhigh"]["status"] == "missing"
     assert doc["cohortMapping"]["gpt-6-2-sol"]["status"] == "official" and doc["cohortMapping"]["gpt-6-2-sol"]["evaluatedModel"] == "GPT-6.2 Sol (max)"
+
+
+def test_rendered_changelog_links_only_existing_model_pages(bundle):
+    """O8: every /models/<slug>/ href on the rendered changelog is a model page of this release; departed models are plain text."""
+
+    import re
+
+    from valuerank.site import build as site_build
+
+    page = {**viewmodel.changelog_page(bundle), **site_build.page_meta("/changelog/", "Changelog", "d", "changelog")}
+    html = site_build.render(site_build.jinja_env(), "changelog.html", {"site": site_build.site_context(bundle), "page": page})
+    linked = set(re.findall(r'href="/models/([^/"]+)/"', html))
+    assert linked and linked <= set(bundle.models)
+    named = {c["slug"] for v in bundle.changelog["versions"] for c in v["rankChanges"]}
+    departed = named - set(bundle.models)
+    assert departed  # data fact at v3.14.0: the rank history names models that left the roster (Opus 5.5, Haiku 5.5, ...)
+    assert linked == named & set(bundle.models)
+    for slug in departed:
+        assert f'/models/{slug}/' not in html
+    for v in bundle.changelog["versions"]:
+        for c in v["rankChanges"]:
+            if c["slug"] in departed:
+                from html import escape
+                assert escape(c["name"]) in html, c["slug"]
 
 
 def test_changelog_document(bundle):
@@ -504,7 +541,8 @@ def test_plans_page(bundle):
 def test_benchmark_pages_wrap_their_documents(bundle):
     assert viewmodel.benchmarks_page(bundle) == {"benchmarksJson": bundle.benchmarks}
     assert viewmodel.tb4_page(bundle) == {"tb4Json": bundle.tb4}
-    assert viewmodel.changelog_page(bundle) == {"changelogJson": bundle.changelog}
+    # O8: the changelog links /models/<slug>/ only for slugs that have a page, so the page view model carries those slugs.
+    assert viewmodel.changelog_page(bundle) == {"changelogJson": bundle.changelog, "modelSlugs": sorted(bundle.models)}
 
 
 def test_methodology_page(bundle, v3):

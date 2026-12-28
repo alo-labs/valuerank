@@ -131,24 +131,44 @@ def test_rows_without_a_route_are_null_and_no_sibling_transfer(view):
             assert row["plan"] is None
 
 
+# Explicit per-effort expectation for every Muse Ember 1.1 board row, read from the committed v3.14.0 data
+# (data/plan_cost_routes.json routes muse-code-power-muse-ember-1-1-{owner-reading,high-assumption,xhigh-assumption};
+# data/scores.json v3.planRows). The O234 owner-reading route (reports) prices max and every effort without its own
+# E372 labelled assumption; high and xhigh take the E372 assumption routes (grade assumption, donor = the owner-reading route).
+_OWNER_READING = "muse-code-power-muse-ember-1-1-owner-reading"
+_O234 = "owner measurement counted as a concordant report pair (O234)"
+_CAPACITY = "observed usage; capacity not established"
+_EFFORT_INVARIANT = "effort-invariant allowance (O87/O88)"
+EMBER_1_1_EXPECTED = {
+    "xhigh": ("muse-ember-1-1-xhigh", "muse-code-power-muse-ember-1-1-xhigh-assumption", "assumption",
+              ["owner assumption: owner-named transfer", _CAPACITY]),
+    "max": ("muse-ember-1-1", _OWNER_READING, "reports", [_O234, _CAPACITY]),
+    "high": ("muse-ember-1-1-high", "muse-code-power-muse-ember-1-1-high-assumption", "assumption",
+             ["owner assumption: owner-named transfer", _CAPACITY]),
+    "medium": ("muse-ember-1-1", _OWNER_READING, "reports", [_O234, _EFFORT_INVARIANT, _CAPACITY]),
+    "low": ("muse-ember-1-1", _OWNER_READING, "reports", [_O234, _EFFORT_INVARIANT, _CAPACITY]),
+    "minimal": ("muse-ember-1-1", _OWNER_READING, "reports", [_O234, _EFFORT_INVARIANT, _CAPACITY]),
+}
+
+
 def test_ember_1_1_priced_at_cost_over_lower_bound(view):
     ember = [r for r in view["rows"] if r["model"] == "Muse Ember 1.1"]
-    assert ember
-    # v3.14.0: Muse Ember 1.1 (max) keeps the O234 owner-reading route (reports, 10.92x); its high/xhigh
-    # siblings take the E372 labelled assumptions on the same donor multiple (assumption grade).
+    # The board carries exactly these six efforts; a row appearing or disappearing is a data change to re-pin here.
+    assert {r["effort"] for r in ember} == set(EMBER_1_1_EXPECTED) and len(ember) == len(EMBER_1_1_EXPECTED)
     for row in ember:
-        assert row["plan"] is not None, row["id"]
-        assert row["plan"]["valueMultiple"] == pytest.approx(10.92)
-        assert row["plan"]["costUsd"] == pytest.approx(row["costUsd"] / 10.92)
-        if row["plan"]["routeId"] == "muse-code-power-muse-ember-1-1-owner-reading":
-            assert row["plan"]["routeId"] == "muse-code-power-muse-ember-1-1-owner-reading"
-            assert row["plan"]["grade"] == "reports"
-            assert any("O234" in flag for flag in row["plan"]["flags"])
+        model_id, route_id, grade, flags = EMBER_1_1_EXPECTED[row["effort"]]
+        plan = row["plan"]
+        assert plan is not None, row["id"]
+        assert plan["modelId"] == model_id, row["id"]
+        assert plan["routeId"] == route_id, row["id"]
+        assert plan["grade"] == grade, row["id"]
+        assert plan["flags"] == flags, row["id"]
+        assert plan["valueMultiple"] == pytest.approx(10.92)
+        assert plan["costUsd"] == pytest.approx(row["costUsd"] / 10.92)
+        if grade == "assumption":
+            assert "labelled assumption (donor muse-code-power-muse-ember-1-1-owner-reading, E372)" in plan["planLabel"]
         else:
-            assert row["plan"]["routeId"].endswith("-assumption")
-            assert "muse-code-power-muse-ember-1-1-owner-reading" in row["plan"]["routeId"] or "donor" in row["plan"]["routeId"] or row["plan"]["grade"] == "assumption"
-            assert row["plan"]["grade"] == "assumption"
-            assert any("E372" in flag or "assumption" in flag.lower() for flag in row["plan"]["flags"]) or "E372" in row["plan"].get("planLabel", "")
+            assert "(O234)" in plan["planLabel"]
 
 
 def test_plan_frontier_and_counts(view, board):

@@ -24,7 +24,8 @@
   <ul class="delta-list">
     {%- for c in v.rankChanges %}
     {%- set d = c.from - c.to %}
-    <li><a href="/models/{{ c.slug }}/">{{ c.name }}</a> <span class="delta {{ 'delta-up' if d > 0 else ('delta-down' if d < 0 else 'delta-flat') }}">#{{ c.from }} &rarr; #{{ c.to }} <span class="sr-only">{{ "up" if d > 0 else ("down" if d < 0 else "unchanged") }}</span></span></li>
+    {#- O8: a model that left the roster has no page; link only slugs that have one, else the name is plain text. #}
+    <li>{% if c.slug in page.modelSlugs %}<a href="/models/{{ c.slug }}/">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %} <span class="delta {{ 'delta-up' if d > 0 else ('delta-down' if d < 0 else 'delta-flat') }}">#{{ c.from }} &rarr; #{{ c.to }} <span class="sr-only">{{ "up" if d > 0 else ("down" if d < 0 else "unchanged") }}</span></span></li>
     {%- endfor %}
   </ul>
   {%- endif %}

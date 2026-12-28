@@ -132,6 +132,14 @@ def test_readme_flags_unranked_plan_and_subset_rows(emitted):
     # O223: GPT-6.2 Sol takes its ChatGPT Plus report route (two pooled end-user reports, O218 precedent); GPT-6.2 Astra's
     # most favorable plan stays the O45 assumption on ChatGPT Pro 500.
     assert rows["GPT-6.2 Sol (max)"][9] == "ChatGPT Plus $20 · GPT-6.2 Sol · two end-user reports (O223, O218 precedent) (11.72×, estimate)"
+    # Restores the deleted GPT-6.2 Astra (max) cell pin: Astra (max) is unranked at v3.14.0 (no Plan row), so the same route kind
+    # (a ChatGPT Pro 500 common-GPT owner-named transfer, grade assumption at the 10.772x donor multiple) is pinned on every
+    # present row that carries it, with the v3.14.0 README text: the three GPT-6.1 Terra rows.
+    terra_cell = "ChatGPT Pro 500 $500 · common GPT assumption (10.772×, assumption)"
+    for effort in ("medium", "high", "xhigh"):
+        assert rows[f"GPT-6.1 Terra ({effort})"][9] == terra_cell, effort
+        assert rows[f"GPT-6.1 Terra ({effort})"][10] == "route possibly superseded, fault window", effort
+    assert "GPT-6.2 Astra (max)" not in rows  # data fact: unranked at v3.14.0, so its old cell has no row to pin
     assert subset == set()
     # O219: each configuration has one Plan row, on its most favorable plan; GPT-6 Luna's OpenCode Go route (O198, 1.5x) is a
     # disclosed alternative, and its ranked AI Coding Daily row is ChatGPT Pro 500, the plan with the largest multiple.
