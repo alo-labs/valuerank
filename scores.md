@@ -826,7 +826,7 @@ No row is scored on a subset workload.
 | Rule | Status | Detail |
 |---|---|---|
 | clip gate (E20) | passed | no anchor-eligible row exceeds the clipping allowance (E380: valuation-outside rows are outside G and never hold; see valuationOutsideGate) |
-| valuation outside gate (E380) | vacuous | no valuation-outside ranked rows on either basis (E380) |
+| valuation outside gate (E380) | vacuous | no valuation-outside ranked row beyond an anchor and no rank changed by clipping, on either basis (E380) |
 | cost influence flag (E91) | passed | cost not discriminating (< 10%); informational only; beta never changes (O2) |
 | realised influence (E272) | fired | API: cost term offsetting (-64% of value variance); Plan: cost term offsetting (-82% of value variance); informational only, beta never changes (O2) |
 | quality influence flag (E126) | passed | quality not discriminating (cost share > 90%); informational only |
