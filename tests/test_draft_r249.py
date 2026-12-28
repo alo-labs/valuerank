@@ -407,3 +407,31 @@ def test_o209_r5_l8_harness_by_leaf_includes_argobench_and_vulcanbench():
 def test_o209_r5_l9_vulcanbench_22_of_23_rows_named_at_2026_12_26_capture():
     rendered = (Path(__file__).resolve().parents[1] / "research" / "2026-10-19-methodology-codesign" / "draft-r249.md").read_text()
     assert "is recorded beside the value and not scored; at the 2026-12-26 capture Muse Ember 1.1 (max) and Gemini 4 Neon (xhigh) are each judged on 22 of 23, the latter with no such figure published" in rendered
+
+# --- O209 confirmation round 6 of r249 (V-CONFIRM4-r249-fixes2: N1) -------
+
+def test_o209_n1_missing_leaves_added_leaf_clause_is_conditional_without_vulcanbench():
+    """N1: the missing-leaves passage must not quantify over today's excluded set (every excluded
+    configuration is in missingCore) nor list VulcanBench -- a leaf every ranking carries
+    (quality.TRACKS) -- among the added-leaf reasons. The added leaves are LiveBench 2.0 Overall
+    (max-effort), AI Coding Daily and Argo-Bench (AI Coding Daily ranking); the claim is a
+    conditional, and each resulting sentence names fewer than three boards (no scope-set
+    enumeration is owed)."""
+    from valuerank import leaf_names
+
+    source, body = _body()
+    line = next(ln for ln in body.splitlines() if "Missing leaves today:" in ln)
+    segment = line.split("Missing leaves today:", 1)[1].split("Gap fills today:", 1)[0]
+    assert "the other excluded configurations each lack at least one added leaf" not in segment
+    assert "each lack at least one added leaf of each ranking" not in segment
+    assert "excluded only by an added leaf would lack at least one added leaf" in segment
+    named = leaf_names.named_boards(segment.replace("AI Coding Daily ranking", "AI Coding ranking"))
+    assert "vulcanBench" not in named, sorted(named)
+    assert {"livebench2Overall", "aiCodingDaily", "argoBench"} <= named, sorted(named)
+    assert "VulcanBench and Argo-Bench have not run" not in segment
+    assert "data/leaf_evidence.json" in segment
+    # Honest enumeration: any sentence in the passage naming >=3 boards names a scope set.
+    scopes = leaf_names.scope_sets()
+    for sentence in re.split(r"(?<=[.])\s+(?=[A-Z*(])", "Missing leaves today:" + segment):
+        boards = leaf_names.named_boards(sentence.replace("AI Coding Daily ranking", "AI Coding ranking"))
+        assert len(boards) < 3 or boards in scopes, (sorted(boards), sentence[:160])

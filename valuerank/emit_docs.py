@@ -996,7 +996,7 @@ def shared_outside_count():
 
 
 def outside_leaf_suffix(leaves):
-    """The outside-software-engineering leaves this ranking carries beyond the shared six, named (O231: Argo-Bench)."""
+    """The outside-software-engineering leaves this ranking carries beyond the shared outside leaves, named (O231: Argo-Bench)."""
 
     shared = {leaf.key for leaf in q.TRACKS[q.DEFAULT_TRACK] if leaf.group != "swe"}
     extra = leaf_names.board_keys_in_track_order(leaf.key for leaf in leaves if leaf.group != "swe" and leaf.key not in shared)
