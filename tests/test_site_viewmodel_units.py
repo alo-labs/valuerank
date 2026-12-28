@@ -372,14 +372,31 @@ def test_history_keys_with_a_two_digit_minor_sort_after_single_digit_ones():
 
 
 def test_the_vulcanbench_note_states_the_recorded_timeouts_as_zero_figure():
-    """E364: the leaf note's all-runs figure for GPT-6 Luna (xhigh) is the one recorded beside its value."""
+    """E364: for every vulcanBench record in the published cohort judged on fewer than 23 tasks that
+    records a timeouts-as-zero figure, the published leaf note names that configuration, states
+    "judged on <tasks> of 23" and gives that figure; it names no other configuration. Derived from
+    data/swe_tracks.json against the scores.json roster, never a fixed model."""
 
     import json
     from pathlib import Path
-    records = json.loads((Path(__file__).resolve().parents[1] / "data" / "swe_tracks.json").read_text())["records"]
-    luna = next(r for r in records if r["leaf"] == "vulcanBench" and r["modelId"] == "gpt-6-luna-xhigh")
-    assert luna["tasks"] == 21 and f"({luna['combinedTimeoutsZero']:.2f})" in viewmodel.LEAF_NOTES["vulcanBench"]
-    assert "judged on 21 of 23" in viewmodel.LEAF_NOTES["vulcanBench"]
+    root = Path(__file__).resolve().parents[1]
+    records = json.loads((root / "data" / "swe_tracks.json").read_text())["records"]
+    roster = {m["id"]: m["name"] for m in json.loads((root / "data" / "scores.json").read_text())["models"]}
+    inputs = viewmodel._load(root / "data")
+    doc = viewmodel._benchmarks(inputs, inputs["scores"]["v3"])
+    note = next(s["notes"] for s in doc["sources"] if s["id"] == "vulcanBench")
+    partials = [r for r in records if r["leaf"] == "vulcanBench" and r.get("tasks", 23) < 23
+                and r["modelId"] in roster and r.get("combinedTimeoutsZero") is not None]
+    for record in partials:
+        assert roster[record["modelId"]] in note
+        assert f"judged on {record['tasks']} of 23" in note
+        assert f"({record['combinedTimeoutsZero']:.2f})" in note
+    if not partials:
+        assert "is judged on" not in note
+    assert "GPT-6 Luna (xhigh)" not in note
+    for model_id, name in roster.items():
+        if model_id not in {r["modelId"] for r in partials}:
+            assert name not in note
 
 
 def test_leaf_info_frontierphysics_and_v511_aa_source():

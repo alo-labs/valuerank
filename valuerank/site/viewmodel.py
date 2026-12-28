@@ -123,7 +123,7 @@ LEAF_NOTES = {
     "codeMigration": "Vals AI's run on one harness (Pi) at each vendor's top effort; Vals' published standard error is the sampling noise.",
     "livebench2Overall": "LiveBench 2.0's own run at each model's top effort (release 2026-11-06, O211); Overall is LiveBench's weighted mean of its seven categories (Long Agentic 2, Coding 1.5, Design 1.5, the others 1), as LiveBench computes it.",
     "aiCodingDaily": "Laravel, React-TS and Python quality, edge-case testing and Improve-Speed (max 90); the bug-finding column is left out because it overlaps Bug Hunt. The harness is chosen per model by AI Coding Daily.",
-    "vulcanBench": "VulcanBench Frontier v4's combined score over 23 coding tasks (50% functional correctness by hidden tests, 33% code quality judged by a model panel, 8.5% lint and complexity, 8.5% security), each cohort model in its vendor's own agent CLI; the v4 board was archived on 2026-12-05 with every column as published (O230). The score is the board's headline, over the tasks a row was judged on: GPT-6 Luna (xhigh) is judged on 21 of 23 because two runs hit the 3-hour bound, and the board's figure counting those as 0 (71.94) is recorded beside it (E364). Its published standard error is the sampling noise.",
+    "vulcanBench": "VulcanBench Frontier v4's combined score over 23 coding tasks (50% functional correctness by hidden tests, 33% code quality judged by a model panel, 8.5% lint and complexity, 8.5% security), each cohort model in its vendor's own agent CLI; the v4 board was archived on 2026-12-05 with every column as published (O230). The score is the board's headline, over the tasks a row was judged on. Its published standard error is the sampling noise.",
     "argoBench": "Argo-Bench v1.4.3's mean task score out of 100 over 210 enterprise data-science and analytics tasks, graded against a simulation's hidden state, with every model at low to extra-high effort; it measures business decisions from data, not code, and counts as general professional work (O231).",
 }
 # v3 Plan evidence grades shown with the site's grade vocabulary (controlled measurements are measured).
@@ -181,6 +181,7 @@ def _load(data: Path) -> dict[str, Any]:
         "bugHunt": read("bug_hunt.json"),
         "routes": read("plan_cost_routes.json"),
         "allowances": load_allowance_measurements(data / "plan_allowance_measurements.json"),
+        "sweTracks": read("swe_tracks.json"),
     }
 
 
@@ -903,6 +904,21 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
     }
 
 
+def _vulcan_partial_sentence(inputs: dict) -> str:
+    """E364: the vulcanBench note's partial-task clause, derived from the swe_tracks records of the
+    published roster that were judged on fewer than 23 tasks and record a timeouts-as-zero figure.
+    Empty when no such record exists, so the clause is omitted rather than naming a stale model."""
+
+    roster = {source["id"]: source["name"] for source in inputs["scores"]["models"]}
+    partials = [record for record in inputs["sweTracks"]["records"]
+                if record.get("leaf") == "vulcanBench" and record.get("tasks", 23) < 23
+                and record.get("modelId") in roster and record.get("combinedTimeoutsZero") is not None]
+    clauses = [f"{roster[r['modelId']]} is judged on {r['tasks']} of 23, and the board's figure counting "
+               f"the unjudged tasks as 0 ({r['combinedTimeoutsZero']:.2f}) is recorded beside it"
+               for r in partials]
+    return (": " + "; ".join(clauses) + " (E364).") if clauses else ""
+
+
 def _benchmarks(inputs: dict, v3: dict) -> dict:
     deepswe, bug_hunt = inputs["deepswe"], inputs["bugHunt"]
     rows = v3["rows"]
@@ -928,7 +944,9 @@ def _benchmarks(inputs: dict, v3: dict) -> dict:
             "coverage": coverage(leaf.key),
             "unit": LEAF_INFO[leaf.key]["unit"],
             "execution": "AA-run" if leaf.source == "aa" else "independent",
-            "notes": LEAF_NOTES.get(leaf.key),
+            "notes": (LEAF_NOTES[leaf.key].replace(". Its published standard error",
+                     _vulcan_partial_sentence(inputs) + " Its published standard error")
+                      if leaf.key == "vulcanBench" else LEAF_NOTES.get(leaf.key)),
         })
     admission = v3["admission"]
     report = inputs["report"]
