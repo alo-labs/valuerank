@@ -363,6 +363,24 @@ def test_valuation_outside_review_flag_fires_on_count_and_passes_when_quiet():
     assert _manifest(qout, "valuation outside gate (E380)")["status"] == "passed"
 
 
+def test_valuation_outside_review_flag_passed_names_every_passing_basis():
+    """R2-5F2: with one beyond-anchor valuation-outside row on each basis, both within
+    its allowance and with ranks unchanged, the passed detail must name both bases."""
+    result = _dear_result(route_multiple=0.2)
+    d = _row(result, "d")
+    d["valuationGate"] = {**d["valuationGate"], "outcome": v.GATE_UNVERIFIED}
+    frozen = _freeze_without(result, "d")
+    output = v.score(result, frozen)
+    main = result["mainWorkload"]
+    for basis, row_id in (("api", "d"), ("plan", "d@plan-d")):
+        item = next(e for e in _gate(output, basis, main)["valuationOutsideGate"] if e["row"] == row_id)
+        assert item["beyondFactor"] > 1.0 and item["clippedRank"] == item["unclippedRank"]
+    rule = _manifest(output, "valuation outside gate (E380)")
+    assert rule["status"] == "passed"
+    assert "on the api basis" in rule["detail"]
+    assert "on the plan basis" in rule["detail"]
+
+
 def test_valuation_outside_listing_covers_inside_rows_too():
     """Disclosure lists every valuation-outside row in G's place (inside or beyond);
     only beyond-anchor rows count toward the review flag's count trigger. Cover the
@@ -377,8 +395,13 @@ def test_valuation_outside_listing_covers_inside_rows_too():
     (item,) = gate["valuationOutsideGate"]
     assert item["row"] == "c" and item["beyondFactor"] == pytest.approx(1.0)
     assert item["side"] == "inside" and item["exceedsFactorLimit"] is False
-    assert gate["rows"] >= 0  # c outside G on its subset workload
-    assert _manifest(output, "valuation outside gate (E380)")["status"] in {"passed", "vacuous"}
+    assert gate["rows"] == 0  # c is the only row on its subset workload, and c sits outside G
+    rule = _manifest(output, "valuation outside gate (E380)")
+    # R2-5F1: inside-only rows keep the vacuous status, but the detail must not claim
+    # there were no valuation-outside rows: c was listed just above.
+    assert rule["status"] == "vacuous"
+    assert rule["detail"] == ("no valuation-outside ranked row beyond an anchor and no rank "
+                              "changed by clipping, on either basis (E380)")
 
 
 # --- 2f: every row in G is a reference --------------------------------------------

@@ -3284,8 +3284,9 @@ def score(assembled: dict, frozen: dict) -> dict:
              "apiWithin": api_within, "planWithin": {row_id: plan_within[plan_id] for row_id, plan_id in representative.items() if plan_id in plan_within}}
     gates, influence, exchange = {}, {}, {}
     o94_applies = _freeze_applies_o94(frozen)
-    valuation_flag = {"status": "vacuous", "detail": "no valuation-outside ranked rows on either basis (E380)"}
+    valuation_flag = {"status": "vacuous", "detail": "no valuation-outside ranked row beyond an anchor and no rank changed by clipping, on either basis (E380)"}
     valuation_fired_details = []
+    valuation_passed_details = []
     for basis in BASES:
         basis_rows, scores_of = (rows, per_row) if basis == "api" else (plan_rows, per_plan)
         basis_ranks_main, basis_ranks_within = (api_ranks, api_within) if basis == "api" else (plan_ranks, plan_within)
@@ -3339,9 +3340,9 @@ def score(assembled: dict, frozen: dict) -> dict:
                                   + ("clipped and unclipped ranks differ for: " + ", ".join(e["row"] for e in rank_differs) if rank_differs else "no rank differs under clipping")
                                   + "; informational review only (E380), never holds a release")
                         valuation_fired_details.append(detail)
-                    elif valuation_flag["status"] == "vacuous":
-                        valuation_flag = {"status": "passed",
-                                          "detail": f"{len(beyond)} valuation-outside row(s) beyond an anchor within the allowance on the {basis} basis; clipped and unclipped ranks agree; informational only (E380), never holds"}
+                    else:
+                        valuation_passed_details.append(
+                            f"{len(beyond)} valuation-outside row(s) beyond an anchor within the allowance on the {basis} basis; clipped and unclipped ranks agree; informational only (E380), never holds")
         gates[basis] = clip
         influence[basis] = anchor_math.panel_cost_influence(
             [{"id": row["id"], "workloadId": row["cost"]["workload"], "costScore": scores_of[row["id"]][basis]["costScore"], "qualityScore": row["summary"].displayed} for row in basis_rows],
@@ -3360,6 +3361,8 @@ def score(assembled: dict, frozen: dict) -> dict:
                            "anchorLow": main_anchors["low"], "anchorHigh": main_anchors["high"]}
     if valuation_fired_details:
         valuation_flag = {"status": "fired", "detail": "; ".join(valuation_fired_details)}
+    elif valuation_passed_details:
+        valuation_flag = {"status": "passed", "detail": "; ".join(valuation_passed_details)}
     hold = any(item["hold"] for basis in BASES for item in gates[basis])
     yield_ = plan_routes.identification_yield({row["id"]: row["routeSelection"]["selected"] for row in plan_rows})
     agreement = _quality_agreement(rows)
