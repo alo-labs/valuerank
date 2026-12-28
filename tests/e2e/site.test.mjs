@@ -1,9 +1,11 @@
 // Real-browser scenarios against the generated site/ directory. The CDN is
 // blocked, so charts render as placeholders; everything else is live code.
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 
-import { launchBrowser, startServer } from './helpers/site-server.mjs';
+import { launchBrowser, startServer, SITE_DIR } from './helpers/site-server.mjs';
 
 let server;
 let browser;
@@ -303,15 +305,28 @@ describe('site chrome', () => {
     await context.close();
   });
 
-  test('no generated page links to a departed model page', async () => {
-    const { page, context } = await open('/');
-    // O8 (d2edf105): the changelog links only slugs that have a live model page; a departed model's page is deleted, not
-    // redirected (site/build.py remove_stale_model_pages), so no generated page may link to Gemini 4 Carbon (left in v3.11.0, O230).
-    for (const path of PAGES) {
-      await page.goto(server.baseUrl + path, { waitUntil: 'load' });
-      assert.equal(await page.locator('a[href="/models/gemini-4-carbon/"]').count(), 0, path);
+  test('every model link on every generated page resolves to a generated model page', async () => {
+    // F7 + Verifier O1 (review ladder round 1): filesystem walk over every generated index.html; every
+    // href="/models/<slug>/" must resolve (a departed model's page is deleted, site/build.py
+    // remove_stale_model_pages, so a link to it resolves nowhere). No browser needed for this check.
+    const pages = [];
+    const walk = (dir) => {
+      for (const name of readdirSync(dir)) {
+        const full = join(dir, name);
+        if (statSync(full).isDirectory()) walk(full);
+        else if (name === 'index.html') pages.push(full);
+      }
+    };
+    walk(SITE_DIR);
+    assert.ok(pages.length > 0);
+    const broken = [];
+    for (const file of pages) {
+      const html = readFileSync(file, 'utf8');
+      for (const match of html.matchAll(/href="\/models\/([^"/]+)\/"/g)) {
+        if (!existsSync(join(SITE_DIR, 'models', match[1], 'index.html'))) broken.push(`${file} -> /models/${match[1]}/`);
+      }
     }
-    await context.close();
+    assert.deepEqual(broken, []);
   });
 });
 

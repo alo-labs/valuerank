@@ -578,7 +578,7 @@ def research_coverage_text(v3):
     coverage = v3.get("planResearchCoverage")
     if not coverage:
         return ""
-    return (f"\n- Plan-allowance research coverage (O71, O75): all {coverage['cells']} cohort model × first-party plan cells have a three-stage search "
+    return (f"\n- Plan-allowance research coverage (O71, O75): all {coverage['cells']} cohort model × first-party plan cells have a staged search (three O71 stages, four from O222, 2026-12-02) "
             "that names the model (efforts pool, O87); a provider-level search does not cover a model it did not name, and the build stops on an uncovered cell.")
 
 
@@ -1177,6 +1177,10 @@ def methodology(facts):
         if scenarios.get("status") == "current" else f"scenario outputs {scenarios.get('status')}"
     )
     notes = basis_notes(facts)
+    frozen_lines = "\n".join(
+        f"- [data/{value_v3.track_file(value_v3.FROZEN_FILE, track)}](data/{value_v3.track_file(value_v3.FROZEN_FILE, track)}): frozen anchors, bar policy and anchor policy for anchor version `{json.loads((facts.bundle.data / value_v3.track_file(value_v3.FROZEN_FILE, track)).read_text())['anchorVersion']}`"
+        for track in q.TRACKS
+    )
     return f"""# ValueRank Methodology
 
 **Version:** {VERSION} (methodology {v3['methodologyVersion']})
@@ -1294,7 +1298,7 @@ Diagnostics are published beside the ranking and never change a score: Terminal-
 
 - [data/scores.json](data/scores.json): the `v3` section holds every row, workload, anchor, interval output, scenario result, diagnostic and the evidence bundle
 - [data/plan_cost_routes.json](data/plan_cost_routes.json): subscription routes, their evidence, sources and policy
-- [data/v3_frozen.json](data/v3_frozen.json): frozen anchors, bar policy and anchor policy for anchor version `{v3['anchorVersion']}`
+{frozen_lines}
 - [data/v3_scenarios.json](data/v3_scenarios.json): scenario-share runs for every stream
 - [data/tb4.json](data/tb4.json), [data/bug_hunt.json](data/bug_hunt.json): independent benchmark snapshots ([data/aa_deepswe.json](data/aa_deepswe.json) keeps AA's last DeepSWE v1.1 capture, no longer scored, O49)
 - [data/leaf_evidence.json](data/leaf_evidence.json), [data/cognition_frontiercode.json](data/cognition_frontiercode.json): leaf gap fills and the exhaustive-search log (O36/O37)

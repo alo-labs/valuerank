@@ -597,7 +597,7 @@ def test_research_coverage_text_states_the_covered_cells_only_when_recorded():
 
     assert ed.research_coverage_text({}) == ""
     assert ed.research_coverage_text({"planResearchCoverage": None}) == ""
-    assert "all 31 cohort model × first-party plan cells have a three-stage search" in ed.research_coverage_text({"planResearchCoverage": {"cells": 31, "uncovered": []}})
+    assert "all 31 cohort model × first-party plan cells have a staged search (three O71 stages, four from O222, 2026-12-02)" in ed.research_coverage_text({"planResearchCoverage": {"cells": 31, "uncovered": []}})
 
 
 def test_route_brackets_markdown_says_none_without_bracketed_rows():

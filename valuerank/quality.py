@@ -75,7 +75,7 @@ ARGO = "argoBench"
 # leaf set (O36, O52). The max-effort ranking adds LiveBench 2.0 Overall (O61, 2026-10-23; O67, 2026-10-25: LiveBench's
 # weighted Overall of its seven categories from the 2026-10-23 release, all needed in the SDLC, weighted no lower than any single AA leaf, tying FrontierCode) and two Vals boards, run at each vendor's top effort (both
 # since dropped: Code Migration by O221, Vibe Code Bench by O225);
-# the AI Coding Daily ranking adds AI Coding Daily (its bug-finding column excluded: it overlaps Bug Hunt). O49 dropped
+# the AI Coding Daily ranking adds AI Coding Daily (80 points, O236; its sixth project column and the consistency penalty excluded). O49 dropped
 # DeepSWE; software engineering stays 60% of quality in both. O136: FrontierCode is version 2.0, the v5 Index's.
 TRACKS = {
     # O221 (2026-12-02): Vals Code Migration v1.1 (6) leaves the max-effort ranking (Vals has not run GPT-6.2, GPT-6.1 Terra,

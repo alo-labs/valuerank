@@ -406,3 +406,11 @@ def test_leaf_info_frontierphysics_and_v511_aa_source():
         "unit": "score (0-1)", "url": "https://artificialanalysis.ai/evaluations/frontierphysics"}
     assert "critpt" not in viewmodel.LEAF_INFO
     assert viewmodel.AA_SOURCE == "Artificial Analysis model page (Intelligence Index v5.1.1)"
+
+
+def test_aicd_leaf_note_states_the_o236_board():
+    """F6 (review ladder round 1): the AI Coding Daily note states the O236 board (80 points; sixth column and
+    consistency penalty excluded), not the superseded 90-point mix."""
+    note = viewmodel.LEAF_NOTES["aiCodingDaily"]
+    assert "max 90" not in note and "overlaps Bug Hunt" not in note
+    assert "80" in note and "sixth" in note and "consistency penalty" in note and "O236" in note

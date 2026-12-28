@@ -13,6 +13,8 @@ from test_emit_docs_support import committed, edit_json, emit
 from valuerank import emit_docs
 from valuerank import paths
 from valuerank import positioning
+from valuerank import value_v3
+from valuerank import quality as q
 
 
 @pytest.fixture
@@ -126,6 +128,10 @@ def test_readme_flags_unranked_plan_and_subset_rows(emitted):
     subset = {label for label, row in rows.items() if "subset cost" in row[10]}
     # O230: Gemini 4 Carbon, the only ranked row without a plan route, has no VulcanBench row and left every ranking.
     assert unranked == set()
+    # F5 (review ladder round 1): the O72 policy text is past tense for a model that left the cohort (O230).
+    methodology_text = (emitted / "methodology.md").read_text()
+    assert "Gemini 4 Carbon has no admitted route, so it is not ranked" not in methodology_text
+    assert "Gemini 4 Carbon had no admitted route and was not ranked on the Plan basis (O224) until it left the cohort (O230)" in methodology_text
     assert "API-cost fallback" not in readme and "Not ranked on the Plan basis (no admitted plan route" not in readme
     # O223 (confirmation review N1, N2): Gemini 4 Neon takes its Google AI Pro report route.
     assert rows["Gemini 4 Neon (xhigh)"][9] == "Google AI Pro $19.99 · Gemini 4 Neon · end-user reports (O223, O218 precedent) (27.93×, estimate)"
@@ -147,6 +153,20 @@ def test_readme_flags_unranked_plan_and_subset_rows(emitted):
     configurations = [row[1] for row in plans]
     assert len(configurations) == len(set(configurations)) == 20  # v3.14.0: the ValueRank ranking's 20 Plan rows
     assert aicd["GPT-6 Luna (medium)"][9].startswith("ChatGPT Pro 500") and "OpenCode Go" not in [row[2] for row in plans]
+
+
+def test_methodology_cites_each_frozen_file_with_its_own_anchor_version(emitted):
+    """F2 (review ladder round 1): each frozen file is cited with its own anchorVersion, read from that file."""
+    methodology = (emitted / "methodology.md").read_text()
+    data = emitted / "data"
+    for track in q.TRACKS:
+        # The emitted copy is a repo copy without the frozen files' git history; read the committed files.
+        from valuerank.paths import ROOT as _ROOT
+        frozen = json.loads((_ROOT / "data" / value_v3.track_file(value_v3.FROZEN_FILE, track)).read_text())
+        fname = value_v3.track_file(value_v3.FROZEN_FILE, track)
+        assert f"[data/{fname}](data/{fname})" in methodology
+        assert f"anchor version `{frozen['anchorVersion']}`" in methodology, fname
+    assert "[data/v3_frozen.json](data/v3_frozen.json): frozen anchors, bar policy and anchor policy for anchor version `v3-2026-12-28-a15-common`" not in methodology
 
 
 def test_readme_marks_a_row_without_a_plan_route_and_a_subset_cost_row(repo_copy, pinned_clock):
@@ -567,7 +587,10 @@ def test_plan_basis_caveats_and_allowance_ranges_are_published(emitted):
     methodology = (emitted / "methodology.md").read_text()
     scores = json.loads(committed("data/scores.json"))
     note = positioning.aa_dependence_note(scores["frontierSelection"]["indexVersion"], scores["observedAt"][:10])
-    assert "v5.1.1" in note and "8 of the ValueRank ranking's 9 quality leaves" in note and "2026-12-28" in note
+    # F1 (review ladder round 1): counts are derived from the leading ranking's leaf list, not a stale literal.
+    leading = q.TRACKS[q.DEFAULT_TRACK]
+    aa_leaves = sum(1 for leaf in leading if leaf.source == "aa")
+    assert "v5.1.1" in note and f"{aa_leaves} of the ValueRank ranking's {len(leading)} quality leaves" in note and "2026-12-28" in note
     for text in (readme, methodology):
         assert positioning.PLAN_UNIT_CLAIM in text and positioning.FAILURE_RATE_CAVEAT in text and note in text
     assert positioning.MAXIMUM_RULE in methodology
