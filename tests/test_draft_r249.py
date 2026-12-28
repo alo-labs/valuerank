@@ -361,7 +361,7 @@ def test_o209_r4_l7_two_marks_named_and_targeted_cells_defined():
 def test_o209_r5_l1_independent_shares_name_vulcanbench_and_argobench():
     _, body = _body()
     assert "(Bug Hunt, LiveBench 2.0 Overall and VulcanBench)" in body
-    assert "(Bug Hunt, AI Coding Daily, VulcanBench and Argo-Bench); a gap fill" in body
+    assert "(Bug Hunt, AI Coding Daily, VulcanBench and Argo-Bench); the ValueRank ranking is {{fig:common.share.aa}} and {{fig:common.share.independent}} (Bug Hunt and VulcanBench); a gap fill" in body
     assert "independent, meaning executed by a party other than AA (Bug Hunt and LiveBench 2.0 Overall)" not in body
     assert "(Bug Hunt and AI Coding Daily); a gap fill" not in body
 
@@ -507,3 +507,25 @@ def test_o209_r6_l9_max_ranking_normally_one_per_family():
     _, body = _body()
     assert "it normally holds one configuration per family (two for a family whose second effort is a LiveBench site note, O227) only because" in body
     assert "it holds one configuration per family only because" not in body
+
+
+# --- O209 confirmation round 7 (T-CONFIRM6-r249) L1-L3: red-first pins ---
+
+def test_o209_r7_l1_effort_fields_include_vulcanbench_and_argobench():
+    _, body = _body()
+    assert "VulcanBench's effort column and the effort in Argo-Bench's row label" in body
+    assert "AI Coding Daily's labelled effort. Nothing is transferred" not in body
+
+
+def test_o209_r7_l2_vulcanbench_published_se_s1t_only():
+    _, body = _body()
+    assert "VulcanBench's published standard error enters S1T only, O230)" in body
+    assert "and, until O225, Vals' standard errors entered S1T only, E256)" not in body
+
+
+def test_o209_r7_l3_valuerank_ranking_share_named():
+    source, _ = _body()
+    text = source.read_text()
+    assert text.count("{{fig:common.share.independent}}") >= 3
+    rendered = (_ROOT / "research/2026-10-19-methodology-codesign/draft-r249.md").read_text()
+    assert "33% in the max-effort ranking, 33% in the AI Coding Daily ranking and 22% in the ValueRank ranking" in rendered
