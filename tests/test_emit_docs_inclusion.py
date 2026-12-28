@@ -43,6 +43,15 @@ def test_passage_without_new_data_states_only_the_rules(repo_copy, pinned_clock)
     assert "Near-frontier families" not in text and "AA footnote" not in text
 
 
+def test_methodology_names_vulcanbench_in_the_common_ranking(repo_copy, pinned_clock):
+    """T-CONFIRM4-r249 L2 twin: the ValueRank (common) ranking's leaves are AA's leaves, Bug Hunt and VulcanBench (O230)."""
+
+    emit(repo_copy)
+
+    text = (repo_copy / "methodology.md").read_text()
+    assert "with AA's leaves, Bug Hunt and VulcanBench, at any effort" in text
+    assert "with AA's leaves and Bug Hunt, at any effort" not in text
+
 def test_emitter_stays_idempotent_with_the_passage(repo_copy, pinned_clock):
     edit_json(repo_copy, "scores.json", with_policy)
     emit(repo_copy)

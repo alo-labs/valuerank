@@ -4722,7 +4722,7 @@ def attach_scenarios(scored: dict, document: dict | None, expected_hash: str) ->
 EVIDENCE_FILES = {
     "snapshot": ("aa/aa_v432_snapshot.json", "valuerank.capture_aa"),
     "bugHunt": ("bug_hunt.json", "editorial capture of the owner's published results (source commit recorded)"),
-    "tb4": ("tb4.json", "scripts/scrape-tb4.js, then valuerank.build_tb4"),
+    "tb4": ("tb4.json", "research/2026-12-27-refresh/third-party/tools/rebuild_tbench_scrape.py from the saved rendered rows (data/tb4.json source.captureMethod), then valuerank.build_tb4; scripts/scrape-tb4.js is the live capture when the page renders"),
     "codingAgents": ("aa/coding_agents_capture.json", "valuerank.capture_coding_agents"),
     "costCharts": ("aa/cost_charts_capture.json", "scripts/capture-aa-cost-charts.js"),
     "configurationMap": ("v3_configuration_map.json", "editorial pinning from the research capture"),
@@ -4734,7 +4734,7 @@ EVIDENCE_FILES = {
     "priceRecords": ("price_records.json", "editorial E141/E366 price-record registry (superseded, promotional and in-force banded tariffs)"),
     "leafEvidence": ("leaf_evidence.json", "editorial supplementary leaf evidence and the exhaustive-search log (O36)"),
     "cognitionFrontierCode": ("cognition_frontiercode.json", "Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37)"),
-    "sweTracks": ("swe_tracks.json", "research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55)"),
+    "sweTracks": ("swe_tracks.json", "research/2026-12-27-refresh/third-party/e4b/build_third_party.py from the 2026-12-26 board captures, carrying the VulcanBench and Argo-Bench records first written by research/2026-12-08-adopt-vulcan-argo/update_tracks.py (O230, O231); first built by research/2026-10-23-swe-benchmarks/build_swe_tracks.py (O53-O55)"),
     "planReports": ("plan_reports.json", "editorial table of every O71 user report with the facts E270 needs; the build derives admission from it (O81)"),
     "aaPreviousCapture": ("aa/aa_previous_capture.json", "valuerank.capture_aa: digest of the model-page capture this one replaced (I60)"),
     "fallbackPrices": ("fallback_prices.json", "editorial capture of the list API prices of AA's named fallback models (O158 sensitivity only)"),

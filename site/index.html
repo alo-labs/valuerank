@@ -120,7 +120,7 @@
   </p>
   <div class="track-tabs" role="tablist" aria-label="Ranking">    <button type="button" role="tab" id="track-tab-common" aria-controls="track-panel-common" data-track-tab="common" aria-selected="true">ValueRank <span class="tab-count">20</span></button>    <button type="button" role="tab" id="track-tab-max" aria-controls="track-panel-max" data-track-tab="max" aria-selected="false" tabindex="-1">Frontier Leaders <span class="tab-count">5</span></button>    <button type="button" role="tab" id="track-tab-aicd" aria-controls="track-panel-aicd" data-track-tab="aicd" aria-selected="false" tabindex="-1">AI Coding Daily <span class="tab-count">10</span></button>    <button type="button" role="tab" id="track-tab-bughunt" aria-controls="track-panel-bughunt" data-track-tab="bughunt" aria-selected="false" tabindex="-1">Bug Hunt <span class="tab-count">191</span></button>
   </div>  <div class="track-panel" role="tabpanel" id="track-panel-common" aria-labelledby="track-tab-common" data-track-panel="common">
-    <p class="track-lead"><strong>ValueRank ranking.</strong> Every configuration with Artificial Analysis&#39; leaves and Bug Hunt, at any effort, scored on the benchmarks the other two rankings share, so cheap efforts are ranked beside top ones.</p>
+    <p class="track-lead"><strong>ValueRank ranking.</strong> Every configuration with Artificial Analysis&#39; leaves, Bug Hunt and VulcanBench, at any effort, scored on the benchmarks the other two rankings share, so cheap efforts are ranked beside top ones.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="ValueRank ranking, top 10; scrolls sideways on small screens">
       <table id="answer-table" class="data-table table-cards home-table" data-basis="plan">
         <caption class="sr-only">ValueRank ranking: the top models by <span data-basis-label>Plan ranking</span></caption>
@@ -200,7 +200,7 @@
     </div>
     <p class="track-more"><a class="btn btn--ghost" href="/rankings/">All 20 in the ValueRank ranking: filter, compare and export</a></p>
   </div>  <div class="track-panel" role="tabpanel" id="track-panel-max" aria-labelledby="track-tab-max" data-track-panel="max">
-    <p class="track-lead"><strong>Frontier Leaders ranking.</strong> The configurations LiveBench 2.0 has run, normally one per model family at its top effort (Claude Fable 5.2 twice: its xhigh board row and its max-effort value from LiveBench&#39;s notes, O227), scored on the shared benchmarks plus LiveBench 2.0 Overall.</p>
+    <p class="track-lead"><strong>Frontier Leaders ranking.</strong> The configurations LiveBench 2.0 has run, normally one per model family at its top effort (Claude Fable 5.2 twice: its xhigh board row and its max-effort value from LiveBench&#39;s notes, O227), scored on the shared benchmarks (Bug Hunt and VulcanBench) plus LiveBench 2.0 Overall.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Frontier Leaders ranking, top 5; scrolls sideways on small screens">
       <table class="data-table table-cards home-table" data-basis="plan">
         <caption class="sr-only">Frontier Leaders ranking: the top models by <span data-basis-label>Plan ranking</span></caption>
@@ -245,7 +245,7 @@
     </div>
     <p class="track-more"><a class="btn btn--ghost" href="/rankings/frontier-leaders/">All 5 in the Frontier Leaders ranking: filter, compare and export</a></p>
   </div>  <div class="track-panel" role="tabpanel" id="track-panel-aicd" aria-labelledby="track-tab-aicd" data-track-panel="aicd">
-    <p class="track-lead"><strong>AI Coding Daily ranking.</strong> The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus AI Coding Daily.</p>
+    <p class="track-lead"><strong>AI Coding Daily ranking.</strong> The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus AI Coding Daily and Argo-Bench.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="AI Coding Daily ranking, top 10; scrolls sideways on small screens">
       <table class="data-table table-cards home-table" data-basis="plan">
         <caption class="sr-only">AI Coding Daily ranking: the top models by <span data-basis-label>Plan ranking</span></caption>

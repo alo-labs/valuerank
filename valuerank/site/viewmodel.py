@@ -47,6 +47,7 @@ from valuerank.plan_costs import COST_WEIGHT_PCT
 from valuerank.publication import AA_METHODOLOGY_URL, BENCHMARK_URLS, model_inclusion, plan_evidence_label
 from valuerank.release import DATE, VERSION
 from valuerank import exact_match
+from valuerank import leaf_names
 from valuerank.bug_hunt_names import TERMINAL_BENCH_NAMES
 from valuerank.site import evidence
 from valuerank.site import planpricing
@@ -391,11 +392,30 @@ def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, 
 # O53/O226: the site path of each ranking; the ValueRank ranking leads at /rankings/, and the common-leaf ranking's old path
 # redirects to it (site/build.py REDIRECTS). The Frontier Leaders ranking moved from /rankings/ to its own path.
 TRACK_PATHS = {"common": "/rankings/", "max": "/rankings/frontier-leaders/", "aicd": "/rankings/ai-coding-daily/"}
+def _series(values):
+    """``a``, ``a and b``, ``a, b and c`` (the emitter's series, for the leads' board lists)."""
+
+    return " and ".join([", ".join(values[:-1]), values[-1]]) if len(values) > 1 else "none" if not values else values[0]
+
+
+def _added_names(track: str) -> str:
+    return _series([leaf_names.prose_name(key) for key in leaf_names.added_boards(track)])
+
+
+# A-ROOTCAUSE-r249 item 4: the leads name each ranking's added non-AA boards from TRACKS plus the
+# registry (common: Bug Hunt and VulcanBench; max adds LiveBench 2.0 Overall; aicd adds AI Coding
+# Daily and Argo-Bench), never retyped, so a new leaf cannot be left out.
+def _common_non_aa_names() -> str:
+    names = [leaf_names.prose_name(key) for key in leaf_names.board_keys_in_track_order(
+        leaf.key for leaf in q.TRACKS[q.DEFAULT_TRACK] if leaf.source != "aa")]
+    return _series(names)
+
+
 TRACK_LEADS = {
-    "common": ("Every configuration with Artificial Analysis' leaves and Bug Hunt, at any effort, scored on the benchmarks the other two"
+    "common": (f"Every configuration with Artificial Analysis' leaves, {_common_non_aa_names()}, at any effort, scored on the benchmarks the other two"
                " rankings share, so cheap efforts are ranked beside top ones."),
-    "max": "The configurations LiveBench 2.0 has run, normally one per model family at its top effort (Claude Fable 5.2 twice: its xhigh board row and its max-effort value from LiveBench's notes, O227), scored on the shared benchmarks plus LiveBench 2.0 Overall.",
-    "aicd": "The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus AI Coding Daily.",
+    "max": (f"The configurations LiveBench 2.0 has run, normally one per model family at its top effort (Claude Fable 5.2 twice: its xhigh board row and its max-effort value from LiveBench's notes, O227), scored on the shared benchmarks ({_common_non_aa_names()}) plus LiveBench 2.0 Overall."),
+    "aicd": f"The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus {_added_names('aicd')}.",
 }
 
 
@@ -1417,7 +1437,7 @@ def changelog_page(bundle: Bundle) -> dict:
 
 FAQ_TEMPLATE = (
     ("How is the value score calculated?", "Cost carries a fixed {cost:.0f}% of the value score and quality the rest. The cost score compares what each configuration costs to run the SDLC cost basket once, on a log scale against frozen anchors, so equal cost ratios count equally. Quality is the weighted mean of the ranking's benchmark leaves ({leaves} in the ValueRank ranking) on fixed 0-100 anchors."),
-    ("What happens when a benchmark has no result for a model?", "ValueRank publishes three rankings, each over the configurations with its full benchmark set: the ValueRank ranking (every configuration with Artificial Analysis' benchmarks and Bug Hunt, at any effort), the Frontier Leaders ranking (the configurations LiveBench 2.0 has run, one per family, normally at its top effort, adding LiveBench 2.0) and the AI Coding Daily ranking (mostly high and medium efforts, adding AI Coding Daily). Within a ranking every model is scored on the same benchmarks. A result Artificial Analysis has not run comes from another party's run of the same benchmark on the exact configuration, then from the model provider's published result. A configuration still missing one after a logged exhaustive search is listed with the gap, not ranked. A configuration without a cost gets no value score."),
+    ("What happens when a benchmark has no result for a model?", f"ValueRank publishes three rankings, each over the configurations with its full benchmark set: the ValueRank ranking (every configuration with Artificial Analysis' benchmarks, {_common_non_aa_names()}, at any effort), the Frontier Leaders ranking (the configurations LiveBench 2.0 has run, one per family, normally at its top effort, adding LiveBench 2.0, on the shared benchmarks with {_common_non_aa_names()}) and the AI Coding Daily ranking (mostly high and medium efforts, adding AI Coding Daily and Argo-Bench). Within a ranking every model is scored on the same benchmarks. A result Artificial Analysis has not run comes from another party's run of the same benchmark on the exact configuration, then from the model provider's published result. A configuration still missing one after a logged exhaustive search is listed with the gap, not ranked. A configuration without a cost gets no value score."),
     ("What is the difference between the API ranking and the Plan ranking?", "Both price the same SDLC basket. The API ranking uses Artificial Analysis' cost at API rates. The Plan ranking divides it by a subscription route's Value Multiple, the API-priced usage a plan delivers per dollar of fee at full utilisation, and lists one row per configuration, on its most favorable plan; a configuration without an eligible route is not ranked on the Plan basis and stays ranked on the API basis (owner decision O224)."),
     ("What do the evidence grades mean?", "Measured values come from the benchmark owner or a controlled account measurement. Estimates are concordant end-user reports, and assumptions are owner-authorised transfers of one model's measured multiple to another."),
     ("Why is a model not ranked?", "The ranked cohort is fixed policy: every configuration Artificial Analysis plots on its Intelligence-versus-cost frontier or within 3 Index points of it, each effort as its own row. A cohort configuration missing a benchmark of every ranking after an exhaustive search is listed with the gap, not ranked; one ranked in only some rankings appears in those. Other models still have pages with what we hold."),

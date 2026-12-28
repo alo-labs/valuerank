@@ -1011,6 +1011,40 @@ def test_evidence_bundle_hashes_every_input_artifact(tmp_path, monkeypatch):
     assert leaves["a"]["bugHunt"]["evidence"]["artifact"] == "data/bug_hunt.json"
 
 
+def test_swe_tracks_extractor_names_this_releases_builders():
+    """E159 / T-CONFIRM4-r249 side note: this release's data/swe_tracks.json was written by the 2026-12-27-refresh
+    e4b builder from the 2026-12-26 board captures, carrying the VulcanBench/Argo-Bench records first written by
+    the 2026-12-08 adoption script; every script path the extractor names must exist."""
+
+    import re
+    extractor = v.EVIDENCE_FILES["sweTracks"][1]
+    assert "research/2026-12-27-refresh/third-party/e4b/build_third_party.py" in extractor
+    assert "research/2026-12-08-adopt-vulcan-argo/update_tracks.py" in extractor
+    named = re.findall(r"[A-Za-z0-9_./-]+\.py", extractor)
+    assert named, extractor
+    for relative in named:
+        assert (v.ROOT / relative).is_file(), relative
+
+
+def test_tb4_extractor_names_the_capture_this_releases_rebuild():
+    """A-ROOTCAUSE-r249 item 6: data/tb4.json's source.captureMethod starts with 'rebuilt', so the
+    extractor names rebuild_tbench_scrape.py (the live capture script stays named as the live
+    path); every script path it names must exist."""
+
+    import json
+    import re
+    extractor = v.EVIDENCE_FILES["tb4"][1]
+    capture_method = json.loads((v.ROOT / "data/tb4.json").read_text())["source"]["captureMethod"]
+    assert capture_method.startswith("rebuilt")
+    assert "research/2026-12-27-refresh/third-party/tools/rebuild_tbench_scrape.py" in extractor
+    assert "scripts/scrape-tb4.js" in extractor
+    assert (v.ROOT / "scripts/scrape-tb4.js").is_file()
+    named = re.findall(r"[A-Za-z0-9_./-]+\.py", extractor)
+    assert named, extractor
+    for relative in named:
+        assert (v.ROOT / relative).is_file(), relative
+
+
 def test_measurement_stream_draws_the_published_confidence_interval():
     """E162/E165: Terminal-Bench's documented 95% CI enters only the S1M panel, clipped to the leaf's domain, as a conventional range."""
 

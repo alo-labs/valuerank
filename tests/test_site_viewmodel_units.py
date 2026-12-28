@@ -472,6 +472,26 @@ def test_model_leaf_evidence_names_non_aa_publishers_and_capture_dates():
     assert docs["frontierCode"]["value"] == audit["frontierCode"]["raw"]
 
 
+def test_track_leads_name_each_rankings_added_boards():
+    """A-ROOTCAUSE-r249 item 4: each lead names its ranking's non-AA boards from TRACKS plus the
+    registry — the common lead names VulcanBench (O230), the AI Coding Daily lead names
+    Argo-Bench (O231) beside AI Coding Daily, and the Frontier Leaders lead keeps LiveBench."""
+    assert viewmodel.TRACK_LEADS["common"] == (
+        "Every configuration with Artificial Analysis' leaves, Bug Hunt and VulcanBench, at any effort, scored on the benchmarks the other two"
+        " rankings share, so cheap efforts are ranked beside top ones.")
+    assert viewmodel.TRACK_LEADS["aicd"].endswith("scored on the shared benchmarks plus AI Coding Daily and Argo-Bench.")
+    assert "plus LiveBench 2.0 Overall" in viewmodel.TRACK_LEADS["max"]
+    assert "VulcanBench" in viewmodel.TRACK_LEADS["max"]
+
+
+def test_faq_ranking_clauses_name_each_rankings_added_boards():
+    """A-ROOTCAUSE-r249 item 4: the FAQ's ranking clauses name VulcanBench and Argo-Bench."""
+    answer = dict(viewmodel.FAQ_TEMPLATE)["What happens when a benchmark has no result for a model?"]
+    assert "Artificial Analysis' benchmarks, Bug Hunt and VulcanBench, at any effort" in answer
+    assert "adding LiveBench 2.0, on the shared benchmarks with Bug Hunt and VulcanBench" in answer
+    assert "adding AI Coding Daily and Argo-Bench" in answer
+
+
 def test_aicd_leaf_note_states_the_o236_board():
     """F6 (review ladder round 1): the AI Coding Daily note states the O236 board (80 points; sixth column and
     consistency penalty excluded), not the superseded 90-point mix."""

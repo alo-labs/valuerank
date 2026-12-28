@@ -800,6 +800,35 @@ def test_a_site_note_leaf_is_marked_in_the_leaf_cell():
     assert ed.SITE_NOTE_FOOTNOTE.startswith(ed.SITE_NOTE_MARK.strip())
 
 
+def test_leaf_set_text_names_the_extra_outside_leaf():
+    """A-ROOTCAUSE-r249 item 4: 'every ranking shares' only for the common outside set; the
+    AI Coding Daily ranking names Argo-Bench, the one outside leaf it alone carries (O231)."""
+    assert ed.leaf_set_text([leaf for leaf in ed.q.TRACKS["common"]]).endswith(
+        "plus the 6 leaves outside software engineering every ranking shares")
+    aicd = ed.leaf_set_text([leaf for leaf in ed.q.TRACKS["aicd"]])
+    assert "plus the 6 leaves outside software engineering every ranking shares, and Argo-Bench" in aicd
+    assert "7 leaves outside" not in aicd
+
+
+def test_sampling_counts_text_includes_the_added_boards():
+    """A-ROOTCAUSE-r249 item 4: the S1T count list carries Argo-Bench's 210 tasks and
+    VulcanBench's published standard error beside AI Coding Daily's projects."""
+    text = ed.sampling_counts_text()
+    assert "AI Coding Daily's 8 graded projects" in text
+    assert "Argo-Bench's 210 tasks" in text
+    assert "VulcanBench's published standard error" in text
+
+
+def test_board_source_bullets_cover_every_registered_board():
+    """A-ROOTCAUSE-r249 item 4: one Sources bullet per registered board, publisher and URL from
+    swe_tracks.json (Bug Hunt's publication URL); fill sources stay allowed extras."""
+    text = ed.board_source_bullets()
+    for name in ("Bug Hunt Bench", "VulcanBench", "LiveBench 2.0 Overall", "AI Coding Daily", "Argo-Bench"):
+        assert name in text
+    assert "https://argo-bench.com/#leaderboard" in text and "TextQL" in text
+    assert "https://vulcanbench.com/leaderboard.html" in text
+
+
 def test_frontierphysics_transform_and_sampling_label():
     """WBS 1.3 (E367): emit_docs carries the `frontierPhysics` transform and names its 54 tasks in the
     sampling-counts sentence (no `critpt` leaf entries remain)."""

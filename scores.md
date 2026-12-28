@@ -84,7 +84,7 @@ Each leaf's score z on its fixed 0–100 anchors; "—" marks a leaf with no eli
 
 ## Frontier Leaders ranking
 
-The configurations LiveBench 2.0 has run, normally one per model family at its top effort (Claude Fable 5.2 twice: its xhigh board row and its max-effort value from LiveBench's notes, O227), scored on the shared benchmarks plus LiveBench 2.0 Overall. Anchor version `v3-2026-12-28-a15`; leaves: FrontierCode 2.0 15%, Terminal-Bench 4.1 (AA run) 11%, Bug Hunt Bench 8%, LiveBench 2.0 Overall 15%, VulcanBench Frontier v4 (archived) 10% (software engineering 60%, of which 51% is coding-specific: LiveBench 2.0 Overall counts as SDLC work (O61), but only its Coding and Long Agentic categories are coding tasks (O122)), plus the 6 leaves outside software engineering every ranking shares.
+The configurations LiveBench 2.0 has run, normally one per model family at its top effort (Claude Fable 5.2 twice: its xhigh board row and its max-effort value from LiveBench's notes, O227), scored on the shared benchmarks (Bug Hunt and VulcanBench) plus LiveBench 2.0 Overall. Anchor version `v3-2026-12-28-a15`; leaves: FrontierCode 2.0 15%, Terminal-Bench 4.1 (AA run) 11%, Bug Hunt Bench 8%, LiveBench 2.0 Overall 15%, VulcanBench Frontier v4 (archived) 10% (software engineering 60%, of which 51% is coding-specific: LiveBench 2.0 Overall counts as SDLC work (O61), but only its Coding and Long Agentic categories are coding tasks (O122)), plus the 6 leaves outside software engineering every ranking shares.
 
 | Configuration | Plan rank | Plan value | Plan cost score | API rank | API value | API cost score | Quality | Quality coverage | Workload |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -417,7 +417,7 @@ No row is scored on a subset workload.
 
 ## AI Coding Daily ranking
 
-The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus AI Coding Daily. Anchor version `v3-2026-12-28-a15-aicd`; leaves: FrontierCode 2.0 18%, Terminal-Bench 4.1 (AA run) 14%, Bug Hunt Bench 10%, AI Coding Daily (excl. bug finding) 8%, VulcanBench Frontier v4 (archived) 10% (software engineering 60%), plus the 7 leaves outside software engineering every ranking shares.
+The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus AI Coding Daily and Argo-Bench. Anchor version `v3-2026-12-28-a15-aicd`; leaves: FrontierCode 2.0 18%, Terminal-Bench 4.1 (AA run) 14%, Bug Hunt Bench 10%, AI Coding Daily (excl. bug finding) 8%, VulcanBench Frontier v4 (archived) 10% (software engineering 60%), plus the 6 leaves outside software engineering every ranking shares, and Argo-Bench.
 
 | Configuration | Plan rank | Plan value | Plan cost score | API rank | API value | API cost score | Quality | Quality coverage | Workload |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|

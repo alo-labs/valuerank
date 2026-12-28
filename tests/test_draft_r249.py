@@ -355,3 +355,55 @@ def test_o209_r4_l7_two_marks_named_and_targeted_cells_defined():
     assert "is logged with one of the two marks" in body
     assert "`targetedCells` marks a search of named model and plan cells" in body
     assert "is logged with the mark and" not in body
+
+# --- O209 confirmation round 5 of r249 (T-CONFIRM4-r249: L1-L9) -------------
+
+def test_o209_r5_l1_independent_shares_name_vulcanbench_and_argobench():
+    _, body = _body()
+    assert "(Bug Hunt, LiveBench 2.0 Overall and VulcanBench)" in body
+    assert "(Bug Hunt, AI Coding Daily, VulcanBench and Argo-Bench); a gap fill" in body
+    assert "independent, meaning executed by a party other than AA (Bug Hunt and LiveBench 2.0 Overall)" not in body
+    assert "(Bug Hunt and AI Coding Daily); a gap fill" not in body
+
+def test_o209_r5_l2_valuerank_ranking_includes_vulcanbench_since_o230():
+    rendered = (Path(__file__).resolve().parents[1] / "research" / "2026-10-19-methodology-codesign" / "draft-r249.md").read_text()
+    assert "with AA's leaves, Bug Hunt and, since O230, VulcanBench, at any effort" in rendered
+    assert "(ten at O121, eleven from O210 until O220, nine until O230)" in rendered
+    assert "Bug Hunt 12.5, as O230 shrank them in proportion beside VulcanBench's 10)" in rendered
+    assert "with AA's leaves and Bug Hunt, at any effort" not in rendered
+
+def test_o209_r5_l3_same_non_swe_leaves_apart_from_argobench_at_o231():
+    _, body = _body()
+    assert "are the same in both apart from Argo-Bench, which the AI Coding Daily ranking adds at O231 beside GDP.pdf and AutomationBench-AA at reduced weights (six since O220, at the weights in the table below)" in body
+    assert "are the same in both (six since O220" not in body
+
+def test_o209_r5_l4_closed_source_list_includes_vulcanbench_and_textql():
+    _, body = _body()
+    assert "and LiveBench, AI Coding Daily, VulcanBench and TextQL (Argo-Bench) for the leaves they run, E257" in body
+    assert "and LiveBench and AI Coding Daily for the leaves they run, E257" not in body
+
+def test_o209_r5_l5_comparability_record_names_vulcanbench_and_argobench():
+    _, body = _body()
+    assert "at the board's maxima, O236), VulcanBench Frontier v4 (O230), Argo-Bench v1.4.3 (O231))" in body
+    assert "at the board's maxima, O236))" not in body
+
+def test_o209_r5_l6_third_party_records_and_pinned_fields_include_added_leaves():
+    _, body = _body()
+    assert "(Bug Hunt, tbench.ai, Vals, LiveBench, AI Coding Daily, VulcanBench, Argo-Bench)" in body
+    assert "(Bug Hunt, tbench.ai, Vals, LiveBench, AI Coding Daily)" not in body
+    assert "and the consistency penalty excluded (O236), and, since O230 and O231, VulcanBench Frontier v4's combined score and Argo-Bench's mean task score." in body
+    assert "and the consistency penalty excluded (O236)." not in body
+
+def test_o209_r5_l7_added_leaf_board_rows_can_name_two_harnesses():
+    _, body = _body()
+    assert "the one added-leaf board whose rows can name one configuration under two harnesses (VulcanBench names one vendor agent CLI per model, and LiveBench and Argo-Bench run one harness, as Vals did while it ran a leaf)" in body
+    assert "the one added-leaf board that runs models on different harnesses" not in body
+
+def test_o209_r5_l8_harness_by_leaf_includes_argobench_and_vulcanbench():
+    _, body = _body()
+    assert "LiveBench and Argo-Bench run one harness for every model, and Bug Hunt, AI Coding Daily and VulcanBench name the harness on each record" in body
+    assert "LiveBench runs one harness for every model, and Bug Hunt and AI Coding Daily name the harness on each record" not in body
+
+def test_o209_r5_l9_vulcanbench_22_of_23_rows_named_at_2026_12_26_capture():
+    rendered = (Path(__file__).resolve().parents[1] / "research" / "2026-10-19-methodology-codesign" / "draft-r249.md").read_text()
+    assert "is recorded beside the value and not scored; at the 2026-12-26 capture Muse Ember 1.1 (max) and Gemini 4 Neon (xhigh) are each judged on 22 of 23, the latter with no such figure published" in rendered
