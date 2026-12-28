@@ -164,8 +164,12 @@ def test_methodology_cites_each_frozen_file_with_its_own_anchor_version(emitted)
         from valuerank.paths import ROOT as _ROOT
         frozen = json.loads((_ROOT / "data" / value_v3.track_file(value_v3.FROZEN_FILE, track)).read_text())
         fname = value_v3.track_file(value_v3.FROZEN_FILE, track)
-        assert f"[data/{fname}](data/{fname})" in methodology
-        assert f"anchor version `{frozen['anchorVersion']}`" in methodology, fname
+        # Same-line pairing: the file link and its own (backtick-delimited) version must
+        # share one line, so a swapped pair cannot pass as separate substrings. The
+        # closing backtick also pins the max version as not followed by -common/-aicd.
+        lines = [line for line in methodology.splitlines() if f"[data/{fname}](data/{fname})" in line]
+        assert len(lines) == 1, fname
+        assert f"anchor version `{frozen['anchorVersion']}`" in lines[0], (fname, lines[0])
     assert "[data/v3_frozen.json](data/v3_frozen.json): frozen anchors, bar policy and anchor policy for anchor version `v3-2026-12-28-a15-common`" not in methodology
 
 
