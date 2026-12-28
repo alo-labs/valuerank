@@ -1,11 +1,168 @@
 {
   "versions": [
     {
+      "version": "v3.14.0",
+      "date": "December 28, 2026",
+      "models": 20,
+      "dimensions": 11,
+      "summary": "20 models ranked on 11 dimensions; GPT-6.2 Sol (max) is first on the API basis.",
+      "rankChanges": [
+        {
+          "slug": "gpt-6-2-sol",
+          "name": "GPT-6.2 Sol (max)",
+          "from": 4,
+          "to": 1
+        },
+        {
+          "slug": "gpt-6-2-sol-high",
+          "name": "GPT-6.2 Sol (high)",
+          "from": 5,
+          "to": 2
+        },
+        {
+          "slug": "muse-ember-1-1",
+          "name": "Muse Ember 1.1 (max)",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "slug": "gpt-6-2-sol-xhigh",
+          "name": "GPT-6.2 Sol (xhigh)",
+          "from": 6,
+          "to": 4
+        },
+        {
+          "slug": "gpt-6-2-sol-medium",
+          "name": "GPT-6.2 Sol (medium)",
+          "from": 7,
+          "to": 5
+        },
+        {
+          "slug": "gemini-4-neon-high",
+          "name": "Gemini 4 Neon (high)",
+          "from": 11,
+          "to": 7
+        },
+        {
+          "slug": "gemini-4-neon",
+          "name": "Gemini 4 Neon (xhigh)",
+          "from": 12,
+          "to": 8
+        },
+        {
+          "slug": "claude-fable-5-2",
+          "name": "Claude Fable 5.2 (max)",
+          "from": 16,
+          "to": 10
+        },
+        {
+          "slug": "gemini-4-neon-medium",
+          "name": "Gemini 4 Neon (medium)",
+          "from": 13,
+          "to": 11
+        },
+        {
+          "slug": "gpt-6-2-sol-low",
+          "name": "GPT-6.2 Sol (low)",
+          "from": 15,
+          "to": 12
+        },
+        {
+          "slug": "claude-fable-5-2-high",
+          "name": "Claude Fable 5.2 (high)",
+          "from": 17,
+          "to": 13
+        },
+        {
+          "slug": "claude-fable-5-2-xhigh",
+          "name": "Claude Fable 5.2 (xhigh)",
+          "from": 18,
+          "to": 14
+        },
+        {
+          "slug": "gpt-6-1-terra-xhigh",
+          "name": "GPT-6.1 Terra (xhigh)",
+          "from": 19,
+          "to": 15
+        },
+        {
+          "slug": "gpt-6-1-terra-high",
+          "name": "GPT-6.1 Terra (high)",
+          "from": 20,
+          "to": 16
+        },
+        {
+          "slug": "gpt-6-1-terra-medium",
+          "name": "GPT-6.1 Terra (medium)",
+          "from": 22,
+          "to": 17
+        },
+        {
+          "slug": "gpt-6-luna-high",
+          "name": "GPT-6 Luna (high)",
+          "from": 25,
+          "to": 18
+        },
+        {
+          "slug": "gpt-6-luna-low",
+          "name": "GPT-6 Luna (low)",
+          "from": 29,
+          "to": 19
+        },
+        {
+          "slug": "gpt-6-luna-medium",
+          "name": "GPT-6 Luna (medium)",
+          "from": 27,
+          "to": 20
+        }
+      ],
+      "ranks": {
+        "claude-fable-5-2": 10,
+        "claude-fable-5-2-high": 13,
+        "claude-fable-5-2-xhigh": 14,
+        "gemini-4-neon": 8,
+        "gemini-4-neon-high": 7,
+        "gemini-4-neon-medium": 11,
+        "gpt-6-luna-high": 18,
+        "gpt-6-luna-low": 19,
+        "gpt-6-luna-medium": 20,
+        "gpt-6-1-terra-high": 16,
+        "gpt-6-1-terra-medium": 17,
+        "gpt-6-1-terra-xhigh": 15,
+        "gpt-6-2-sol": 1,
+        "gpt-6-2-sol-high": 2,
+        "gpt-6-2-sol-low": 12,
+        "gpt-6-2-sol-medium": 5,
+        "gpt-6-2-sol-xhigh": 4,
+        "muse-ember-1-1": 3,
+        "muse-ember-1-1-high": 9,
+        "muse-ember-1-1-xhigh": 6
+      },
+      "note": "The 2026-12-27 re-capture under Intelligence Index v5.1.1 (anchors re-frozen as a15). The headline is still the ValueRank ranking, so rank changes against v3.13.0 are listed. E367: FrontierPhysics (54 tasks) takes CritPt v2 (hard)'s weight under a new leaf key, CritPt staying raw and unscored. E368: AutomationBench-AA v1.5 (100 tasks) replaces v1.x. E370: the GPT-6.2 Astra and GPT-6.1 Sol stub pages are listed with no AA-sourced leaf or cost, taking only Cognition's FrontierCode 2.0 supplement. E380: a ranked row whose AA cost cannot be valued at the tariff in force (E170 outcomes 3 and 4, and O94 rows from the a15 freeze) no longer counts in the clip gate, because no re-freeze can make it an anchor reference; it stays ranked with its clipped score and is disclosed with its factor to the anchor and its unclipped score, value and rank. Ranked coverage fell: ValueRank 20 of 41 ranked against 29 in v3.13.0; Frontier Leaders 5 of 41 against 8, below its 8-row floor, so its interval labels are withheld again (O187); AI Coding Daily 10 of 41 against 14. Most of the upward moves come from 11 configurations leaving the ranking: six left the cohort under O145 (Claude Haiku 5.5 (three efforts), Claude Opus 5.5, GPT-6.1 Sol (medium), GPT-6 Luna (xhigh)), and five stay one more release as listed stubs with no AA leaves (GPT-6.1 Sol, GPT-6.2 Astra (four efforts); E370); Claude Opus 5.6 and Claude Sonnet 5.6 (nine configurations, including the top of AA's Intelligence Index) and GPT-6.3 Astra are listed, not ranked, because they have no VulcanBench Frontier v4 row (O36, O230).",
+      "added": [
+        "muse-ember-1-1-high",
+        "muse-ember-1-1-xhigh"
+      ],
+      "removed": [
+        "claude-haiku-5-5",
+        "claude-haiku-5-5-low",
+        "claude-haiku-5-5-medium",
+        "claude-opus-5-5",
+        "gpt-6-1-sol",
+        "gpt-6-1-sol-medium",
+        "gpt-6-2-astra",
+        "gpt-6-2-astra-high",
+        "gpt-6-2-astra-medium",
+        "gpt-6-2-astra-xhigh",
+        "gpt-6-luna-xhigh"
+      ]
+    },
+    {
       "version": "v3.13.0",
       "date": "December 17, 2026",
       "models": 29,
       "dimensions": 11,
-      "summary": "29 models ranked on 11 dimensions; Muse Ember 1.1 is first on the API basis.",
+      "summary": "29 models ranked on 11 dimensions; Muse Ember 1.1 (max) is first on the API basis.",
       "rankChanges": [
         {
           "slug": "gpt-6-2-astra-xhigh",
@@ -51,7 +208,7 @@
         },
         {
           "slug": "gpt-6-1-sol",
-          "name": "GPT-6.1 Sol (max)",
+          "name": "GPT-6.1 Sol",
           "from": 9,
           "to": 10
         },
@@ -75,7 +232,7 @@
         },
         {
           "slug": "gpt-6-1-sol-medium",
-          "name": "GPT-6.1 Sol (medium)",
+          "name": "gpt-6.1-sol-medium",
           "from": 13,
           "to": 14
         },
@@ -117,7 +274,7 @@
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "name": "claude-opus-5-5",
           "from": 20,
           "to": 21
         },
@@ -129,19 +286,19 @@
         },
         {
           "slug": "claude-haiku-5-5",
-          "name": "Claude Haiku 5.5 (xhigh)",
+          "name": "claude-haiku-5-5",
           "from": 22,
           "to": 24
         },
         {
           "slug": "claude-haiku-5-5-medium",
-          "name": "Claude Haiku 5.5 (medium)",
+          "name": "claude-haiku-5-5-medium",
           "from": 24,
           "to": 26
         },
         {
           "slug": "claude-haiku-5-5-low",
-          "name": "Claude Haiku 5.5 (low)",
+          "name": "claude-haiku-5-5-low",
           "from": 26,
           "to": 28
         },
@@ -191,10 +348,10 @@
     },
     {
       "version": "v3.12.0",
-      "date": null,
+      "date": "December 17, 2026",
       "models": 28,
-      "dimensions": null,
-      "summary": "28 models ranked; GPT-6.2 Astra (xhigh) first.",
+      "dimensions": 11,
+      "summary": "28 models ranked on 11 dimensions; GPT-6.2 Astra (xhigh) is first on the API basis.",
       "rankChanges": [],
       "ranks": {
         "claude-fable-5-2": 15,
@@ -232,10 +389,10 @@
     },
     {
       "version": "v3.11.0",
-      "date": null,
+      "date": "December 8, 2026",
       "models": 28,
-      "dimensions": null,
-      "summary": "28 models ranked; GPT-6.2 Astra (xhigh) first.",
+      "dimensions": 11,
+      "summary": "28 models ranked on 11 dimensions; GPT-6.2 Astra (xhigh) is first on the API basis.",
       "rankChanges": [
         {
           "slug": "gpt-6-2-sol-high",
@@ -269,7 +426,7 @@
         },
         {
           "slug": "gpt-6-1-sol-medium",
-          "name": "GPT-6.1 Sol (medium)",
+          "name": "gpt-6.1-sol-medium",
           "from": 14,
           "to": 13
         },
@@ -305,7 +462,7 @@
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "name": "claude-opus-5-5",
           "from": 21,
           "to": 20
         },
@@ -317,25 +474,25 @@
         },
         {
           "slug": "claude-haiku-5-5",
-          "name": "Claude Haiku 5.5 (xhigh)",
+          "name": "claude-haiku-5-5",
           "from": 23,
           "to": 22
         },
         {
           "slug": "gpt-6-luna-xhigh",
-          "name": "GPT-6 Luna (xhigh)",
+          "name": "gpt-6-luna-xhigh",
           "from": 24,
           "to": 23
         },
         {
           "slug": "claude-haiku-5-5-medium",
-          "name": "Claude Haiku 5.5 (medium)",
+          "name": "claude-haiku-5-5-medium",
           "from": 26,
           "to": 24
         },
         {
           "slug": "claude-haiku-5-5-low",
-          "name": "Claude Haiku 5.5 (low)",
+          "name": "claude-haiku-5-5-low",
           "from": 28,
           "to": 26
         },
@@ -475,7 +632,7 @@
       "rankChanges": [
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "name": "claude-opus-5-5",
           "from": 6,
           "to": 7
         }
@@ -510,13 +667,13 @@
         },
         {
           "slug": "gemini-4-carbon",
-          "name": "Gemini 4 Carbon",
+          "name": "gemini-4-carbon",
           "from": 7,
           "to": 5
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "name": "claude-opus-5-5",
           "from": 9,
           "to": 6
         }
@@ -593,7 +750,7 @@
       "rankChanges": [
         {
           "slug": "gpt-6-1-sol",
-          "name": "GPT-6.1 Sol (max)",
+          "name": "GPT-6.1 Sol",
           "from": 1,
           "to": 2
         },
@@ -611,7 +768,7 @@
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "name": "claude-opus-5-5",
           "from": 4,
           "to": 9
         },
@@ -649,11 +806,11 @@
       "date": "December 1, 2026",
       "models": 5,
       "dimensions": null,
-      "summary": "5 models ranked; GPT-6.1 Sol (max) first.",
+      "summary": "5 models ranked; GPT-6.1 Sol first.",
       "rankChanges": [
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "name": "claude-opus-5-5",
           "from": 5,
           "to": 4
         },
@@ -680,7 +837,7 @@
       "date": "November 27, 2026",
       "models": 5,
       "dimensions": null,
-      "summary": "5 models ranked; GPT-6.1 Sol (max) first.",
+      "summary": "5 models ranked; GPT-6.1 Sol first.",
       "rankChanges": [],
       "ranks": {
         "claude-opus-5-5": 5,
@@ -698,7 +855,7 @@
       "date": "November 26, 2026",
       "models": 5,
       "dimensions": null,
-      "summary": "5 models ranked; GPT-6.1 Sol (max) first.",
+      "summary": "5 models ranked; GPT-6.1 Sol first.",
       "rankChanges": [
         {
           "slug": "gpt-6-astra",
@@ -739,11 +896,11 @@
       "date": "October 19, 2026",
       "models": 8,
       "dimensions": null,
-      "summary": "8 models ranked; GPT-6.1 Sol (max) first.",
+      "summary": "8 models ranked; GPT-6.1 Sol first.",
       "rankChanges": [
         {
           "slug": "gpt-6-1-sol",
-          "name": "GPT-6.1 Sol (max)",
+          "name": "GPT-6.1 Sol",
           "from": 2,
           "to": 1
         },
@@ -812,7 +969,7 @@
       "rankChanges": [
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "name": "claude-opus-5-5",
           "from": 6,
           "to": 5
         },
@@ -860,7 +1017,7 @@
         },
         {
           "slug": "claude-haiku-5-5",
-          "name": "Claude Haiku 5.5 (xhigh)",
+          "name": "claude-haiku-5-5",
           "from": 16,
           "to": 13
         },
@@ -949,7 +1106,7 @@
       "rankChanges": [
         {
           "slug": "gpt-6-1-sol",
-          "name": "GPT-6.1 Sol (max)",
+          "name": "GPT-6.1 Sol",
           "from": 1,
           "to": 2
         },
@@ -967,7 +1124,7 @@
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "name": "claude-opus-5-5",
           "from": 5,
           "to": 6
         },
@@ -1059,7 +1216,7 @@
       "date": null,
       "models": 16,
       "dimensions": null,
-      "summary": "16 models ranked; GPT-6.1 Sol (max) first.",
+      "summary": "16 models ranked; GPT-6.1 Sol first.",
       "rankChanges": [
         {
           "slug": "gpt-6-sol",
@@ -1069,7 +1226,7 @@
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "name": "claude-opus-5-5",
           "from": 4,
           "to": 5
         },
@@ -1227,7 +1384,7 @@
         },
         {
           "slug": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "name": "claude-opus-5-5",
           "from": 3,
           "to": 4
         },

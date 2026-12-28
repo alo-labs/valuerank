@@ -1,0 +1,109 @@
+{
+  "sub_questions": [
+    "What measured end-user allowance does Kimi K3.1 Pro get on legacy Moderato/Allegretto/Allegro/Vivace and new Plus/Pro/Max/Ultra in window 2026-11-27..2026-12-27 (efforts pooled, post-removal partition)?",
+    "Did Kimi announce any limit, price, metering, credit or availability change since 2026-12-17, including dating the weekly-quota removal?",
+    "Is K3.1 Pro on each plan (thresholds)? Below-threshold tiers Andante/Go?",
+    "Does any concordant pair (O86) exist in any cell? Per-cell verdicts?"
+  ],
+  "entities": [
+    {
+      "name": "Kimi K3.1 Pro",
+      "type": "model",
+      "required_fields": [
+        "API price basis",
+        "plan availability per tier",
+        "eligible reports per tier",
+        "verdict"
+      ]
+    },
+    {
+      "name": "Legacy plans (Andante/Moderato/Allegretto/Allegro/Vivace)",
+      "type": "plan",
+      "required_fields": [
+        "Kimi Code access",
+        "K3.1 Pro threshold",
+        "weekly-removal effect"
+      ]
+    },
+    {
+      "name": "New plans (Go/Plus/Pro/Max/Ultra)",
+      "type": "plan",
+      "required_fields": [
+        "Kimi Code access",
+        "K3.1 Pro threshold",
+        "weekly-removal effect"
+      ]
+    },
+    {
+      "name": "Weekly quota removal",
+      "type": "change",
+      "required_fields": [
+        "exact wording",
+        "date bracket",
+        "typed record"
+      ]
+    },
+    {
+      "name": "Monthly shared credit pool + 5-hour window",
+      "type": "meter",
+      "required_fields": [
+        "refresh/no-rollover",
+        "shared across features"
+      ]
+    }
+  ],
+  "required_formats": [
+    "per-cell verdict table (eligible reports, O86 pair test, verdict)",
+    "Part A change table with verbatim quotes"
+  ],
+  "required_sections": [
+    "## 1. Executive Summary",
+    "## 2. Plan Terms and Changes (Part A)",
+    "## 3. End-User Reports (Part B)",
+    "## 4. Per-Cell Verdicts",
+    "## 5. Gaps, Risks and What Would Change the Verdict"
+  ],
+  "required_section_headings": [
+    "## 1. Executive Summary",
+    "## 2. Plan Terms and Changes (Part A)",
+    "## 3. End-User Reports (Part B)",
+    "## 4. Per-Cell Verdicts",
+    "## 5. Gaps, Risks and What Would Change the Verdict"
+  ],
+  "time_horizons": [
+    "2026-12-13 snapshot",
+    "removal bracket to 2026-12-26"
+  ],
+  "time_periods": [
+    {
+      "period": "2026-11-27..2026-12-27",
+      "type": "reporting-window",
+      "primary_source": "end-user measurement posts (dated, archived)",
+      "issuer": "Kimi plan users"
+    },
+    {
+      "period": "2026-12-13..2026-12-26",
+      "type": "change-bracket",
+      "primary_source": "Wayback snapshot 2026-12-13 vs current membership page",
+      "issuer": "Kimi"
+    },
+    {
+      "period": "since 2026-12-17",
+      "type": "freshness",
+      "primary_source": "membership/help/whats-new/error-ref re-reads",
+      "issuer": "Kimi"
+    }
+  ],
+  "scope_conditions": [
+    "efforts pool (O87)",
+    "five-hour never converts (O80/O82)",
+    "weekly->monthly x52/12",
+    "concordant iff largest lower <= 1.20 x smallest upper (O86)",
+    "reset-spanning excluded (O112); archived SHA-256 copy required (O165); post-change partition (O83/O84)",
+    "provider marketing never counts as a measurement",
+    "primary-source fetch cap 15; thin corpus declared, not padded",
+    "window 2026-11-27..2026-12-27; later readings queued"
+  ],
+  "pipeline_tier": "full",
+  "response_format": "structured"
+}

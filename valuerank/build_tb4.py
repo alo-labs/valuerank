@@ -27,12 +27,15 @@ EXACT_ALIAS = {
     "GPT-6.1 Sol (max)": "gpt-6.1-sol",
     "GPT-6.2 Astra (max)": "gpt-6.2-astra",
     "GPT-6.2 Sol (max)": "gpt-6.2-sol",
-    "Gemini 4 Carbon (high)": "gemini-4-carbon",
     "Gemini 4 Neon (xhigh)": "gemini-4-neon",
-    "Muse Ember (xhigh)": "muse-ember-xhigh",
-    "Opus 5.5 (max)": "claude-opus-5-5",
-    # E4a (2026-12-17 tbench.ai scrape): GPT-6.3 Astra's exact max row; Muse Ember 1.1 (xhigh only) and Tencent ("none") get no alias.
+    # E4a (2026-12-17 tbench.ai scrape): GPT-6.3 Astra's exact max row; Muse Ember 1.1's xhigh row and
+    # Tencent ("none") get no alias there (the xhigh row is aliased below; "none" is not an exact effort).
     "GPT-6.3 Astra (max)": "gpt-6.3-astra",
+    # WBS 1.4 (2026-12-27 cohort, PLAN.md): Gemini 4 Carbon, Muse Ember (1.0) xhigh and Opus 5.5 (max) left
+    # the cohort (aliases removed); the 2026-12-26 scrape adds Opus 5.6 (max), Sonnet 5.6 (max) and Muse Ember 1.1 (xhigh).
+    "Opus 5.6 (max)": "claude-opus-5-6",
+    "Sonnet 5.6 (max)": "claude-sonnet-5-6",
+    "Muse Ember 1.1 (xhigh)": "muse-ember-1-1-xhigh",
 }
 
 

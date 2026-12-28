@@ -71,8 +71,10 @@ def beyond_factor(cost: float, anchors: dict) -> float:
 
 
 # O120: anchors stay over the ranked rows; a held gate (e.g. a newly ranked row beyond the anchors) is cleared only by the
-# O12 versioned re-freeze, published with its dual run.
-CLIP_REMEDY = "O12 versioned re-freeze of the anchors with a dual run (O120)"
+# O12 versioned re-freeze, published with its dual run. E380: that remedy reaches anchor-eligible rows only — a
+# valuation-outside row (E170 outcome 3/4, or an O94 row from the freeze that applies it) can never become a
+# reference (E184), so it is outside G, disclosed in valuationOutsideGate, and never holds the gate.
+CLIP_REMEDY = "O12 versioned re-freeze of the anchors with a dual run (O120), for anchor-eligible rows (E380)"
 
 
 def clip_gate(costs: dict, anchors: dict) -> dict:

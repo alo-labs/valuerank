@@ -61,7 +61,11 @@ TB4_BASE_NAMES = {
     "Muse Spark 1.3": ("muse-spark-1-3", "muse-spark-1-3-xhigh"),
     # E4a (2026-12-17 cohort): GPT-6.3 Astra efforts (persistent is its own configuration), Muse Ember 1.1, Tencent Hy4 Flash.
     "GPT-6.3 Astra": ("gpt-6.3-astra-persistent", "gpt-6.3-astra-medium", "gpt-6.3-astra-high", "gpt-6.3-astra-xhigh", "gpt-6.3-astra"),
-    "Muse Ember 1.1": ("muse-ember-1-1",),
+    # WBS 1.4 (2026-12-27 cohort, PLAN.md): Muse Ember 1.1 high/xhigh are their own configurations beside max;
+    # Claude Opus 5.6 (5 efforts) and Sonnet 5.6 (4) enter as families ranked at several efforts (O33).
+    "Muse Ember 1.1": ("muse-ember-1-1", "muse-ember-1-1-high", "muse-ember-1-1-xhigh"),
+    "Opus 5.6": ("claude-opus-5-6", "claude-opus-5-6-xhigh", "claude-opus-5-6-high", "claude-opus-5-6-medium", "claude-opus-5-6-low"),
+    "Sonnet 5.6": ("claude-sonnet-5-6", "claude-sonnet-5-6-high", "claude-sonnet-5-6-medium", "claude-sonnet-5-6-low"),
     "Tencent Hy4 Flash": ("tencent-hy4-flash",),
     "Hy4 Flash": ("tencent-hy4-flash",),  # tbench.ai's own base name for the same model
 }

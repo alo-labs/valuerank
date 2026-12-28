@@ -1,0 +1,152 @@
+<!doctype html><html lang="en" dir="ltr" data-app-language="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0,viewport-fit=cover" /><meta name="color-scheme" content="light dark" /><title>X</title><meta property="csp-nonce" content="ZALx/+MnwrC6bBTodQMOyQ==" /><meta name="twitter-site-verification" content="a5o+nppDfv+mzeT7xDn8dFgnajxkPlEZ6N4Ll0Q/5Ug6UPNo9wpOHtn5AMnazo4U" /><style id="loading-x-anim-css">.r-24lc0{position:absolute;visibility:hidden;top:0;width:50px;pointer-events:none}
+.r-24lc0.loaded{visibility:visible;top:50vh;width:50px}</style><script nonce="ZALx/+MnwrC6bBTodQMOyQ==">!function(){var root=document.documentElement;var stored=null;try{stored=JSON.parse(localStorage.getItem("settings.accessibility"))}catch(e){}var system=false;try{system=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}if(stored&&stored.highContrastEnabled===true)root.dataset.highContrast='true';if((stored&&stored.reducedMotionEnabled===true)||system)root.dataset.reduceMotion='true'}();!function(){try{var prefs=JSON.parse(localStorage.getItem('xweb.display')||'{}')||{};var root=document.documentElement;if(["yellow500","magenta500","purple500","orange500","green500"].indexOf(prefs.color)>-1)root.dataset.accent=prefs.color;if(["xSmall","small","large","xLarge"].indexOf(prefs.scale)>-1)root.dataset.fontScale=prefs.scale;if(prefs.sidebarLabelsLocked===true)root.dataset.sidebarLabelsLocked='true'}catch(e){}}();;!function(){var root=document.documentElement;function apply(){var match=document.cookie.match(/(?:^|; )night_mode=([^;]*)/);var value=match&&decodeURIComponent(match[1]);var dark=false;try{dark=window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}var theme=value==='0'?'light':value==='1'||value==='2'?'dark':dark?'dark':'light';if(root.dataset.theme!==theme)root.dataset.theme=theme;var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',theme==='dark'?'#000000':'#FFFFFF');}apply();try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply)}catch(e){}}();</script><link rel="preconnect" href="https://api.x.com" /><link rel="preconnect" href="https://api.x.com" crossorigin="anonymous" /><link rel="modulepreload" href="https://abs.twimg.com/x-web/x-web/entry-client-logged-out-c485892a5085c.js" nonce="ZALx/+MnwrC6bBTodQMOyQ==" crossorigin="" fetchpriority="high" /><script nonce="ZALx/+MnwrC6bBTodQMOyQ==">(()=>{
+const auth={"Authorization":"Bearer AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA"};
+const c={};
+for(const pair of document.cookie.split(';')){
+const i=pair.indexOf('=');
+if(i<1)continue;
+const n=pair.slice(0,i).trim(),v=pair.slice(i+1).trim();
+if(n&&v)c[n]??=v
+}
+if(c.dtab_local)return;
+const {gt,ct0}=c;
+const requests={};
+requests.guestToken=gt?Promise.resolve(gt):(async()=>{
+try{
+const response=await fetch("https://api.x.com/1.1/guest/activate.json",{method:'POST',headers:auth,signal:AbortSignal.timeout(5000)});
+if(!response.ok){
+requests.guestTokenActivationFailure='http_'+response.status;
+return
+}
+try{
+const token=(await response.json())?.guest_token;
+if(typeof token==='string'&&token)return token
+}catch{}
+requests.guestTokenActivationFailure='no_token_in_body'
+}catch(error){
+const name=error?.name;
+if(name==='TimeoutError')requests.guestTokenActivationFailure='timeout';
+else if(name==='AbortError')requests.guestTokenActivationFailure='aborted';
+else if(name)requests.guestTokenActivationFailure=name.toLowerCase()
+}
+})();
+requests.settings=requests.guestToken.then(async token=>{
+if(!token)return;
+const headers={...auth,'x-guest-token':token,'x-twitter-client-language':"en"};
+if(ct0)headers['x-csrf-token']=ct0;
+const controller=new AbortController();
+const headersTimeout=setTimeout(()=>controller.abort(),10000);
+const bodyTimeout=setTimeout(()=>controller.abort(),30000);
+try{
+const response=await fetch("https://api.x.com/1.1/help/settings.json?include_zero_rate=true\u0026feature_set_token=2141675ba3bfc0563a972fa2c8d6b75b76b0ade2",{credentials:'include',headers,signal:controller.signal});
+clearTimeout(headersTimeout);
+if(!response.ok)return;
+return await response.json()
+}catch{}
+finally{
+clearTimeout(headersTimeout);
+clearTimeout(bodyTimeout)
+}
+}).catch(()=>{});
+document.addEventListener('x-web:early-boot-requests',event=>event.detail(requests),{once:true})
+})()</script><link rel="stylesheet" href="https://abs.twimg.com/x-web/x-web/assets/styles-c6916cf78cd2b.css" crossorigin="" /><style>:root{background-color:#fff}:root[data-theme="dark"]{background-color:#000}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){background-color:#000}}</style><style>:root:not([data-rendered])::before{content:"";position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m21.62 21.5-7.47-10.9 6.97-8.1H18.7l-5.62 6.54L8.6 2.5H2.48L9.68 13l-7.3 8.5H4.8l5.96-6.93 4.76 6.93zM7.8 4.03l10.93 15.94H16.3L5.38 4.03z'/%3E%3C/svg%3E") center/72px no-repeat}:root:not([data-rendered])[data-theme="dark"]::before{filter:invert(1)}@media (prefers-color-scheme:dark){:root:not([data-rendered]):not([data-theme="light"]):not([data-theme="dark"])::before{filter:invert(1)}}</style><noscript><style>:root:not([data-rendered])::before{content:none}</style></noscript><script nonce="ZALx/+MnwrC6bBTodQMOyQ==">window.__INITIAL_DATA__={"appMetadata":{"appEnvironment":"prod","appVersion":"390c46cc95cd3681e48df6161e4ba09f2513122b","canAccessXMoney":false,"country":"AU","hasMultiAccountSession":false,"isLiteHost":false,"isTwoffice":false,"observabilityEnvironment":"production"},"isSsrDisabled":true,"hasStaticLandingShell":false,"routeChunkHrefs":[]};</script><script nonce="ZALx/+MnwrC6bBTodQMOyQ==">!function(){var stylesheetHref="https://abs.twimg.com/x-web/x-web/assets/styles-c6916cf78cd2b.css",entryHref="https://abs.twimg.com/x-web/x-web/entry-client-logged-out-c485892a5085c.js";function report(name){if(document.visibilityState==='hidden')return;var timeout=setTimeout(function(){removeEventListener('pagehide',onPageLeave);document.removeEventListener('visibilitychange',onPageLeave);new Image().src='/i/jot/scripts/load_failure?failedScript='+name},3000);function onPageLeave(event){if(event.type==='pagehide'||document.visibilityState==='hidden'){clearTimeout(timeout);removeEventListener('pagehide',onPageLeave);document.removeEventListener('visibilitychange',onPageLeave)}}addEventListener('pagehide',onPageLeave);document.addEventListener('visibilitychange',onPageLeave)}function inject(){performance.mark("x-web:entry-injected");var script=document.createElement('script');script.type='module';script.setAttribute('async','');script.src=entryHref;script.onerror=function(){report("entry-client-logged-out")};document.head.appendChild(script)}function onSheet(event){var target=event.target;if(!target||target.tagName!=='LINK'||target.getAttribute('href')!==stylesheetHref||target.getAttribute('rel')!=='stylesheet')return;document.removeEventListener('load',onSheet,true);document.removeEventListener('error',onSheet,true);if(event.type==='error')report('styles');inject()}var links=document.getElementsByTagName('link');for(var i=0;i<links.length;i++){if(links[i].getAttribute('href')===stylesheetHref&&links[i].getAttribute('rel')==='stylesheet'){inject();return}}document.addEventListener('load',onSheet,true);document.addEventListener('error',onSheet,true)}()</script></head><body><div id="loading-x-anim-svgs"><svg viewBox="0 0 24 24" id="loading-x-anim-0" aria-hidden="true" class="r-1p0dtai r-13gxpu9 r-4qtqp9 r-yyyyoo r-wy61xf r-1d2f490 r-24lc0 r-ywje51 r-dnmrzs r-u8s1d r-zchlnj r-1plcrui r-ipm5af r-lrvibr r-1blnp2b"><g><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path><path d="M 10,30 C 106,80 93,92 138,14 h 254 s 25,92 231,63 C 117,28 139,65 19,208 h 228 s 182,161 86,64 C 199,244 90,130 46,255 h 230 s 177,108 79,229 C 243,29 248,206 242,111 h 60 s 57,14 144,209 C 243,62 200,234 166,6 h 140 s 230,56 83,160 C 114,163 105,238 48,197 h 123 s 40,136 165,137 C 185,132 145,41 166,238 h 115 s 161,57 36,222 C 199,11 148,81 234,121 h 238 s 142,195 51,2 C 113,23 101,96 4,255 h 27 s 250,151 169,219 C 114,127 70,54 197,239 h 69 s 254,169 111,98 C 67,125 243,86 160,234 h 162 s 173,5 196,129 C 233,254 169,70 92,145 h 111 s 161,184 253,17 C 209,65 35,193 147,155 h 246 s 189,121 29,83 C 201,203 8,81 180,174 h 164 s 27,222 222,114 C 163,233 205,149 76,158 h 213 s 95,37 240,123 C 152,1 250,172 154,53 h 244 s 64,132 225,118" fill="#1d9bf008"></path></g></svg><svg viewBox="0 0 24 24" id="loading-x-anim-1" aria-hidden="true" class="r-1p0dtai r-13gxpu9 r-4qtqp9 r-yyyyoo r-wy61xf r-1d2f490 r-24lc0 r-ywje51 r-dnmrzs r-u8s1d r-zchlnj r-1plcrui r-ipm5af r-lrvibr r-1blnp2b"><g><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path><path d="M 10,30 C 170,109 114,97 43,147 h 174 s 244,230 250,28 C 119,209 238,91 28,88 h 157 s 246,171 150,2 C 113,21 17,26 99,95 h 5 s 158,57 176,222 C 28,160 78,252 235,41 h 38 s 170,49 127,55 C 60,23 253,118 204,5 h 71 s 31,109 171,178 C 42,198 172,39 125,11 h 146 s 57,111 28,197 C 87,192 133,102 202,11 h 81 s 36,224 208,3 C 133,254 73,2 54,185 h 107 s 179,237 229,39 C 156,20 206,10 144,32 h 108 s 106,44 35,6 C 252,188 190,4 174,57 h 18 s 2,178 175,42 C 235,185 13,242 143,219 h 176 s 121,233 167,240 C 141,250 74,80 59,21 h 29 s 112,197 116,114 C 125,92 152,2 149,194 h 57 s 10,40 61,197 C 211,241 70,11 62,236 h 55 s 43,120 68,52 C 187,40 78,1 93,200 h 243 s 186,214 49,121 C 154,11 188,170 68,172 h 200 s 76,226 230,109" fill="#1d9bf008"></path></g></svg><svg viewBox="0 0 24 24" id="loading-x-anim-2" aria-hidden="true" class="r-1p0dtai r-13gxpu9 r-4qtqp9 r-yyyyoo r-wy61xf r-1d2f490 r-24lc0 r-ywje51 r-dnmrzs r-u8s1d r-zchlnj r-1plcrui r-ipm5af r-lrvibr r-1blnp2b"><g><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path><path d="M 10,30 C 88,218 179,218 169,153 h 18 s 178,208 155,106 C 55,218 28,109 197,228 h 187 s 196,38 110,52 C 188,214 227,53 44,27 h 205 s 214,140 188,68 C 136,94 60,56 164,152 h 56 s 12,17 218,75 C 61,223 159,235 71,200 h 121 s 13,185 30,86 C 220,133 119,129 119,148 h 102 s 39,215 83,143 C 121,34 66,11 113,104 h 207 s 187,113 252,97 C 144,8 77,28 72,220 h 220 s 167,21 247,81 C 181,242 8,187 107,210 h 7 s 8,252 40,31 C 196,123 120,224 67,18 h 127 s 92,232 210,253 C 234,19 130,250 193,121 h 233 s 29,58 197,29 C 21,125 118,248 137,138 h 162 s 16,37 81,19 C 185,124 177,248 129,215 h 31 s 27,64 168,185 C 239,222 26,75 80,16 h 74 s 2,97 172,31 C 207,130 86,14 33,32 h 229 s 4,159 125,135 C 38,88 89,169 72,48 h 166 s 157,121 235,90" fill="#1d9bf008"></path></g></svg><svg viewBox="0 0 24 24" id="loading-x-anim-3" aria-hidden="true" class="r-1p0dtai r-13gxpu9 r-4qtqp9 r-yyyyoo r-wy61xf r-1d2f490 r-24lc0 r-ywje51 r-dnmrzs r-u8s1d r-zchlnj r-1plcrui r-ipm5af r-lrvibr r-1blnp2b"><g><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path><path d="M 10,30 C 43,105 100,178 183,27 h 215 s 93,54 110,213 C 248,66 194,57 227,29 h 204 s 97,186 187,46 C 44,233 237,226 100,225 h 109 s 66,230 59,168 C 21,22 153,73 46,216 h 150 s 11,86 174,213 C 163,222 40,242 12,92 h 80 s 183,17 35,10 C 81,57 16,152 28,78 h 75 s 23,33 73,128 C 36,79 255,151 222,194 h 45 s 181,248 248,135 C 129,95 142,45 236,148 h 119 s 86,135 117,15 C 1,254 148,31 114,157 h 102 s 102,170 192,36 C 10,251 10,36 160,68 h 89 s 240,215 113,12 C 190,215 36,16 33,236 h 9 s 77,190 224,245 C 76,218 181,136 107,214 h 131 s 66,63 9,11 C 154,251 87,89 34,241 h 111 s 6,134 196,176 C 211,161 191,75 55,83 h 125 s 61,216 170,203 C 136,176 20,122 43,155 h 16 s 187,207 68,31 C 181,65 57,151 223,143 h 103 s 243,7 207,50" fill="#1d9bf008"></path></g></svg></div><noscript>
+      <style>
+        body {
+          -ms-overflow-style: scrollbar;
+          overflow-y: scroll;
+          overscroll-behavior-y: none;
+        }
+
+        .errorContainer {
+          background-color: #fff;
+          color: #0f1419;
+          max-width: 600px;
+          margin: 0 auto;
+          padding: 10%;
+          font-family: Helvetica, sans-serif;
+          font-size: 16px;
+        }
+
+        .errorButton {
+          margin: 3em 0;
+        }
+
+        .errorButton a {
+          background: #1da1f2;
+          border-radius: 2.5em;
+          color: white;
+          padding: 1em 2em;
+          text-decoration: none;
+        }
+
+        .errorButton a:hover,
+        .errorButton a:focus {
+          background: rgb(26, 145, 218);
+        }
+
+        .errorFooter {
+          color: #657786;
+          font-size: 80%;
+          line-height: 1.5;
+          padding: 1em 0;
+        }
+
+        .errorFooter a,
+        .errorFooter a:visited {
+          color: #657786;
+          text-decoration: none;
+          padding-right: 1em;
+        }
+
+        .errorFooter a:hover,
+        .errorFooter a:active {
+          text-decoration: underline;
+        }
+
+        #root {
+          display: none !important;
+        }
+        body {
+          background-color: #fff !important;
+        }
+      </style>
+      <div class="errorContainer" lang="en" dir="ltr">
+        <svg
+          role="img"
+          aria-label="X logo"
+          width="48"
+          height="48"
+          viewBox="0 0 128 128"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M86.8918 28.25H99.0219L72.5243 58.5334L103.698 99.75H79.285L60.1647 74.7536L38.2929 99.75H26.1627L54.5069 67.3565L24.5938 28.25H49.6199L66.9004 51.0974L86.8918 28.25ZM82.6337 92.4904H89.3555L45.9716 35.1301H38.7584L82.6337 92.4904Z"
+            fill="black"
+          />
+        </svg>
+        <h1>JavaScript is not available.</h1>
+        <p>
+          We’ve detected that JavaScript is disabled in this browser. Please
+          enable JavaScript or switch to a supported browser to continue using
+          x.com. You can see a list of supported browsers in our Help Center.
+        </p>
+        <p class="errorButton">
+          <a href="https://help.x.com/using-x/x-supported-browsers"
+            >Help Center</a
+          >
+        </p>
+        <p class="errorFooter">
+          <a href="https://x.com/tos">Terms of Service</a>
+          <a href="https://x.com/privacy">Privacy Policy</a>
+          <a href="https://support.x.com/articles/20170514">Cookie Policy</a>
+          <a href="https://legal.x.com/imprint.html">Imprint</a>
+          <a
+            href="https://business.x.com/help/troubleshooting/how-twitter-ads-work.html?ref=web-twc-ao-gbl-adsinfo&utm_source=twc&utm_medium=web&utm_campaign=ao&utm_content=adsinfo"
+            >Ads Info</a
+          >
+          © 2026 X Corp.
+        </p>
+      </div></noscript
+    ></body></html>

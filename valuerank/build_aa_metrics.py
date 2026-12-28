@@ -5,7 +5,7 @@ The public model pages contain the current model record in an escaped JSON
 payload.  The older v1.3 extractor searched visible labels and consequently
 mistook benchmark versions (for example, ``v2.1``) for scores.  This script
 decodes the page's own full model object (see ``decode_page_model``) and keeps
-the v5.0 source components separate from ValueRank's own score dimensions.
+the v5.1.1 source components separate from ValueRank's own score dimensions.
 """
 
 from __future__ import annotations
@@ -27,15 +27,19 @@ SNAPSHOT_PATH = AA_DIR / "aa_v432_snapshot.json"
 OUTPUT_PATH = DATA / "aa_metrics.json"
 COVERAGE_PATH = DATA / "coverage_matrix.json"
 
-# AA Intelligence Index v5.0's evaluations and weights (AA's Intelligence Benchmarking methodology, read 2026-10-30; O132).
+# AA Intelligence Index v5.1.1's evaluations and weights (AA's Intelligence Benchmarking methodology, read 2026-10-30; O132;
+# v5.1.1 from the 2026-12-26 pages). Field renames (E367-E369): AutomationBench-AA v1.5 reads `automationbenchPartialScore`
+# only; FrontierCode 2.0 reads `frontiercode20` first, then the old `frontierCode20` (the bare `frontiercode` field,
+# FrontierCode 1.x, is never read); FrontierPhysics reads `frontierphysics`. CritPt v2's `critptAgenticHard` stays in
+# the metrics output as raw, unscored data (like GDPval-AA under O220) and is not a primary evaluation.
 PRIMARY_EVALUATIONS = [
     {"key": "briefcaseElo", "label": "AA-Briefcase", "aaKey": "briefcaseBreakdown.overall.elo", "weightPct": 15},
-    {"key": "automationBenchAA", "label": "AutomationBench-AA", "aaKey": "automationBenchPartialScore", "weightPct": 5},
+    {"key": "automationBenchAA", "label": "AutomationBench-AA", "aaKey": "automationbenchPartialScore", "weightPct": 5},
     {"key": "gdpPdfAllPass", "label": "GDP.pdf", "aaKey": "gdpPdfAllPass", "weightPct": 5},
-    {"key": "frontierCode20", "label": "FrontierCode 2.0", "aaKey": "frontierCode20", "weightPct": 15},
+    {"key": "frontierCode20", "label": "FrontierCode 2.0", "aaKey": "frontiercode20", "weightPct": 15},
     {"key": "terminalBenchV41", "label": "Terminal-Bench 4.1 (AA evaluation)", "aaKey": "terminalBench41", "weightPct": 10},
     {"key": "terminalBenchScience", "label": "Terminal-Bench-Science 0.1", "aaKey": "terminalBenchScience", "weightPct": 15},
-    {"key": "critptV2Hard", "label": "CritPt v2 (hard subset)", "aaKey": "critptAgenticHard", "weightPct": 10},
+    {"key": "frontierPhysics", "label": "FrontierPhysics", "aaKey": "frontierphysics", "weightPct": 10},
     {"key": "omniAccuracy", "label": "AA-Omniscience v1.1 Accuracy", "aaKey": "omniscienceBreakdown.accuracy", "weightPct": 10},
     {
         "key": "omniNonHallucination",
@@ -57,7 +61,7 @@ ADDITIONAL_FIELDS = [
 ]
 
 # These fields are exposed by the page when available, but are not part of the
-# current v5.0 weighted index. They are retained for auditability/coverage.
+# current v5.1.1 weighted index. They are retained for auditability/coverage.
 SUPPLEMENTAL_FIELDS = [
     "mlcrOverall",
     "harveyLab",
@@ -66,7 +70,7 @@ SUPPLEMENTAL_FIELDS = [
     "livecodebench",
     "aime25",
     "analystAgent",
-    "automationBenchPartialScore",
+    "automationbenchPartialScore",
     "enterpriseOpsGym",
     "itBenchSre",
     "briefcaseRubricPassRate",
@@ -249,6 +253,15 @@ def clean_number(value):
     return None
 
 
+def frontiercode20_value(page: dict):
+    """FrontierCode 2.0 page value (E369): ``frontiercode20`` first, falling back to the pre-rename
+    ``frontierCode20`` when the new field is absent or None — mirroring ``value_v3.aa_fraction_leaves``.
+    The bare ``frontiercode`` field (FrontierCode 1.x) is never read."""
+
+    value = page.get("frontiercode20")
+    return page.get("frontierCode20") if value is None else value
+
+
 def main() -> int:
     mapping = {item["id"]: item for item in json.loads(MAPPING_PATH.read_text())}
     extracted = json.loads(EXTRACT_PATH.read_text())
@@ -299,15 +312,16 @@ def main() -> int:
             ),
             "intelligenceIndex": clean_number(current.get("intelligenceIndex")),
             "gdpvalV21": clean_number(current.get("gdpval")),
-            "automationBenchAA": clean_number(current.get("automationBenchPartialScore")),
+            "automationBenchAA": clean_number(current.get("automationbenchPartialScore")),
             "terminalBenchV41": clean_number(current.get("terminalBench41", current.get("terminalbench41"))),
-            "frontierCode20": clean_number(current.get("frontierCode20")),
+            "frontierCode20": clean_number(frontiercode20_value(current)),
             "terminalBenchScience": clean_number(current.get("terminalBenchScience")),
             "gdpPdfAllPass": clean_number(current.get("gdpPdfAllPass")),
             "aaLcr": clean_number(current.get("lcr")),
             "hleDiamond": clean_number(current.get("hleDiamond")),
             "gpqaDiamond": clean_number(current.get("gpqa")),
-            "critptV2Hard": clean_number(current.get("critptAgenticHard")),
+            "frontierPhysics": clean_number(current.get("frontierphysics")),
+            "critptV2Hard": clean_number(current.get("critptAgenticHard")),  # E367: raw, unscored; never a primary evaluation
             "omniAccuracy": clean_number(
                 current.get("omniscienceAccuracy", breakdown.get("accuracy"))
             ),
@@ -358,7 +372,7 @@ def main() -> int:
         ]
         for claim in model_claims:
             key = claim.get("componentKey") or claim.get("component")
-            exact_version = claim.get("benchmarkVersion") == "Artificial Analysis Intelligence Index v5.0"
+            exact_version = claim.get("benchmarkVersion") == "Artificial Analysis Intelligence Index v5.1.1"
             exact_variant = claim.get("providerVariant") == selected_variant
             if (
                 key in metrics
@@ -473,7 +487,7 @@ def main() -> int:
         "schemaVersion": "v1.6",
         "source": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
         "observedAt": observed_at,
-        "benchmarkVersion": "Artificial Analysis Intelligence Index v5.0",
+        "benchmarkVersion": "Artificial Analysis Intelligence Index v5.1.1",
         "sourceSnapshot": str(SNAPSHOT_PATH.relative_to(ROOT)) if snapshot else None,
         "primaryEvaluations": PRIMARY_EVALUATIONS,
         "additionalFields": ADDITIONAL_FIELDS,
@@ -490,7 +504,7 @@ def main() -> int:
         "providerClaimPolicy": claim_document.get("policy"),
         "fields": coverage,
         "sourceSnapshot": str(SNAPSHOT_PATH.relative_to(ROOT)) if snapshot else None,
-        "note": "Missing values are preserved as null. Provider claims are separately source-typed and only eligible when benchmark version and evaluated model variant match; no legacy-version value is substituted into v5.0 components.",
+        "note": "Missing values are preserved as null. Provider claims are separately source-typed and only eligible when benchmark version and evaluated model variant match; no legacy-version value is substituted into v5.1.1 components.",
     }
     OUTPUT_PATH.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n")
     COVERAGE_PATH.write_text(json.dumps(coverage_output, indent=2, ensure_ascii=False) + "\n")

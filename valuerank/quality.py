@@ -57,10 +57,12 @@ COMMON_LEAVES = (
     # LiveBench instruction following is retired (owner decision O26): Omniscience takes the group's 10%.
     Leaf("omniscience", "AA-Omniscience v1.1", "reliability", 10.0, "aa"),
     # O136 (2026-10-30): AA Intelligence Index v5 replaced HLE, SciCode and CritPt; each slot takes its successor (SciCode's
-    # goes to Terminal-Bench-Science). O220: AA-LCR's 5 points are split equally over the three.
+    # goes to Terminal-Bench-Science). O220: AA-LCR's 5 points are split equally over the three. E367 (2026-12-27):
+    # FrontierPhysics succeeds CritPt v2 (hard) in this slot at the same weight, under the new key; CritPt v2 stays
+    # in the raw AA data, unscored.
     Leaf("hle", "HLE-Diamond", "knowledge", 10.0 / 3.0, "aa"),
     Leaf("tbScience", "Terminal-Bench-Science 0.1", "knowledge", 10.0 / 3.0, "aa"),
-    Leaf("critpt", "CritPt v2 (hard subset)", "knowledge", 10.0 / 3.0, "aa"),
+    Leaf("frontierPhysics", "FrontierPhysics", "knowledge", 10.0 / 3.0, "aa"),
 )
 # O230 (2026-12-08): VulcanBench Frontier v4, a software-engineering leaf in every ranking, read from the archived v4 board
 # (archived 2026-12-05 when Frontier v5 launched; its last update 2026-11-24 stays as published). O231: Argo-Bench, a
@@ -73,7 +75,7 @@ ARGO = "argoBench"
 # leaf set (O36, O52). The max-effort ranking adds LiveBench 2.0 Overall (O61, 2026-10-23; O67, 2026-10-25: LiveBench's
 # weighted Overall of its seven categories from the 2026-10-23 release, all needed in the SDLC, weighted no lower than any single AA leaf, tying FrontierCode) and two Vals boards, run at each vendor's top effort (both
 # since dropped: Code Migration by O221, Vibe Code Bench by O225);
-# the AI Coding Daily ranking adds AI Coding Daily (its bug-finding column excluded: it overlaps Bug Hunt). O49 dropped
+# the AI Coding Daily ranking adds AI Coding Daily (80 points, O236; its sixth project column and the consistency penalty excluded). O49 dropped
 # DeepSWE; software engineering stays 60% of quality in both. O136: FrontierCode is version 2.0, the v5 Index's.
 TRACKS = {
     # O221 (2026-12-02): Vals Code Migration v1.1 (6) leaves the max-effort ranking (Vals has not run GPT-6.2, GPT-6.1 Terra,
@@ -323,7 +325,7 @@ LEAF_DOMAINS = {
     "omniscience": ("AA Omniscience Index", -100.0, 100.0),
     "hle": ("fraction", 0.0, 1.0),
     "tbScience": ("fraction", 0.0, 1.0),
-    "critpt": ("fraction", 0.0, 1.0),
+    "frontierPhysics": ("fraction", 0.0, 1.0),
     "livebench2Overall": ("percent", 0.0, 100.0),
     "aiCodingDaily": ("points of 80", 0.0, AICD_POINTS),
     "vulcanBench": ("percent", 0.0, 100.0),

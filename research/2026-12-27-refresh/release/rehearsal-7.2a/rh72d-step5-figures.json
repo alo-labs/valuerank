@@ -1,0 +1,959 @@
+{
+  "pin": "2026-12-28T00:30:00Z",
+  "sourceCommit": "d5178b1b",
+  "observedAt": "2026-12-28T00:30:00Z",
+  "version": "v3.14.0",
+  "publishDate": "December 28, 2026",
+  "releaseHold": {
+    "hold": false,
+    "heldRankings": []
+  },
+  "rankings": {
+    "common": {
+      "anchorVersion": "v3-2026-12-28-a15-common",
+      "mainWorkload": "9c122a3ecb672aae",
+      "ranked": 20,
+      "rankedIds": [
+        "gemini-4-neon-high",
+        "gemini-4-neon",
+        "claude-fable-5-2",
+        "gpt-6.2-sol",
+        "gpt-6.2-sol-high",
+        "gpt-6.2-sol-xhigh",
+        "claude-fable-5-2-xhigh",
+        "gemini-4-neon-medium",
+        "claude-fable-5-2-high",
+        "gpt-6.2-sol-medium",
+        "muse-ember-1-1",
+        "gpt-6.1-terra-xhigh",
+        "muse-ember-1-1-high",
+        "gpt-6.2-sol-low",
+        "muse-ember-1-1-xhigh",
+        "gpt-6.1-terra-high",
+        "gpt-6.1-terra-medium",
+        "gpt-6-luna-high",
+        "gpt-6-luna-low",
+        "gpt-6-luna-medium"
+      ],
+      "listedIndicative": 21,
+      "incompleteEvidence": 21,
+      "cohort": 41,
+      "rankingCoverage": {
+        "ranked": 20,
+        "cohort": 41,
+        "share": 0.4878048780487805,
+        "previousShare": 0.7631578947368421,
+        "flag": "ranks a smaller share of its cohort than the previous release (O166; informational, no hold)",
+        "status": "dropped (the cohort changed from 38 to 41 configurations, so the shares are of different cohorts)",
+        "previousRanked": 29,
+        "previousCohort": 38,
+        "previousVersion": "v3.13.0"
+      },
+      "labelGate": null,
+      "gatesHold": false,
+      "clipEnriched": {
+        "api": [
+          {
+            "workload": "9c122a3ecb672aae",
+            "basis": "api",
+            "rowsCounted": 17,
+            "rowsBeyondAnchorsInGate": 0,
+            "clipped": [],
+            "maxBeyondFactorInGate": 1.0,
+            "allowance": 1.7000000000000002,
+            "beyondFactorLimit": [],
+            "hold": false,
+            "remedy": null,
+            "outsideGateAssumedPlan": null,
+            "valuationOutsideGate": [
+              {
+                "row": "claude-fable-5-2",
+                "reason": "valuation basis unverified",
+                "costUsd": 17359.502208987462,
+                "currentTariffCostUsd": null,
+                "side": "above",
+                "beyondFactor": 2.266090159930984,
+                "exceedsFactorLimit": true,
+                "unclippedCostScore": -9.6991886834235,
+                "unclippedValue": 44.88700744377309,
+                "unclippedRank": 14,
+                "clippedRank": 10
+              },
+              {
+                "row": "claude-fable-5-2-high",
+                "reason": "valuation basis unverified",
+                "costUsd": 5600.013213131284,
+                "currentTariffCostUsd": null,
+                "side": "inside",
+                "beyondFactor": 1.0,
+                "exceedsFactorLimit": false,
+                "unclippedCostScore": 3.7147856875792704,
+                "unclippedValue": 45.02474746722852,
+                "unclippedRank": 13,
+                "clippedRank": 13
+              },
+              {
+                "row": "claude-fable-5-2-xhigh",
+                "reason": "valuation basis unverified",
+                "costUsd": 9423.643026345871,
+                "currentTariffCostUsd": null,
+                "side": "above",
+                "beyondFactor": 1.2301519061790076,
+                "exceedsFactorLimit": false,
+                "unclippedCostScore": -2.4559044821372127,
+                "unclippedValue": 44.27877500278319,
+                "unclippedRank": 15,
+                "clippedRank": 14
+              }
+            ],
+            "valuationOutsideBeyondCount": 2,
+            "valuationOutsideMaxBeyondFactor": 2.266090159930984,
+            "anchorsLow": 1.6645709772129564,
+            "anchorsHigh": 7660.552309849913
+          }
+        ],
+        "plan": [
+          {
+            "workload": "9c122a3ecb672aae",
+            "basis": "plan",
+            "rowsCounted": 9,
+            "rowsBeyondAnchorsInGate": 0,
+            "clipped": [],
+            "maxBeyondFactorInGate": 1.0,
+            "allowance": 1.0,
+            "beyondFactorLimit": [],
+            "hold": false,
+            "remedy": null,
+            "outsideGateAssumedPlan": [
+              "claude-fable-5-2-high@claude-max-20x",
+              "claude-fable-5-2-xhigh@claude-max-20x",
+              "claude-fable-5-2@claude-max-20x",
+              "gpt-6-luna-high@chatgpt-pro-500",
+              "gpt-6-luna-low@chatgpt-pro-500",
+              "gpt-6-luna-medium@chatgpt-pro-500",
+              "gpt-6.1-terra-high@chatgpt-pro-500",
+              "gpt-6.1-terra-medium@chatgpt-pro-500",
+              "gpt-6.1-terra-xhigh@chatgpt-pro-500",
+              "muse-ember-1-1-high@muse-code-power",
+              "muse-ember-1-1-xhigh@muse-code-power"
+            ],
+            "valuationOutsideGate": [
+              {
+                "row": "claude-fable-5-2-high@claude-max-20x",
+                "reason": "valuation basis unverified",
+                "costUsd": 130.93320582490725,
+                "currentTariffCostUsd": null,
+                "side": "inside",
+                "beyondFactor": 1.0,
+                "exceedsFactorLimit": false,
+                "unclippedCostScore": 15.199154825309618,
+                "unclippedValue": 47.89583975166111,
+                "unclippedRank": 12,
+                "clippedRank": 12
+              },
+              {
+                "row": "claude-fable-5-2-xhigh@claude-max-20x",
+                "reason": "valuation basis unverified",
+                "costUsd": 220.33301441070543,
+                "currentTariffCostUsd": null,
+                "side": "inside",
+                "beyondFactor": 1.0,
+                "exceedsFactorLimit": false,
+                "unclippedCostScore": 4.501193998316903,
+                "unclippedValue": 46.01804962289672,
+                "unclippedRank": 17,
+                "clippedRank": 17
+              },
+              {
+                "row": "claude-fable-5-2@claude-max-20x",
+                "reason": "valuation basis unverified",
+                "costUsd": 405.8803415709016,
+                "currentTariffCostUsd": null,
+                "side": "above",
+                "beyondFactor": 1.479843684122751,
+                "exceedsFactorLimit": false,
+                "unclippedCostScore": -8.056294469410876,
+                "unclippedValue": 45.29773099727625,
+                "unclippedRank": 17,
+                "clippedRank": 14
+              }
+            ],
+            "valuationOutsideBeyondCount": 1,
+            "valuationOutsideMaxBeyondFactor": 1.479843684122751,
+            "anchorsLow": 2.1152013568794876,
+            "anchorsHigh": 274.2724423704973
+          }
+        ]
+      },
+      "manifestRelevant": [
+        {
+          "rule": "clip gate (E20)",
+          "status": "passed",
+          "detail": "no anchor-eligible row exceeds the clipping allowance (E380: valuation-outside rows are outside G and never hold; see valuationOutsideGate)"
+        },
+        {
+          "rule": "valuation outside gate (E380)",
+          "status": "fired",
+          "detail": "valuation-outside rows beyond an anchor on api: claude-fable-5-2, claude-fable-5-2-xhigh (2 beyond; allowance max(1, 10% of 20 ranked rows on the basis) = 2); clipped and unclipped ranks differ for: claude-fable-5-2, claude-fable-5-2-xhigh; informational review only (E380), never holds a release"
+        },
+        {
+          "rule": "valuation-basis gate (E170)",
+          "status": "fired",
+          "detail": "rows outside the scored valuation outcomes: claude-fable-5-2, claude-fable-5-2-high, claude-fable-5-2-xhigh"
+        }
+      ],
+      "admission": {
+        "components": {
+          "coding-agent-index": {
+            "admitted": false,
+            "covered": 11,
+            "available": 11,
+            "ranked": 20
+          },
+          "itbench-aa": {
+            "admitted": false,
+            "covered": 0,
+            "available": 0,
+            "ranked": 20
+          },
+          "aa-briefcase": {
+            "admitted": true,
+            "covered": 20,
+            "available": 20,
+            "ranked": 20
+          },
+          "gdp-pdf": {
+            "admitted": true,
+            "covered": 20,
+            "available": 20,
+            "ranked": 20
+          },
+          "automationbench-aa": {
+            "admitted": true,
+            "covered": 20,
+            "available": 20,
+            "ranked": 20
+          },
+          "terminalbench-4-1": {
+            "admitted": true,
+            "covered": 20,
+            "available": 20,
+            "ranked": 20
+          },
+          "frontiercode-2-0": {
+            "admitted": true,
+            "covered": 20,
+            "available": 20,
+            "ranked": 20
+          },
+          "terminal-bench-science": {
+            "admitted": true,
+            "covered": 20,
+            "available": 20,
+            "ranked": 20
+          }
+        },
+        "admitted": [
+          "aa-briefcase",
+          "gdp-pdf",
+          "automationbench-aa",
+          "terminalbench-4-1",
+          "frontiercode-2-0",
+          "terminal-bench-science"
+        ],
+        "objective": [
+          6,
+          20
+        ],
+        "requiredPanelSize": 14,
+        "selectionRule": "maximise components, then panel size, then target order, over subsets with a complete-evidence panel of at least two-thirds"
+      },
+      "codingAgentIndexConfirmedComplete": 11,
+      "codingAgentIndexConfirmedCompleteIds": [
+        "gemini-4-neon-high",
+        "gemini-4-neon",
+        "claude-fable-5-2",
+        "gpt-6.2-sol",
+        "gpt-6.2-sol-high",
+        "gpt-6.2-sol-xhigh",
+        "claude-fable-5-2-xhigh",
+        "claude-fable-5-2-high",
+        "gpt-6.2-sol-medium",
+        "muse-ember-1-1",
+        "gpt-6.2-sol-low"
+      ],
+      "sixSdlcAllConfirmedComplete": 20,
+      "lifecycleFlaggedPlanRows": [
+        "gemini-4-neon-high@google-ai-pro",
+        "gemini-4-neon@google-ai-pro",
+        "gpt-6.2-sol@chatgpt-plus",
+        "gpt-6.2-sol-high@chatgpt-plus",
+        "gpt-6.2-sol-xhigh@chatgpt-plus",
+        "gemini-4-neon-medium@google-ai-pro",
+        "gpt-6.2-sol-medium@chatgpt-plus",
+        "gpt-6.1-terra-xhigh@chatgpt-pro-500",
+        "gpt-6.2-sol-low@chatgpt-plus",
+        "gpt-6.1-terra-high@chatgpt-pro-500",
+        "gpt-6.1-terra-medium@chatgpt-pro-500",
+        "gpt-6-luna-high@chatgpt-pro-500",
+        "gpt-6-luna-low@chatgpt-pro-500",
+        "gpt-6-luna-medium@chatgpt-pro-500"
+      ],
+      "planAllowanceCells": {
+        "total": 80,
+        "passing": 0,
+        "byStatus": {
+          "fails: 0 non-provisional report(s) in the current partition": 45,
+          "fails: a 5-hour figure never converts to a billing period (O82)": 30,
+          "fails: 1 non-provisional report(s) in the current partition": 5
+        },
+        "listed": 54
+      },
+      "planResearchCoverage": {
+        "cells": 44,
+        "uncovered": []
+      },
+      "droppedFromV3130": {
+        "gpt-6.2-astra-xhigh": {
+          "missing": [
+            "terminalBench",
+            "gdpPdf",
+            "automationBench",
+            "omniscience",
+            "hle",
+            "tbScience",
+            "frontierPhysics"
+          ]
+        },
+        "gpt-6.2-astra-high": {
+          "missing": [
+            "terminalBench",
+            "gdpPdf",
+            "automationBench",
+            "omniscience",
+            "hle",
+            "tbScience",
+            "frontierPhysics"
+          ]
+        },
+        "gpt-6.2-astra": {
+          "missing": [
+            "terminalBench",
+            "gdpPdf",
+            "automationBench",
+            "omniscience",
+            "hle",
+            "tbScience",
+            "frontierPhysics"
+          ]
+        },
+        "gpt-6.2-astra-medium": {
+          "missing": [
+            "terminalBench",
+            "gdpPdf",
+            "automationBench",
+            "omniscience",
+            "hle",
+            "tbScience",
+            "frontierPhysics"
+          ]
+        },
+        "claude-opus-5-5": "left cohort",
+        "gpt-6.1-sol": {
+          "missing": [
+            "gdpPdf",
+            "automationBench",
+            "omniscience",
+            "hle",
+            "tbScience",
+            "frontierPhysics"
+          ]
+        },
+        "gpt-6.1-sol-medium": "left cohort",
+        "gpt-6-luna-xhigh": "left cohort",
+        "claude-haiku-5-5": "left cohort",
+        "claude-haiku-5-5-medium": "left cohort",
+        "claude-haiku-5-5-low": "left cohort"
+      },
+      "gainedVsV3130": [
+        "muse-ember-1-1-high",
+        "muse-ember-1-1-xhigh"
+      ],
+      "aaStateReconciliationReconciled": 36,
+      "planMeasuredAnchorRefs": [
+        "gemini-4-neon-high@google-ai-pro",
+        "gemini-4-neon-medium@google-ai-pro",
+        "gemini-4-neon@google-ai-pro",
+        "gpt-6.2-sol-high@chatgpt-plus",
+        "gpt-6.2-sol-low@chatgpt-plus",
+        "gpt-6.2-sol-medium@chatgpt-plus",
+        "gpt-6.2-sol-xhigh@chatgpt-plus",
+        "gpt-6.2-sol@chatgpt-plus",
+        "muse-ember-1-1@muse-code-power"
+      ],
+      "apiAnchorRefs": [
+        "gemini-4-neon",
+        "gemini-4-neon-high",
+        "gemini-4-neon-medium",
+        "gpt-6-luna-high",
+        "gpt-6-luna-low",
+        "gpt-6-luna-medium",
+        "gpt-6.1-terra-high",
+        "gpt-6.1-terra-medium",
+        "gpt-6.1-terra-xhigh",
+        "gpt-6.2-sol",
+        "gpt-6.2-sol-high",
+        "gpt-6.2-sol-low",
+        "gpt-6.2-sol-medium",
+        "gpt-6.2-sol-xhigh",
+        "muse-ember-1-1",
+        "muse-ember-1-1-high",
+        "muse-ember-1-1-xhigh"
+      ],
+      "admittedMainWorkloadComponents": [
+        "aa-briefcase",
+        "gdp-pdf",
+        "automationbench-aa",
+        "terminalbench-4-1",
+        "frontiercode-2-0",
+        "terminal-bench-science"
+      ]
+    },
+    "max": {
+      "anchorVersion": "v3-2026-12-28-a15",
+      "mainWorkload": "2774ca1a24867d8c",
+      "ranked": 5,
+      "rankedIds": [
+        "gemini-4-neon",
+        "claude-fable-5-2",
+        "gpt-6.2-sol",
+        "claude-fable-5-2-xhigh",
+        "muse-ember-1-1"
+      ],
+      "listedIndicative": 36,
+      "incompleteEvidence": 36,
+      "cohort": 41,
+      "rankingCoverage": {
+        "ranked": 5,
+        "cohort": 41,
+        "share": 0.12195121951219512,
+        "previousShare": 0.21052631578947367,
+        "flag": "ranks a smaller share of its cohort than the previous release (O166; informational, no hold)",
+        "status": "dropped (the cohort changed from 38 to 41 configurations, so the shares are of different cohorts)",
+        "previousRanked": 8,
+        "previousCohort": 38,
+        "previousVersion": "v3.13.0"
+      },
+      "labelGate": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
+      "gatesHold": false,
+      "clipEnriched": {
+        "api": [
+          {
+            "workload": "2774ca1a24867d8c",
+            "basis": "api",
+            "rowsCounted": 3,
+            "rowsBeyondAnchorsInGate": 0,
+            "clipped": [],
+            "maxBeyondFactorInGate": 1.0,
+            "allowance": 1.0,
+            "beyondFactorLimit": [],
+            "hold": false,
+            "remedy": null,
+            "outsideGateAssumedPlan": null,
+            "valuationOutsideGate": [
+              {
+                "row": "claude-fable-5-2",
+                "reason": "valuation basis unverified",
+                "costUsd": 31599.790647648413,
+                "currentTariffCostUsd": null,
+                "side": "above",
+                "beyondFactor": 2.6155432845780786,
+                "exceedsFactorLimit": true,
+                "unclippedCostScore": -16.496971496854055,
+                "unclippedValue": 47.03782055657494,
+                "unclippedRank": 5,
+                "clippedRank": 4
+              },
+              {
+                "row": "claude-fable-5-2-xhigh",
+                "reason": "valuation basis unverified",
+                "costUsd": 14404.757514363839,
+                "currentTariffCostUsd": null,
+                "side": "above",
+                "beyondFactor": 1.1922948225441403,
+                "exceedsFactorLimit": false,
+                "unclippedCostScore": -3.0177537631310054,
+                "unclippedValue": 48.37423495621948,
+                "unclippedRank": 5,
+                "clippedRank": 5
+              }
+            ],
+            "valuationOutsideBeyondCount": 2,
+            "valuationOutsideMaxBeyondFactor": 2.6155432845780786,
+            "anchorsLow": 35.561450076716866,
+            "anchorsHigh": 12081.539936260651
+          }
+        ],
+        "plan": [
+          {
+            "workload": "2774ca1a24867d8c",
+            "basis": "plan",
+            "rowsCounted": 3,
+            "rowsBeyondAnchorsInGate": 0,
+            "clipped": [],
+            "maxBeyondFactorInGate": 1.0,
+            "allowance": 1.0,
+            "beyondFactorLimit": [],
+            "hold": false,
+            "remedy": null,
+            "outsideGateAssumedPlan": [
+              "claude-fable-5-2-xhigh@claude-max-20x",
+              "claude-fable-5-2@claude-max-20x"
+            ],
+            "valuationOutsideGate": [
+              {
+                "row": "claude-fable-5-2-xhigh@claude-max-20x",
+                "reason": "valuation basis unverified",
+                "costUsd": 336.7958268497507,
+                "currentTariffCostUsd": null,
+                "side": "inside",
+                "beyondFactor": 1.0,
+                "exceedsFactorLimit": false,
+                "unclippedCostScore": 5.118368587756215,
+                "unclippedValue": 50.40826554394128,
+                "unclippedRank": 5,
+                "clippedRank": 5
+              },
+              {
+                "row": "claude-fable-5-2@claude-max-20x",
+                "reason": "valuation basis unverified",
+                "costUsd": 738.8307376116065,
+                "currentTariffCostUsd": null,
+                "side": "above",
+                "beyondFactor": 1.708049961414786,
+                "exceedsFactorLimit": false,
+                "unclippedCostScore": -10.950027404252031,
+                "unclippedValue": 48.42455657972545,
+                "unclippedRank": 5,
+                "clippedRank": 4
+              }
+            ],
+            "valuationOutsideBeyondCount": 1,
+            "valuationOutsideMaxBeyondFactor": 1.708049961414786,
+            "anchorsLow": 3.2565430473183943,
+            "anchorsHigh": 432.5580365340306
+          }
+        ]
+      },
+      "manifestRelevant": [
+        {
+          "rule": "clip gate (E20)",
+          "status": "passed",
+          "detail": "no anchor-eligible row exceeds the clipping allowance (E380: valuation-outside rows are outside G and never hold; see valuationOutsideGate)"
+        },
+        {
+          "rule": "valuation outside gate (E380)",
+          "status": "fired",
+          "detail": "valuation-outside rows beyond an anchor on api: claude-fable-5-2, claude-fable-5-2-xhigh (2 beyond; allowance max(1, 10% of 5 ranked rows on the basis) = 1); clipped and unclipped ranks differ for: claude-fable-5-2; informational review only (E380), never holds a release"
+        },
+        {
+          "rule": "valuation-basis gate (E170)",
+          "status": "fired",
+          "detail": "rows outside the scored valuation outcomes: claude-fable-5-2, claude-fable-5-2-xhigh"
+        }
+      ],
+      "admission": {
+        "components": {
+          "coding-agent-index": {
+            "admitted": true,
+            "covered": 5,
+            "available": 5,
+            "ranked": 5
+          },
+          "itbench-aa": {
+            "admitted": false,
+            "covered": 0,
+            "available": 0,
+            "ranked": 5
+          },
+          "aa-briefcase": {
+            "admitted": true,
+            "covered": 5,
+            "available": 5,
+            "ranked": 5
+          },
+          "gdp-pdf": {
+            "admitted": true,
+            "covered": 5,
+            "available": 5,
+            "ranked": 5
+          },
+          "automationbench-aa": {
+            "admitted": true,
+            "covered": 5,
+            "available": 5,
+            "ranked": 5
+          },
+          "terminalbench-4-1": {
+            "admitted": true,
+            "covered": 5,
+            "available": 5,
+            "ranked": 5
+          },
+          "frontiercode-2-0": {
+            "admitted": true,
+            "covered": 5,
+            "available": 5,
+            "ranked": 5
+          },
+          "terminal-bench-science": {
+            "admitted": true,
+            "covered": 5,
+            "available": 5,
+            "ranked": 5
+          }
+        },
+        "admitted": [
+          "coding-agent-index",
+          "aa-briefcase",
+          "gdp-pdf",
+          "automationbench-aa",
+          "terminalbench-4-1",
+          "frontiercode-2-0",
+          "terminal-bench-science"
+        ],
+        "objective": [
+          7,
+          5
+        ],
+        "requiredPanelSize": 4,
+        "selectionRule": "maximise components, then panel size, then target order, over subsets with a complete-evidence panel of at least two-thirds"
+      },
+      "codingAgentIndexConfirmedComplete": 5,
+      "codingAgentIndexConfirmedCompleteIds": [
+        "gemini-4-neon",
+        "claude-fable-5-2",
+        "gpt-6.2-sol",
+        "claude-fable-5-2-xhigh",
+        "muse-ember-1-1"
+      ],
+      "sixSdlcAllConfirmedComplete": 5,
+      "lifecycleFlaggedPlanRows": [
+        "gemini-4-neon@google-ai-pro",
+        "gpt-6.2-sol@chatgpt-plus"
+      ],
+      "planAllowanceCells": {
+        "total": 80,
+        "passing": 0,
+        "byStatus": {
+          "fails: 0 non-provisional report(s) in the current partition": 45,
+          "fails: a 5-hour figure never converts to a billing period (O82)": 30,
+          "fails: 1 non-provisional report(s) in the current partition": 5
+        },
+        "listed": 54
+      },
+      "planResearchCoverage": {
+        "cells": 44,
+        "uncovered": []
+      },
+      "droppedFromV3130": {
+        "gpt-6.2-astra": {
+          "missing": [
+            "terminalBench",
+            "gdpPdf",
+            "automationBench",
+            "omniscience",
+            "hle",
+            "tbScience",
+            "frontierPhysics"
+          ]
+        },
+        "claude-opus-5-5": "left cohort",
+        "gpt-6.1-sol": {
+          "missing": [
+            "gdpPdf",
+            "automationBench",
+            "omniscience",
+            "hle",
+            "tbScience",
+            "frontierPhysics"
+          ]
+        }
+      },
+      "gainedVsV3130": [],
+      "aaStateReconciliationReconciled": 36,
+      "planMeasuredAnchorRefs": [
+        "gemini-4-neon@google-ai-pro",
+        "gpt-6.2-sol@chatgpt-plus",
+        "muse-ember-1-1@muse-code-power"
+      ],
+      "apiAnchorRefs": [
+        "gemini-4-neon",
+        "gpt-6.2-sol",
+        "muse-ember-1-1"
+      ],
+      "admittedMainWorkloadComponents": [
+        "coding-agent-index",
+        "aa-briefcase",
+        "gdp-pdf",
+        "automationbench-aa",
+        "terminalbench-4-1",
+        "frontiercode-2-0",
+        "terminal-bench-science"
+      ]
+    },
+    "aicd": {
+      "anchorVersion": "v3-2026-12-28-a15-aicd",
+      "mainWorkload": "9c122a3ecb672aae",
+      "ranked": 10,
+      "rankedIds": [
+        "gemini-4-neon-high",
+        "gpt-6.2-sol-high",
+        "gemini-4-neon-medium",
+        "gpt-6.2-sol-medium",
+        "gpt-6.1-terra-xhigh",
+        "gpt-6.2-sol-low",
+        "gpt-6.1-terra-high",
+        "gpt-6.1-terra-medium",
+        "gpt-6-luna-high",
+        "gpt-6-luna-medium"
+      ],
+      "listedIndicative": 31,
+      "incompleteEvidence": 31,
+      "cohort": 41,
+      "rankingCoverage": {
+        "ranked": 10,
+        "cohort": 41,
+        "share": 0.24390243902439024,
+        "previousShare": 0.3684210526315789,
+        "flag": "ranks a smaller share of its cohort than the previous release (O166; informational, no hold)",
+        "status": "dropped (the cohort changed from 38 to 41 configurations, so the shares are of different cohorts)",
+        "previousRanked": 14,
+        "previousCohort": 38,
+        "previousVersion": "v3.13.0"
+      },
+      "labelGate": null,
+      "gatesHold": false,
+      "clipEnriched": {
+        "api": [
+          {
+            "workload": "9c122a3ecb672aae",
+            "basis": "api",
+            "rowsCounted": 10,
+            "rowsBeyondAnchorsInGate": 0,
+            "clipped": [],
+            "maxBeyondFactorInGate": 1.0,
+            "allowance": 1.0,
+            "beyondFactorLimit": [],
+            "hold": false,
+            "remedy": null,
+            "outsideGateAssumedPlan": null,
+            "valuationOutsideGate": [],
+            "valuationOutsideBeyondCount": 0,
+            "valuationOutsideMaxBeyondFactor": null,
+            "anchorsLow": 13.976472183516949,
+            "anchorsHigh": 4538.313553653383
+          }
+        ],
+        "plan": [
+          {
+            "workload": "9c122a3ecb672aae",
+            "basis": "plan",
+            "rowsCounted": 5,
+            "rowsBeyondAnchorsInGate": 0,
+            "clipped": [],
+            "maxBeyondFactorInGate": 1.0,
+            "allowance": 1.0,
+            "beyondFactorLimit": [],
+            "hold": false,
+            "remedy": null,
+            "outsideGateAssumedPlan": [
+              "gpt-6-luna-high@chatgpt-pro-500",
+              "gpt-6-luna-medium@chatgpt-pro-500",
+              "gpt-6.1-terra-high@chatgpt-pro-500",
+              "gpt-6.1-terra-medium@chatgpt-pro-500",
+              "gpt-6.1-terra-xhigh@chatgpt-pro-500"
+            ],
+            "valuationOutsideGate": [],
+            "valuationOutsideBeyondCount": 0,
+            "valuationOutsideMaxBeyondFactor": null,
+            "anchorsLow": 4.897360996699725,
+            "anchorsHigh": 162.4862401896491
+          }
+        ]
+      },
+      "manifestRelevant": [
+        {
+          "rule": "clip gate (E20)",
+          "status": "passed",
+          "detail": "no anchor-eligible row exceeds the clipping allowance (E380: valuation-outside rows are outside G and never hold; see valuationOutsideGate)"
+        },
+        {
+          "rule": "valuation outside gate (E380)",
+          "status": "vacuous",
+          "detail": "no valuation-outside ranked rows on either basis (E380)"
+        },
+        {
+          "rule": "valuation-basis gate (E170)",
+          "status": "passed",
+          "detail": "every ranked row is compatible as captured or after evidenced revaluation"
+        }
+      ],
+      "admission": {
+        "components": {
+          "coding-agent-index": {
+            "admitted": false,
+            "covered": 4,
+            "available": 4,
+            "ranked": 10
+          },
+          "itbench-aa": {
+            "admitted": false,
+            "covered": 0,
+            "available": 0,
+            "ranked": 10
+          },
+          "aa-briefcase": {
+            "admitted": true,
+            "covered": 10,
+            "available": 10,
+            "ranked": 10
+          },
+          "gdp-pdf": {
+            "admitted": true,
+            "covered": 10,
+            "available": 10,
+            "ranked": 10
+          },
+          "automationbench-aa": {
+            "admitted": true,
+            "covered": 10,
+            "available": 10,
+            "ranked": 10
+          },
+          "terminalbench-4-1": {
+            "admitted": true,
+            "covered": 10,
+            "available": 10,
+            "ranked": 10
+          },
+          "frontiercode-2-0": {
+            "admitted": true,
+            "covered": 10,
+            "available": 10,
+            "ranked": 10
+          },
+          "terminal-bench-science": {
+            "admitted": true,
+            "covered": 10,
+            "available": 10,
+            "ranked": 10
+          }
+        },
+        "admitted": [
+          "aa-briefcase",
+          "gdp-pdf",
+          "automationbench-aa",
+          "terminalbench-4-1",
+          "frontiercode-2-0",
+          "terminal-bench-science"
+        ],
+        "objective": [
+          6,
+          10
+        ],
+        "requiredPanelSize": 7,
+        "selectionRule": "maximise components, then panel size, then target order, over subsets with a complete-evidence panel of at least two-thirds"
+      },
+      "codingAgentIndexConfirmedComplete": 4,
+      "codingAgentIndexConfirmedCompleteIds": [
+        "gemini-4-neon-high",
+        "gpt-6.2-sol-high",
+        "gpt-6.2-sol-medium",
+        "gpt-6.2-sol-low"
+      ],
+      "sixSdlcAllConfirmedComplete": 10,
+      "lifecycleFlaggedPlanRows": [
+        "gemini-4-neon-high@google-ai-pro",
+        "gpt-6.2-sol-high@chatgpt-plus",
+        "gemini-4-neon-medium@google-ai-pro",
+        "gpt-6.2-sol-medium@chatgpt-plus",
+        "gpt-6.1-terra-xhigh@chatgpt-pro-500",
+        "gpt-6.2-sol-low@chatgpt-plus",
+        "gpt-6.1-terra-high@chatgpt-pro-500",
+        "gpt-6.1-terra-medium@chatgpt-pro-500",
+        "gpt-6-luna-high@chatgpt-pro-500",
+        "gpt-6-luna-medium@chatgpt-pro-500"
+      ],
+      "planAllowanceCells": {
+        "total": 80,
+        "passing": 0,
+        "byStatus": {
+          "fails: 0 non-provisional report(s) in the current partition": 45,
+          "fails: a 5-hour figure never converts to a billing period (O82)": 30,
+          "fails: 1 non-provisional report(s) in the current partition": 5
+        },
+        "listed": 54
+      },
+      "planResearchCoverage": {
+        "cells": 44,
+        "uncovered": []
+      },
+      "droppedFromV3130": {
+        "gpt-6.2-astra-high": {
+          "missing": [
+            "terminalBench",
+            "gdpPdf",
+            "automationBench",
+            "omniscience",
+            "hle",
+            "tbScience",
+            "frontierPhysics"
+          ]
+        },
+        "gpt-6.2-astra-medium": {
+          "missing": [
+            "terminalBench",
+            "gdpPdf",
+            "automationBench",
+            "omniscience",
+            "hle",
+            "tbScience",
+            "frontierPhysics"
+          ]
+        },
+        "gpt-6-luna-xhigh": "left cohort",
+        "claude-haiku-5-5-medium": "left cohort"
+      },
+      "gainedVsV3130": [],
+      "aaStateReconciliationReconciled": 36,
+      "planMeasuredAnchorRefs": [
+        "gemini-4-neon-high@google-ai-pro",
+        "gemini-4-neon-medium@google-ai-pro",
+        "gpt-6.2-sol-high@chatgpt-plus",
+        "gpt-6.2-sol-low@chatgpt-plus",
+        "gpt-6.2-sol-medium@chatgpt-plus"
+      ],
+      "apiAnchorRefs": [
+        "gemini-4-neon-high",
+        "gemini-4-neon-medium",
+        "gpt-6-luna-high",
+        "gpt-6-luna-medium",
+        "gpt-6.1-terra-high",
+        "gpt-6.1-terra-medium",
+        "gpt-6.1-terra-xhigh",
+        "gpt-6.2-sol-high",
+        "gpt-6.2-sol-low",
+        "gpt-6.2-sol-medium"
+      ],
+      "admittedMainWorkloadComponents": [
+        "aa-briefcase",
+        "gdp-pdf",
+        "automationbench-aa",
+        "terminalbench-4-1",
+        "frontiercode-2-0",
+        "terminal-bench-science"
+      ]
+    }
+  }
+}

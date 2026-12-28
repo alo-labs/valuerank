@@ -372,11 +372,140 @@ def test_history_keys_with_a_two_digit_minor_sort_after_single_digit_ones():
 
 
 def test_the_vulcanbench_note_states_the_recorded_timeouts_as_zero_figure():
-    """E364: the leaf note's all-runs figure for GPT-6 Luna (xhigh) is the one recorded beside its value."""
+    """E364: for every vulcanBench record in the published cohort judged on fewer than 23 tasks that
+    records a timeouts-as-zero figure, the published leaf note names that configuration, states
+    "judged on <tasks> of 23" and gives that figure; it names no other configuration. Derived from
+    data/swe_tracks.json against the scores.json roster, never a fixed model."""
 
     import json
     from pathlib import Path
-    records = json.loads((Path(__file__).resolve().parents[1] / "data" / "swe_tracks.json").read_text())["records"]
-    luna = next(r for r in records if r["leaf"] == "vulcanBench" and r["modelId"] == "gpt-6-luna-xhigh")
-    assert luna["tasks"] == 21 and f"({luna['combinedTimeoutsZero']:.2f})" in viewmodel.LEAF_NOTES["vulcanBench"]
-    assert "judged on 21 of 23" in viewmodel.LEAF_NOTES["vulcanBench"]
+    root = Path(__file__).resolve().parents[1]
+    records = json.loads((root / "data" / "swe_tracks.json").read_text())["records"]
+    roster = {m["id"]: m["name"] for m in json.loads((root / "data" / "scores.json").read_text())["models"]}
+    inputs = viewmodel._load(root / "data")
+    doc = viewmodel._benchmarks(inputs, inputs["scores"]["v3"])
+    note = next(s["notes"] for s in doc["sources"] if s["id"] == "vulcanBench")
+    partials = [r for r in records if r["leaf"] == "vulcanBench" and r.get("tasks", 23) < 23
+                and r["modelId"] in roster and r.get("combinedTimeoutsZero") is not None]
+    for record in partials:
+        assert roster[record["modelId"]] in note
+        assert f"judged on {record['tasks']} of 23" in note
+        assert f"({record['combinedTimeoutsZero']:.2f})" in note
+    if not partials:
+        assert "is judged on" not in note
+    assert "GPT-6 Luna (xhigh)" not in note
+    for model_id, name in roster.items():
+        if model_id not in {r["modelId"] for r in partials}:
+            assert name not in note
+
+
+def test_leaf_info_frontierphysics_and_v511_aa_source():
+    """WBS 1.2a/1.3 (E367): the site leaf table carries `frontierPhysics` at AA's FrontierPhysics page
+    (no `critpt` leaf entry), and the AA source line names Intelligence Index v5.1.1."""
+    assert viewmodel.LEAF_INFO["frontierPhysics"] == {
+        "unit": "score (0-1)", "url": "https://artificialanalysis.ai/evaluations/frontierphysics"}
+    assert "critpt" not in viewmodel.LEAF_INFO
+    assert viewmodel.AA_SOURCE == "Artificial Analysis model page (Intelligence Index v5.1.1)"
+
+
+def test_benchmark_provenance_names_the_real_owner_and_capture_dates():
+    """Val-r1 finding 6: the benchmarks page must not attribute a non-AA leaf to Artificial
+    Analysis, and AA leaves are dated from AA's capture (the chart observation instant in
+    scores.frontierSelection.capturedAt), not from the scores build stamp. The non-AA
+    publisher and capture instant come from the swe_tracks capture the build reads."""
+
+    import json
+    from pathlib import Path
+
+    from valuerank import quality as q
+
+    root = Path(__file__).resolve().parents[1]
+    inputs = viewmodel._load(root / "data")
+    scores = inputs["scores"]
+    aa_capture = scores["frontierSelection"]["capturedAt"][:10]
+    build_stamp = scores["observedAt"][:10]
+    assert aa_capture != build_stamp  # the committed capture and build really fall on different days
+    swe_sources = inputs["sweTracks"]["sources"]
+    tracks = (("common", scores["v3"]), *scores["v3Tracks"].items())
+    for track, v3 in tracks:
+        with q.active_track(track):
+            doc = viewmodel._benchmarks(inputs, v3)
+        by_id = {item["id"]: item for item in doc["sources"]}
+        assert by_id["vulcanBench"]["owner"] == "VulcanBench (Morgan Linton)", track
+        assert by_id["vulcanBench"]["owner"] != "Artificial Analysis", track
+        assert by_id["vulcanBench"]["observedAt"] == swe_sources["vulcanBench"]["capturedAt"][:10], track
+        assert by_id["frontierCode"]["observedAt"] == aa_capture, track
+        assert by_id["frontierCode"]["observedAt"] != build_stamp, track
+        # Every other non-AA leaf in the track gets its swe_tracks publisher and capture date,
+        # never the Artificial Analysis fallback.
+        for key, source in swe_sources.items():
+            if key in by_id:
+                assert by_id[key]["owner"] == source["publisher"], (track, key)
+                assert by_id[key]["observedAt"] == source["capturedAt"][:10], (track, key)
+    plans = viewmodel._plans(inputs, {}, scores["v3"])
+    assert plans["upstream"]["observedAt"] == aa_capture
+    assert plans["upstream"]["observedAt"] != build_stamp
+
+
+def test_model_leaf_evidence_names_non_aa_publishers_and_capture_dates():
+    """Val-r1 finding 6 (model pages): a vulcanBench leaf's public source is VulcanBench, dated
+    from its swe_tracks capture; an AA leaf (frontierCode) is dated from AA's capture, and the
+    leaf values themselves are unchanged."""
+
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    inputs = viewmodel._load(root / "data")
+    scores = inputs["scores"]
+    aa_capture = scores["frontierSelection"]["capturedAt"][:10]
+    build_stamp = scores["observedAt"][:10]
+    row = next(item for item in scores["v3"]["rows"]
+               if "vulcanBench" in item["quality"]["leaves"] and "frontierCode" in item["quality"]["leaves"])
+    docs = {item["key"]: item for item in viewmodel._leaf_docs(row, inputs)}
+    assert docs["vulcanBench"]["source"]["name"] == "VulcanBench (Morgan Linton)"
+    assert docs["vulcanBench"]["observedAt"] == inputs["sweTracks"]["sources"]["vulcanBench"]["capturedAt"][:10]
+    assert docs["frontierCode"]["observedAt"] == aa_capture
+    assert docs["frontierCode"]["observedAt"] != build_stamp
+    audit = {item["leaf"]: item for item in row["quality"]["clipAudit"]}
+    assert docs["vulcanBench"]["value"] == audit["vulcanBench"]["raw"]
+    assert docs["frontierCode"]["value"] == audit["frontierCode"]["raw"]
+
+
+def test_track_leads_name_each_rankings_added_boards():
+    """A-ROOTCAUSE-r249 item 4: each lead names its ranking's non-AA boards from TRACKS plus the
+    registry — the common lead names VulcanBench (O230), the AI Coding Daily lead names
+    Argo-Bench (O231) beside AI Coding Daily, and the Frontier Leaders lead keeps LiveBench."""
+    assert viewmodel.TRACK_LEADS["common"] == (
+        "Every configuration with Artificial Analysis' leaves, Bug Hunt and VulcanBench, at any effort, scored on the benchmarks the other two"
+        " rankings share, so cheap efforts are ranked beside top ones.")
+    assert viewmodel.TRACK_LEADS["aicd"].endswith("scored on the shared benchmarks plus AI Coding Daily and Argo-Bench.")
+    assert "plus LiveBench 2.0 Overall" in viewmodel.TRACK_LEADS["max"]
+    assert "VulcanBench" in viewmodel.TRACK_LEADS["max"]
+
+
+def test_faq_ranking_clauses_name_each_rankings_added_boards():
+    """A-ROOTCAUSE-r249 item 4: the FAQ's ranking clauses name VulcanBench and Argo-Bench."""
+    answer = dict(viewmodel.FAQ_TEMPLATE)["What happens when a benchmark has no result for a model?"]
+    assert "Artificial Analysis' benchmarks, Bug Hunt and VulcanBench, at any effort" in answer
+    assert "adding LiveBench 2.0, beside Artificial Analysis' benchmarks, Bug Hunt and VulcanBench" in answer
+    assert "on the shared benchmarks with Bug Hunt and VulcanBench" not in answer
+    assert "normally one per family at its top effort" in answer
+    assert "one per family, normally at its top effort" not in answer
+    assert "adding AI Coding Daily and Argo-Bench" in answer
+
+
+def test_aicd_leaf_note_states_the_o236_board():
+    """F6 (review ladder round 1): the AI Coding Daily note states the O236 board (80 points; sixth column and
+    consistency penalty excluded), not the superseded 90-point mix."""
+    note = viewmodel.LEAF_NOTES["aiCodingDaily"]
+    assert "max 90" not in note and "overlaps Bug Hunt" not in note
+    assert "80" in note and "sixth" in note and "consistency penalty" in note and "O236" in note
+
+
+def test_bughunt_unit_names_bug_count_not_percentage():
+    """val-loop r2 objection 3: bugHunt raw value is a count; percentage is scaled score."""
+    unit = viewmodel.LEAF_INFO["bugHunt"]["unit"]
+    assert not unit.startswith("%")
+    assert "bugs fixed" in unit
+    assert "O170" in unit

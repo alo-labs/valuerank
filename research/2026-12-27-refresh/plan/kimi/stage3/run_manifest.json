@@ -1,0 +1,40 @@
+{
+  "version": "3.0.0",
+  "workflow_id": "WF-SILVER-DEEP-RESEARCH",
+  "atomic_flow": "AF-DECIDE",
+  "flow_step": "FS-SILVER_DEEP_RESEARCH",
+  "question": "What measured end-user allowance does Kimi K3.1 Pro get on every Kimi plan (legacy Andante/Moderato/Allegretto/Allegro/Vivace and new Go/Plus/Pro/Max/Ultra) from reports measured 2026-11-27..2026-12-27, and did Kimi change any limit, price, metering, credit or availability term since 2026-12-17 (incl. the weekly-quota removal)?",
+  "mode": "deep",
+  "research_type": "default",
+  "started_at": "2026-12-27T07:51:55+00:00",
+  "search_cli": {
+    "status": "not_installed",
+    "providers_available": [],
+    "fallback_reason": "search-cli ('search') not installed in this Pi session; fallback to curl against public endpoints (Kimi docs, HN Algolia, Bluesky, GitHub API, Wayback), recorded"
+  },
+  "fallback_reason": "search-cli not installed; curl fallback",
+  "provider_config": {
+    "primary": "curl fallback (search-cli unavailable)",
+    "scholarly": null
+  },
+  "assumptions": [
+    {
+      "assumption_id": "asm_00000001",
+      "text": "Qualifying report = dated plan meter (5-hour, weekly or monthly %) tied to API-priced dollars/tokens for ONE named K3.1 Pro on ONE named tier, measured in 2026-11-27..2026-12-27",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000002",
+      "text": "Five-hour stays five-hour; weekly->monthly x52/12; concordance O86 1.20x; efforts pool O87; archived SHA-256 copy required O165; reset-spanning excluded O112; post-change readings sit in a new partition O83/O84",
+      "materiality": "high",
+      "status": "user_confirmed"
+    },
+    {
+      "assumption_id": "asm_00000003",
+      "text": "Weekly quota removed for both legacy and new plans (bracketed 2026-12-13..2026-12-26); earlier weekly reports do not count after it (O84)",
+      "materiality": "high",
+      "status": "user_confirmed"
+    }
+  ]
+}

@@ -144,6 +144,34 @@ def test_model_inclusion_markdown_with_no_data_renders_only_the_rules():
     assert "Near-frontier rule" in text
 
 
+def test_basis_notes_sentence_agrees_with_the_chart_observed_date():
+    """Val-r1 finding 6: the AA-dependence sentence in the basis notes dates AA's observation
+    from the chart capture (scores.frontierSelection.capturedAt, the "Chart observed" instant),
+    not from the scores build stamp, so methodology's two AA-observed dates agree."""
+
+    import json
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    scores = json.loads((root / "data" / "scores.json").read_text())
+    chart_observed = scores["frontierSelection"]["capturedAt"]
+    assertion = model_inclusion(scores.get("frontierSelection"), scores["models"])["observation"]
+    assert assertion.startswith(f"Chart observed {chart_observed}")
+
+    class Facts:
+        pass
+
+    facts = Facts()
+    facts.scores = scores
+    notes = ed.basis_notes(facts)
+    assert notes["observedAt"] == chart_observed[:10]
+    assert notes["observedAt"] != scores["observedAt"][:10]
+    match = re.search(r"observed (\d{4}-\d{2}-\d{2})", notes["aaDependence"])
+    assert match and match.group(1) == chart_observed[:10]
+    assert f"observed {scores['observedAt'][:10]}" not in notes["aaDependence"]
+
+
 def test_plan_amount_text_names_the_kind_and_the_donor():
     amount = {"amountUsd": 1178.0, "feePeriod": "month", "amountKind": "measured-workload capacity", "donorRouteId": None}
     assert ed.plan_amount_text(amount) == "$1,178 per month: measured-workload capacity"
@@ -380,9 +408,9 @@ def test_common_leaf_and_harness_texts():
     text = ed.common_leaf_text(diagnostic, Facts)
     assert "(FrontierCode 2.0), API 2 rows move; largest move 2 (A, B)" in text and "quality 56.7: 18 → 20" in text and text.endswith("A -5.0.")
     assert ed.common_leaf_text({**diagnostic, "sparseLeaves": [], "flagged": []}, Facts).endswith("one cost doubling's worth: none.")
-    assert ed.harness_by_leaf_text(Facts) == "- **Harness by leaf (E227):** Terminal-Bench: mini-SWE-agent 1; Bug Hunt: Claude Code 1."
+    assert ed.harness_by_leaf_text(Facts) == "- **Harness by leaf (E227):** Terminal-Bench: mini-SWE-agent 1; Bug Hunt: Claude Code 1; VulcanBench: none."
     Facts.scores = {"models": []}
-    assert ed.harness_by_leaf_text(Facts).endswith("Bug Hunt: none.")
+    assert ed.harness_by_leaf_text(Facts).endswith("VulcanBench: none.")
 
 
 def test_gap_fill_and_incomplete_texts_without_rows():
@@ -597,7 +625,7 @@ def test_research_coverage_text_states_the_covered_cells_only_when_recorded():
 
     assert ed.research_coverage_text({}) == ""
     assert ed.research_coverage_text({"planResearchCoverage": None}) == ""
-    assert "all 31 cohort model × first-party plan cells have a three-stage search" in ed.research_coverage_text({"planResearchCoverage": {"cells": 31, "uncovered": []}})
+    assert "all 31 cohort model × first-party plan cells have a staged search (three O71 stages, four from O222, 2026-12-02)" in ed.research_coverage_text({"planResearchCoverage": {"cells": 31, "uncovered": []}})
 
 
 def test_route_brackets_markdown_says_none_without_bracketed_rows():
@@ -770,3 +798,41 @@ def test_a_site_note_leaf_is_marked_in_the_leaf_cell():
     assert ed.leaf_cell({"z": 84.2, "recordType": "siteNote"}) == "84.2 (site note)"
     assert ed.leaf_cell({"z": 84.9}) == "84.9"
     assert ed.SITE_NOTE_FOOTNOTE.startswith(ed.SITE_NOTE_MARK.strip())
+
+
+def test_leaf_set_text_names_the_extra_outside_leaf():
+    """A-ROOTCAUSE-r249 item 4: 'every ranking shares' only for the common outside set; the
+    AI Coding Daily ranking names Argo-Bench, the one outside leaf it alone carries (O231)."""
+    assert ed.leaf_set_text([leaf for leaf in ed.q.TRACKS["common"]]).endswith(
+        "plus the 6 leaves outside software engineering every ranking shares")
+    aicd = ed.leaf_set_text([leaf for leaf in ed.q.TRACKS["aicd"]])
+    assert "plus the 6 leaves outside software engineering every ranking shares, and Argo-Bench" in aicd
+    assert "7 leaves outside" not in aicd
+
+
+def test_sampling_counts_text_includes_the_added_boards():
+    """A-ROOTCAUSE-r249 item 4: the S1T count list carries Argo-Bench's 210 tasks and
+    VulcanBench's published standard error beside AI Coding Daily's projects."""
+    text = ed.sampling_counts_text()
+    assert "AI Coding Daily's 8 graded projects" in text
+    assert "Argo-Bench's 210 tasks" in text
+    assert "VulcanBench's published standard error" in text
+
+
+def test_board_source_bullets_cover_every_registered_board():
+    """A-ROOTCAUSE-r249 item 4: one Sources bullet per registered board, publisher and URL from
+    swe_tracks.json (Bug Hunt's publication URL); fill sources stay allowed extras."""
+    text = ed.board_source_bullets()
+    for name in ("Bug Hunt Bench", "VulcanBench", "LiveBench 2.0 Overall", "AI Coding Daily", "Argo-Bench"):
+        assert name in text
+    assert "https://argo-bench.com/#leaderboard" in text and "TextQL" in text
+    assert "https://vulcanbench.com/leaderboard.html" in text
+
+
+def test_frontierphysics_transform_and_sampling_label():
+    """WBS 1.3 (E367): emit_docs carries the `frontierPhysics` transform and names its 54 tasks in the
+    sampling-counts sentence (no `critpt` leaf entries remain)."""
+    assert ed.LEAF_TRANSFORMS["frontierPhysics"] == "z = 100 × score"
+    assert "critpt" not in ed.LEAF_TRANSFORMS
+    text = ed.sampling_counts_text()
+    assert "FrontierPhysics 54" in text and "CritPt" not in text

@@ -1,0 +1,32 @@
+{
+  "locus_official_terms": {
+    "focus": "Provider-stated terms: Fable/Haiku availability, prices, holiday offer",
+    "sources": [
+      "plans-pricing-claude-by-anthropic",
+      "pricing-claude-platform-docs",
+      "claude-fable-models-on-your-plan",
+      "holiday-2026-usage-promotion-claude-help-center"
+    ],
+    "finding": "Fable included up to 50% weekly on Max/Ultra/premium seats; Pro = credits only (no included allowance); Haiku included on all listed plans. API prices unchanged since 2026-12-17. Dec-21 2x + banked reset are plan-wide (typed by the 5.6 lane), splitting the partition."
+  },
+  "locus_enduser_measurements": {
+    "focus": "End-user meter-tied measurements for one named Fable 5.2/Haiku 5.5 model on one named tier",
+    "sources": [
+      "github-114796-max-fable-session",
+      "github-119769-mixed-model-measurement",
+      "github-119320-runaway-fable",
+      "github-114399-ultra-fable-exhaustion",
+      "bluesky-orwamahmoud-fable-thread",
+      "stage4-fresh-hn-sweeps",
+      "stage4-fresh-bluesky-sweep"
+    ],
+    "finding": "0 admitting pairs: carried Ultra pair discordant (one provisional); #114796 T/M/5H; #119769 mixed+reset (O112); #119320/#114399 unpriced; fresh sweeps 0 priced hits."
+  },
+  "locus_aggregators": {
+    "focus": "Tracker medians (cross-check only, never observer reports)",
+    "sources": [
+      "wokey-claude-usage-limits-crosscheck"
+    ],
+    "finding": "Wokey confirms offer terms; its $-medians are model-mixed, so no cell value can be read from it."
+  }
+}

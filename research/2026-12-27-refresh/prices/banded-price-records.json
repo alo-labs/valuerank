@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-27T07:40:51Z",
+  "note": "Evidence view of the E377 banded record registered in data/price_records.json (records with kind=banded), read from the archived 2026-12-27 OpenAI module in this folder (sha256 in source). Companion of research/2026-12-17-ember-1-1-admission/e4e/banded-price-records.json, which is a closed release folder and covers the four E366 records; together the two files are the evidence for every registered banded record.",
+  "bandedRecords": [
+    {
+      "id": "openai-gpt-6-3-astra-banded-2026-12-27",
+      "kind": "banded",
+      "aaSlugs": [
+        "gpt-6-3-astra",
+        "gpt-6-3-astra-low",
+        "gpt-6-3-astra-medium",
+        "gpt-6-3-astra-high",
+        "gpt-6-3-astra-xhigh",
+        "gpt-6-3-astra-persistent"
+      ],
+      "aaSlug": "gpt-6-3-astra",
+      "threshold": 272000,
+      "billingRule": "Above 272,000 input tokens (cached included), Long rates apply to all input and output tokens in that request (whole request).",
+      "prices": {
+        "input": 8.0,
+        "cacheRead": 0.4,
+        "cacheWrite": 10.0,
+        "output": 40.0
+      },
+      "longPrices": {
+        "input": 16.0,
+        "cacheRead": 0.8,
+        "cacheWrite": 20.0,
+        "output": 60.0
+      },
+      "inputMultiplier": 2.0,
+      "outputMultiplier": 1.5,
+      "tariffStatus": "in-force",
+      "effectiveFrom": null,
+      "effectiveFromBasis": "observed only (E141): 2026-12-27 is the day the provider page was read (observedAt 2026-12-27T07:40:51Z), not a published effective date; no published effective date is shown on the archived page, so none is claimed (effectiveFrom null). In-force at the 2026-12-26T23:04:25Z AA capture is inferred from AA's category costs for GPT-6.3 Astra high/xhigh/max/persistent, which reconcile only with this band in force (whole-number band tokens) and whose short prices equal AA's displayed prices; low/medium reconcile flat at the same short tariff.",
+      "observedAt": "2026-12-27T07:40:51Z",
+      "source": {
+        "file": "research/2026-12-27-refresh/prices/openai-pricing-data.BVUpgRIh.js",
+        "sha256": "c2a61ab3056561a9a1461d671e5b16f3a3c47ee7568ba0cc5fcd6fe69506351f",
+        "note": "Map r, key standard: gpt-6.3-astra {input 16, cachedInput .8, cacheWrite 20, output 60} (Long >272K); short rates (input 8, cached .4, cacheWrite 10, output 40) and the 272,000-token Long rule ('Above 272,000 input tokens, Long rates apply to all input and output tokens in that request') in openai-developers-api-pricing.html (same folder). Decision E377 (WBS 3e)."
+      }
+    }
+  ]
+}

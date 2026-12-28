@@ -911,7 +911,7 @@ def run_main(world, monkeypatch, capsys, args=()):
 
 
 def test_main_exit_zero_when_reconciled(world, monkeypatch, capsys, pinned_clock):
-    world.setup(inventory(observedAt="2026-12-17T00:00:00Z"))
+    world.setup(inventory(observedAt="2026-12-27T00:00:00Z"))
     status, out, report = run_main(world, monkeypatch, capsys)
     assert status == 0 and report["status"] == "reconciled"
     assert out == "AA reconciliation reconciled: data/aa_reconciliation_report.json\n"
@@ -939,7 +939,7 @@ def test_main_blocks_when_inventory_is_missing(world, monkeypatch, capsys, pinne
 def test_module_guard_exits_with_main_status(world, monkeypatch, pinned_clock):
     import valuerank.paths as paths
 
-    world.setup(inventory(observedAt="2026-12-17T00:00:00Z"))
+    world.setup(inventory(observedAt="2026-12-27T00:00:00Z"))
     monkeypatch.setattr(paths, "ROOT", world.root)
     monkeypatch.setattr(paths, "DATA", world.data)
     monkeypatch.setattr(sys, "argv", ["aa_reconciliation"])

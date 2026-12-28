@@ -1,0 +1,245 @@
+{
+  "schema": "valuerank-plan-freshness/v1",
+  "objective": "O167 all-provider freshness check + O130 SemiAnalysis re-read, pre-release checks for ValueRank v3.14.0",
+  "asOf": "2026-12-27",
+  "freshnessWindow": {"after": "2026-12-17", "searchCutoff": "2026-12-17", "note": "Announced changes dated after 2026-12-17 (announcement or effective date, as stated by the source). Live clock at fetch was 2026-12-26 UTC; pages fetched then may also show later-dated announcements, recorded with their stated dates."},
+  "providersFromRegistry": {
+    "source": "data/plan_cost_routes.json",
+    "routesProviders": ["Anthropic", "Google", "Meta", "OpenAI", "OpenCode", "Xiaomi"],
+    "providerLevelEvidenceProviders": ["Kimi", "Z.AI", "xAI"],
+    "alsoCheckedBecauseCohortLaneAt2026-12-17": ["Tencent"],
+    "note": "Tencent has no Plan route row at v3.13.0 (its lane was searched 2026-12-17 and its Dec 4/16 coefficient records sit in the registry's change records); it is checked anyway so every lane searched at the previous cutoff has a dated record here."
+  },
+  "method": {
+    "plainWebSearch": "One Bing web search per provider (two query forms; raw HTML archived as archive/bing-*.html and archive/bing2-*.html, parsed results in archive/bing-searches.json / bing-searches2.json), plus one Hacker News Algolia search_by_date query per provider filtered to created_at_i > 2026-12-17 (archive/hn-*.json). Bing returned generic/noisy top results for most queries; no Bing result was relied on for any finding — every finding rests on the provider's own page fetched in this run. Search-page failures are stated, not hidden.",
+    "providerPages": "Each provider's own pricing/plan/news page fetched once in this run and archived with SHA-256 in MANIFEST.tsv (66 rows, all verified).",
+    "unreached": "DuckDuckGo html endpoint returned a bot/anomaly page (not used). X search, reddit.com direct, LINUX DO, Zhihu: not attempted (login/bot walls; no bypass attempted per brief). Xiaomi MiMo docs page and Z.ai subscribe page are JS shells in plain fetch (visible text only ~31 and ~364 chars); recorded as not byte-readable, not as absence."
+  },
+  "providers": [
+    {
+      "provider": "Anthropic",
+      "plans": ["Claude Pro", "Claude Max 5x", "Claude Max 20x"],
+      "queries": [
+        "Claude Pro Max Ultra usage limits price change December 2026 (Bing)",
+        "\"Claude\" usage limits change (Bing, quoted)",
+        "Claude Pro Max usage limits, created_at_i>2026-12-17 (HN Algolia, 0 hits)"
+      ],
+      "sources": [
+        {"url": "https://claude.com/pricing", "fetchUtc": "2026-12-26T23:45:29Z", "sha256": "f59fbe7006cc61025a41cb92b0b9c84b42963e163ed83844ff9b76510c2e01e6", "file": "archive/anthropic-claude-pricing.html", "status": 200},
+        {"url": "https://platform.claude.com/docs/en/about-claude/pricing", "file": "archive/anthropic-api-pricing.html", "status": 200},
+        {"url": "https://claude.com/changelog", "file": "archive/anthropic-changelog.html", "status": 200}
+      ],
+      "finding": {
+        "verdict": "change",
+        "type": "model-availability (API models Opus 5.6 / Sonnet 5.6 listed; no plan limit, price, credits or metering change stated)",
+        "date": "2026-12-21 (changelog launch entries)",
+        "plans": ["Claude Pro", "Claude Max 5x", "Claude Max 20x"],
+        "quote": "\"Claude Opus 5.6 and Claude Sonnet 5.6, smarter models for everyday coding and professional work, are now available\" (changelog, Dec 21, 2026); \"Consumer plans don't change\" (same day's data-retention entry).",
+        "direction": "benign / neutral for plan allowances: API list rows for the new models (Opus 5.6 $4/$20, Sonnet 5.6 $2/$10 per MTok) match the superseded Opus 5.5 / Sonnet 5.5 rows; plan fees and stated usage multipliers unchanged (Pro $20 / $17 annual, Max 5x $100, Ultra $200; \"5x Pro usage every 5 hours and every week\", \"10x Pro usage every week\"). No new limit, price, credit-expiry or metering change after 2026-12-17 found. Flagging/splitting any route for the new models is the owner's classification (availability, O105/O107 pattern), not decided here."
+      }
+    },
+    {
+      "provider": "OpenAI",
+      "plans": ["ChatGPT Plus", "ChatGPT Pro 100", "ChatGPT Pro 200", "ChatGPT Pro 500"],
+      "queries": [
+        "ChatGPT Plus Pro Codex usage limits change December 2026 (Bing)",
+        "\"ChatGPT\" Codex \"usage limits\" December 2026 (Bing, quoted)",
+        "ChatGPT Codex usage limits, created_at_i>2026-12-17 (HN Algolia, 5 hits: Show HN tools and an Ask HN about usage-limit presentation; no announced plan change)"
+      ],
+      "sources": [
+        {"url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits", "file": "archive/openai-help-20001625.html", "status": 200},
+        {"url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", "fetchUtc": "2026-12-26T23:45:32Z", "sha256": "dee4aeec4ed94928b86e1edb452e79ef03ad78870c1871c678ffe155b1014965", "file": "archive/openai-help-6825453-release-notes.html", "status": 200}
+      ],
+      "finding": {
+        "verdict": "none",
+        "detail": "Release notes 2026-12-18 (Live 1.2 Voice: \"Turning on video won't use up your allowance any faster for Plus, Pro, and Business users\" — metering assurance, no size change), 2026-12-22 (dot in meetings, Business/Enterprise) and 2026-12-23 (sound generation on paid plans) carry no limit, price or credit change. Help article 20001625 still reads \"Starting in December, Plus, Pro, and Business plans' usage allowance will be shared across ChatGPT and Codex\" (\"Updated: 8 days ago\" at fetch) with no per-plan sizes — the already-recorded December shared-allowance announcement, unchanged in substance since the 2026-12-17 read. No GPT-6.4 entry in the release notes."
+      }
+    },
+    {
+      "provider": "Google",
+      "plans": ["Google AI Pro", "Google AI Ultra 5x", "Google AI Ultra 20x"],
+      "queries": [
+        "Google AI Pro Ultra Antigravity Gemini quota limits change December 2026 (Bing)",
+        "\"Antigravity\" quota limits change (Bing, quoted; noisy)",
+        "Antigravity Gemini quota, created_at_i>2026-12-17 (HN Algolia, 2 hits incl. a 2026-12-25 post titled \"Santa is in town with gifts, resetting Gemini quota on Antigravity\" — a reported reset, not a provider announcement of a limit/price/metering change)"
+      ],
+      "sources": [
+        {"url": "https://one.google.com/about/google-ai-plans/", "file": "archive/google-ai-plans.html", "status": 200},
+        {"url": "https://antigravity.google/docs/plans.md", "file": "archive/google-antigravity-plans.md", "status": 200},
+        {"url": "https://antigravity.google/docs/changelog.md", "fetchUtc": "2026-12-26T23:45:35Z", "sha256": "e71f7f27174658f01f73adb9d00682e7a277780586f495475e884660662100d2", "file": "archive/google-antigravity-changelog.md", "status": 200},
+        {"url": "https://ai.google.dev/gemini-api/docs/pricing.md.txt", "file": "archive/google-gemini-api-pricing.md.txt", "status": 200}
+      ],
+      "finding": {
+        "verdict": "change",
+        "type": "model-availability",
+        "date": "2026-12-18",
+        "plans": ["Google AI Pro", "Google AI Ultra 5x", "Google AI Ultra 20x", "Free / Plus"],
+        "quote": "\"Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra)\" (Antigravity changelog, Model launch · December 18, 2026).",
+        "direction": "benign / neutral for Neon and Carbon cells: an added model on all plans; no stated change to Pro/Ultra quota refresh, fees or API list prices (Carbon still $4.00/$20.00/$0.20 cached and Neon $3.00/$15.00/$0.15 cached per 1M on the pricing page fetched in this run). Antigravity app/CLI releases 2026-12-22 and 2026-12-24 in the same changelog are UI fixes with no quota entry. Helium's route/flag treatment is the owner's classification (O105 pattern), not decided here."
+      }
+    },
+    {
+      "provider": "Meta",
+      "plans": ["Muse Code Everyday", "Muse Code High", "Muse Code Power", "Muse Code Maximum"],
+      "queries": [
+        "Meta Muse Code plan pricing limits change December 2026 (Bing)",
+        "\"Muse Code\" plan limits pricing (Bing, quoted)",
+        "Muse Code limits, created_at_i>2026-12-17 (HN Algolia, 25 hits, all comments/show-HN with no plan-change announcement in titles/URLs)"
+      ],
+      "sources": [
+        {"url": "https://dev.meta.ai/docs/muse-code/subscriptions", "file": "archive/meta-muse-code-subscriptions.html", "status": 200},
+        {"url": "https://dev.meta.ai/products/muse-code", "fetchUtc": "2026-12-26T23:48:25Z", "sha256": "ffceb6fff85182cfa7d38f55a3d9fdcea260e6c27396c2812dc06b1cf4201547", "file": "archive/meta-muse-code-product.html", "status": 200}
+      ],
+      "finding": {
+        "verdict": "none",
+        "detail": "Fees unchanged on the product page fetched in this run: \"Everyday Usage … $5.00/month\", \"High Usage … $15.00/month\", \"Power Usage … $50.00/month\", \"Maximum Usage … $200.00/month\", with the same 5x/20x/80x tier ratios and \"Send 10-50 prompts every 5 hours\" on Everyday. The subscriptions docs still read \"including coding, image generation, video creation and 3D asset creation\" — the same \"video creation\" metering wording found in the 2026-12-17 lane (E365), no further change, no dated announcement after 2026-12-17."
+      }
+    },
+    {
+      "provider": "OpenCode (OpenCode Go)",
+      "plans": ["OpenCode Go"],
+      "queries": [
+        "OpenCode Go plan limits price change December 2026 (Bing)",
+        "\"OpenCode Go\" limits models (Bing, quoted)",
+        "OpenCode Go limits, created_at_i>2026-12-17 (HN Algolia, 15 hits: usage-tracker tools/comments; no announced limit change)"
+      ],
+      "sources": [
+        {"url": "https://opencode.ai/docs/console/go/", "file": "archive/opencode-go-docs.html", "status": 200},
+        {"url": "https://opencode.ai/docs/console/go.md", "file": "archive/opencode-go-docs.md", "status": 200},
+        {"url": "https://opencode.ai/inference/go/v1/models", "fetchUtc": "2026-12-26T23:45:45Z", "sha256": "9dc48a5eecb8b390812eeb168187479278c040de25feb2f22d3025a8fbc810cd", "file": "archive/opencode-go-v1-models.json", "status": 200}
+      ],
+      "finding": {
+        "verdict": "change",
+        "type": "limit (per-model monthly dollar limit) + model availability/composition; price-of-model metering for one non-cohort model",
+        "date": "undated on the page; release_date fields in the model API run 2026-12-01..2026-12-22 for added rows. Compared against the 2026-11-26 API read (research/2026-11-26-plan-allowances/opencode-go/go-limits-comparison.json).",
+        "plans": ["OpenCode Go ($10/month, unchanged)"],
+        "quote": "\"Go | $10/month\" (go.md plan table); the 5-hour limit \"is 20% of your monthly allowance\", the weekly limit \"is 50% of your monthly allowance\" — both unchanged.",
+        "direction": "mixed, cohort-relevant items only: (1) LIMIT, adverse, non-cohort model: Gemini 4 Argon monthly_usage Go $30 -> $15 (Go Plus $120 -> $60, Teams $35 -> $20), with its listed token price now $4/$20 per 1M and no Dec-1 multiplier — consistent with Google's 2026-12-01 Carbon/Argon API price step already recorded 2026-12-17; Argon is not a cohort model and has no current Go route. (2) AVAILABILITY, benign: Muse Ember 1.1 added (release_date 2026-12-16, monthly_usage Go $60) — after the 2026-12-17 cutoff by release_date on this page; cohort model, no Go route rests on this read. (3) RELABEL, neutral: the deepseek-v4.1-flash row is now named \"DeepSeek V4.1 Flash 1214\" (\"December 14 update of DeepSeek V4.1 Flash\", release/last_updated 2026-12-14) at the same $100 Go limit, plus a new \"…1214 Fast\" row at $20. Every other previously listed model's monthly_usage is identical to the 2026-11-26 read, and no cohort model's limit changed. New non-cohort rows since 2026-11-26 are listed in README.md. Whether the Ember 1.1 Go row should be routed/flagged is the owner's classification, not decided here."
+      }
+    },
+    {
+      "provider": "Xiaomi (MiMo Token Plan)",
+      "plans": ["MiMo Token Plan Lite", "MiMo Token Plan Standard", "MiMo Token Plan Pro", "MiMo Token Plan Max"],
+      "queries": [
+        "Xiaomi MiMo Token Plan credits price change December 2026 (Bing)",
+        "\"MiMo Token Plan\" (Bing, quoted; top relevant hit: platform.xiaomimimo.com)",
+        "MiMo Token Plan, created_at_i>2026-12-17 (HN Algolia, 1 hit, unrelated Show HN)"
+      ],
+      "sources": [
+        {"url": "https://platform.xiaomimimo.com/docs/en-US/tokenplan/subscription", "file": "archive/xiaomi-mimo-tokenplan-subscription.html", "status": 200, "fetchUtc": "2026-12-26T23:45:46Z", "bytes": 9148, "sha256": "6bf69e5b7a575f54397b38cc6603eef38c5024af0c80bae5a5e3c176597da3ff"}
+      ],
+      "finding": {
+        "verdict": "none-found (page not readable in plain fetch)",
+        "detail": "The provider page fetched in this run is a 9,148-byte JavaScript shell (stripped visible text: \"Xiaomi MiMo API Open Platform\" only), as it was on 2026-11-26 (9,351 bytes then). No plan limit, price, credit or metering change after 2026-12-17 could be read from it, and the web searches above returned no announcing article. This is recorded as not-reached, not as proof of no change."
+      }
+    },
+    {
+      "provider": "Tencent (Token Plan Personal) — no Plan route at v3.13.0; checked for completeness",
+      "plans": ["Token Plan Personal Lite", "Token Plan Personal Standard", "Token Plan Personal Pro", "Token Plan Personal Max"],
+      "queries": [
+        "Tencent Token Plan Hy4 flash credits price change December 2026 (Bing)",
+        "\"Token Plan\" \"Hy4 flash\" credits (Bing, quoted; noisy)",
+        "Tencent Token Plan, created_at_i>2026-12-17 (HN Algolia, 4 comment hits, no announcement)"
+      ],
+      "sources": [
+        {"url": "https://intl.cloud.tencent.com/document/product/1300/81316", "file": "archive/tencent-doc-1300-81316.html", "status": 200}
+      ],
+      "finding": {
+        "verdict": "none new after 2026-12-17 (the Dec 4-16 promotion and its expiry are the already-recorded 2026-12-17 items)",
+        "detail": "The page fetched in this run (\"Last updated: 2026-12-16 16:47:26\") still prints Hy4 flash list coefficients 10.938 / 43.906 / 0.469 credits per 1M and Promotion 1 (\"00:00:00 December 4, 2026 to 12:00:00 December 16, 2026 (Beijing time)\") at 9.625 / 38.638 / 0.413, with \"After the promotion ends, the credit prices of applicable models will revert to the list prices\" — i.e. the metering-only promotion/revert already recorded at the 2026-12-17 cutoff. No limit, allotment, fee or availability change dated after 2026-12-17 was found."
+      }
+    },
+    {
+      "provider": "xAI (provider-level evidence only; no Plan route)",
+      "plans": ["Standard SuperGrok (provider-level record)", "SuperGrok tiers on x.ai/pricing"],
+      "queries": [
+        "SuperGrok Heavy price usage limits change December 2026 (Bing)",
+        "\"SuperGrok\" plans pricing limits (Bing, quoted)",
+        "SuperGrok limits, created_at_i>2026-12-17 (HN Algolia, 0 hits)"
+      ],
+      "sources": [
+        {"url": "https://x.ai/pricing", "fetchUtc": "2026-12-26T23:45:51Z", "sha256": "579fe3755827530e99d610099c5afa7bb2262b2ba54c9965dcfe26e44ed2b489", "file": "archive/xai-pricing.html", "status": 200}
+      ],
+      "finding": {
+        "verdict": "none-found",
+        "detail": "The pricing page fetched in this run lists Free $0 / Plus $8 / Premium $30 / Super $100 / Ultra $200 with usage multipliers (Premium \"4x more usage compared to Plus\", Super \"15x Plus\", Ultra \"50x Plus\") and no announcement dated after 2026-12-17. No dated plan-limit, price, credit or metering change was found in the searches above. The page carries no change date, so this is a current-terms read, not a dated announcement check."
+      }
+    },
+    {
+      "provider": "Z.AI (provider-level evidence only; no Plan route)",
+      "plans": ["Coding Plan Lite (provider-level record)"],
+      "queries": [
+        "Z.AI GLM Coding Plan limits price change December 2026 (Bing; first form degraded to letter-Z results)",
+        "\"GLM Coding Plan\" limits (Bing, quoted)",
+        "GLM Coding Plan, created_at_i>2026-12-17 (HN Algolia, 14 comment hits, no announcement in titles/URLs)"
+      ],
+      "sources": [
+        {"url": "https://z.ai/subscribe", "file": "archive/zai-subscribe.html", "status": 200, "note": "JS shell in plain fetch (visible text ~364 chars); its meta description states \"Plans from $18/month\""},
+        {"url": "https://docs.z.ai/llms.txt", "file": "archive/zai-llms.txt", "status": 200},
+        {"url": "https://docs.z.ai/guides/overview/pricing", "file": "archive/zai-pricing-docs.html", "status": 200}
+      ],
+      "finding": {
+        "verdict": "none-found (subscribe page not readable in plain fetch)",
+        "detail": "\"Plans from $18/month\" — the same entry price as the provider-level Lite record — on both the subscribe page meta description and docs.z.ai/llms.txt fetched in this run. The tier table itself is client-rendered and was not readable without scripting; the API pricing page (GLM-5.4/5.3 $1.4/$4.4 per 1M) shows no dated change. No announcement dated after 2026-12-17 was found in the searches above. Recorded as not-reached for the tier table, not as proof of no change."
+      }
+    },
+    {
+      "provider": "Kimi (provider-level evidence only; no Plan route)",
+      "plans": ["Kimi Code old Allegretto (provider-level record)", "Kimi membership (legacy and new)"],
+      "queries": [
+        "Kimi Code membership limits price change December 2026 (Bing)",
+        "\"Kimi Code\" membership limits (Bing, quoted)",
+        "Kimi Code limits, created_at_i>2026-12-17 (HN Algolia, 0 hits)"
+      ],
+      "sources": [
+        {"url": "https://www.kimi.com/code/docs/en/kimi-code/membership.html", "file": "archive/kimi-code-membership.html", "status": 200},
+        {"url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html", "fetchUtc": "2026-12-26T23:46:58Z", "sha256": "00579dcdb286fec9263542527223b91540c3fe7f9aeddd9e47b27b7e9702bd99", "file": "archive/kimi-code-whatsnew.html", "status": 200}
+      ],
+      "finding": {
+        "verdict": "change (undated on the membership page; flagged for owner dating)",
+        "type": "limit (weekly quota removed) + model availability (K3.2 Flash quota increase)",
+        "date": "no date stated on the membership page fetched 2026-12-26; the What's New page in the same run dates K3.2 Flash's arrival in Kimi Code to 2026-12-21 and shows only feature entries 2026-12-21/23 after 2026-12-17, with no quota announcement. The membership page's quota notice therefore cannot be dated after 2026-12-17 from these sources alone.",
+        "plans": ["Kimi membership legacy plans (incl. Allegretto)", "Kimi membership new plans"],
+        "quote": "\"The weekly quota limit is removed for both legacy and new plans. Only the rolling 5-hour rate window applies\"; \"The quota settings for K3.2 Flash are designed to let more people use it more, so we increased quota on both legacy and new plans, providing several times the token quota of models such as K2.8 and K3.1 Pro\"; \"Kimi membership tiers have been renamed, with pricing unchanged.\"",
+        "direction": "benign for allowance size (weekly cap removed; K3.2 Flash quota increased several-fold; prices stated unchanged), but the meter shape changes (weekly window gone, monthly total + 5-hour window remain), so it is a limit/metering change in kind. Undated here: owner to date it (e.g. from the CN membership page or a dated announcement) before any typing. The provider-level Allegretto record has no Plan route, so no route is flagged by this read alone."
+      }
+    }
+  ],
+  "semianalysisO130": {
+    "articleUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+    "fetchUtc": "2026-12-26T23:45:56Z",
+    "sha256": "b3a07ebe7876a7ccd6ffc4d18b7e478b54f7bc7b3256c101ac9e8bdc79e474f0",
+    "bytes": 373289,
+    "file": "archive/semianalysis-anthropic-subscriptions-offer-5x.html",
+    "httpStatus": 200,
+    "pageDates": {"visible": "Oct 05, 2026", "datePublished": "2026-10-05T20:01:09+00:00", "dateModified": "2026-10-05T20:01:09+00:00"},
+    "vsPreviousRead": "Stripped visible text is identical to the 2026-12-17 capture (research/2026-12-17-ember-1-1-admission/plan/anthropic/stage1/archive/semianalysis-anthropic-subscriptions.html) except the subscriber count (257 -> 260). Raw bytes differ (373,289 now vs 373,027 on 2026-12-17) as with every prior re-read; no revision note on the page.",
+    "textFiguresVisibleInPublicPart": {
+      "note": "The article is partly paywalled and its figure table sits in chart images the public HTML cannot decode (same limitation as the 2026-11-26, 2026-12-03 and 2026-12-17 re-reads). The two figures stated in body text were checked verbatim:",
+      "checked": [
+        {"figure": "$2,485 of Fable 5.1 on the $200 Anthropic plan (50% of limit left)", "registryValue": "modelConditionalFigures: Anthropic Max 20x / Fable 5.1 / apiEquivalentUsd 2485 / valueMultiple 12.425", "match": true},
+        {"figure": "$2,897 of GPT-6 Astra on the $200 OpenAI plan (fully exhausted)", "registryValue": "modelConditionalFigures: OpenAI Pro 200 / GPT-6 Astra / apiEquivalentUsd 2897 / valueMultiple 14.485", "match": true}
+      ],
+      "chartOnlyFiguresNotReverified": "All other transcribed figures (Opus 5.5 58.9x/57.25x/58.63x on Pro/Max 5x/Max 20x; GPT-6.1 Sol and GPT-6 Astra per-plan values on Plus/Pro 100/200/500) sit in chart images; the public part neither confirms nor contradicts them, exactly as at the previous three re-reads."
+    },
+    "measurementsDiff": {
+      "entriesChecked": "data/plan_allowance_measurements.json SemiAnalysis entries: Claude Max 20x (Opus 5.5, about $11,726/month, 58.6x, weekly $2,710-$2,930) and ChatGPT Pro 200 (GPT-6.1 Sol, about $2,084/month, 10.4x, weekly $480-$520).",
+      "verdict": "NO DIFFERENCE FOUND in what this read can verify: the article's public text is unchanged since the last three re-reads and its two in-text figures equal the registry transcription; dateModified still equals datePublished (2026-10-05T20:01:09Z). The chart-image figures behind the two measurement entries cannot be re-verified from the public part (standing limitation, as recorded at every prior re-read).",
+      "modelsAddedAfterSelection": "None in the selected article: the model set in the public text is still Opus 5.5, Sonnet 5.5, Fable 5.1, GPT-6.1 Sol and GPT-6 Astra — the same set transcribed at selection/on 2026-10-07. (GPT-6.3 Astra appears only in SemiAnalysis's separate 2026-12-14 X post, already recorded as a watch item in data/plan_cost_routes.json; it is not in this article and changes nothing, O40.)"
+    },
+    "newSubscriptionUsageArticleSearch": {
+      "queries": [
+        "SemiAnalysis subscription usage limits Claude ChatGPT value December 2026 (Bing)",
+        "SemiAnalysis \"subscription\" Claude ChatGPT value limits (Bing, quoted; returned unrelated Bangkok travel results)",
+        "\"newsletter.semianalysis.com\" subscription (Bing, quoted)",
+        "SemiAnalysis subscription Claude GPT, created_at_i>2026-12-17 (HN Algolia, 0 hits)"
+      ],
+      "finding": "No NEW SemiAnalysis subscription-usage article found after the 2026-12-17 cutoff in the searches above. Recorded only; per brief it would change nothing. (The 2026-12-14 X post on GPT-6.3 Astra remains the standing watch item already in the registry.)"
+    },
+    "o130Verdict": "Re-read done 2026-12-26 (within 10 days of the 2026-12-27 as-of date); no revision to the transcribed figures found in the verifiable public part; no owner re-selection needed on this evidence."
+  },
+  "artifacts": {
+    "manifest": "MANIFEST.tsv (url, fetch_utc, sha256, bytes, file, status) — 66 fetched pages/searches, all hashes re-verified after writing",
+    "derivedNotInManifest": ["archive/bing-searches.json", "archive/bing-searches2.json", "archive/hn-searches.json (parsed indexes of the archived search pages, which are in the manifest)"]
+  }
+}

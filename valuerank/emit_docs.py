@@ -13,6 +13,7 @@ import statistics
 from datetime import date
 
 from valuerank import basket
+from valuerank import leaf_names
 from valuerank import exact_match
 from valuerank import plan_routes
 from valuerank import positioning
@@ -55,10 +56,10 @@ LEAF_TRANSFORMS = {
     "omniscience": "z = (I + 100) / 2 on AA's Omniscience Index I (O28)",
     "hle": "z = 100 × accuracy",
     "tbScience": "z = 100 × resolution rate",
-    "critpt": "z = 100 × score",
+    "frontierPhysics": "z = 100 × score",  # E367: FrontierPhysics succeeds CritPt v2 (hard)
     "livebench2Overall": "z = LiveBench's weighted Overall of the seven category scores (release 2026-11-06, O67, O211)",
     "aiCodingDaily": "z = 100 × points / 80 (O236)",
-    "vulcanBench": "z = VulcanBench's combined score (Frontier v4, archived board; O230)",
+    "vulcanBench": "z = VulcanBench's combined score (Frontier v4 board, archived 2026-12-05; O230)",
     "argoBench": "z = Argo-Bench's mean task score out of 100 (v1.4.3; O231)",
 }
 SOURCE_LABELS = {"aa": "AA-run", "independent": "independent"}
@@ -542,9 +543,11 @@ def sampling_counts_text():
     """O39, O142: each binomial leaf's published task count, from the engine's table (never restated by hand)."""
 
     labels = {"frontierCode": "FrontierCode 2.0", "terminalBench": "Terminal-Bench 4.1", "gdpPdf": "GDP.pdf", "automationBench": "AutomationBench-AA",
-              "tbScience": "Terminal-Bench-Science", "hle": "HLE-Diamond", "critpt": "CritPt v2 (hard subset)"}
+              "tbScience": "Terminal-Bench-Science", "hle": "HLE-Diamond", "frontierPhysics": "FrontierPhysics"}
     counts = ", ".join(f"{label} {value_v3.SAMPLING_TASKS[key]:,}" for key, label in labels.items())
-    return f"{counts}, Bug Hunt's {value_v3.SAMPLING_TASKS['bugHunt']} bugs"
+    return (f"{counts}, Bug Hunt's {value_v3.SAMPLING_TASKS['bugHunt']} bugs, AI Coding Daily's {value_v3.SAMPLING_TASKS['aiCodingDaily']} graded projects, "
+            f"Argo-Bench's {value_v3.SAMPLING_TASKS['argoBench']:,} tasks (mean task score read as a binomial share, an assumption), "
+            "VulcanBench's published standard error in place of a count")
 
 
 def route_brackets_markdown(facts):
@@ -578,7 +581,7 @@ def research_coverage_text(v3):
     coverage = v3.get("planResearchCoverage")
     if not coverage:
         return ""
-    return (f"\n- Plan-allowance research coverage (O71, O75): all {coverage['cells']} cohort model × first-party plan cells have a three-stage search "
+    return (f"\n- Plan-allowance research coverage (O71, O75): all {coverage['cells']} cohort model × first-party plan cells have a staged search (three O71 stages, four from O222, 2026-12-02) "
             "that names the model (efforts pool, O87); a provider-level search does not cover a model it did not name, and the build stops on an uncovered cell.")
 
 
@@ -674,10 +677,13 @@ def harness_by_leaf_text(facts):
     tb_agents = {row["id"]: (row["quality"]["leaves"].get("terminalBench") or {}).get("agent") for row in facts.v3["rows"]}
     # AI Coding Daily names the harness on each record (E257, I50 M2); I49 M1: every count is over this ranking's own rows.
     aicd = {row["id"]: (row["quality"]["leaves"].get("aiCodingDaily") or {}).get("harness") for row in facts.v3["rows"]}
+    vulcan = {row["id"]: (row["quality"]["leaves"].get("vulcanBench") or {}).get("harness") for row in facts.v3["rows"]}
     leaves = [("Terminal-Bench", lambda row: tb_agents.get(row["id"])),
               ("Bug Hunt", lambda row: (row.get("bugHunt") or {}).get("harness") if (row.get("bugHunt") or {}).get("matched") else None)]
     if "aiCodingDaily" in q.LEAF_BY_KEY:
         leaves.append(("AI Coding Daily", lambda row: aicd.get(row["id"])))
+    # O230: VulcanBench is a leaf of every ranking, so its append is unconditional.
+    leaves.append(("VulcanBench", lambda row: vulcan.get(row["id"])))
     ranked = {row["id"] for row in facts.v3["rows"]}
     parts = []
     for name, pick in leaves:
@@ -797,9 +803,12 @@ def positioning_md():
 
 
 def basis_notes(facts):
-    """The plan-basis caveats for this publication's snapshot (the capture's Intelligence Index version and observation date from scores.json)."""
+    """The plan-basis caveats for this publication's snapshot (the capture's Intelligence Index version and observation date from scores.json:
+    the chart capture instant, frontierSelection.capturedAt, not the scores build stamp, so it agrees with the "Chart observed" line)."""
 
-    return positioning.basis_notes(positioning.index_version(facts.scores), facts.scores["observedAt"][:10])
+    captured = (facts.scores.get("frontierSelection") or {}).get("capturedAt")
+    observed_at = captured[:10] if captured else facts.scores["observedAt"][:10]
+    return positioning.basis_notes(positioning.index_version(facts.scores), observed_at)
 
 
 ALLOWANCE_HEADERS = ["Plan", "Measurer", "Evidence class", "Reported figure", "Weekly equivalent (USD)", "Implied monthly multiple",
@@ -980,7 +989,40 @@ def leaf_set_text(leaves):
 
     swe = [leaf for leaf in leaves if leaf.group == "swe"]
     return (", ".join(f"{leaf.label} {fnum(leaf.weight, 0)}%" for leaf in swe)
-            + f" (software engineering {fnum(sum(leaf.weight for leaf in swe), 0)}%{coding_share_note(leaves)}), plus the {len(leaves) - len(swe)} leaves outside software engineering every ranking shares")
+            + f" (software engineering {fnum(sum(leaf.weight for leaf in swe), 0)}%{coding_share_note(leaves)}), plus the {shared_outside_count()} leaves outside software engineering every ranking shares{outside_leaf_suffix(leaves)}")
+
+
+def shared_outside_count():
+    """How many outside-software-engineering leaves every ranking shares (the default track's)."""
+
+    return len([leaf for leaf in q.TRACKS[q.DEFAULT_TRACK] if leaf.group != "swe"])
+
+
+def outside_leaf_suffix(leaves):
+    """The outside-software-engineering leaves this ranking carries beyond the shared outside leaves, named (O231: Argo-Bench)."""
+
+    shared = {leaf.key for leaf in q.TRACKS[q.DEFAULT_TRACK] if leaf.group != "swe"}
+    extra = leaf_names.board_keys_in_track_order(leaf.key for leaf in leaves if leaf.group != "swe" and leaf.key not in shared)
+    return "" if not extra else ", and " + series([leaf_names.prose_name(key) for key in extra])
+
+
+
+def board_source_bullets():
+    """A-ROOTCAUSE-r249 item 4: one Sources bullet per registered board, publisher and URL from
+    ``data/swe_tracks.json`` sources (Bug Hunt from its publication URL); fill sources such as
+    tbench.ai and Cognition are stated on the AA bullet above, never required here."""
+
+    sources = json.loads((DATA / "swe_tracks.json").read_text())["sources"]
+    lines = []
+    for key in leaf_names.board_keys_in_track_order(leaf_names.NON_AA_BOARDS):
+        name = leaf_names.prose_name(key)
+        if key == "bugHunt":
+            lines.append(f"- [Bug Hunt Bench]({BUG_HUNT_URL}) (Bug Hunt owner): owner-published runs.")
+        else:
+            source = sources[key]
+            publisher = source["publisher"]
+            lines.append(f"- [{name}]({source['url']}) ({publisher}): {source['benchmark']}.")
+    return "\n".join(lines) + "\n"
 
 
 def cross_ranking_costs(facts, track, other):
@@ -1086,8 +1128,8 @@ Scenario shares by stream, diagnostics and the release gates are in [scores.md](
 
 - [Artificial Analysis methodology]({AA_METHODOLOGY_URL}) and its model pages: Intelligence Index component scores and the per-task evaluation costs of the basket.
 - [AA Coding Agent Index v2.1]({AA_CODING_AGENTS_URL}): the Coding Agent Index cost (FrontierCode 2.0, Terminal-Bench and SWE-Atlas-QnA-AA) for each exact configuration (O50); AA withdrew DeepSWE v1.1 in October 2026 and it is no longer a leaf (O49).
-- AA's own Terminal-Bench 4.1 run (the leaf; [tbench.ai]({TERMINAL_BENCH_URL}) rows fill a gap and serve as a cross-check, O37), [Bug Hunt Bench]({BUG_HUNT_URL}) owner-published runs, [Cognition's FrontierCode leaderboard]({facts.leaf_evidence['cognitionCapture']['url']}) and model-provider results for leaves AA has not run (O36).
-- [SemiAnalysis subscription measurements]({SEMIANALYSIS_URL}) (owner-selected 2026-10-07) for the ChatGPT plan Value Multiples; [Wokey's gateway medians](https://wokey.ai/claude-max-limits) (2026-12-14, admitted by owner decision O235 and corroborated by the owner's own measurement) for the Claude plan Value Multiples, the SemiAnalysis Claude figures staying recorded and outranked; owner-named transfers are labelled as assumptions.
+- AA's own Terminal-Bench 4.1 run (the leaf; [tbench.ai]({TERMINAL_BENCH_URL}) rows fill a gap and serve as a cross-check, O37), [Cognition's FrontierCode leaderboard]({facts.leaf_evidence['cognitionCapture']['url']}) and model-provider results for leaves AA has not run (O36).
+{board_source_bullets()}- [SemiAnalysis subscription measurements]({SEMIANALYSIS_URL}) (owner-selected 2026-10-07) for the ChatGPT plan Value Multiples; [Wokey's gateway medians](https://wokey.ai/claude-max-limits) (2026-12-14, admitted by owner decision O235 and corroborated by the owner's own measurement) for the Claude plan Value Multiples, the SemiAnalysis Claude figures staying recorded and outranked; owner-named transfers are labelled as assumptions.
 - The evidence bundle in `data/scores.json` lists every input artifact with its SHA-256; bundle hash `{v3['evidenceBundle']['bundleHash']}`.
 - [Methodology co-design record]({SPEC_DIR}): the reviewed specification, every owner and editor decision, and each reviewer's findings.
 
@@ -1177,6 +1219,10 @@ def methodology(facts):
         if scenarios.get("status") == "current" else f"scenario outputs {scenarios.get('status')}"
     )
     notes = basis_notes(facts)
+    frozen_lines = "\n".join(
+        f"- [data/{value_v3.track_file(value_v3.FROZEN_FILE, track)}](data/{value_v3.track_file(value_v3.FROZEN_FILE, track)}): frozen anchors, bar policy and anchor policy for anchor version `{json.loads((facts.bundle.data / value_v3.track_file(value_v3.FROZEN_FILE, track)).read_text())['anchorVersion']}`"
+        for track in q.TRACKS
+    )
     return f"""# ValueRank Methodology
 
 **Version:** {VERSION} (methodology {v3['methodologyVersion']})
@@ -1237,7 +1283,7 @@ Cost score S_C = 100 × (ln c_H − ln c) / (ln c_H − ln c_L), clipped to 0–
 
 Quality is the weighted mean of the leaves observed for the exact configuration, each placed on fixed 0–100 anchors from its raw value (clipped, with saturation disclosed). Group shares of quality: {', '.join(f"{q.GROUP_LABELS[group]} {share_value:.0f}%" for group, share_value in q.GROUPS.items())}.
 
-**Three rankings (owner decisions O52–O55, O61, O121, O226).** ValueRank picks each ranking's benchmark set and ranks the configurations that have all of it, balancing the number of benchmarks against the number of configurations ranked. Outside AA, independent software-engineering benchmarks run few efforts per model, so no single set covers the cohort: LiveBench 2.0 runs each model once, normally at its top effort, and AI Coding Daily mostly at high and medium effort. The **{q.TRACK_NAMES['common']}** leads (O226): it scores every configuration with AA's leaves and Bug Hunt, at any effort, on the {len(q.TRACKS['common'])} leaves the other two share, at the O55 weights ({leaf_set_text(q.TRACKS['common'])}), so cheap efforts are ranked beside top ones. It was a diagnostic ranking from O121 (2026-10-29) until O226 (2026-12-04) gave it full status: it now earns labels and its gates can hold the release, like the others. The **{q.TRACK_NAMES['max']}** (the max-effort ranking until O226, renamed because since O225 not every row is at top effort) adds LiveBench 2.0 Overall, LiveBench's weighted mean of its seven categories (Long Agentic, Reasoning, Coding, Browser, Data Analysis, Research, Design; release 2026-10-23, O67; O61: all are needed in the SDLC, and as an uncontaminated benchmark it carries no less weight than any single AA leaf) (Vals Code Migration v1.1 and Vibe Code Bench v1.1 left it by owner decisions O221, 2026-12-02, and O225, 2026-12-04); the **{q.TRACK_NAMES['aicd']}** adds AI Coding Daily (its bug-finding column excluded because it overlaps Bug Hunt) and, by owner decision O231 (2026-12-08), Argo-Bench v1.4.3 (TextQL's enterprise data-science tasks, which test decisions made from data rather than code) as general professional work at 5 of that domain's 20 points, GDP.pdf and AutomationBench-AA sharing the other 15 in proportion; Argo-Bench runs each model at low to extra-high effort only, so a max-effort configuration has no Argo-Bench value and is not ranked there. By owner decision O230 (2026-12-08) every ranking adds VulcanBench Frontier v4 (23 coding tasks, each model in its vendor's own agent CLI) at 10 of the 60 software-engineering points, the ranking's other software-engineering leaves sharing the other 50 in proportion. VulcanBench archived its v4 board on 2026-12-05, when it launched v5, with every column as published, and runs v4 only on request; its v5 board is draft data, run at top effort only. Until a later owner decision moves the leaf to v5, a configuration with no v4 row cannot be ranked in any ranking. Each ranking has its own frozen anchors, quality bars, scenario run and diagnostics, so values are comparable within a ranking, not across; the {q.TRACK_NAMES['common']}'s bar answers are printed beside the other two rankings' so that a cheap effort they cannot rank is still compared (O172). Surge's Complex Constraints (instruction following, IFBench's successor) is dropped for now and CursorBench 4.0 and Surge sudo L7 are excluded by the owner; Epoch MirrorCode, SWE-bench-Live and SWE-PolyBench each cover too few cohort configurations at their exact effort (O53, O54; [research record](research/2026-10-23-swe-benchmarks/reports/SWE%20benchmark%20candidates.md)). While they were in the cohort (until 2026-11-26), MiMo-V2.6-Pro's results were taken at high, its AA configuration (O54), with Vals' level-less run read as the same single reasoning mode (E252), and Kimi K3.1 Pro's at max, its maximum and default effort (O66).
+**Three rankings (owner decisions O52–O55, O61, O121, O226).** ValueRank picks each ranking's benchmark set and ranks the configurations that have all of it, balancing the number of benchmarks against the number of configurations ranked. Outside AA, independent software-engineering benchmarks run few efforts per model, so no single set covers the cohort: LiveBench 2.0 runs each model once, normally at its top effort, and AI Coding Daily mostly at high and medium effort. The **{q.TRACK_NAMES['common']}** leads (O226): it scores every configuration with AA's leaves, Bug Hunt and VulcanBench, at any effort, on the {len(q.TRACKS['common'])} leaves the other two share, at the weights O121 took from O49, as O230 shrank them beside VulcanBench ({leaf_set_text(q.TRACKS['common'])}), so cheap efforts are ranked beside top ones. It was a diagnostic ranking from O121 (2026-10-29) until O226 (2026-12-04) gave it full status: it now earns labels and its gates can hold the release, like the others. The **{q.TRACK_NAMES['max']}** (the max-effort ranking until O226, renamed because since O225 not every row is at top effort) adds LiveBench 2.0 Overall, LiveBench's weighted mean of its seven categories (Long Agentic, Reasoning, Coding, Browser, Data Analysis, Research, Design; release 2026-11-06, O67, O211; O61: all are needed in the SDLC, and as an uncontaminated benchmark it carries no less weight than any single AA leaf) (Vals Code Migration v1.1 and Vibe Code Bench v1.1 left it by owner decisions O221, 2026-12-02, and O225, 2026-12-04); the **{q.TRACK_NAMES['aicd']}** adds AI Coding Daily (the board's sixth project column, 'Bug Finding Test' until the 2026-12-17 capture and 'Bug Fixing Test' at 2026-12-26, and the consistency penalty are excluded, O236) and, by owner decision O231 (2026-12-08), Argo-Bench v1.4.3 (TextQL's enterprise data-science tasks, which test decisions made from data rather than code) as general professional work at 5 of that domain's 20 points, GDP.pdf and AutomationBench-AA sharing the other 15 in proportion; Argo-Bench runs each model at low to extra-high effort only, so a max-effort configuration has no Argo-Bench value and is not ranked there. By owner decision O230 (2026-12-08) every ranking adds VulcanBench Frontier v4 (23 coding tasks, each model in its vendor's own agent CLI) at 10 of the 60 software-engineering points, the ranking's other software-engineering leaves sharing the other 50 in proportion. VulcanBench archived its v4 board on 2026-12-05; at the 2026-12-26 capture the v4 page showed no archive notice, and at the 2026-12-27 v5-status read the live v5 page answered 307 to the v4 board. Until a later owner decision moves the leaf to v5, a configuration with no v4 row cannot be ranked in any ranking. Each ranking has its own frozen anchors, quality bars, scenario run and diagnostics, so values are comparable within a ranking, not across; the {q.TRACK_NAMES['common']}'s bar answers are printed beside the other two rankings' so that a cheap effort they cannot rank is still compared (O172). Surge's Complex Constraints (instruction following, IFBench's successor) is dropped for now and CursorBench 4.0 and Surge sudo L7 are excluded by the owner; Epoch MirrorCode, SWE-bench-Live and SWE-PolyBench each cover too few cohort configurations at their exact effort (O53, O54; [research record](research/2026-10-23-swe-benchmarks/reports/SWE%20benchmark%20candidates.md)). While they were in the cohort (until 2026-11-26), MiMo-V2.6-Pro's results were taken at high, its AA configuration (O54), with Vals' level-less run read as the same single reasoning mode (E252), and Kimi K3.1 Pro's at max, its maximum and default effort (O66).
 
 {markdown_table(['Leaf', 'Group'] + [f"Weight, {q.TRACK_NAMES[track]}" for track in q.TRACKS] + ['Raw unit', 'Score', 'Run by'], leaf_rows, numeric={2, 3})}
 
@@ -1270,7 +1316,7 @@ Plan cost = basket API cost ÷ a subscription route's Value Multiple, at full ut
 
 {streams}
 
-S1 also runs with the endpoint-heavy kernel. **S1T (owner decision O39, as amended by O142)** redraws every leaf with task-sampling noise from its published task count: a binomial leaf from its Jeffreys posterior Beta(k + ½, n − k + ½) on the 0–100 scale, which stays inside the score domain without clipping (O142), every other leaf from a normal with its plug-in SD (the proportion taken as (k + ½)/(n + 1), so a 0% or 100% score keeps a positive spread), clipped to 0–100 ({sampling_counts_text()}, AA-Omniscience's {value_v3.SAMPLING_TASKS['omniscience']:,} questions scored +1/0/−1, LiveBench 2.0 Overall as the weighted mean of its seven category shares, with the release's weights (O67) (Long Agentic 18, Reasoning 4, Coding 29, Browser 25, Data Analysis 3, Research 22, Design 25; Reasoning and Data Analysis publish only their parts, so their counts are the wide reading, E264), AI Coding Daily's {value_v3.SAMPLING_TASKS['aiCodingDaily']} graded projects). Tasks are treated as independent, so it is an approximation; it never authorises a label or changes a score. From the same noise the ranking prints a **noise band** beside each rank (O42): rows in value order join the current band while their value is not separable from the band's first row (1.96 × √(SD_i² + SD_j²), with analytic quality-leaf SDs; cost is not drawn), otherwise they start a new one, so every row is inseparable from its band's first row and adjacent rows in different bands may also be inseparable. Shared tasks correlate two rows' errors and narrow the true threshold (separable adjacent ranks at correlations 0.3 and 0.6 are published), while omitted sources widen it (run-to-run and harness variance, AA's single cost run, owner-assumption error on the Plan basis); the net direction is not established. Each bar also has a **noise-margin companion** (O44): the cheapest configuration whose displayed quality clears the bar by at least the quality noise margin, 1.96 × √2 × the median row's quality SD. On the Plan basis the core streams (S1, S2, S1M and S1T) run with owner assumptions off (E167): a row whose selected route rests on any owner assumption is unevaluable there, never reselected or replaced by API cost, while S0 keeps the displayed record. {interval_notes}A cheapest-above-the-bar label is published only when the share clears a sequential threshold with its per-look error controlled. Not quantified in these shares:
+S1 also runs with the endpoint-heavy kernel. **S1T (owner decision O39, as amended by O142)** redraws every leaf with task-sampling noise from its published task count: a binomial leaf from its Jeffreys posterior Beta(k + ½, n − k + ½) on the 0–100 scale, which stays inside the score domain without clipping (O142), every other leaf from a normal with its plug-in SD (the proportion taken as (k + ½)/(n + 1), so a 0% or 100% score keeps a positive spread), clipped to 0–100 ({sampling_counts_text()}, AA-Omniscience's {value_v3.SAMPLING_TASKS['omniscience']:,} questions scored +1/0/−1, LiveBench 2.0 Overall as the weighted mean of its seven category shares, with the release's weights (O67) (Long Agentic 18, Reasoning 4, Coding 29, Browser 25, Data Analysis 3, Research 22, Design 25; Reasoning and Data Analysis publish only their parts, so their counts are the wide reading, E264)). Tasks are treated as independent, so it is an approximation; it never authorises a label or changes a score. From the same noise the ranking prints a **noise band** beside each rank (O42): rows in value order join the current band while their value is not separable from the band's first row (1.96 × √(SD_i² + SD_j²), with analytic quality-leaf SDs; cost is not drawn), otherwise they start a new one, so every row is inseparable from its band's first row and adjacent rows in different bands may also be inseparable. Shared tasks correlate two rows' errors and narrow the true threshold (separable adjacent ranks at correlations 0.3 and 0.6 are published), while omitted sources widen it (run-to-run and harness variance, AA's single cost run, owner-assumption error on the Plan basis); the net direction is not established. Each bar also has a **noise-margin companion** (O44): the cheapest configuration whose displayed quality clears the bar by at least the quality noise margin, 1.96 × √2 × the median row's quality SD. On the Plan basis the core streams (S1, S2, S1M and S1T) run with owner assumptions off (E167): a row whose selected route rests on any owner assumption is unevaluable there, never reselected or replaced by API cost, while S0 keeps the displayed record. {interval_notes}A cheapest-above-the-bar label is published only when the share clears a sequential threshold with its per-look error controlled. Not quantified in these shares:
 
 {not_quantified}
 
@@ -1294,7 +1340,7 @@ Diagnostics are published beside the ranking and never change a score: Terminal-
 
 - [data/scores.json](data/scores.json): the `v3` section holds every row, workload, anchor, interval output, scenario result, diagnostic and the evidence bundle
 - [data/plan_cost_routes.json](data/plan_cost_routes.json): subscription routes, their evidence, sources and policy
-- [data/v3_frozen.json](data/v3_frozen.json): frozen anchors, bar policy and anchor policy for anchor version `{v3['anchorVersion']}`
+{frozen_lines}
 - [data/v3_scenarios.json](data/v3_scenarios.json): scenario-share runs for every stream
 - [data/tb4.json](data/tb4.json), [data/bug_hunt.json](data/bug_hunt.json): independent benchmark snapshots ([data/aa_deepswe.json](data/aa_deepswe.json) keeps AA's last DeepSWE v1.1 capture, no longer scored, O49)
 - [data/leaf_evidence.json](data/leaf_evidence.json), [data/cognition_frontiercode.json](data/cognition_frontiercode.json): leaf gap fills and the exhaustive-search log (O36/O37)
@@ -1506,6 +1552,36 @@ Admission: {measured['specification']['admission']}. Selection: {measured['speci
 """
 
 
+def _o127_carried_routes(facts, cells):
+    """O127: routes that keep counting after the 30-day window, beside their cell table.
+
+    Mirrors plan_admission.check_routes :513/:515/:520 exactly: REPORT_KINDS routes
+    only (:513); cohort models only (:515, here scores["models"]); named when any
+    remaining cohort model has no passing cell on the route's plan while every
+    report carries admittedOn (:520). Ids and admission dates come from the routes
+    document; one date per distinct admission date within a route.
+    """
+
+    cohort = {model["id"] for model in (getattr(facts, "scores", {}) or {}).get("models", [])}
+    families = {model["id"]: model.get("family") or model.get("name") or model["id"] for model in (getattr(facts, "scores", {}) or {}).get("models", [])}
+    passing = {(cell.get("plan"), cell.get("modelId")) for cell in cells if cell.get("status") == "passes" and cell.get("listed", True)}
+    named = []
+    for route in (getattr(facts, "routes_document", {}) or {}).get("routes", []):
+        if route.get("valueMultipleKind") not in plan_routes.REPORT_KINDS:
+            continue
+        reports = route.get("independentReports") or []
+        if not reports or not all(report.get("admittedOn") for report in reports):
+            continue
+        models = [model_id for model_id in route.get("modelIds") or [] if model_id in cohort]
+        if not models:
+            continue
+        if all((route.get("plan"), families.get(model_id, model_id)) in passing for model_id in models):
+            continue
+        dates = sorted({str(report["admittedOn"]) for report in reports})
+        named.append(f"{route['id']} (admitted {' and '.join(dates)})")
+    return named
+
+
 def report_cells_markdown(facts):
     """I78 L5: every O71 report cell's verdict, as the build computed it (O81-O87, O93)."""
 
@@ -1516,7 +1592,13 @@ def report_cells_markdown(facts):
     rows = [[cell["provider"], cell["plan"] + ("" if cell.get("listed", True) else " (not listed)"), cell["modelId"] or DASH, cell["unit"], cell["region"],
              str(sum(1 for report in cell["reports"] if report["excluded"] is None)) + f" of {len(cell['reports'])}", cell["status"]]
             for cell in sorted(cells, key=lambda item: (item["provider"], item["plan"], str(item["modelId"]), item["unit"], item["region"]))]
+    carried = _o127_carried_routes(facts, cells)
+    carried_sentence = (
+        f"Routes that keep counting after the 30-day window because their reports were admitted at an earlier release (O127): {series(carried)}.\n\n"
+        if carried else ""
+    )
     return (f"{len(cells)} cells; {passing} pass{'es' if passing == 1 else ''}. A cell on a plan the Plan ranking does not list is evidence only (O85).\n\n"
+            + carried_sentence
             + markdown_table(["Provider", "Plan", "Model", "Unit", "Region", "Eligible reports", "Verdict"], rows))
 
 

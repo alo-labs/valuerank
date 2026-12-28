@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-17T09:39:00Z",
+  "observedAt": "2026-12-27T07:40:21Z",
   "rule": "E141/E170 price-record registry: provider tariffs other than the prices AA displays at capture (superseded or promotional records, with effective dates and a source), plus E366 in-force banded records (kind=banded, one per model line, with threshold, short and long price vectors, AA slug scope, source file + sha256 and observedAt). AA's displayed prices at capture are the records in force at the release cutoff; a superseded record is joined with AA's cost only when AA's cost does not reconcile with its displayed prices and no in-force banded record explains it; a banded record is joined only when its short prices equal AA's displayed prices and the band equations solve in whole tokens within [0, T].",
   "records": [
     {
@@ -141,7 +141,45 @@
         "sha256": "bdd3776eba4993e40de21509dc1cf27d3a90d055c7ec9009b917b039bbd267ad",
         "note": "Muse Ember 1.0 Standard table: up to 200K cached .004/input .10/output .50; over 200K .012/.30/1.50 (3x). No cache-write row is published; the short cacheWrite follows AA's displayed rule (input rate where creator meta has no premium) and the long cacheWrite applies the same published 3x. Muse Ember 1.1 has no long-context rates."
       }
+    },
+    {
+      "id": "openai-gpt-6-3-astra-banded-2026-12-27",
+      "kind": "banded",
+      "aaSlugs": [
+        "gpt-6-3-astra",
+        "gpt-6-3-astra-low",
+        "gpt-6-3-astra-medium",
+        "gpt-6-3-astra-high",
+        "gpt-6-3-astra-xhigh",
+        "gpt-6-3-astra-persistent"
+      ],
+      "aaSlug": "gpt-6-3-astra",
+      "threshold": 272000,
+      "billingRule": "Above 272,000 input tokens (cached included), Long rates apply to all input and output tokens in that request (whole request).",
+      "prices": {
+        "input": 8.0,
+        "cacheRead": 0.4,
+        "cacheWrite": 10.0,
+        "output": 40.0
+      },
+      "longPrices": {
+        "input": 16.0,
+        "cacheRead": 0.8,
+        "cacheWrite": 20.0,
+        "output": 60.0
+      },
+      "inputMultiplier": 2.0,
+      "outputMultiplier": 1.5,
+      "tariffStatus": "in-force",
+      "effectiveFrom": null,
+      "effectiveFromBasis": "observed only (E141): 2026-12-27 is the day the provider page was read (observedAt 2026-12-27T07:40:51Z), not a published effective date; no published effective date is shown on the archived page, so none is claimed (effectiveFrom null). In-force at the 2026-12-26T23:04:25Z AA capture is inferred from AA's category costs for GPT-6.3 Astra high/xhigh/max/persistent, which reconcile only with this band in force (whole-number band tokens) and whose short prices equal AA's displayed prices; low/medium reconcile flat at the same short tariff.",
+      "observedAt": "2026-12-27T07:40:51Z",
+      "source": {
+        "file": "research/2026-12-27-refresh/prices/openai-pricing-data.BVUpgRIh.js",
+        "sha256": "c2a61ab3056561a9a1461d671e5b16f3a3c47ee7568ba0cc5fcd6fe69506351f",
+        "note": "Map r, key standard: gpt-6.3-astra {input 16, cachedInput .8, cacheWrite 20, output 60} (Long >272K); short rates (input 8, cached .4, cacheWrite 10, output 40) and the 272,000-token Long rule ('Above 272,000 input tokens, Long rates apply to all input and output tokens in that request') in openai-developers-api-pricing.html (same folder). Decision E377 (WBS 3e)."
+      }
     }
   ],
-  "review": "2026-12-17 (E4b price review, kept; E366 banded amendment): no superseded or promotional tariff is in force for a cohort model at the cutoff. E366 registers four in-force long-context banded records evidenced on archived provider pages (OpenAI gpt-6-luna and gpt-6.1-sol Standard Long >272K at 2x input / 1.5x output; Anthropic Haiku 5.5 >100K at 5x; Meta Muse Ember 1.0 >200K at 3x on every published category). With them, eleven of the fourteen configurations (eleven banded configurations plus the three Claude Fable 5.2 configurations below, which stay unverified) whose 2026-12-17 captures no longer reconciled flat reconcile as captured with whole-number implied band tokens in [0, T] (GPT-6 Luna low/medium/high/xhigh, GPT-6.1 Sol base/medium, Claude Haiku 5.5 low/medium/xhigh, Muse Ember base/xhigh). Claude Fable 5.2 (base/high/xhigh) has no long-context rates on the archived Anthropic page (longContext null) and its band equations give non-integers and a negative L_out under any trial band, so no record is registered for it and it stays valuation basis unverified. Muse Ember 1.1 has no long-context rates on the archived Meta page and is out of scope for every banded record. At the OpenAI multipliers (2x input / 1.5x output) any whole-token cost solves to an integer, so the six OpenAI banded rows (GPT-6 Luna low/medium/high/xhigh and GPT-6.1 Sol base/medium) are tested by the band bounds alone; the Anthropic (5x) and Meta (3x) rows are tested by the whole-number solve as well. See research/2026-12-17-ember-1-1-admission/e4e/REPORT-PHASE-A.md. E4f (O209 M6/M7): the banded records' effectiveFrom is null: 2026-12-17 was the observation day (the provider pages were read 2026-12-17, the OpenAI and Meta pages at 09:38-09:39Z, after the cutoff 2026-12-17T08:32:22Z; the Anthropic page from the e4b archive at 06:13:39Z), not a published effective date (E141), so each record carries effectiveFromBasis instead and claims no published date. That each band was in force at V is inferred from AA's 2026-12-17T04:54:47Z category costs reconciling only with the band (Anthropic's likewise from AA's costs against the e4b archive), not from the later provider-page reads."
+  "review": "2026-12-27 (WBS 3e recheck, E377): top-level observedAt moved to the 2026-12-27 provider-page capture (research/2026-12-27-refresh/prices/, fetched 2026-12-27T07:40:20Z-07:40:51Z, SHA-256 manifest there), 3.7 days before 2026-12-31T00:00Z (E216 7-day gate). One new in-force banded record is registered (E377): OpenAI gpt-6.3-astra Standard Long >272K at 2x input-side / 1.5x output (short $8/$0.40/$10/$40 -> long $16/$0.80/$20/$60 per 1M), scoping all six GPT-6.3 Astra AA slugs. At the 2026-12-26T23:04:25Z AA capture the four rows high/xhigh/max/persistent fail flat and verify banded with whole-number implied band tokens (high {1443301, 2008}, xhigh {7681724, 11673}, max {951796348, 2028927}, persistent {9068966605, 13566103}); low/medium reconcile flat at the same short tariff (the flat check wins; their band solve is L=0). No superseded or promotional tariff is in force for any cohort model at the capture. The nine Claude 5.6 rows (Opus 5.6 x5, Sonnet 5.6 x4) and the three Claude Fable 5.2 rows stay 'valuation basis unverified': the archived Anthropic page (anthropic-pricing.html, same capture) shows longContext null for Opus 5.6, Sonnet 5.6 and Fable 5.2 (only Haiku 5.5 carries a long band), so no banded record can be evidenced for them, and raw band solves are non-integer (Sonnet 5.6: output excess 0, input excess fractional); some Sonnet trials round within the gate's relative tolerance, but no long band is published, so no record can be evidenced; Fable 5.2 also gives a negative L_out (E366 precedent, re-confirmed). The Claude 5.6 rows are scored and flagged, never anchor references, and without interval labels of their own (E170 outcome 4 / E198). The four E366 records above are unchanged (their source archives are the 2026-12-17 captures); GPT-6 Luna medium/high still verify through the Luna banded record at this capture, GPT-6 Luna low and the GPT-6.1 Terra / GPT-6.2 Sol rows reconcile flat. Per-row expected results after this registration are in research/2026-12-27-refresh/prices/expected_gate.json, checked by check_gate.py there. Slip note 2026-12-27 (PLAN rev 52): the planned cutoff moved to 2026-12-28T00:00Z; the capture is 0.7 days before it, inside the same E216 7-day gate."
 }

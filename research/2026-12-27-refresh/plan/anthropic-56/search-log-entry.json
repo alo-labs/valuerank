@@ -1,0 +1,41 @@
+{
+  "searchedOn": "2026-12-27",
+  "freshnessCheck": true,
+  "targetedCells": true,
+  "scope": "Claude Opus 5.6 and Claude Sonnet 5.6 (efforts pooled, O87) x Claude Pro, Claude Max 5x, Claude Max 20x in the four O222 stages, plus Free / Team standard+premium / Enterprise plan-scope rows, plus the O167 all-provider freshness check for Anthropic with/since the 2026-12-21 launch and since 2026-12-17 (O77/O83/O99/O101/O105/O111). Window 2026-11-27..2026-12-27.",
+  "record": "research/2026-12-27-refresh/plan/anthropic-56/",
+  "providers": ["Anthropic"],
+  "models": ["Claude Opus 5.6", "Claude Sonnet 5.6"],
+  "plans": ["Claude Pro", "Claude Max 5x", "Claude Max 20x", "Claude Free", "Claude Team standard seat", "Claude Team premium seat", "Claude Enterprise"],
+  "reached": "Anthropic launch post (2026-12-21), Holiday 2026 promotion terms page, pricing page, API pricing page, release notes, status page, usage-limits/credits/help articles, support sitemap scan; Hacker News (Algolia) window + freshness sweeps; Bluesky public search; GitHub API (public, incl. anthropics/claude-code issue bodies #119769/#119994/#119229); Wokey and AI Coding Daily (aggregators, cross-check only); V2EX search.",
+  "unreachable": "No WebSearch tool in this Pi session (direct HTTP/API fetches stand in, as in the template lane). Arctic Shift (Reddit) DOWN in all four stages: HTTP 500 / 301 redirect loop on every query incl. retries. X search not available. LINUX DO search HTTP 403. reddit.com direct not attempted (no login/bypass). Stage 4 completed by hand: fresh HN/Bluesky sweep 0 priced hits; Arctic retry HTTP 500; browser-fetcher skipped (no real browser).",
+  "changesFound": "research/2026-12-27-refresh/plan/anthropic-56/reports.json changeRecords: (1) temporary 2x holiday limits 2026-12-21..2027-01-03 (typed limit, favourable, temporary, partition-relevant); (2) one banked reset usable to 2026-12-24 (typed reset); (3) Opus 5.6 + Sonnet 5.6 availability on all paid plans incl. Pro, Sonnet 5.6 Free default (typed availability). API prices unchanged ($4/$20, $2/$10); no plan price change; no standing limit/metering change since 2026-12-17.",
+  "qualifyingNewReports": 0,
+  "qualifyingNewReportsNote": "Eligible in-window reports: none in any cell. Reached candidates all screened out: GitHub #119769 (mixed-model + reset-spanning, O112), #119994 (unpriced %), #119229 (broken meter), Bluesky fur1os (unpriced), Wokey (aggregator). Structural: both models launched 2026-12-21, so any dated 5.6 reading lies inside the 2x window (to 2027-01-03) and overlaps the reset grant. Readings dated after 2026-12-27 were not used.",
+  "stages": [
+    {
+      "stage": "plain web search",
+      "actualStage": "plain web search (direct HTTP and API fetches; no WebSearch tool in this Pi session)",
+      "record": "research/2026-12-27-refresh/plan/anthropic-56/stage1/README.md",
+      "outcome": "31 archived files, SHA-256 verified; launch post found by slug probe (2026-12-21): 2x holiday limits to 2027-01-03, banked reset to 2026-12-24, both models on all paid plans incl. Pro (Sonnet Free default), API prices unchanged; plan prices unchanged; HN/Bluesky/GitHub/V2EX sweeps 0 eligible reports; Arctic Shift (Reddit) down, LINUX DO 403; freshness negative otherwise since 2026-12-17."
+    },
+    {
+      "stage": "Claude's Deep Research",
+      "actualStage": "Claude's Deep Research (anthropic-skills:deep-research method run by hand; no Agent tool)",
+      "record": "research/2026-12-27-refresh/plan/anthropic-56/stage2/README.md",
+      "outcome": "Three lanes (official/social/code); 17 archived files, SHA-256 verified; dedicated Holiday 2026 promotion terms page archived (2x mechanics + reset eligibility boundaries); three GitHub claude-code meter observations opened and screened — #119769 priced but mixed-model + reset-spanning (O112-excluded), #119994/#119229 ineligible; no second observer; Reddit retries failed (500/301)."
+    },
+    {
+      "stage": "Silver Bullet's Deep Research",
+      "actualStage": "Silver Bullet's Deep Research (silver-deep-research, deep mode; search-cli not installed, curl fallback)",
+      "record": "research/2026-12-27-refresh/plan/anthropic-56/stage3/README.md",
+      "outcome": "8 sources; 12 evidence quotes (12/12 substring-verified against archived copies); 10 factual claims (10 supported, 0 unsupported); validate_report PASSED with 1 warning; triangulates stages 1-2: 0 eligible reports in all six cells, structural timing constraint documented, 3 typed change records proposed, API prices unchanged."
+    },
+    {
+      "stage": "HyperResearch",
+      "actualStage": "HyperResearch (hyperresearch 0.13.3; vault stage4/hr-vault; run plan-allowance-anthropic56-6c54be; 16 steps by hand, browser-fetcher skipped)",
+      "record": "research/2026-12-27-refresh/plan/anthropic-56/stage4/README.md",
+      "outcome": "Completed: full-tier 16-step run by hand (no claude -p, no re-authentication); run verify PASSED (14/14) and run finish done; 58 MANIFEST rows (raw archives + vault notes + run artifacts) hashed; final report 1,800 words, 38 wikilink citations, 0 dangling. Fresh HN (0 hits x3) + Bluesky (0 posts) sweep; Arctic retry HTTP 500. No qualifying report added; verdicts unchanged; promotion terms re-read fresh (unchanged)."
+    }
+  ]
+}

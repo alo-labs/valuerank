@@ -47,6 +47,7 @@ from valuerank.plan_costs import COST_WEIGHT_PCT
 from valuerank.publication import AA_METHODOLOGY_URL, BENCHMARK_URLS, model_inclusion, plan_evidence_label
 from valuerank.release import DATE, VERSION
 from valuerank import exact_match
+from valuerank import leaf_names
 from valuerank.bug_hunt_names import TERMINAL_BENCH_NAMES
 from valuerank.site import evidence
 from valuerank.site import planpricing
@@ -85,7 +86,7 @@ COST_KEY = "costComposite"
 TIERS = ((15, "Budget"), (22, "Near-Budget"), (35, "Mid-Range"), (55, "Premium"))
 LEAF_INFO = {
     "deepswe": {"unit": "% pass@1", "url": BENCHMARK_URLS["DeepSWE pass@1"]},
-    "bugHunt": {"unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)", "url": BENCHMARK_URLS["Bug Hunt Bench"]},
+    "bugHunt": {"unit": "bugs fixed (planted plus unplanted; scored as % of the board's best planted plus best unplanted, O163, O170)", "url": BENCHMARK_URLS["Bug Hunt Bench"]},
     "frontierCode": {"unit": "AA score (0-1)", "url": BENCHMARK_URLS["FrontierCode 2.0"]},
     "terminalBench": {"unit": "% resolved", "url": BENCHMARK_URLS["Terminal-Bench 4.1"]},
     "gdpval": {"unit": "Elo", "url": BENCHMARK_URLS["GDPval-AA v2.1"]},
@@ -93,10 +94,10 @@ LEAF_INFO = {
     "automationBench": {"unit": "AA score (0-1)", "url": BENCHMARK_URLS["AutomationBench-AA"]},
     "omniscience": {"unit": "AA Omniscience Index (-100 to 100)", "url": BENCHMARK_URLS["AA-Omniscience Accuracy"]},
     "lcr": {"unit": "accuracy (0-1)", "url": BENCHMARK_URLS["AA-LCR v1.1"]},
-    # O136: the AA Intelligence Index v5 successors.
+    # O136: the AA Intelligence Index v5 successors. E367: FrontierPhysics succeeds CritPt v2 (hard).
     "hle": {"unit": "accuracy (0-1)", "url": BENCHMARK_URLS["HLE-Diamond"]},
     "tbScience": {"unit": "% resolved (0-1)", "url": BENCHMARK_URLS["Terminal-Bench-Science"]},
-    "critpt": {"unit": "score (0-1)", "url": BENCHMARK_URLS["CritPt v2"]},
+    "frontierPhysics": {"unit": "score (0-1)", "url": BENCHMARK_URLS["FrontierPhysics"]},
     # O53-O55: the leaves the two rankings add.
     "vibeCode": {"unit": "% of test workflows passed", "url": "https://www.vals.ai/benchmarks/vibe-code"},
     "codeMigration": {"unit": "% of hidden tests passed", "url": "https://www.vals.ai/benchmarks/code-migration-v1-1"},
@@ -107,7 +108,7 @@ LEAF_INFO = {
     "argoBench": {"unit": "mean task score (0-100)", "url": "https://argo-bench.com/#leaderboard"},
 }
 # Public source names (the engine's provenance strings are internal and stay in scores.json).
-AA_SOURCE = "Artificial Analysis model page (Intelligence Index v5.0.2)"
+AA_SOURCE = "Artificial Analysis model page (Intelligence Index v5.1.1)"
 SOURCE_NAMES = {
     "deepswe": "AA Coding Agent Index (DeepSWE v1.1)",
     "bugHunt": "Bug Hunt Bench published runs",
@@ -122,8 +123,8 @@ LEAF_NOTES = {
     "vibeCode": "Vals AI's run on one harness (OpenHands) at each vendor's top effort; Vals' published standard error is the sampling noise.",
     "codeMigration": "Vals AI's run on one harness (Pi) at each vendor's top effort; Vals' published standard error is the sampling noise.",
     "livebench2Overall": "LiveBench 2.0's own run at each model's top effort (release 2026-11-06, O211); Overall is LiveBench's weighted mean of its seven categories (Long Agentic 2, Coding 1.5, Design 1.5, the others 1), as LiveBench computes it.",
-    "aiCodingDaily": "Laravel, React-TS and Python quality, edge-case testing and Improve-Speed (max 90); the bug-finding column is left out because it overlaps Bug Hunt. The harness is chosen per model by AI Coding Daily.",
-    "vulcanBench": "VulcanBench Frontier v4's combined score over 23 coding tasks (50% functional correctness by hidden tests, 33% code quality judged by a model panel, 8.5% lint and complexity, 8.5% security), each cohort model in its vendor's own agent CLI; the v4 board was archived on 2026-12-05 with every column as published (O230). The score is the board's headline, over the tasks a row was judged on: GPT-6 Luna (xhigh) is judged on 21 of 23 because two runs hit the 3-hour bound, and the board's figure counting those as 0 (71.94) is recorded beside it (E364). Its published standard error is the sampling noise.",
+    "aiCodingDaily": "Laravel, React-TS and Python quality, edge-case testing and Improve-Speed (80 points, O236); the board's sixth project column and the consistency penalty are excluded (O236). The harness is chosen per model by AI Coding Daily.",
+    "vulcanBench": "VulcanBench Frontier v4's combined score over 23 coding tasks (50% functional correctness by hidden tests, 33% code quality judged by a model panel, 8.5% lint and complexity, 8.5% security), each cohort model in its vendor's own agent CLI; the v4 board was archived on 2026-12-05 with every column as published (O230). The score is the board's headline, over the tasks a row was judged on. Its published standard error is the sampling noise.",
     "argoBench": "Argo-Bench v1.4.3's mean task score out of 100 over 210 enterprise data-science and analytics tasks, graded against a simulation's hidden state, with every model at low to extra-high effort; it measures business decisions from data, not code, and counts as general professional work (O231).",
 }
 # v3 Plan evidence grades shown with the site's grade vocabulary (controlled measurements are measured).
@@ -181,6 +182,11 @@ def _load(data: Path) -> dict[str, Any]:
         "bugHunt": read("bug_hunt.json"),
         "routes": read("plan_cost_routes.json"),
         "allowances": load_allowance_measurements(data / "plan_allowance_measurements.json"),
+        "sweTracks": read("swe_tracks.json"),
+        # O41: the AA page metrics build_scores reads, for a listed model's leaves (frontierCode
+        # in particular is absent from scores.json models[]).
+        "aaMetrics": read("aa_metrics.json"),
+        "leafEvidence": read("leaf_evidence.json"),
     }
 
 
@@ -201,7 +207,16 @@ def dimensions() -> list[dict]:
     return rows
 
 
-def _route_view(route: dict | None, grade: str | None = None) -> dict | None:
+def _range_fields(route: dict) -> dict:
+    """The recorded E74 range of a route, present only when one is recorded, so a listed central multiple can be labelled."""
+
+    return {key: route[key] for key in ("valueMultipleLower", "valueMultipleUpper") if key in route}
+
+
+def _route_view(route: dict | None, grade: str | None = None, scored_multiple: float | None = None) -> dict | None:
+    """``scored_multiple`` is the multiple the row's Plan cost was divided by (the plan row's own ``multiple``): it differs
+    from the registry route's comparison multiple when the selected candidate is a pooled report group (``#m1``)."""
+
     if route is None:
         return None
     return {
@@ -209,6 +224,10 @@ def _route_view(route: dict | None, grade: str | None = None) -> dict | None:
         "planLabel": route.get("planLabel"),
         "planFeeUsd": route.get("planPriceUsd"),
         "valueMultiple": route["valueMultiple"],
+        # E74: the multiple the Plan cost is scored at (the lower bound when a range is recorded), and that range.
+        "comparisonMultiple": scored_multiple if scored_multiple is not None else plan_routes.comparison_multiple(route),
+        "valueMultipleLower": route.get("valueMultipleLower"),
+        "valueMultipleUpper": route.get("valueMultipleUpper"),
         # O97: a same-model route following its donor's replacing report pair is graded as that pair.
         "grade": ROUTE_GRADES[grade] if grade else evidence.route_grade("user_reported_projection" if route.get("followsReportPair") else route.get("evidenceClass"),
                                                                        bool(route.get("sameModelAcrossEfforts"))),
@@ -286,6 +305,24 @@ def _scenario_view(v3: dict) -> dict:
 FRONTIER_TIER_KEYS = ("aaFrontierTier", "aaFrontierConfiguration", "aaFrontierIntelligenceGap", "aaFrontierFootnote")
 
 
+def leaf_label(key: str) -> str:
+    """The display label of a leaf key, in the active ranking's leaves first, then any ranking's (one mapping for the tables and the model page)."""
+
+    return q.LEAF_BY_KEY[key].label if key in q.LEAF_BY_KEY else q.ALL_LEAVES[key].label
+
+
+def listed_coverage(listed_entry: dict) -> dict:
+    """O41: the coverage object of a listed-but-not-ranked model, from its ranking's ``listedIndicative`` entry."""
+
+    return {
+        "pct": round(100.0 * listed_entry["coverage"], 2),
+        "costAvailable": listed_entry["api"].get("costUsd") is not None,
+        "missing": [leaf_label(key) for key in listed_entry.get("missing") or []],
+        "provisional": None,
+        "provisionalReasons": [],
+    }
+
+
 def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, shares: dict, routes: dict, pareto: dict) -> dict:
     """One ``rankings.json`` model entry (v3 values for ranked rows; nulls for unranked roster rows)."""
 
@@ -351,7 +388,7 @@ def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, 
             "apiUsd": row["api"]["costUsd"],
             "planUsd": row["planScore"]["costUsd"],
             "notRanked": plan.get("notRanked"),
-            "route": _route_view(route, plan.get("grade")),
+            "route": _route_view(route, plan.get("grade"), plan.get("multiple")),
             "subset": row["cost"]["subset"],
             "partialComponents": row["cost"]["partialComponents"],
             "workload": row["cost"]["workload"],
@@ -373,11 +410,30 @@ def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, 
 # O53/O226: the site path of each ranking; the ValueRank ranking leads at /rankings/, and the common-leaf ranking's old path
 # redirects to it (site/build.py REDIRECTS). The Frontier Leaders ranking moved from /rankings/ to its own path.
 TRACK_PATHS = {"common": "/rankings/", "max": "/rankings/frontier-leaders/", "aicd": "/rankings/ai-coding-daily/"}
+def _series(values):
+    """``a``, ``a and b``, ``a, b and c`` (the emitter's series, for the leads' board lists)."""
+
+    return " and ".join([", ".join(values[:-1]), values[-1]]) if len(values) > 1 else "none" if not values else values[0]
+
+
+def _added_names(track: str) -> str:
+    return _series([leaf_names.prose_name(key) for key in leaf_names.added_boards(track)])
+
+
+# A-ROOTCAUSE-r249 item 4: the leads name each ranking's added non-AA boards from TRACKS plus the
+# registry (common: Bug Hunt and VulcanBench; max adds LiveBench 2.0 Overall; aicd adds AI Coding
+# Daily and Argo-Bench), never retyped, so a new leaf cannot be left out.
+def _common_non_aa_names() -> str:
+    names = [leaf_names.prose_name(key) for key in leaf_names.board_keys_in_track_order(
+        leaf.key for leaf in q.TRACKS[q.DEFAULT_TRACK] if leaf.source != "aa")]
+    return _series(names)
+
+
 TRACK_LEADS = {
-    "common": ("Every configuration with Artificial Analysis' leaves and Bug Hunt, at any effort, scored on the benchmarks the other two"
+    "common": (f"Every configuration with Artificial Analysis' leaves, {_common_non_aa_names()}, at any effort, scored on the benchmarks the other two"
                " rankings share, so cheap efforts are ranked beside top ones."),
-    "max": "The configurations LiveBench 2.0 has run, normally one per model family at its top effort (Claude Fable 5.2 twice: its xhigh board row and its max-effort value from LiveBench's notes, O227), scored on the shared benchmarks plus LiveBench 2.0 Overall.",
-    "aicd": "The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus AI Coding Daily.",
+    "max": (f"The configurations LiveBench 2.0 has run, normally one per model family at its top effort (Claude Fable 5.2 twice: its xhigh board row and its max-effort value from LiveBench's notes, O227), scored on the shared benchmarks (Artificial Analysis' leaves, {_common_non_aa_names()}) plus LiveBench 2.0 Overall."),
+    "aicd": f"The configurations AI Coding Daily has tested, mostly at high and medium effort, scored on the shared benchmarks plus {_added_names('aicd')}.",
 }
 
 
@@ -465,6 +521,12 @@ def _track_bundle(data: Path, track: str) -> Bundle:
 
     pareto = {basis: pareto_set(v3["rows"], v3["mainWorkload"], basis) for basis in BASES}
     entries = {slugify(source["id"]): _entry(source, rows.get(source["id"]), quality_ranks, frontier, shares, routes, pareto) for source in roster}
+    # O41: a listed model (no row here) in this ranking's own listedIndicative shows that indicative coverage, not 0% / every leaf
+    # missing; rank, overall and grade stay unranked.
+    listed = {item["id"]: item for item in v3.get("listedIndicative") or []}
+    for source in roster:
+        if source["id"] not in rows and source["id"] in listed:
+            entries[slugify(source["id"])]["coverage"] = listed_coverage(listed[source["id"]])
     # O53: a configuration ranked only in another ranking says which leaves this ranking lacks and where it is ranked.
     missing = {item["id"]: item["missing"] for item in v3.get("incompleteEvidence", [])}
     for source in roster:
@@ -547,7 +609,7 @@ def _plan_models(v3: dict, entries: dict, routes: dict, shares: dict, bands: dic
             "rank": {**entry["rank"], "plan": item["rank"]},
             "overall": {**entry["overall"], "plan": item["value"]},
             "costDims": {**entry["costDims"], "plan": item["costScore"]},
-            "cost": {**entry["cost"], "planUsd": item["costUsd"], "notRanked": None, "route": _route_view(routes.get(item["routeId"] or ""), item["grade"]),
+            "cost": {**entry["cost"], "planUsd": item["costUsd"], "notRanked": None, "route": _route_view(routes.get(item["routeId"] or ""), item["grade"], item["multiple"]),
                      "planFlags": item["flags"]},
             "band": {**entry["band"], "plan": bands["plan"].get(item["id"])},
             "bandExcludesTransfer": item["id"] in transferred,
@@ -594,15 +656,75 @@ def _method_summary(v3: dict, names: dict) -> dict:
 # --- per-model documents --------------------------------------------------------------------
 
 
-def _leaf_docs(row: dict | None, inputs: dict) -> list[dict]:
-    """Every quality leaf for one model in weight order, with its source and evidence (missing ones included)."""
+def _listed_leaf_evidence(source: dict, inputs: dict, v3: dict) -> dict:
+    """O41: the observed leaves of a listed-but-not-ranked model, read exactly as the score build
+    read them (valuerank.value_v3.leaf_evidence over the AA metrics page), so the model page shows
+    the same values the indicative quality was renormalised from. Ranked rows never use this:
+    their leaves come from the v3 row byte-for-byte."""
 
-    leaves = row["quality"]["leaves"] if row else {}
-    audit = {item["leaf"]: item for item in row["quality"]["clipAudit"]} if row else {}
+    metrics = (inputs.get("aaMetrics") or {}).get("models", {}).get(source["id"], {}).get("metrics", {})
+    accuracy, non_hallucination = metrics.get("omniAccuracy"), metrics.get("omniNonHallucination")
+    hallucination = 1.0 - non_hallucination if non_hallucination is not None else None
+    page = {
+        "slug": source.get("aaSlug"),
+        "frontiercode20": metrics.get("frontierCode20", metrics.get("frontiercode20")),
+        "terminalBench41": metrics.get("terminalBenchV41"),
+        "gdpPdfAllPass": metrics.get("gdpPdfAllPass"),
+        "automationbenchPartialScore": metrics.get("automationBenchAA"),
+        "hleDiamond": metrics.get("hleDiamond"),
+        "terminalBenchScience": metrics.get("terminalBenchScience"),
+        "frontierphysics": metrics.get("frontierPhysics"),
+        "omniscience": q.omniscience_index_from_rates(accuracy, hallucination)
+        if accuracy is not None and (hallucination is not None or accuracy == 1.0) else None,
+        "omniscienceAccuracy": accuracy,
+        "omniscienceHallucinationRate": hallucination,
+    }
+    documents = {"leafEvidence": inputs.get("leafEvidence") or {}, "tb4": inputs["tb4"], "sweTracks": inputs["sweTracks"]}
+    bug_hunt = {item["modelId"]: item for item in inputs["bugHunt"].get("models", [])}.get(source["id"])
+    scale = v3.get("bugHuntScale")
+    if scale:
+        q.BUG_HUNT_SCALE.update(scale)
+    return value_v3.leaf_evidence(source["id"], source.get("aaVariant"), page, inputs["tb4"].get("rows", []),
+                                  bug_hunt, value_v3.leaf_supplements(documents), value_v3.track_records(documents))
+
+
+def _aa_capture_date(scores: dict) -> str | None:
+    """AA's chart capture day (scores.frontierSelection.capturedAt, the "Chart observed" instant),
+    not scores.observedAt (the build stamp) (val-r1 finding 6)."""
+
+    captured = (scores.get("frontierSelection") or {}).get("capturedAt")
+    return captured[:10] if captured else None
+
+
+def _swe_track_provenance(inputs: dict) -> dict:
+    """{leaf: (publisher, capture day)} from the swe_tracks capture the build reads, for every
+    leaf that capture carries (val-r1 finding 6)."""
+
+    swe = inputs.get("sweTracks") or {}
+    return {key: (source.get("publisher"), (source.get("capturedAt") or swe.get("capturedAt") or "")[:10] or None)
+            for key, source in (swe.get("sources") or {}).items() if source.get("publisher")}
+
+
+def _leaf_docs(row: dict | None, inputs: dict, listed: dict | None = None) -> list[dict]:
+    """Every quality leaf for one model in weight order, with its source and evidence (missing ones included).
+
+    ``listed`` (O41) carries {leaves, auditByLeaf} rebuilt from the source record for a model with
+    no v3 row; a ranked row's docs are unchanged."""
+
+    if row:
+        leaves = row["quality"]["leaves"]
+        audit = {item["leaf"]: item for item in row["quality"]["clipAudit"]}
+    elif listed:
+        leaves, audit = listed["leaves"], listed["auditByLeaf"]
+    else:
+        leaves, audit = {}, {}
+    aa_observed = _aa_capture_date(inputs["scores"])
+    swe_provenance = _swe_track_provenance(inputs)
     observed = {
         "deepswe": inputs["deepswe"].get("observedAt"),
         "bugHunt": inputs["bugHunt"].get("snapshotDate"),
         "terminalBench": (inputs["tb4"].get("observedAt") or "")[:10] or None,
+        **{key: day for key, (_publisher, day) in swe_provenance.items()},
     }
     docs = []
     for leaf in sorted(q.LEAVES, key=lambda item: -item.weight):
@@ -618,8 +740,8 @@ def _leaf_docs(row: dict | None, inputs: dict) -> list[dict]:
             "decimals": 3 if "(0-1)" in LEAF_INFO[leaf.key]["unit"] else 1,
             "unit": LEAF_INFO[leaf.key]["unit"],
             "normalized": detail.get("z"),
-            "source": _leaf_source(leaf.key, detail) if present else None,
-            "observedAt": (observed.get(leaf.key) or (inputs["scores"]["observedAt"] or "")[:10]) if present else None,
+            "source": _leaf_source(leaf.key, detail, swe_provenance) if present else None,
+            "observedAt": (observed.get(leaf.key) or aa_observed) if present else None,
             "evaluatedVariant": variant,
             "note": (SITE_NOTE_TEXT if present and detail.get("recordType") == "siteNote"
                      else f"Saturates the scoring anchor ({audit[leaf.key]['anchorPosition']})." if present and audit[leaf.key]["anchorPosition"] != "inside" else None),
@@ -628,14 +750,20 @@ def _leaf_docs(row: dict | None, inputs: dict) -> list[dict]:
     return docs
 
 
-def _leaf_source(key: str, detail: dict) -> dict:
-    """The public source of one leaf: an O36/O37 gap fill names its publisher; a Terminal-Bench gap fill is tbench.ai's."""
+def _leaf_source(key: str, detail: dict, swe_provenance: dict | None = None) -> dict:
+    """The public source of one leaf: an O36/O37 gap fill names its publisher; a Terminal-Bench gap fill is tbench.ai's;
+    a non-AA leaf names its swe_tracks publisher (val-r1 finding 6), never the AA fallback."""
 
     if detail.get("sourceType"):
         return {"name": detail["source"], "url": detail.get("url") or LEAF_INFO[key]["url"]}
     if key == "terminalBench" and detail.get("agent") != value_v3.DEFAULT_TB_HARNESS:
         return {"name": TB_GAP_SOURCE, "url": LEAF_INFO[key]["url"]}
-    return {"name": SOURCE_NAMES.get(key, AA_SOURCE), "url": LEAF_INFO[key]["url"]}
+    if key in SOURCE_NAMES:
+        return {"name": SOURCE_NAMES[key], "url": LEAF_INFO[key]["url"]}
+    publisher = (swe_provenance or {}).get(key, (None, None))[0]
+    if publisher:
+        return {"name": publisher, "url": LEAF_INFO[key]["url"]}
+    return {"name": AA_SOURCE, "url": LEAF_INFO[key]["url"]}
 
 
 def _component_docs(row: dict | None) -> list[dict]:
@@ -658,21 +786,46 @@ def _component_docs(row: dict | None) -> list[dict]:
     ]
 
 
-def _plan_rows(row: dict | None, routes: dict, plan_rows: list | None = None) -> list[dict]:
+def _listed_plan_rows(source: dict, routes: dict, api_usd: float | None) -> list[dict]:
+    """O41: every registry route naming a listed (not ranked) model, shown as listed: no selected
+    route, no Plan rank or value. ``modelIds`` is the naming in plan_cost_routes.json."""
+
+    result = []
+    for route in (routes.values() if isinstance(routes, dict) else routes):
+        if source["id"] not in (route.get("modelIds") or []):
+            continue
+        view = _route_view(route)
+        multiple = view["comparisonMultiple"]
+        result.append({
+            **{k: v for k, v in view.items() if k != "sourceModel"},
+            "case": None,
+            "officialDisplayEligible": True,
+            "planIntervalEligible": False,
+            "usdPerRun": api_usd / multiple if api_usd is not None and multiple and multiple > 0 else None,
+            "selected": False,
+            "planRank": None,
+            "planValue": None,
+            "listed": True,
+        })
+    result.sort(key=lambda plan: (plan["usdPerRun"] is None, plan["usdPerRun"] or 0, plan["id"]))
+    return result
+
+
+def _plan_rows(row: dict, routes: dict, plan_rows: list | None = None) -> list[dict]:
     """Every route-measurement pair naming the model, classified (E106), with its cost on this model's basket and, for
     the route its plan row ranks on (O48), that row's Plan rank and value."""
-
-    if row is None:
-        return []
     ranked = {item["routeId"]: item for item in plan_rows or [] if item["configurationId"] == row["id"] and item["routeId"]}
     selected = row["plan"].get("routeId")
     api = row["api"]["costUsd"]
     result = []
     for item in row["plan"]["admission"]:
         route = routes[item["routeId"].split("#")[0]]
-        multiple = plan_routes.comparison_multiple(route)
+        # v-72b2: a route this model's plan row ranks on is shown, and costed, at the multiple that row was scored at (a
+        # pooled ``#m<n>`` multiple included); an admission row with no plan row keeps the registry comparison multiple.
+        view = _route_view(route, scored_multiple=(ranked.get(item["routeId"]) or {}).get("multiple"))
+        multiple = view["comparisonMultiple"]
         result.append({
-            **{k: v for k, v in _route_view(route).items() if k != "sourceModel"},
+            **{k: v for k, v in view.items() if k != "sourceModel"},
             "case": item["case"],
             "officialDisplayEligible": item["officialDisplayEligible"],
             "planIntervalEligible": item["planIntervalEligible"],
@@ -712,7 +865,31 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
     routes = {route["id"]: route for route in inputs["routes"]["routes"]}
     frontier_rows = [item for item in inputs["report"]["frontier"] if item.get("valueRankModelId") == model_id]
     on_frontier = bool(frontier_rows)
-    return {
+    # O41: a listed-but-not-ranked model (no v3 row, present in listedIndicative) shows its
+    # indicative quality/coverage and sourced leaves instead of an empty page. Ranked rows
+    # (row is not None) take the unchanged path below, byte-for-byte.
+    listed_entry = next((item for item in v3.get("listedIndicative") or [] if item.get("id") == model_id), None) if row is None else None
+    listed_leaves = None
+    indicative = None
+    summary_quality, summary_coverage = entry["quality"], entry["coverage"]
+    if listed_entry is not None:
+        evidence = _listed_leaf_evidence(source, inputs, v3)
+        provenance = evidence["provenance"]
+        listed_leaves = {
+            "leaves": {key: {**provenance[key], "z": observation.z} for key, observation in evidence["observations"].items()},
+            "auditByLeaf": {item["leaf"]: item for item in evidence["clipAudit"]},
+        }
+        indicative = {
+            "label": value_v3.INDICATIVE_LABEL,
+            "quality": listed_entry["quality"],
+            "coverage": listed_entry["coverage"],
+            "missing": list(listed_entry.get("missing") or []),
+            "api": dict(listed_entry["api"]),
+            "plan": dict(listed_entry["plan"]),
+        }
+        summary_quality = listed_entry["quality"]
+        summary_coverage = listed_coverage(listed_entry)
+    document = {
         "slug": entry["slug"],
         "name": entry["name"],
         "developer": entry["developer"],
@@ -722,24 +899,26 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
         "summary": {
             "rank": entry["rank"],
             "overall": entry["overall"],
-            "quality": entry["quality"],
+            "quality": summary_quality,
             "qualityRank": entry["qualityRank"],
-            "coverage": entry["coverage"],
+            "coverage": summary_coverage,
             "grade": entry["grade"],
             "rankingEligible": entry["rankingEligible"],
             "exclusionReasons": entry["exclusionReasons"],
             "flags": entry["flags"],
         },
-        "dimensions": _leaf_docs(row, inputs),
+        "dimensions": _leaf_docs(row, inputs, listed_leaves),
         "cost": {
             **entry["cost"],
+            **({"apiUsd": indicative["api"]["costUsd"], "planUsd": indicative["plan"]["costUsd"]} if indicative else {}),
             "costScore": entry["costDims"],
             "components": _component_docs(row),
             "aaCostCaveat": row.get("aaCostCaveat") if row else None,
             "selectionReason": row["plan"]["selectionReason"] if row else None,
             "planAmount": row["plan"]["amount"] if row else None,
         },
-        "plans": _plan_rows(row, routes, v3.get("planRows", [])),
+        **({"indicative": indicative} if indicative else {}),
+        "plans": _plan_rows(row, routes, v3.get("planRows", [])) if row else _listed_plan_rows(source, routes, (indicative or {}).get("api", {}).get("costUsd")),
         "scenarios": _scenario_doc(v3, model_id, (row or {}).get("planRowId")),
         "intervals": {"api": entry["frontierStatus"]["api"], "plan": None},
         "history": model_history(inputs["history"], current, model_id),
@@ -756,6 +935,7 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
             "footnote": entry["aaFrontierFootnote"],
         },
     }
+    return document
 
 
 # --- plans, benchmarks, TB4 -------------------------------------------------------------------
@@ -775,13 +955,13 @@ def _allowance_evidence(inputs: dict) -> list[dict]:
             "routeIds": route_ids_for_plan(plan, inputs["routes"]),
             # The exact controlled measurements ValueRank prices on this plan (not O88 same-model transfers).
             "measuredRoutes": [
-                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"]}
+                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"], **_range_fields(routes[route_id])}
                 for route_id in route_ids_for_plan(plan, inputs["routes"])
                 if routes[route_id].get("evidenceClass") in plan_routes.CONTROLLED_KINDS
             ],
             # O235: the owner-admitted routes (Wokey's gateway medians, the O234 owner reading) the plan is priced on.
             "ownerAdmittedRoutes": [
-                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"]}
+                {"id": route_id, "planLabel": routes[route_id].get("planLabel"), "valueMultiple": routes[route_id]["valueMultiple"], **_range_fields(routes[route_id])}
                 for route_id in route_ids_for_plan(plan, inputs["routes"])
                 if routes[route_id].get("ownerMeasurementReportPair")
             ],
@@ -815,13 +995,37 @@ def _allowance_evidence(inputs: dict) -> list[dict]:
     ]
 
 
+def _worked_example_slugs(entries: dict) -> list[str]:
+    """Deterministic derivation of the plans-page worked-example slugs from the bundle entries.
+
+    Candidates are ranking-eligible rows with a Plan rank and a Plan route
+    (``cost.route`` not ``None``). Rows whose route grade is measured (controlled
+    measurement) or estimate (concordant reports) are preferred over
+    assumption-graded rows when any such row exists; within the preferred pool
+    rows are ordered by Plan rank, ties by slug. The first row is taken, then
+    the first later row from a different developer. If fewer than two qualify,
+    as many as qualify are returned (zero allowed): ``plans_page`` then renders
+    an empty example instead of raising ``KeyError`` for a departed slug."""
+    eligible = [
+        entry for entry in entries.values()
+        if entry["rankingEligible"] and entry["rank"]["plan"] is not None and entry["cost"]["route"] is not None
+    ]
+    preferred = [e for e in eligible if e["cost"]["route"]["grade"] in ("measured", "estimate")]
+    ordered = sorted(preferred or eligible, key=lambda e: (e["rank"]["plan"], e["slug"]))
+    if not ordered:
+        return []
+    first = ordered[0]
+    second = next((e for e in ordered[1:] if e["developer"] != first["developer"]), None)
+    return [first["slug"]] + ([second["slug"]] if second else [])
+
+
 def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
     routes = inputs["routes"]
     scores = inputs["scores"]
     measured = {slugify(model_id): row for model_id, row in v3["measuredOnlyPlanView"]["rows"].items()}
     return {
         "asOf": routes.get("asOf"),
-        "upstream": {"aaIndexVersion": positioning.index_version(scores), "observedAt": scores["observedAt"][:10]},
+        "upstream": {"aaIndexVersion": positioning.index_version(scores), "observedAt": _aa_capture_date(scores) or scores["observedAt"][:10]},
         "policy": routes["evidencePolicy"],
         "identificationYield": v3["identificationYield"],
         "routes": [
@@ -831,6 +1035,7 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
                 "planLabel": route.get("planLabel"),
                 "planFeeUsd": route.get("planPriceUsd"),
                 "valueMultiple": route["valueMultiple"],
+                **_range_fields(route),
                 "apiEquivalentUsd": route.get("apiEquivalentUsd"),
                 "grade": evidence.route_grade(route.get("evidenceClass"), bool(route.get("sameModelAcrossEfforts")), route),
                 "evidenceLabel": plan_evidence_label(route),
@@ -857,9 +1062,24 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
             for slug, entry in sorted(entries.items())
             if entry["rankingEligible"]
         ],
-        "workedExample": {"slugs": ["claude-opus-5-5", "gpt-6-1-sol"]},
+        "workedExample": {"slugs": _worked_example_slugs(entries)},
         "allowanceEvidence": _allowance_evidence(inputs),
     }
+
+
+def _vulcan_partial_sentence(inputs: dict) -> str:
+    """E364: the vulcanBench note's partial-task clause, derived from the swe_tracks records of the
+    published roster that were judged on fewer than 23 tasks and record a timeouts-as-zero figure.
+    Empty when no such record exists, so the clause is omitted rather than naming a stale model."""
+
+    roster = {source["id"]: source["name"] for source in inputs["scores"]["models"]}
+    partials = [record for record in inputs["sweTracks"]["records"]
+                if record.get("leaf") == "vulcanBench" and record.get("tasks", 23) < 23
+                and record.get("modelId") in roster and record.get("combinedTimeoutsZero") is not None]
+    clauses = [f"{roster[r['modelId']]} is judged on {r['tasks']} of 23, and the board's figure counting "
+               f"the unjudged tasks as 0 ({r['combinedTimeoutsZero']:.2f}) is recorded beside it"
+               for r in partials]
+    return (": " + "; ".join(clauses) + " (E364).") if clauses else ""
 
 
 def _benchmarks(inputs: dict, v3: dict) -> dict:
@@ -872,10 +1092,12 @@ def _benchmarks(inputs: dict, v3: dict) -> dict:
     owners = {
         "deepswe": ("Artificial Analysis Coding Agent Index", deepswe.get("observedAt")),
         "bugHunt": ("Bug Hunt Bench benchmark owner", bug_hunt.get("snapshotDate")),
+        **_swe_track_provenance(inputs),
     }
+    aa_observed = _aa_capture_date(inputs["scores"]) or (inputs["scores"]["observedAt"] or "")[:10]
     sources = []
     for leaf in q.LEAVES:
-        owner, observed = owners.get(leaf.key, ("Artificial Analysis", (inputs["scores"]["observedAt"] or "")[:10]))
+        owner, observed = owners.get(leaf.key, ("Artificial Analysis", aa_observed))
         sources.append({
             "id": leaf.key,
             "name": leaf.label,
@@ -887,7 +1109,9 @@ def _benchmarks(inputs: dict, v3: dict) -> dict:
             "coverage": coverage(leaf.key),
             "unit": LEAF_INFO[leaf.key]["unit"],
             "execution": "AA-run" if leaf.source == "aa" else "independent",
-            "notes": LEAF_NOTES.get(leaf.key),
+            "notes": (LEAF_NOTES[leaf.key].replace(". Its published standard error",
+                     _vulcan_partial_sentence(inputs) + " Its published standard error")
+                      if leaf.key == "vulcanBench" else LEAF_NOTES.get(leaf.key)),
         })
     admission = v3["admission"]
     report = inputs["report"]
@@ -1166,9 +1390,20 @@ def model_page(bundle: Bundle, slug: str) -> dict:
 
 
 def plans_page(bundle: Bundle) -> dict:
+    # The slugs are derived in _plans from the same entries the rankings are built
+    # from, so a slug present there is present here. Re-derive against this
+    # bundle's rankings anyway (a bundle assembled from documents of different
+    # vintages must not KeyError on a departed slug), and fall back to any
+    # still-valid document slugs only when derivation finds none. A document
+    # slug that is present but unrouted still raises below, as before.
     by_slug = {m["slug"]: m for m in bundle.rankings["models"]}
+    derived = _worked_example_slugs(by_slug)
+    document_slugs = bundle.plans.get("workedExample", {}).get("slugs", [])
+    # A hand-set document slug naming a present but unrouted row keeps the old
+    # guard (raise below); absent slugs fall back to the derivation.
+    slugs = document_slugs if any(s in by_slug and by_slug[s]["cost"]["route"] is None for s in document_slugs) else (derived or [s for s in document_slugs if s in by_slug])
     example = []
-    for slug in bundle.plans["workedExample"]["slugs"]:
+    for slug in slugs:
         entry = by_slug[slug]
         route = entry["cost"]["route"]
         if route is None:
@@ -1180,6 +1415,9 @@ def plans_page(bundle: Bundle) -> dict:
                 "routeLabel": route["planLabel"],
                 "planFeeUsd": route["planFeeUsd"],
                 "valueMultiple": route["valueMultiple"],
+                "comparisonMultiple": route["comparisonMultiple"],
+                "valueMultipleLower": route["valueMultipleLower"],
+                "valueMultipleUpper": route["valueMultipleUpper"],
                 "grade": route["grade"],
                 "evidenceLabel": route["evidenceLabel"],
                 "apiUsd": entry["cost"]["apiUsd"],
@@ -1207,12 +1445,13 @@ def tb4_page(bundle: Bundle) -> dict:
 
 
 def changelog_page(bundle: Bundle) -> dict:
-    return {"changelogJson": bundle.changelog}
+    # O8: rank history names models that have since left the roster; the page links only the slugs that have a model page.
+    return {"changelogJson": bundle.changelog, "modelSlugs": sorted(bundle.models)}
 
 
 FAQ_TEMPLATE = (
     ("How is the value score calculated?", "Cost carries a fixed {cost:.0f}% of the value score and quality the rest. The cost score compares what each configuration costs to run the SDLC cost basket once, on a log scale against frozen anchors, so equal cost ratios count equally. Quality is the weighted mean of the ranking's benchmark leaves ({leaves} in the ValueRank ranking) on fixed 0-100 anchors."),
-    ("What happens when a benchmark has no result for a model?", "ValueRank publishes three rankings, each over the configurations with its full benchmark set: the ValueRank ranking (every configuration with Artificial Analysis' benchmarks and Bug Hunt, at any effort), the Frontier Leaders ranking (the configurations LiveBench 2.0 has run, one per family, normally at its top effort, adding LiveBench 2.0) and the AI Coding Daily ranking (mostly high and medium efforts, adding AI Coding Daily). Within a ranking every model is scored on the same benchmarks. A result Artificial Analysis has not run comes from another party's run of the same benchmark on the exact configuration, then from the model provider's published result. A configuration still missing one after a logged exhaustive search is listed with the gap, not ranked. A configuration without a cost gets no value score."),
+    ("What happens when a benchmark has no result for a model?", f"ValueRank publishes three rankings, each over the configurations with its full benchmark set: the ValueRank ranking (every configuration with Artificial Analysis' benchmarks, {_common_non_aa_names()}, at any effort), the Frontier Leaders ranking (the configurations LiveBench 2.0 has run, normally one per family at its top effort, adding LiveBench 2.0, beside Artificial Analysis' benchmarks, {_common_non_aa_names()}) and the AI Coding Daily ranking (mostly high and medium efforts, adding AI Coding Daily and Argo-Bench). Within a ranking every model is scored on the same benchmarks. A result Artificial Analysis has not run comes from another party's run of the same benchmark on the exact configuration, then from the model provider's published result. A configuration still missing one after a logged exhaustive search is listed with the gap, not ranked. A configuration without a cost gets no value score."),
     ("What is the difference between the API ranking and the Plan ranking?", "Both price the same SDLC basket. The API ranking uses Artificial Analysis' cost at API rates. The Plan ranking divides it by a subscription route's Value Multiple, the API-priced usage a plan delivers per dollar of fee at full utilisation, and lists one row per configuration, on its most favorable plan; a configuration without an eligible route is not ranked on the Plan basis and stays ranked on the API basis (owner decision O224)."),
     ("What do the evidence grades mean?", "Measured values come from the benchmark owner or a controlled account measurement. Estimates are concordant end-user reports, and assumptions are owner-authorised transfers of one model's measured multiple to another."),
     ("Why is a model not ranked?", "The ranked cohort is fixed policy: every configuration Artificial Analysis plots on its Intelligence-versus-cost frontier or within 3 Index points of it, each effort as its own row. A cohort configuration missing a benchmark of every ranking after an exhaustive search is listed with the gap, not ranked; one ranked in only some rankings appears in those. Other models still have pages with what we hold."),

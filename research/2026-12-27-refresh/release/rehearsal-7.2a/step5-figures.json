@@ -1,0 +1,807 @@
+{
+ "pin": "2026-12-28T00:30:00Z",
+ "sourceCommit": "2533d740",
+ "releaseHold": {
+  "hold": true,
+  "heldRankings": [
+   "common",
+   "max"
+  ]
+ },
+ "observedAt": "2026-12-28T00:30:00Z",
+ "version": "v3.14.0",
+ "rankings": {
+  "common": {
+   "anchorVersion": "v3-2026-12-28-a15-common",
+   "mainWorkload": "9c122a3ecb672aae",
+   "ranked": 20,
+   "rankedIds": [
+    "gemini-4-neon-high",
+    "gemini-4-neon",
+    "claude-fable-5-2",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-high",
+    "gpt-6.2-sol-xhigh",
+    "claude-fable-5-2-xhigh",
+    "gemini-4-neon-medium",
+    "claude-fable-5-2-high",
+    "gpt-6.2-sol-medium",
+    "muse-ember-1-1",
+    "gpt-6.1-terra-xhigh",
+    "muse-ember-1-1-high",
+    "gpt-6.2-sol-low",
+    "muse-ember-1-1-xhigh",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-high",
+    "gpt-6-luna-low",
+    "gpt-6-luna-medium"
+   ],
+   "listedIndicative": 21,
+   "incompleteEvidence": 21,
+   "rankingCoverage": {
+    "ranked": 20,
+    "cohort": 41,
+    "share": 0.4878048780487805,
+    "previousShare": 0.7631578947368421,
+    "flag": "ranks a smaller share of its cohort than the previous release (O166; informational, no hold)",
+    "status": "dropped (the cohort changed from 38 to 41 configurations, so the shares are of different cohorts)",
+    "previousRanked": 29,
+    "previousCohort": 38,
+    "previousVersion": "v3.13.0"
+   },
+   "labelGate": null,
+   "gates": {
+    "clip": {
+     "api": [
+      {
+       "workload": "9c122a3ecb672aae",
+       "basis": "api",
+       "rows": 20,
+       "clipped": [
+        "claude-fable-5-2",
+        "claude-fable-5-2-xhigh"
+       ],
+       "allowance": 2.0,
+       "beyondFactorLimit": [
+        "claude-fable-5-2"
+       ],
+       "hold": true,
+       "remedy": "O12 versioned re-freeze of the anchors with a dual run (O120)"
+      }
+     ],
+     "plan": [
+      {
+       "workload": "9c122a3ecb672aae",
+       "basis": "plan",
+       "rows": 9,
+       "clipped": [],
+       "allowance": 1.0,
+       "beyondFactorLimit": [],
+       "hold": false,
+       "remedy": null,
+       "outsideGate": [
+        "claude-fable-5-2-high@claude-max-20x",
+        "claude-fable-5-2-xhigh@claude-max-20x",
+        "claude-fable-5-2@claude-max-20x",
+        "gpt-6-luna-high@chatgpt-pro-500",
+        "gpt-6-luna-low@chatgpt-pro-500",
+        "gpt-6-luna-medium@chatgpt-pro-500",
+        "gpt-6.1-terra-high@chatgpt-pro-500",
+        "gpt-6.1-terra-medium@chatgpt-pro-500",
+        "gpt-6.1-terra-xhigh@chatgpt-pro-500",
+        "muse-ember-1-1-high@muse-code-power",
+        "muse-ember-1-1-xhigh@muse-code-power"
+       ]
+      }
+     ]
+    },
+    "hold": true,
+    "listedBeyondAnchors": [
+     {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra (max)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 382.2255488253102,
+      "side": "above the high anchor",
+      "factor": 1.393598079055226,
+      "beyondFactorLimit": false,
+      "renderedFrontier": false
+     },
+     {
+      "id": "gpt-6.3-astra-persistent",
+      "name": "GPT-6.3 Astra (persistent)",
+      "basis": "api",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 13983.707696205272,
+      "side": "above the high anchor",
+      "factor": 1.825417689299643,
+      "beyondFactorLimit": false,
+      "renderedFrontier": false
+     },
+     {
+      "id": "gpt-6.3-astra-persistent",
+      "name": "GPT-6.3 Astra (persistent)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 1298.153332362168,
+      "side": "above the high anchor",
+      "factor": 4.733079711335252,
+      "beyondFactorLimit": true,
+      "renderedFrontier": false
+     }
+    ],
+    "population": "ranked rows only; listed rows beyond the anchors are disclosed and never hold a release (O58)"
+   },
+   "admission": {
+    "components": {
+     "coding-agent-index": {
+      "admitted": false,
+      "covered": 11,
+      "available": 11,
+      "ranked": 20
+     },
+     "itbench-aa": {
+      "admitted": false,
+      "covered": 0,
+      "available": 0,
+      "ranked": 20
+     },
+     "aa-briefcase": {
+      "admitted": true,
+      "covered": 20,
+      "available": 20,
+      "ranked": 20
+     },
+     "gdp-pdf": {
+      "admitted": true,
+      "covered": 20,
+      "available": 20,
+      "ranked": 20
+     },
+     "automationbench-aa": {
+      "admitted": true,
+      "covered": 20,
+      "available": 20,
+      "ranked": 20
+     },
+     "terminalbench-4-1": {
+      "admitted": true,
+      "covered": 20,
+      "available": 20,
+      "ranked": 20
+     },
+     "frontiercode-2-0": {
+      "admitted": true,
+      "covered": 20,
+      "available": 20,
+      "ranked": 20
+     },
+     "terminal-bench-science": {
+      "admitted": true,
+      "covered": 20,
+      "available": 20,
+      "ranked": 20
+     }
+    },
+    "selectionRule": "maximise components, then panel size, then target order, over subsets with a complete-evidence panel of at least two-thirds",
+    "objective": [
+     6,
+     20
+    ],
+    "feasibleAlternatives": 63,
+    "admitted": [
+     "aa-briefcase",
+     "gdp-pdf",
+     "automationbench-aa",
+     "terminalbench-4-1",
+     "frontiercode-2-0",
+     "terminal-bench-science"
+    ],
+    "referencePanel": [
+     "gemini-4-neon-high",
+     "gemini-4-neon",
+     "claude-fable-5-2",
+     "gpt-6.2-sol",
+     "gpt-6.2-sol-high",
+     "gpt-6.2-sol-xhigh",
+     "claude-fable-5-2-xhigh",
+     "gemini-4-neon-medium",
+     "claude-fable-5-2-high",
+     "gpt-6.2-sol-medium",
+     "muse-ember-1-1",
+     "gpt-6.1-terra-xhigh",
+     "muse-ember-1-1-high",
+     "gpt-6.2-sol-low",
+     "muse-ember-1-1-xhigh",
+     "gpt-6.1-terra-high",
+     "gpt-6.1-terra-medium",
+     "gpt-6-luna-high",
+     "gpt-6-luna-low",
+     "gpt-6-luna-medium"
+    ],
+    "exactCostPanel": [
+     "gemini-4-neon-high",
+     "gemini-4-neon",
+     "claude-fable-5-2",
+     "gpt-6.2-sol",
+     "gpt-6.2-sol-high",
+     "gpt-6.2-sol-xhigh",
+     "claude-fable-5-2-xhigh",
+     "gemini-4-neon-medium",
+     "claude-fable-5-2-high",
+     "gpt-6.2-sol-medium",
+     "muse-ember-1-1",
+     "gpt-6.1-terra-xhigh",
+     "muse-ember-1-1-high",
+     "gpt-6.2-sol-low",
+     "muse-ember-1-1-xhigh",
+     "gpt-6.1-terra-high",
+     "gpt-6.1-terra-medium",
+     "gpt-6-luna-high",
+     "gpt-6-luna-low",
+     "gpt-6-luna-medium"
+    ],
+    "jointCovered": 20,
+    "ranked": 20,
+    "requiredPanelSize": 14
+   },
+   "lifecycleFlaggedPlanRows": [
+    "gemini-4-neon-high@google-ai-pro",
+    "gemini-4-neon@google-ai-pro",
+    "gpt-6.2-sol@chatgpt-plus",
+    "gpt-6.2-sol-high@chatgpt-plus",
+    "gpt-6.2-sol-xhigh@chatgpt-plus",
+    "gemini-4-neon-medium@google-ai-pro",
+    "gpt-6.2-sol-medium@chatgpt-plus",
+    "gpt-6.1-terra-xhigh@chatgpt-pro-500",
+    "gpt-6.2-sol-low@chatgpt-plus",
+    "gpt-6.1-terra-high@chatgpt-pro-500",
+    "gpt-6.1-terra-medium@chatgpt-pro-500",
+    "gpt-6-luna-high@chatgpt-pro-500",
+    "gpt-6-luna-low@chatgpt-pro-500",
+    "gpt-6-luna-medium@chatgpt-pro-500"
+   ],
+   "planRows": 20,
+   "reportCellsTotal": 80,
+   "reportCellsPassing": 0,
+   "indexConfirmedCompleteRows": 11,
+   "manifestLifecycle": [
+    {
+     "rule": "Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79)",
+     "status": "fired",
+     "detail": "14 of 20 plan rows carry a possibly-superseded or expired route: gemini-4-neon-high@google-ai-pro, gemini-4-neon-medium@google-ai-pro, gemini-4-neon@google-ai-pro, gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-low@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-sol-high@chatgpt-plus, gpt-6.2-sol-low@chatgpt-plus, gpt-6.2-sol-medium@chatgpt-plus, gpt-6.2-sol-xhigh@chatgpt-plus, gpt-6.2-sol@chatgpt-plus"
+    }
+   ]
+  },
+  "max": {
+   "anchorVersion": "v3-2026-12-28-a15",
+   "mainWorkload": "2774ca1a24867d8c",
+   "ranked": 5,
+   "rankedIds": [
+    "gemini-4-neon",
+    "claude-fable-5-2",
+    "gpt-6.2-sol",
+    "claude-fable-5-2-xhigh",
+    "muse-ember-1-1"
+   ],
+   "listedIndicative": 36,
+   "incompleteEvidence": 36,
+   "rankingCoverage": {
+    "ranked": 5,
+    "cohort": 41,
+    "share": 0.12195121951219512,
+    "previousShare": 0.21052631578947367,
+    "flag": "ranks a smaller share of its cohort than the previous release (O166; informational, no hold)",
+    "status": "dropped (the cohort changed from 38 to 41 configurations, so the shares are of different cohorts)",
+    "previousRanked": 8,
+    "previousCohort": 38,
+    "previousVersion": "v3.13.0"
+   },
+   "labelGate": "labels withheld: the ranking's like-for-like workload cost check (basket cost against Terminal-Bench cost per attempted task) cannot be computed (a panel below the 8-row floor or no rank variation), so no label is cleared by it (O187)",
+   "gates": {
+    "clip": {
+     "api": [
+      {
+       "workload": "2774ca1a24867d8c",
+       "basis": "api",
+       "rows": 5,
+       "clipped": [
+        "claude-fable-5-2",
+        "claude-fable-5-2-xhigh"
+       ],
+       "allowance": 1.0,
+       "beyondFactorLimit": [
+        "claude-fable-5-2"
+       ],
+       "hold": true,
+       "remedy": "O12 versioned re-freeze of the anchors with a dual run (O120)"
+      }
+     ],
+     "plan": [
+      {
+       "workload": "2774ca1a24867d8c",
+       "basis": "plan",
+       "rows": 3,
+       "clipped": [],
+       "allowance": 1.0,
+       "beyondFactorLimit": [],
+       "hold": false,
+       "remedy": null,
+       "outsideGate": [
+        "claude-fable-5-2-xhigh@claude-max-20x",
+        "claude-fable-5-2@claude-max-20x"
+       ]
+      }
+     ]
+    },
+    "hold": true,
+    "listedBeyondAnchors": [
+     {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra (max)",
+      "basis": "plan",
+      "workload": "2774ca1a24867d8c",
+      "costUsd": 567.4739093226436,
+      "side": "above the high anchor",
+      "factor": 1.3119023608245892,
+      "beyondFactorLimit": false,
+      "renderedFrontier": false
+     }
+    ],
+    "population": "ranked rows only; listed rows beyond the anchors are disclosed and never hold a release (O58)"
+   },
+   "admission": {
+    "components": {
+     "coding-agent-index": {
+      "admitted": true,
+      "covered": 5,
+      "available": 5,
+      "ranked": 5
+     },
+     "itbench-aa": {
+      "admitted": false,
+      "covered": 0,
+      "available": 0,
+      "ranked": 5
+     },
+     "aa-briefcase": {
+      "admitted": true,
+      "covered": 5,
+      "available": 5,
+      "ranked": 5
+     },
+     "gdp-pdf": {
+      "admitted": true,
+      "covered": 5,
+      "available": 5,
+      "ranked": 5
+     },
+     "automationbench-aa": {
+      "admitted": true,
+      "covered": 5,
+      "available": 5,
+      "ranked": 5
+     },
+     "terminalbench-4-1": {
+      "admitted": true,
+      "covered": 5,
+      "available": 5,
+      "ranked": 5
+     },
+     "frontiercode-2-0": {
+      "admitted": true,
+      "covered": 5,
+      "available": 5,
+      "ranked": 5
+     },
+     "terminal-bench-science": {
+      "admitted": true,
+      "covered": 5,
+      "available": 5,
+      "ranked": 5
+     }
+    },
+    "selectionRule": "maximise components, then panel size, then target order, over subsets with a complete-evidence panel of at least two-thirds",
+    "objective": [
+     7,
+     5
+    ],
+    "feasibleAlternatives": 127,
+    "admitted": [
+     "coding-agent-index",
+     "aa-briefcase",
+     "gdp-pdf",
+     "automationbench-aa",
+     "terminalbench-4-1",
+     "frontiercode-2-0",
+     "terminal-bench-science"
+    ],
+    "referencePanel": [
+     "gemini-4-neon",
+     "claude-fable-5-2",
+     "gpt-6.2-sol",
+     "claude-fable-5-2-xhigh",
+     "muse-ember-1-1"
+    ],
+    "exactCostPanel": [
+     "gemini-4-neon",
+     "claude-fable-5-2",
+     "gpt-6.2-sol",
+     "claude-fable-5-2-xhigh",
+     "muse-ember-1-1"
+    ],
+    "jointCovered": 5,
+    "ranked": 5,
+    "requiredPanelSize": 4
+   },
+   "lifecycleFlaggedPlanRows": [
+    "gemini-4-neon@google-ai-pro",
+    "gpt-6.2-sol@chatgpt-plus"
+   ],
+   "planRows": 5,
+   "reportCellsTotal": 80,
+   "reportCellsPassing": 0,
+   "indexConfirmedCompleteRows": 5,
+   "manifestLifecycle": [
+    {
+     "rule": "Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79)",
+     "status": "fired",
+     "detail": "2 of 5 plan rows carry a possibly-superseded or expired route: gemini-4-neon@google-ai-pro, gpt-6.2-sol@chatgpt-plus"
+    }
+   ]
+  },
+  "aicd": {
+   "anchorVersion": "v3-2026-12-28-a15-aicd",
+   "mainWorkload": "9c122a3ecb672aae",
+   "ranked": 10,
+   "rankedIds": [
+    "gemini-4-neon-high",
+    "gpt-6.2-sol-high",
+    "gemini-4-neon-medium",
+    "gpt-6.2-sol-medium",
+    "gpt-6.1-terra-xhigh",
+    "gpt-6.2-sol-low",
+    "gpt-6.1-terra-high",
+    "gpt-6.1-terra-medium",
+    "gpt-6-luna-high",
+    "gpt-6-luna-medium"
+   ],
+   "listedIndicative": 31,
+   "incompleteEvidence": 31,
+   "rankingCoverage": {
+    "ranked": 10,
+    "cohort": 41,
+    "share": 0.24390243902439024,
+    "previousShare": 0.3684210526315789,
+    "flag": "ranks a smaller share of its cohort than the previous release (O166; informational, no hold)",
+    "status": "dropped (the cohort changed from 38 to 41 configurations, so the shares are of different cohorts)",
+    "previousRanked": 14,
+    "previousCohort": 38,
+    "previousVersion": "v3.13.0"
+   },
+   "labelGate": null,
+   "gates": {
+    "clip": {
+     "api": [
+      {
+       "workload": "9c122a3ecb672aae",
+       "basis": "api",
+       "rows": 10,
+       "clipped": [],
+       "allowance": 1.0,
+       "beyondFactorLimit": [],
+       "hold": false,
+       "remedy": null
+      }
+     ],
+     "plan": [
+      {
+       "workload": "9c122a3ecb672aae",
+       "basis": "plan",
+       "rows": 5,
+       "clipped": [],
+       "allowance": 1.0,
+       "beyondFactorLimit": [],
+       "hold": false,
+       "remedy": null,
+       "outsideGate": [
+        "gpt-6-luna-high@chatgpt-pro-500",
+        "gpt-6-luna-medium@chatgpt-pro-500",
+        "gpt-6.1-terra-high@chatgpt-pro-500",
+        "gpt-6.1-terra-medium@chatgpt-pro-500",
+        "gpt-6.1-terra-xhigh@chatgpt-pro-500"
+       ]
+      }
+     ]
+    },
+    "hold": false,
+    "listedBeyondAnchors": [
+     {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2 (max)",
+      "basis": "api",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 17359.502208987462,
+      "side": "above the high anchor",
+      "factor": 3.8250997873456556,
+      "beyondFactorLimit": true,
+      "renderedFrontier": false
+     },
+     {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2 (max)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 405.8803415709016,
+      "side": "above the high anchor",
+      "factor": 2.4979366935758383,
+      "beyondFactorLimit": true,
+      "renderedFrontier": false
+     },
+     {
+      "id": "claude-fable-5-2-xhigh",
+      "name": "Claude Fable 5.2 (xhigh)",
+      "basis": "api",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 9423.643026345871,
+      "side": "above the high anchor",
+      "factor": 2.076463627939448,
+      "beyondFactorLimit": true,
+      "renderedFrontier": false
+     },
+     {
+      "id": "claude-fable-5-2-xhigh",
+      "name": "Claude Fable 5.2 (xhigh)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 220.33301441070543,
+      "side": "above the high anchor",
+      "factor": 1.3560102944934864,
+      "beyondFactorLimit": false,
+      "renderedFrontier": false
+     },
+     {
+      "id": "claude-fable-5-2-high",
+      "name": "Claude Fable 5.2 (high)",
+      "basis": "api",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 5600.013213131284,
+      "side": "above the high anchor",
+      "factor": 1.2339414513620865,
+      "beyondFactorLimit": false,
+      "renderedFrontier": false
+     },
+     {
+      "id": "muse-ember-1-1",
+      "name": "Muse Ember 1.1 (max)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 4.230402713758975,
+      "side": "below the low anchor",
+      "factor": 1.1576583432048992,
+      "beyondFactorLimit": false,
+      "renderedFrontier": true
+     },
+     {
+      "id": "muse-ember-1-1-high",
+      "name": "Muse Ember 1.1 (high)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 3.0353314997743577,
+      "side": "below the low anchor",
+      "factor": 1.6134517752225048,
+      "beyondFactorLimit": false,
+      "renderedFrontier": true
+     },
+     {
+      "id": "muse-ember-1-1-xhigh",
+      "name": "Muse Ember 1.1 (xhigh)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 3.6441140187076937,
+      "side": "below the low anchor",
+      "factor": 1.3439099247603863,
+      "beyondFactorLimit": false,
+      "renderedFrontier": true
+     },
+     {
+      "id": "gpt-6-luna-low",
+      "name": "GPT-6 Luna (low)",
+      "basis": "api",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 3.329141954425913,
+      "side": "below the low anchor",
+      "factor": 4.198220554979937,
+      "beyondFactorLimit": true,
+      "renderedFrontier": true
+     },
+     {
+      "id": "gpt-6-luna-low",
+      "name": "GPT-6 Luna (low)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 0.30905513873244644,
+      "side": "below the low anchor",
+      "factor": 15.846237072082605,
+      "beyondFactorLimit": true,
+      "renderedFrontier": true
+     },
+     {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6 (max)",
+      "basis": "api",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 6201.761341695657,
+      "side": "above the high anchor",
+      "factor": 1.3665343454956267,
+      "beyondFactorLimit": false,
+      "renderedFrontier": true
+     },
+     {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra (max)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 382.2255488253102,
+      "side": "above the high anchor",
+      "factor": 2.3523564110978747,
+      "beyondFactorLimit": true,
+      "renderedFrontier": false
+     },
+     {
+      "id": "gpt-6.3-astra-persistent",
+      "name": "GPT-6.3 Astra (persistent)",
+      "basis": "api",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 13983.707696205272,
+      "side": "above the high anchor",
+      "factor": 3.0812564030416683,
+      "beyondFactorLimit": true,
+      "renderedFrontier": false
+     },
+     {
+      "id": "gpt-6.3-astra-persistent",
+      "name": "GPT-6.3 Astra (persistent)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 1298.153332362168,
+      "side": "above the high anchor",
+      "factor": 7.989312392526297,
+      "beyondFactorLimit": true,
+      "renderedFrontier": false
+     },
+     {
+      "id": "gpt-6.3-astra-xhigh",
+      "name": "GPT-6.3 Astra (xhigh)",
+      "basis": "plan",
+      "workload": "9c122a3ecb672aae",
+      "costUsd": 163.02080549516228,
+      "side": "above the high anchor",
+      "factor": 1.003289911225032,
+      "beyondFactorLimit": false,
+      "renderedFrontier": false
+     }
+    ],
+    "population": "ranked rows only; listed rows beyond the anchors are disclosed and never hold a release (O58)"
+   },
+   "admission": {
+    "components": {
+     "coding-agent-index": {
+      "admitted": false,
+      "covered": 4,
+      "available": 4,
+      "ranked": 10
+     },
+     "itbench-aa": {
+      "admitted": false,
+      "covered": 0,
+      "available": 0,
+      "ranked": 10
+     },
+     "aa-briefcase": {
+      "admitted": true,
+      "covered": 10,
+      "available": 10,
+      "ranked": 10
+     },
+     "gdp-pdf": {
+      "admitted": true,
+      "covered": 10,
+      "available": 10,
+      "ranked": 10
+     },
+     "automationbench-aa": {
+      "admitted": true,
+      "covered": 10,
+      "available": 10,
+      "ranked": 10
+     },
+     "terminalbench-4-1": {
+      "admitted": true,
+      "covered": 10,
+      "available": 10,
+      "ranked": 10
+     },
+     "frontiercode-2-0": {
+      "admitted": true,
+      "covered": 10,
+      "available": 10,
+      "ranked": 10
+     },
+     "terminal-bench-science": {
+      "admitted": true,
+      "covered": 10,
+      "available": 10,
+      "ranked": 10
+     }
+    },
+    "selectionRule": "maximise components, then panel size, then target order, over subsets with a complete-evidence panel of at least two-thirds",
+    "objective": [
+     6,
+     10
+    ],
+    "feasibleAlternatives": 63,
+    "admitted": [
+     "aa-briefcase",
+     "gdp-pdf",
+     "automationbench-aa",
+     "terminalbench-4-1",
+     "frontiercode-2-0",
+     "terminal-bench-science"
+    ],
+    "referencePanel": [
+     "gemini-4-neon-high",
+     "gpt-6.2-sol-high",
+     "gemini-4-neon-medium",
+     "gpt-6.2-sol-medium",
+     "gpt-6.1-terra-xhigh",
+     "gpt-6.2-sol-low",
+     "gpt-6.1-terra-high",
+     "gpt-6.1-terra-medium",
+     "gpt-6-luna-high",
+     "gpt-6-luna-medium"
+    ],
+    "exactCostPanel": [
+     "gemini-4-neon-high",
+     "gpt-6.2-sol-high",
+     "gemini-4-neon-medium",
+     "gpt-6.2-sol-medium",
+     "gpt-6.1-terra-xhigh",
+     "gpt-6.2-sol-low",
+     "gpt-6.1-terra-high",
+     "gpt-6.1-terra-medium",
+     "gpt-6-luna-high",
+     "gpt-6-luna-medium"
+    ],
+    "jointCovered": 10,
+    "ranked": 10,
+    "requiredPanelSize": 7
+   },
+   "lifecycleFlaggedPlanRows": [
+    "gemini-4-neon-high@google-ai-pro",
+    "gpt-6.2-sol-high@chatgpt-plus",
+    "gemini-4-neon-medium@google-ai-pro",
+    "gpt-6.2-sol-medium@chatgpt-plus",
+    "gpt-6.1-terra-xhigh@chatgpt-pro-500",
+    "gpt-6.2-sol-low@chatgpt-plus",
+    "gpt-6.1-terra-high@chatgpt-pro-500",
+    "gpt-6.1-terra-medium@chatgpt-pro-500",
+    "gpt-6-luna-high@chatgpt-pro-500",
+    "gpt-6-luna-medium@chatgpt-pro-500"
+   ],
+   "planRows": 10,
+   "reportCellsTotal": 80,
+   "reportCellsPassing": 0,
+   "indexConfirmedCompleteRows": 4,
+   "manifestLifecycle": [
+    {
+     "rule": "Plan evidence lifecycle and change detection (E18, E151, E269, O77, O79)",
+     "status": "fired",
+     "detail": "10 of 10 plan rows carry a possibly-superseded or expired route: gemini-4-neon-high@google-ai-pro, gemini-4-neon-medium@google-ai-pro, gpt-6-luna-high@chatgpt-pro-500, gpt-6-luna-medium@chatgpt-pro-500, gpt-6.1-terra-high@chatgpt-pro-500, gpt-6.1-terra-medium@chatgpt-pro-500, gpt-6.1-terra-xhigh@chatgpt-pro-500, gpt-6.2-sol-high@chatgpt-plus, gpt-6.2-sol-low@chatgpt-plus, gpt-6.2-sol-medium@chatgpt-plus"
+    }
+   ]
+  }
+ }
+}

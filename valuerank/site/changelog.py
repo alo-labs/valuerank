@@ -20,8 +20,13 @@ from __future__ import annotations
 import datetime as dt
 import re
 
-# Release dates that are stated in the repository (the v1.5.0 page header; valuerank/release.py at v2.0.0, v3.0.0, v3.1.0, v3.2.0, v3.3.0, v3.4.0, v3.5.0, v3.6.0, v3.7.0, v3.8.0, v3.9.0 and v3.10.0); all others are unknown.
-VERSION_DATES = {"v1.5.0": "2026-09-06", "v2.0.0": "2026-10-19", "v3.0.0": "2026-10-19", "v3.1.0": "2026-11-26", "v3.2.0": "2026-11-27", "v3.3.0": "2026-12-01", "v3.4.0": "2026-12-02", "v3.5.0": "2026-12-02", "v3.6.0": "2026-12-03", "v3.7.0": "2026-12-03", "v3.8.0": "2026-12-04", "v3.9.0": "2026-12-04", "v3.10.0": "2026-12-04"}
+# Release dates that are stated in the repository (the v1.5.0 page header; valuerank/release.py at v2.0.0, v3.0.0, v3.1.0, v3.2.0, v3.3.0, v3.4.0, v3.5.0, v3.6.0, v3.7.0, v3.8.0, v3.9.0, v3.10.0, v3.11.0 and v3.12.0; the v3.12.0 and v3.13.0 tags, both dated 2026-12-17, for v3.13.0); all others are unknown.
+VERSION_DATES = {"v1.5.0": "2026-09-06", "v2.0.0": "2026-10-19", "v3.0.0": "2026-10-19", "v3.1.0": "2026-11-26", "v3.2.0": "2026-11-27", "v3.3.0": "2026-12-01", "v3.4.0": "2026-12-02", "v3.5.0": "2026-12-02", "v3.6.0": "2026-12-03", "v3.7.0": "2026-12-03", "v3.8.0": "2026-12-04", "v3.9.0": "2026-12-04", "v3.10.0": "2026-12-04", "v3.11.0": "2026-12-08", "v3.12.0": "2026-12-17", "v3.13.0": "2026-12-17"}
+
+# Dimension counts for historic releases, on the same record: each release's committed site/data/changelog.json
+# (v3.11.0, v3.12.0 and v3.13.0 each show 11: the cost score and ten quality leaves). A release that was current
+# took its count from the view model; once it moved into the ranking history it would otherwise lose it (finding 8a).
+VERSION_DIMENSIONS = {"v3.11.0": 11, "v3.12.0": 11, "v3.13.0": 11}
 
 # O226: a release whose headline ranking differs from the previous release's; its ranks are not compared with that release's.
 RANKING_CHANGES = {"v3.9.0": ("The headline ranking changed (owner decision O226): from v3.9.0 it is the ValueRank ranking (the common-leaf ranking "
@@ -45,6 +50,7 @@ RELEASE_NOTES = {"v3.10.0": ("Two owner decisions; the ValueRank ranking is unch
                              "so that ranking's interval labels are withheld again (O187). O231: Argo-Bench joins the AI Coding Daily ranking "
                              "at 5 of the 20 general-professional-work points; Gemini 4 Neon (xhigh) has no Argo-Bench row and leaves that "
                              "ranking. Anchors re-frozen as a13."),
+                 "v3.14.0": ("The 2026-12-27 re-capture under Intelligence Index v5.1.1 (anchors re-frozen as a15). The headline is still the ValueRank ranking, so rank changes against v3.13.0 are listed. E367: FrontierPhysics (54 tasks) takes CritPt v2 (hard)'s weight under a new leaf key, CritPt staying raw and unscored. E368: AutomationBench-AA v1.5 (100 tasks) replaces v1.x. E370: the GPT-6.2 Astra and GPT-6.1 Sol stub pages are listed with no AA-sourced leaf or cost, taking only Cognition's FrontierCode 2.0 supplement. E380: a ranked row whose AA cost cannot be valued at the tariff in force (E170 outcomes 3 and 4, and O94 rows from the a15 freeze) no longer counts in the clip gate, because no re-freeze can make it an anchor reference; it stays ranked with its clipped score and is disclosed with its factor to the anchor and its unclipped score, value and rank. Ranked coverage fell: ValueRank 20 of 41 ranked against 29 in v3.13.0; Frontier Leaders 5 of 41 against 8, below its 8-row floor, so its interval labels are withheld again (O187); AI Coding Daily 10 of 41 against 14. Most of the upward moves come from 11 configurations leaving the ranking: six left the cohort under O145 (Claude Haiku 5.5 (three efforts), Claude Opus 5.5, GPT-6.1 Sol (medium), GPT-6 Luna (xhigh)), and five stay one more release as listed stubs with no AA leaves (GPT-6.1 Sol, GPT-6.2 Astra (four efforts); E370); Claude Opus 5.6 and Claude Sonnet 5.6 (nine configurations, including the top of AA's Intelligence Index) and GPT-6.3 Astra are listed, not ranked, because they have no VulcanBench Frontier v4 row (O36, O230)."),
                  "v3.13.0": ("The 2026-12-17 re-capture admits Muse Ember 1.1 and re-freezes the anchors as a14. The headline is still the ValueRank ranking, so rank changes against v3.12.0 are listed; they come from the new cohort rows, the re-frozen anchors and the AI Coding Daily leaf, not from a ranking change. Muse Ember 1.1 (max) is ranked in the ValueRank and Frontier Leaders rankings and listed in AI Coding Daily (Argo-Bench has no max rung); with eight configurations Frontier Leaders' interval labels are issued again (O187); GPT-6.3 Astra (every effort) and Tencent Hy4 Flash are listed with their missing leaves. O236: the AI Coding Daily leaf follows the board's 2026-12-06 weights (80 points excluding Bug Finding and the consistency penalty, scaled to 0-100). GPT-6.3 Astra takes the O45 common-GPT routes on each ChatGPT plan; Tencent's International Token Plan tiers are listed with no admitted report, so Tencent Hy4 Flash has no Plan row. LiveBench stays on release 20261106, which was edited in place on 2026-12-16 to add five models including Muse Ember 1.1. E366: AA's category costs now price the providers' long-context band, so eleven configurations verify banded against four in-force banded records and a14 was re-frozen in place with them as references; the clip gate clears on every ranking (Claude Fable 5.2 stays valuation-basis unverified, no long rates published for it)."),
                  "v3.12.0": ("One owner decision changes every Claude Plan multiple; the ValueRank ranking is the same ranking as v3.11.0's, so rank "
                              "changes against it are listed. O235: Wokey's 2026-12-14 gateway medians (Claude Pro $205 a week, 44.42x; Claude Max 5x $785, "
@@ -81,7 +87,7 @@ def _records(history: dict) -> list[tuple[str, dict[str, int]]]:
 
 def _snapshots(history: dict, current: dict) -> list[dict]:
     snapshots = [
-        {"version": label, "dateIso": VERSION_DATES.get(label), "ranks": dict(ranks), "models": len(ranks), "dimensions": None}
+        {"version": label, "dateIso": VERSION_DATES.get(label), "ranks": dict(ranks), "models": len(ranks), "dimensions": VERSION_DIMENSIONS.get(label)}
         for label, ranks in _records(history)
     ]
     snapshots.append(

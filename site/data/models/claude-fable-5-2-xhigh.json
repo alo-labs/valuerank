@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
   "summary": {
     "rank": {
-      "api": 18,
-      "plan": 18
+      "api": 14,
+      "plan": 17
     },
     "overall": {
-      "api": 47.003258474245264,
-      "plan": 47.45379894940975
+      "api": 44.892751123317495,
+      "plan": 46.01804962289672
     },
-    "quality": 61.52160401726117,
-    "qualityRank": 9,
+    "quality": 59.85700149775666,
+    "qualityRank": 4,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -39,10 +39,10 @@
       "unit": "AA score (0-1)",
       "normalized": 47.5810858585859,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -52,15 +52,15 @@
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
       "weightPct": 12.5,
-      "value": 61.616161616161605,
+      "value": 62.121212121212096,
       "decimals": 1,
       "unit": "% resolved",
-      "normalized": 61.616161616161605,
+      "normalized": 62.121212121212096,
       "source": {
         "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
         "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
@@ -70,15 +70,15 @@
       "label": "AutomationBench-AA",
       "category": "Professional work",
       "weightPct": 10.0,
-      "value": 0.7416293165236524,
+      "value": 0.711316757749005,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": 74.16293165236524,
+      "normalized": 71.1316757749005,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -90,13 +90,13 @@
       "weightPct": 9.375,
       "value": 65.7,
       "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 41.847133757961785,
+      "unit": "bugs fixed (planted plus unplanted; scored as % of the board's best planted plus best unplanted, O163, O170)",
+      "normalized": 30.74403369209172,
       "source": {
         "name": "Bug Hunt Bench published runs",
         "url": "https://bughunt.productcompass.pm/"
       },
-      "observedAt": "2026-12-14",
+      "observedAt": "2026-12-25",
       "evaluatedVariant": "Fable 5.2 (xhigh effort) - mean of 3 / Claude Code",
       "note": null,
       "grade": "measured"
@@ -111,10 +111,10 @@
       "unit": "combined score (0-100)",
       "normalized": 93.246,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "VulcanBench (Morgan Linton)",
         "url": "https://vulcanbench.com/leaderboard.html"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": "Fable 5.2 (extra-high) / Claude Code",
       "note": null,
       "grade": "measured"
@@ -129,10 +129,10 @@
       "unit": "AA Omniscience Index (-100 to 100)",
       "normalized": 82.38333333333333,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/omniscience"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -142,15 +142,15 @@
       "label": "GDP.pdf (AA)",
       "category": "Professional work",
       "weightPct": 5.0,
-      "value": 0.214,
+      "value": 0.428,
       "decimals": 3,
       "unit": "share of tasks fully passed (0-1)",
-      "normalized": 21.4,
+      "normalized": 42.8,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -165,10 +165,10 @@
       "unit": "accuracy (0-1)",
       "normalized": 75.8,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -183,42 +183,45 @@
       "unit": "% resolved (0-1)",
       "normalized": 67.6190476190476,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
     },
     {
-      "key": "critpt",
-      "label": "CritPt v2 (hard subset)",
+      "key": "frontierPhysics",
+      "label": "FrontierPhysics",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": 0.735,
+      "value": 0.3199832064648395,
       "decimals": 3,
       "unit": "score (0-1)",
-      "normalized": 73.5,
+      "normalized": 31.99832064648395,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/frontierphysics"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
     }
   ],
   "cost": {
-    "apiUsd": 10674.123268420837,
-    "planUsd": 249.57033594624355,
+    "apiUsd": 9423.643026345871,
+    "planUsd": 220.33301441070543,
     "notRanked": null,
     "route": {
       "id": "claude-max20x-claude-fable-5-2-xhigh-common-opus55-assumption",
       "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
       "planFeeUsd": 200,
       "valueMultiple": 42.77,
+      "comparisonMultiple": 42.77,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
       "grade": "assumption",
       "assumptionKind": "transfer",
       "evidenceLabel": "Provisional assumption",
@@ -236,8 +239,8 @@
       "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
-      "api": 3.4482218451975397,
-      "plan": 5.250383745855483
+      "api": 0.0,
+      "plan": 4.501193998316903
     },
     "components": [
       {
@@ -261,7 +264,7 @@
       {
         "key": "gdp-pdf",
         "label": "GDP.pdf",
-        "costUsd": 184.91524518541996,
+        "costUsd": 145.5947781470321,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -270,7 +273,7 @@
       {
         "key": "automationbench-aa",
         "label": "AutomationBench-AA",
-        "costUsd": 1494.0552508938,
+        "costUsd": 300.242856246843,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -297,7 +300,7 @@
       {
         "key": "terminal-bench-science",
         "label": "Terminal-Bench-Science",
-        "costUsd": 2195.6544714307192,
+        "costUsd": 2178.307091041098,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -332,6 +335,9 @@
       "planLabel": "Claude Ultra $200 · common Claude assumption (Wokey, O235)",
       "planFeeUsd": 200,
       "valueMultiple": 42.77,
+      "comparisonMultiple": 42.77,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "Provisional assumption",
@@ -340,16 +346,19 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 249.57033594624355,
+      "usdPerRun": 220.33301441070543,
       "selected": true,
-      "planRank": 18,
-      "planValue": 47.45379894940975
+      "planRank": 17,
+      "planValue": 46.01804962289672
     },
     {
       "id": "claude-max5x-claude-fable-5-2-xhigh-common-opus55-assumption",
       "planLabel": "Claude Max $100 · common Claude assumption (Wokey, O235)",
       "planFeeUsd": 100,
       "valueMultiple": 34.0167,
+      "comparisonMultiple": 34.0167,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "Provisional assumption",
@@ -358,7 +367,7 @@
       "case": 2,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 313.79067541592326,
+      "usdPerRun": 277.02990079419436,
       "selected": false,
       "planRank": null,
       "planValue": null
@@ -415,20 +424,20 @@
       {
         "stratum": "S1T",
         "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0003
+        "frontier": 0.0325
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0004
+        "frontier": 0.0364
       }
     ],
     "plan": [
@@ -480,7 +489,7 @@
       {
         "stratum": "S1T",
         "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)",
         "top1": null,
         "top3": null,
@@ -489,7 +498,7 @@
       {
         "stratum": "S1T",
         "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": "owner-named transfer: unevaluable with owner assumptions off (never reselected or replaced by API cost)",
         "top1": null,
         "top3": null,
@@ -530,7 +539,7 @@
     },
     {
       "version": "v3.11.0",
-      "date": null,
+      "date": "2026-12-08",
       "rank": {
         "api": 17,
         "plan": null
@@ -538,7 +547,7 @@
     },
     {
       "version": "v3.12.0",
-      "date": null,
+      "date": "2026-12-17",
       "rank": {
         "api": 17,
         "plan": null
@@ -549,16 +558,24 @@
       "date": "2026-12-17",
       "rank": {
         "api": 18,
-        "plan": 18
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.14.0",
+      "date": "2026-12-28",
+      "rank": {
+        "api": 14,
+        "plan": 17
       }
     }
   ],
   "frontier": {
     "onAaFrontier": false,
     "aaFrontierNote": "Not on the observed Artificial Analysis Intelligence Index versus total cost frontier.",
-    "tier": "near",
+    "tier": "left cohort",
     "configuration": "Claude Fable 5.2 (xhigh)",
-    "intelligenceGap": 2,
+    "intelligenceGap": null,
     "footnote": null
   },
   "rankings": [
@@ -569,12 +586,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 18,
-        "plan": 18
+        "api": 14,
+        "plan": 17
       },
       "overall": {
-        "api": 47.003258474245264,
-        "plan": 47.45379894940975
+        "api": 44.892751123317495,
+        "plan": 46.01804962289672
       }
     },
     {
@@ -584,12 +601,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 7,
-        "plan": 6
+        "api": 5,
+        "plan": 5
       },
       "overall": {
-        "api": 51.408202814952475,
-        "plan": 51.604991585790025
+        "api": 49.12867339700223,
+        "plan": 50.40826554394128
       }
     },
     {

@@ -13,6 +13,15 @@ def full_observations(z: float = 50.0) -> dict:
     return {leaf.key: q.Observation(z) for leaf in q.LEAVES}
 
 
+def test_default_track_leaf_key_set_is_pinned_literally():
+    # CF1: pin the exact key set so a leaf add/remove/rename in the default ranking fails loudly,
+    # rather than silently flowing into derived counts elsewhere.
+    assert {leaf.key for leaf in q.TRACKS[q.DEFAULT_TRACK]} == {
+        "frontierCode", "terminalBench", "bugHunt", "vulcanBench", "gdpPdf",
+        "automationBench", "omniscience", "hle", "tbScience", "frontierPhysics",
+    }
+
+
 def test_leaf_weights_sum_to_the_group_shares_and_to_100():
     assert sum(leaf.weight for leaf in q.LEAVES) == pytest.approx(100.0)
     for group, share in q.GROUPS.items():
@@ -199,8 +208,8 @@ def test_summarize_rejects_unknown_leaves():
 def test_composite_requires_every_leaf():
     values = {leaf.key: 40.0 for leaf in q.LEAVES}
     assert q.composite(values) == pytest.approx(40.0)
-    del values["critpt"]
-    with pytest.raises(ValueError, match="missing: critpt"):
+    del values["frontierPhysics"]
+    with pytest.raises(ValueError, match="missing: frontierPhysics"):
         q.composite(values)
 
 
@@ -218,6 +227,20 @@ def test_clip_audit_discloses_saturation_and_rejects_domain_violations():
     assert q.clip_audit("hle", 0.5)["unclippedZ"] == 50.0
     omni = q.clip_audit("omniscience", 43.4)
     assert omni["raw"] == 43.4 and omni["unclippedZ"] == pytest.approx(71.7)
-    for key, raw in (("terminalBench", 101.0), ("tbScience", -0.1), ("omniscience", 120.0), ("automationBench", float("nan")), ("critpt", True), ("hle", None)):
+    for key, raw in (("terminalBench", 101.0), ("tbScience", -0.1), ("omniscience", 120.0), ("automationBench", float("nan")), ("frontierPhysics", True), ("hle", None)):
         bad = q.clip_audit(key, raw)
         assert bad["domainValid"] is False and bad["action"].startswith("reject") and bad["unclippedZ"] is None
+
+
+def test_frontierphysics_succeeds_critpt_at_the_same_weight():
+    """WBS 1.3 (E367): the knowledge slot's third leaf is frontierPhysics (FrontierPhysics, AA-run,
+    10/3% in every ranking), read from AA's `frontierphysics` field; `critpt` is no longer a leaf."""
+    for track in ("common", "max", "aicd"):
+        with q.active_track(track):
+            leaf = q.LEAF_BY_KEY["frontierPhysics"]
+            assert leaf.label == "FrontierPhysics" and leaf.source == "aa" and leaf.group == "knowledge"
+            assert leaf.weight == pytest.approx(10.0 / 3.0)
+            assert "critpt" not in q.LEAF_BY_KEY
+    assert q.ALL_LEAVES["frontierPhysics"].label == "FrontierPhysics"
+    assert q.LEAF_DOMAINS["frontierPhysics"] == ("fraction", 0.0, 1.0)
+    assert "critpt" not in q.LEAF_DOMAINS

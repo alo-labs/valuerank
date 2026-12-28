@@ -1,0 +1,383 @@
+{
+  "slug": "claude-sonnet-5-6-high",
+  "name": "Claude Sonnet 5.6 (high)",
+  "developer": "Anthropic",
+  "aaUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-6-high",
+  "aaVariant": "high",
+  "selectedPage": "https://artificialanalysis.ai/models/claude-sonnet-5-6-high",
+  "summary": {
+    "rank": {
+      "api": null,
+      "plan": null
+    },
+    "overall": {
+      "api": null,
+      "plan": null
+    },
+    "quality": 58.31261016063539,
+    "qualityRank": null,
+    "coverage": {
+      "pct": 90.0,
+      "costAvailable": true,
+      "missing": [
+        "VulcanBench Frontier v4 (archived)"
+      ],
+      "provisional": null,
+      "provisionalReasons": []
+    },
+    "grade": "missing",
+    "rankingEligible": false,
+    "exclusionReasons": [
+      "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no VulcanBench Frontier v4 (archived); Frontier Leaders ranking: no LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived); AI Coding Daily ranking: no VulcanBench Frontier v4 (archived)"
+    ],
+    "flags": []
+  },
+  "dimensions": [
+    {
+      "key": "frontierCode",
+      "label": "FrontierCode 2.0",
+      "category": "Software engineering",
+      "weightPct": 15.625,
+      "value": 0.523900252525253,
+      "decimals": 3,
+      "unit": "AA score (0-1)",
+      "normalized": 52.3900252525253,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "terminalBench",
+      "label": "Terminal-Bench 4.1 (AA run)",
+      "category": "Software engineering",
+      "weightPct": 12.5,
+      "value": 57.07070707070711,
+      "decimals": 1,
+      "unit": "% resolved",
+      "normalized": 57.07070707070711,
+      "source": {
+        "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
+        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": "mini-SWE-agent",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "automationBench",
+      "label": "AutomationBench-AA",
+      "category": "Professional work",
+      "weightPct": 10.0,
+      "value": 0.7900102614804345,
+      "decimals": 3,
+      "unit": "AA score (0-1)",
+      "normalized": 79.00102614804345,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "bugHunt",
+      "label": "Bug Hunt Bench",
+      "category": "Software engineering",
+      "weightPct": 9.375,
+      "value": 110.0,
+      "decimals": 1,
+      "unit": "bugs fixed (planted plus unplanted; scored as % of the board's best planted plus best unplanted, O163, O170)",
+      "normalized": 51.47402901263454,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-25",
+      "evaluatedVariant": "Sonnet 5.6 (high effort) - mean of 3 / Claude Code",
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "vulcanBench",
+      "label": "VulcanBench Frontier v4 (archived)",
+      "category": "Software engineering",
+      "weightPct": 7.5,
+      "value": null,
+      "decimals": 1,
+      "unit": "combined score (0-100)",
+      "normalized": null,
+      "source": null,
+      "observedAt": null,
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "missing"
+    },
+    {
+      "key": "omniscience",
+      "label": "AA-Omniscience v1.1",
+      "category": "Reliability",
+      "weightPct": 7.5,
+      "value": 59.03333333333334,
+      "decimals": 1,
+      "unit": "AA Omniscience Index (-100 to 100)",
+      "normalized": 79.51666666666667,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/omniscience"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "gdpPdf",
+      "label": "GDP.pdf (AA)",
+      "category": "Professional work",
+      "weightPct": 5.0,
+      "value": 0.388,
+      "decimals": 3,
+      "unit": "share of tasks fully passed (0-1)",
+      "normalized": 38.800000000000004,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "hle",
+      "label": "HLE-Diamond",
+      "category": "Knowledge and science",
+      "weightPct": 2.5,
+      "value": 0.605,
+      "decimals": 3,
+      "unit": "accuracy (0-1)",
+      "normalized": 60.5,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "tbScience",
+      "label": "Terminal-Bench-Science 0.1",
+      "category": "Knowledge and science",
+      "weightPct": 2.5,
+      "value": 0.552380952380952,
+      "decimals": 3,
+      "unit": "% resolved (0-1)",
+      "normalized": 55.2380952380952,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    },
+    {
+      "key": "frontierPhysics",
+      "label": "FrontierPhysics",
+      "category": "Knowledge and science",
+      "weightPct": 2.5,
+      "value": 0.20729472527688447,
+      "decimals": 3,
+      "unit": "score (0-1)",
+      "normalized": 20.729472527688447,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/frontierphysics"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": null,
+      "note": null,
+      "grade": "measured"
+    }
+  ],
+  "cost": {
+    "apiUsd": 704.800768576544,
+    "planUsd": 15.867922843807486,
+    "notRanked": null,
+    "route": null,
+    "subset": null,
+    "partialComponents": [],
+    "workload": null,
+    "planFlags": [],
+    "costScore": {
+      "api": null,
+      "plan": null
+    },
+    "components": [],
+    "aaCostCaveat": null,
+    "selectionReason": null,
+    "planAmount": null
+  },
+  "indicative": {
+    "label": "not ranked, not comparable: quality on the leaves the configuration has, renormalised, with no imputation (O41)",
+    "quality": 58.31261016063539,
+    "coverage": 0.9,
+    "missing": [
+      "vulcanBench"
+    ],
+    "api": {
+      "costUsd": 704.800768576544,
+      "costScore": 28.288442842221624,
+      "value": 50.80656833103195
+    },
+    "plan": {
+      "costUsd": 15.867922843807486,
+      "costScore": 58.5783913427498,
+      "value": 58.37905545616399
+    }
+  },
+  "plans": [
+    {
+      "id": "claude-pro-claude-sonnet-5-6-high-common-wokey-assumption",
+      "planLabel": "Claude Pro $20 · Claude Sonnet 5.6 (claude-sonnet-5-6-high) on Wokey, labelled assumption (O235, E371)",
+      "planFeeUsd": 20,
+      "valueMultiple": 44.4167,
+      "comparisonMultiple": 44.4167,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://wokey.ai/claude-pro-vs-max",
+      "sourceDate": "2026-12-14",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 15.867922843807486,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "claude-max20x-claude-sonnet-5-6-high-common-wokey-assumption",
+      "planLabel": "Claude Max 20x $200 · Claude Sonnet 5.6 (claude-sonnet-5-6-high) on Wokey, labelled assumption (O235, E371)",
+      "planFeeUsd": 200,
+      "valueMultiple": 42.77,
+      "comparisonMultiple": 42.77,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 16.478858278619217,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "claude-max5x-claude-sonnet-5-6-high-common-wokey-assumption",
+      "planLabel": "Claude Max 5x $100 · Claude Sonnet 5.6 (claude-sonnet-5-6-high) on Wokey, labelled assumption (O235, E371)",
+      "planFeeUsd": 100,
+      "valueMultiple": 34.0167,
+      "comparisonMultiple": 34.0167,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 20.71925755809776,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    }
+  ],
+  "scenarios": {
+    "status": "current",
+    "api": [],
+    "plan": []
+  },
+  "intervals": {
+    "api": null,
+    "plan": null
+  },
+  "history": [],
+  "frontier": {
+    "onAaFrontier": true,
+    "aaFrontierNote": "On the observed Artificial Analysis Intelligence Index versus total cost frontier as Claude Sonnet 5.6 (high).",
+    "tier": "frontier",
+    "configuration": "Claude Sonnet 5.6 (high)",
+    "intelligenceGap": 0,
+    "footnote": null
+  },
+  "rankings": [
+    {
+      "track": "common",
+      "label": "ValueRank ranking",
+      "href": "/rankings/",
+      "shown": true,
+      "rankingEligible": false,
+      "rank": {
+        "api": null,
+        "plan": null
+      },
+      "overall": {
+        "api": null,
+        "plan": null
+      }
+    },
+    {
+      "track": "max",
+      "label": "Frontier Leaders ranking",
+      "href": "/rankings/frontier-leaders/",
+      "shown": false,
+      "rankingEligible": false,
+      "rank": {
+        "api": null,
+        "plan": null
+      },
+      "overall": {
+        "api": null,
+        "plan": null
+      }
+    },
+    {
+      "track": "aicd",
+      "label": "AI Coding Daily ranking",
+      "href": "/rankings/ai-coding-daily/",
+      "shown": false,
+      "rankingEligible": false,
+      "rank": {
+        "api": null,
+        "plan": null
+      },
+      "overall": {
+        "api": null,
+        "plan": null
+      }
+    }
+  ]
+}

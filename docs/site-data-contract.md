@@ -45,7 +45,7 @@ Every value that reaches a page carries a grade. One enum, rendered by one compo
       "coverage": {"pct": 89.49, "costAvailable": true, "availablePriority": 92, "totalPriority": 107, "missing": ["Terminal-Bench 4.0"]},
       "cost": {
         "apiUsd": 1081.55, "apiUsdPerPoint": 20.87, "planUsdPerRun": 100.40, "planUsdPerPoint": 1.931, "planComparableUsdPerPoint": 1.931, "notRanked": null,
-        "route": {"id": "chatgpt-pro500-common-semianalysis-assumption", "planLabel": "ChatGPT Pro $500 · common GPT assumption", "planFeeUsd": 500, "valueMultiple": 10.772, "grade": "assumption", "evidenceLabel": "Provisional assumption", "sourceModel": "GPT-6.1 Sol", "sourceUrl": "https://…", "sourceDate": "2026-10-06"}
+        "route": {"id": "chatgpt-pro500-common-semianalysis-assumption", "planLabel": "ChatGPT Pro $500 · common GPT assumption", "planFeeUsd": 500, "valueMultiple": 10.772, "comparisonMultiple": 10.772, "valueMultipleLower": null, "valueMultipleUpper": null, "grade": "assumption", "evidenceLabel": "Provisional assumption", "sourceModel": "GPT-6.1 Sol", "sourceUrl": "https://…", "sourceDate": "2026-10-06"}
       },
       "intelligenceIndex": {"value": 52.0, "status": "measured"},
       "speed": 86.2,
@@ -62,6 +62,8 @@ Every value that reaches a page carries a grade. One enum, rendered by one compo
   "planMeta": {"asOf": "2026-10-08", "routeCount": 9, "supportedModelCount": 10, "fallbackModelCount": 6, "totalModelCount": 16}
 }
 ```
+
+`comparisonMultiple` is the multiple the plan cost is scored at, which is the E74 lower bound when a range is recorded and the multiple a pooled report candidate was scored at otherwise; `valueMultipleLower`/`valueMultipleUpper` are null when no range is recorded.
 
 Rules:
 - `dims` holds the normalised 0–100 score per non-cost dimension (`null` when missing). `costDims` holds the cost dimension score per basis; the client substitutes it for `costComposite` when recomputing.
@@ -83,11 +85,13 @@ Rules:
      "grade": "measured", "source": {"name": "AA Coding Agent Index v1.5", "url": "https://…"}, "observedAt": "2026-10-08", "evaluatedVariant": "Codex / GPT-6.1 Sol / max", "note": "Exact Codex GPT-6.1 Sol Max owner row…"}
   ],
   "cost": {…same shape as rankings.models[].cost…},
-  "plans": [ {"id": "…", "planLabel": "…", "planFeeUsd": 20, "valueMultiple": 58.9, "grade": "measured", "evidenceLabel": "…", "sourceUrl": "…", "sourceDate": "…", "usdPerRun": 147.85, "usdPerPoint": 2.566, "selected": true} ],
+  "plans": [ {"id": "…", "planLabel": "…", "planFeeUsd": 20, "valueMultiple": 58.9, "comparisonMultiple": 58.9, "valueMultipleLower": null, "valueMultipleUpper": null, "grade": "measured", "evidenceLabel": "…", "sourceUrl": "…", "sourceDate": "…", "usdPerRun": 147.85, "usdPerPoint": 2.566, "selected": true} ],
   "history": [ {"version": "v1.9.6", "date": "2026-10-08", "rank": {"api": 1, "plan": 2}} ],
   "frontier": {"onAaFrontier": true, "aaFrontierNote": "…", "tier": "frontier", "configuration": "GPT-6.1 Sol (max)", "intelligenceGap": 0, "footnote": null}
 }
 ```
+
+`plans` has one row per route admission naming the model. Each row's `usdPerRun` is the API cost divided by its `comparisonMultiple`. The route the model's plan row ranks on (`selected: true`) carries the multiple that plan row was scored at, a pooled report candidate's included, so its `usdPerRun` equals `cost.planUsd`. Other rows carry the registry comparison multiple.
 
 `dimensions` lists every retained dimension in weight order, including missing ones (`value: null`, `grade: "missing"`), so the page can show the gap. `history` comes from `data/ranking_history_v1.5.json` plus the current release; versions without a record are omitted, never inferred.
 
@@ -95,11 +99,13 @@ Rules:
 
 ### `site/data/plans.json`
 
-Routes, their evidence and the full candidate comparison (all 28 models): `{ "asOf", "upstream": {"aaIndexVersion", "observedAt"}, "policy": {…evidencePolicy text…}, "routes": [ {"id", "provider", "planLabel", "planFeeUsd", "valueMultiple", "apiEquivalentUsd", "grade", "evidenceLabel", "sourceModel", "sourceUrl", "sourceDate", "modelSlugs": [], "notes"} ], "candidates": [ {"slug", "name", "rank": {"api","plan"}, "intelligenceIndex": {…}, "apiUsd", "planUsdPerRun", "planUsdPerPoint", "fallback", "routeId"} ], "workedExample": {"slugs": ["claude-opus-5-5", "gpt-6-1-sol"]}, "allowanceEvidence": [ … ] }`.
+Routes, their evidence and the full candidate comparison (all 28 models): `{ "asOf", "upstream": {"aaIndexVersion", "observedAt"}, "policy": {…evidencePolicy text…}, "routes": [ {"id", "provider", "planLabel", "planFeeUsd", "valueMultiple", "valueMultipleLower", "valueMultipleUpper", "apiEquivalentUsd", "grade", "evidenceLabel", "sourceModel", "sourceUrl", "sourceDate", "modelSlugs": [], "notes"} ], "candidates": [ {"slug", "name", "rank": {"api","plan"}, "intelligenceIndex": {…}, "apiUsd", "planUsdPerRun", "planUsdPerPoint", "fallback", "routeId"} ], "workedExample": {"slugs": [...]}, "allowanceEvidence": [ … ] }`.
+
+The optional `valueMultipleLower`/`valueMultipleUpper` route fields are present only when a range is recorded. The `workedExample` slugs are derived by `_worked_example_slugs`: ranking-eligible rows with a Plan rank and a route; restricted to measured/estimate grades when any exist; ordered by Plan rank then slug; first row, then the first later row from a different developer; empty list hides the table.
 
 `upstream` names the Artificial Analysis Index version and snapshot date every API cost and Index value comes from (`scores.json` `benchmarkVersion` and `observedAt`).
 
-`allowanceEvidence` is the content of `data/plan_allowance_measurements.json` (independent measurements of what a plan's allowance is worth at API list rates; research Tables 3 and 3b of `research/2026-10-17-value-ranking-sites-landscape/`), one entry per plan: `{"plan", "provider", "planFeeUsd", "routeIds": [ids of the routes priced on that plan, matched on the route's `plan` name], "measuredRoutes": [ {"id", "planLabel", "valueMultiple"} for the exact controlled measurements among them, not O88 transfers or assumptions], "ownerAdmittedRoutes": [ {"id", "planLabel", "valueMultiple"} for the routes the owner admitted as a concordant report pair (Wokey's gateway medians, O235; the owner's Muse Code reading, O234)], "range": {"weeklyUsd": {"low","high"}, "monthlyMultiple": {"low","high"}, "measurerCount", "earliest", "latest"}, "measurements": [ {"measurer", "evidenceClass", "evidenceLabel", "grade", "sourceGrade", "reportedFigure", "planLabelAsReported", "method", "pricedModel", "window": {"start","end"} | null, "reportDate", "weeklyEquivalentUsd": {"low","high"}, "impliedMonthlyMultiple": {"low","high"}, "sourceUrl", "note"} ]}`. Measurement grades (`evidence.measurement_grade`): `controlled_account_measurement` is `measured`, `single_seat_measurement` is `estimate`, anything else is `assumption`. These measurements are context beside the routes ValueRank prices on the plan, never the Plan-basis numerator; on the plans page they are footnoted like the routes, numbered on from the last route.
+`allowanceEvidence` is the content of `data/plan_allowance_measurements.json` (independent measurements of what a plan's allowance is worth at API list rates; research Tables 3 and 3b of `research/2026-10-17-value-ranking-sites-landscape/`), one entry per plan: `{"plan", "provider", "planFeeUsd", "routeIds": [ids of the routes priced on that plan, matched on the route's `plan` name], "measuredRoutes": [ {"id", "planLabel", "valueMultiple", "valueMultipleLower", "valueMultipleUpper"} for the exact controlled measurements among them, not O88 transfers or assumptions], "ownerAdmittedRoutes": [ {"id", "planLabel", "valueMultiple", "valueMultipleLower", "valueMultipleUpper"} for the routes the owner admitted as a concordant report pair (Wokey's gateway medians, O235; the owner's Muse Code reading, O234)], "range": {"weeklyUsd": {"low","high"}, "monthlyMultiple": {"low","high"}, "measurerCount", "earliest", "latest"}, "measurements": [ {"measurer", "evidenceClass", "evidenceLabel", "grade", "sourceGrade", "reportedFigure", "planLabelAsReported", "method", "pricedModel", "window": {"start","end"} | null, "reportDate", "weeklyEquivalentUsd": {"low","high"}, "impliedMonthlyMultiple": {"low","high"}, "sourceUrl", "note"} ]}`. Measurement grades (`evidence.measurement_grade`): `controlled_account_measurement` is `measured`, `single_seat_measurement` is `estimate`, anything else is `assumption`. These measurements are context beside the routes ValueRank prices on the plan, never the Plan-basis numerator; on the plans page they are footnoted like the routes, numbered on from the last route.
 
 ### `site/data/benchmarks.json`
 
@@ -142,7 +148,7 @@ site = {"version", "publishDate", "observedAt", "nav": [{"label", "href", "key"}
 | `rankings.html` | `rankingsJson`, `nearFrontierGap` (string, from `modelInclusion`), `providers` (sorted developers), `grades`, `columns` (`[{key, label, sortable, default}]`; keys are the script catalogue: `rank`, `name`, `overall`, `quality`, `cost`, `grade`, `coverage`, `developer`, `qualityRank`, `speed`, `ii`, then one per non-cost dimension; `grade` is data only: it stays in the view state, URL, sort and CSV/JSON export but is never drawn as a column or offered in the column picker) |
 | `models.html` | `models` (all 28 roster models, ranked first: `slug`, `name`, `developer`, `rank`, `overall`, `grade`, `rankingEligible`, `coveragePct`), `rankedCount`, `unrankedCount` |
 | `model.html` | the model JSON above plus `related` (same developer), `basisNotes` and `allowanceEvidence` (the `plans.json` entries whose `routeIds` intersect the model's `plans`) |
-| `plans.html` | `plansJson`, `workedExample: {models: [{slug, name, routeLabel, planFeeUsd, valueMultiple, grade, evidenceLabel, indexValue, apiUsd, planUsdPerRun, planUsdPerPoint}]}`, `routesByProvider`, `positioning`, `basisNotes` |
+| `plans.html` | `plansJson`, `workedExample: {models: [{slug, name, routeLabel, planFeeUsd, valueMultiple, comparisonMultiple, valueMultipleLower, valueMultipleUpper, grade, evidenceLabel, apiUsd, planUsd}]}`, `routesByProvider`, `positioning`, `basisNotes` |
 | `benchmarks.html` | `benchmarksJson` |
 | `benchmark_tb4.html` | `tb4Json` (`data/tb4.json` plus `frontierCount` and `cohortMapping`) |
 | `methodology.html` | `dimensions`, `costWeightPct`, `weights`, `workedExample: {slug, name, basis, overall, availableWeightPct, availablePriority, totalPriority, steps: [{key, label, weightPct, normalized, included, effectiveWeightPct, contribution}], missing}`, `modelInclusion` (the `rankings.modelInclusion` object above, rendered as the "Model inclusion" section), `faq` (list of `{q, a}` without release notes), `limitations`, `positioning`, `basisNotes`, `licensing` |

@@ -2,9 +2,9 @@
   "schemaVersion": "valuerank-bug-hunt-board/v1",
   "benchmark": "Bug Hunt Bench",
   "scoring": "Planted bugs fixed plus genuine unplanted bugs fixed, counted equally (as the Bug Hunt leaf, O163); live board rows only.",
-  "boardUpdated": "2026-12-14",
-  "readAt": "2026-12-16T22:58:18Z",
-  "sourceCommit": "436b2f3ffeae4fbb6c38ceb06af9435549b703aa",
+  "boardUpdated": "2026-12-25",
+  "readAt": "2026-12-27T07:39:19Z",
+  "sourceCommit": "f74fd0bfa6658b8de6ee09a9c8f3cda526fe8bdb",
   "source": {
     "publisher": "Bug Hunt Bench",
     "author": "Pawel Huryn",
@@ -13,11 +13,73 @@
     "repoUrl": "https://github.com/phuryn/bug-hunt-bench"
   },
   "plantedTotal": 105,
-  "boardRows": 254,
-  "liveRows": 167,
-  "pricedRows": 163,
-  "frontierRows": 11,
+  "boardRows": 278,
+  "liveRows": 191,
+  "pricedRows": 187,
+  "frontierRows": 13,
   "rows": [
+    {
+      "id": "Opus 5.6 (max effort) - mean of 3",
+      "model": "Opus 5.6",
+      "vendor": "Anthropic",
+      "harness": "Claude Code",
+      "effort": "max",
+      "nRuns": 3,
+      "date": "2026-12-21",
+      "local": false,
+      "planted": 64.3,
+      "unplanted": 149.0,
+      "total": 213.3,
+      "costUsd": 216.14,
+      "costKind": "list",
+      "rank": 1,
+      "plantedRank": 2,
+      "frontier": true,
+      "plan": {
+        "modelId": "claude-opus-5-6",
+        "valueMultiple": 44.4167,
+        "routeId": "claude-pro-claude-opus-5-6-common-wokey-assumption",
+        "planLabel": "Claude Pro $20 · Claude Opus 5.6 (claude-opus-5-6) on Wokey, labelled assumption (O235, E371)",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "observed usage; capacity not established"
+        ],
+        "costUsd": 4.866187717682763
+      },
+      "planFrontier": true
+    },
+    {
+      "id": "Sonnet 5.6 (max effort) - mean of 3",
+      "model": "Sonnet 5.6",
+      "vendor": "Anthropic",
+      "harness": "Claude Code",
+      "effort": "max",
+      "nRuns": 3,
+      "date": "2026-12-22",
+      "local": false,
+      "planted": 49.0,
+      "unplanted": 98.0,
+      "total": 147.0,
+      "costUsd": 37.41,
+      "costKind": "list",
+      "rank": 2,
+      "plantedRank": 23,
+      "frontier": true,
+      "plan": {
+        "modelId": "claude-sonnet-5-6",
+        "valueMultiple": 44.4167,
+        "routeId": "claude-pro-claude-sonnet-5-6-common-wokey-assumption",
+        "planLabel": "Claude Pro $20 · Claude Sonnet 5.6 (claude-sonnet-5-6) on Wokey, labelled assumption (O235, E371)",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "observed usage; capacity not established"
+        ],
+        "costUsd": 0.8422507750463226
+      },
+      "planFrontier": true
+    },
     {
       "id": "DeepSeek V4.1 Flash 1214 (max effort, DeepSeek Harness) - mean of 3",
       "model": "DeepSeek V4.1 Flash 1214",
@@ -32,8 +94,8 @@
       "total": 141.3,
       "costUsd": 3.25,
       "costKind": "bill",
-      "rank": 1,
-      "plantedRank": 18,
+      "rank": 3,
+      "plantedRank": 23,
       "frontier": true,
       "plan": null,
       "planFrontier": false
@@ -52,8 +114,8 @@
       "total": 135.8,
       "costUsd": 19.84,
       "costKind": "list",
-      "rank": 2,
-      "plantedRank": 7,
+      "rank": 4,
+      "plantedRank": 8,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.2-astra-high",
@@ -68,7 +130,27 @@
         ],
         "costUsd": 1.8418121054585963
       },
-      "planFrontier": true
+      "planFrontier": false
+    },
+    {
+      "id": "Mistral 5 Flash (max effort, Mistral Vibe CLI 3.2.9) - mean of 3",
+      "model": "Mistral 5 Flash",
+      "vendor": "Mistral",
+      "harness": "Mistral Vibe CLI 3.2.9 / Mistral API",
+      "effort": "max",
+      "nRuns": 3,
+      "date": "2026-12-24",
+      "local": false,
+      "planted": 49.0,
+      "unplanted": 86.7,
+      "total": 135.7,
+      "costUsd": 12.18,
+      "costKind": "list",
+      "rank": 5,
+      "plantedRank": 23,
+      "frontier": false,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "id": "DeepSeek V4.1 Flash 1214 (high effort, DeepSeek Harness) - mean of 3",
@@ -84,8 +166,8 @@
       "total": 133.3,
       "costUsd": 2.44,
       "costKind": "bill",
-      "rank": 3,
-      "plantedRank": 21,
+      "rank": 6,
+      "plantedRank": 28,
       "frontier": true,
       "plan": null,
       "planFrontier": false
@@ -104,8 +186,8 @@
       "total": 132.2,
       "costUsd": 22.82,
       "costKind": "list",
-      "rank": 4,
-      "plantedRank": 5,
+      "rank": 7,
+      "plantedRank": 6,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.2-astra-xhigh",
@@ -136,7 +218,7 @@
       "total": 130.7,
       "costUsd": 27.16,
       "costKind": "list",
-      "rank": 5,
+      "rank": 8,
       "plantedRank": 1,
       "frontier": false,
       "plan": {
@@ -168,9 +250,80 @@
       "total": 127.3,
       "costUsd": 1.37,
       "costKind": "bill",
-      "rank": 6,
-      "plantedRank": 22,
+      "rank": 9,
+      "plantedRank": 29,
       "frontier": true,
+      "plan": null,
+      "planFrontier": false
+    },
+    {
+      "id": "Mistral 5 Nano (max effort, Mistral Vibe CLI 3.2.9) - mean of 3",
+      "model": "Mistral 5 Nano",
+      "vendor": "Mistral",
+      "harness": "Mistral Vibe CLI 3.2.9 / Mistral API",
+      "effort": "max",
+      "nRuns": 3,
+      "date": "2026-12-24",
+      "local": false,
+      "planted": 44.3,
+      "unplanted": 81.7,
+      "total": 126.0,
+      "costUsd": 8.17,
+      "costKind": "list",
+      "rank": 10,
+      "plantedRank": 36,
+      "frontier": false,
+      "plan": null,
+      "planFrontier": false
+    },
+    {
+      "id": "Opus 5.6 (xhigh effort) - mean of 3",
+      "model": "Opus 5.6",
+      "vendor": "Anthropic",
+      "harness": "Claude Code",
+      "effort": "xhigh",
+      "nRuns": 3,
+      "date": "2026-12-21",
+      "local": false,
+      "planted": 58.0,
+      "unplanted": 67.7,
+      "total": 125.7,
+      "costUsd": 34.95,
+      "costKind": "list",
+      "rank": 11,
+      "plantedRank": 9,
+      "frontier": false,
+      "plan": {
+        "modelId": "claude-opus-5-6-xhigh",
+        "valueMultiple": 44.4167,
+        "routeId": "claude-pro-claude-opus-5-6-xhigh-common-wokey-assumption",
+        "planLabel": "Claude Pro $20 · Claude Opus 5.6 (claude-opus-5-6-xhigh) on Wokey, labelled assumption (O235, E371)",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "observed usage; capacity not established"
+        ],
+        "costUsd": 0.7868662012261155
+      },
+      "planFrontier": true
+    },
+    {
+      "id": "Mistral 5 Nano (high effort, Mistral Vibe CLI 3.2.9) - mean of 5",
+      "model": "Mistral 5 Nano",
+      "vendor": "Mistral",
+      "harness": "Mistral Vibe CLI 3.2.9 / Mistral API",
+      "effort": "high",
+      "nRuns": 5,
+      "date": "2026-12-25",
+      "local": false,
+      "planted": 42.0,
+      "unplanted": 81.4,
+      "total": 123.4,
+      "costUsd": 4.07,
+      "costKind": "list",
+      "rank": 12,
+      "plantedRank": 48,
+      "frontier": false,
       "plan": null,
       "planFrontier": false
     },
@@ -188,8 +341,8 @@
       "total": 123.0,
       "costUsd": 23.27,
       "costKind": "list",
-      "rank": 7,
-      "plantedRank": 2,
+      "rank": 13,
+      "plantedRank": 3,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.3-astra-xhigh",
@@ -220,8 +373,8 @@
       "total": 123.0,
       "costUsd": 19.32,
       "costKind": "list",
-      "rank": 7,
-      "plantedRank": 6,
+      "rank": 13,
+      "plantedRank": 7,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.3-astra-high",
@@ -236,7 +389,7 @@
         ],
         "costUsd": 1.7935388043074638
       },
-      "planFrontier": true
+      "planFrontier": false
     },
     {
       "id": "GPT-6.2 Astra (max effort) - mean of 3",
@@ -252,8 +405,8 @@
       "total": 122.7,
       "costUsd": 28.35,
       "costKind": "list",
-      "rank": 9,
-      "plantedRank": 3,
+      "rank": 15,
+      "plantedRank": 4,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.2-astra",
@@ -271,6 +424,108 @@
       "planFrontier": false
     },
     {
+      "id": "Mistral 5 Flash (high effort, Mistral Vibe CLI 3.2.9) - mean of 3",
+      "model": "Mistral 5 Flash",
+      "vendor": "Mistral",
+      "harness": "Mistral Vibe CLI 3.2.9 / Mistral API",
+      "effort": "high",
+      "nRuns": 3,
+      "date": "2026-12-24",
+      "local": false,
+      "planted": 45.0,
+      "unplanted": 77.3,
+      "total": 122.3,
+      "costUsd": 6.97,
+      "costKind": "list",
+      "rank": 16,
+      "plantedRank": 33,
+      "frontier": false,
+      "plan": null,
+      "planFrontier": false
+    },
+    {
+      "id": "Opus 5.6 (medium effort) - mean of 3",
+      "model": "Opus 5.6",
+      "vendor": "Anthropic",
+      "harness": "Claude Code",
+      "effort": "medium",
+      "nRuns": 3,
+      "date": "2026-12-22",
+      "local": false,
+      "planted": 51.0,
+      "unplanted": 64.0,
+      "total": 115.0,
+      "costUsd": 18.29,
+      "costKind": "list",
+      "rank": 17,
+      "plantedRank": 19,
+      "frontier": false,
+      "plan": {
+        "modelId": "claude-opus-5-6-medium",
+        "valueMultiple": 44.4167,
+        "routeId": "claude-pro-claude-opus-5-6-medium-common-wokey-assumption",
+        "planLabel": "Claude Pro $20 · Claude Opus 5.6 (claude-opus-5-6-medium) on Wokey, labelled assumption (O235, E371)",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "observed usage; capacity not established"
+        ],
+        "costUsd": 0.4117820549478012
+      },
+      "planFrontier": true
+    },
+    {
+      "id": "Mistral 5 Flash (low effort, Mistral Vibe CLI 3.2.9) - mean of 3",
+      "model": "Mistral 5 Flash",
+      "vendor": "Mistral",
+      "harness": "Mistral Vibe CLI 3.2.9 / Mistral API",
+      "effort": "low",
+      "nRuns": 3,
+      "date": "2026-12-24",
+      "local": false,
+      "planted": 42.0,
+      "unplanted": 73.0,
+      "total": 115.0,
+      "costUsd": 4.16,
+      "costKind": "list",
+      "rank": 17,
+      "plantedRank": 48,
+      "frontier": false,
+      "plan": null,
+      "planFrontier": false
+    },
+    {
+      "id": "Opus 5.6 (low effort) - mean of 3",
+      "model": "Opus 5.6",
+      "vendor": "Anthropic",
+      "harness": "Claude Code",
+      "effort": "low",
+      "nRuns": 3,
+      "date": "2026-12-22",
+      "local": false,
+      "planted": 51.3,
+      "unplanted": 62.7,
+      "total": 114.0,
+      "costUsd": 17.95,
+      "costKind": "list",
+      "rank": 19,
+      "plantedRank": 17,
+      "frontier": false,
+      "plan": {
+        "modelId": "claude-opus-5-6-low",
+        "valueMultiple": 44.4167,
+        "routeId": "claude-pro-claude-opus-5-6-low-common-wokey-assumption",
+        "planLabel": "Claude Pro $20 · Claude Opus 5.6 (claude-opus-5-6-low) on Wokey, labelled assumption (O235, E371)",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "observed usage; capacity not established"
+        ],
+        "costUsd": 0.4041272764523254
+      },
+      "planFrontier": true
+    },
+    {
       "id": "GPT-6.2 Astra (medium effort) - mean of 3",
       "model": "GPT-6.2 Astra",
       "vendor": "OpenAI",
@@ -284,8 +539,8 @@
       "total": 113.0,
       "costUsd": 12.34,
       "costKind": "list",
-      "rank": 10,
-      "plantedRank": 15,
+      "rank": 20,
+      "plantedRank": 20,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.2-astra-medium",
@@ -300,7 +555,7 @@
         ],
         "costUsd": 1.1455625696249536
       },
-      "planFrontier": true
+      "planFrontier": false
     },
     {
       "id": "GPT-6.2 Sol (max effort) - mean of 3",
@@ -316,8 +571,8 @@
       "total": 110.7,
       "costUsd": 7.0,
       "costKind": "list",
-      "rank": 11,
-      "plantedRank": 12,
+      "rank": 21,
+      "plantedRank": 14,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.2-sol",
@@ -327,9 +582,41 @@
         "grade": "reports",
         "flags": [
           "concordant end-user reports",
+          "possibly-superseded",
           "saturation unverified"
         ],
         "costUsd": 0.5974995626708723
+      },
+      "planFrontier": false
+    },
+    {
+      "id": "Sonnet 5.6 (high effort) - mean of 3",
+      "model": "Sonnet 5.6",
+      "vendor": "Anthropic",
+      "harness": "Claude Code",
+      "effort": "high",
+      "nRuns": 3,
+      "date": "2026-12-22",
+      "local": false,
+      "planted": 43.7,
+      "unplanted": 66.3,
+      "total": 110.0,
+      "costUsd": 10.46,
+      "costKind": "list",
+      "rank": 22,
+      "plantedRank": 40,
+      "frontier": false,
+      "plan": {
+        "modelId": "claude-sonnet-5-6-high",
+        "valueMultiple": 44.4167,
+        "routeId": "claude-pro-claude-sonnet-5-6-high-common-wokey-assumption",
+        "planLabel": "Claude Pro $20 · Claude Sonnet 5.6 (claude-sonnet-5-6-high) on Wokey, labelled assumption (O235, E371)",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "observed usage; capacity not established"
+        ],
+        "costUsd": 0.23549700900787318
       },
       "planFrontier": true
     },
@@ -347,8 +634,8 @@
       "total": 109.6,
       "costUsd": 5.88,
       "costKind": "list",
-      "rank": 12,
-      "plantedRank": 27,
+      "rank": 23,
+      "plantedRank": 36,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.1-sol",
@@ -363,7 +650,7 @@
         ],
         "costUsd": 0.5458596360935759
       },
-      "planFrontier": true
+      "planFrontier": false
     },
     {
       "id": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5",
@@ -379,8 +666,8 @@
       "total": 109.0,
       "costUsd": 34.13,
       "costKind": "list",
-      "rank": 13,
-      "plantedRank": 4,
+      "rank": 24,
+      "plantedRank": 5,
       "frontier": false,
       "plan": {
         "modelId": "gemini-4-neon",
@@ -390,6 +677,7 @@
         "grade": "reports",
         "flags": [
           "concordant end-user reports",
+          "possibly-superseded",
           "saturation unverified"
         ],
         "costUsd": 1.221963910626762
@@ -410,23 +698,74 @@
       "total": 108.4,
       "costUsd": 0.55,
       "costKind": "list",
-      "rank": 14,
-      "plantedRank": 57,
+      "rank": 25,
+      "plantedRank": 75,
       "frontier": true,
       "plan": {
-        "modelId": "muse-ember-1-1",
+        "modelId": "muse-ember-1-1-xhigh",
         "valueMultiple": 10.92,
-        "routeId": "muse-code-power-muse-ember-1-1-owner-reading",
-        "planLabel": "Muse Code Power $50 · Muse Ember 1.1 · owner measurement counted as a concordant report pair (O234)",
-        "grade": "reports",
+        "routeId": "muse-code-power-muse-ember-1-1-xhigh-assumption",
+        "planLabel": "Muse Code Power $50 · Muse Ember 1.1 (xhigh) · labelled assumption (donor muse-code-power-muse-ember-1-1-owner-reading, E372)",
+        "grade": "assumption",
         "flags": [
-          "owner measurement counted as a concordant report pair (O234)",
-          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
           "observed usage; capacity not established"
         ],
         "costUsd": 0.05036630036630037
       },
       "planFrontier": true
+    },
+    {
+      "id": "Sonnet 5.6 (xhigh effort) - mean of 3",
+      "model": "Sonnet 5.6",
+      "vendor": "Anthropic",
+      "harness": "Claude Code",
+      "effort": "xhigh",
+      "nRuns": 3,
+      "date": "2026-12-22",
+      "local": false,
+      "planted": 44.0,
+      "unplanted": 62.7,
+      "total": 106.7,
+      "costUsd": 16.75,
+      "costKind": "list",
+      "rank": 26,
+      "plantedRank": 38,
+      "frontier": false,
+      "plan": {
+        "modelId": "claude-sonnet-5-6",
+        "valueMultiple": 44.4167,
+        "routeId": "claude-pro-claude-sonnet-5-6-common-wokey-assumption",
+        "planLabel": "Claude Pro $20 · Claude Sonnet 5.6 (claude-sonnet-5-6) on Wokey, labelled assumption (O235, E371)",
+        "grade": "assumption",
+        "flags": [
+          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
+          "observed usage; capacity not established"
+        ],
+        "costUsd": 0.3771104111741755
+      },
+      "planFrontier": false
+    },
+    {
+      "id": "Mistral 5 Nano (low effort, Mistral Vibe CLI 3.2.9) - mean of 3",
+      "model": "Mistral 5 Nano",
+      "vendor": "Mistral",
+      "harness": "Mistral Vibe CLI 3.2.9 / Mistral API",
+      "effort": "low",
+      "nRuns": 3,
+      "date": "2026-12-25",
+      "local": false,
+      "planted": 36.0,
+      "unplanted": 70.0,
+      "total": 106.0,
+      "costUsd": 2.03,
+      "costKind": "list",
+      "rank": 27,
+      "plantedRank": 64,
+      "frontier": false,
+      "plan": null,
+      "planFrontier": false
     },
     {
       "id": "Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 5",
@@ -442,8 +781,8 @@
       "total": 106.0,
       "costUsd": 0.54,
       "costKind": "list",
-      "rank": 15,
-      "plantedRank": 53,
+      "rank": 27,
+      "plantedRank": 71,
       "frontier": true,
       "plan": {
         "modelId": "muse-ember-1-1",
@@ -473,10 +812,41 @@
       "total": 102.7,
       "costUsd": 24.95,
       "costKind": "list",
-      "rank": 16,
-      "plantedRank": 11,
+      "rank": 29,
+      "plantedRank": 13,
       "frontier": false,
       "plan": null,
+      "planFrontier": false
+    },
+    {
+      "id": "Opus 5.6 (high effort) - mean of 3",
+      "model": "Opus 5.6",
+      "vendor": "Anthropic",
+      "harness": "Claude Code",
+      "effort": "high",
+      "nRuns": 3,
+      "date": "2026-12-22",
+      "local": false,
+      "planted": 52.7,
+      "unplanted": 49.7,
+      "total": 102.4,
+      "costUsd": 22.25,
+      "costKind": "list",
+      "rank": 30,
+      "plantedRank": 15,
+      "frontier": false,
+      "plan": {
+        "modelId": "claude-opus-5-6-high",
+        "valueMultiple": 44.4167,
+        "routeId": "claude-pro-claude-opus-5-6-high-common-wokey-assumption",
+        "planLabel": "Claude Pro $20 · Claude Opus 5.6 (claude-opus-5-6-high) on Wokey, labelled assumption (O235, E371)",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "observed usage; capacity not established"
+        ],
+        "costUsd": 0.5009377103656958
+      },
       "planFrontier": false
     },
     {
@@ -493,8 +863,8 @@
       "total": 102.4,
       "costUsd": 4.14,
       "costKind": "list",
-      "rank": 17,
-      "plantedRank": 17,
+      "rank": 30,
+      "plantedRank": 22,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.2-sol-high",
@@ -504,6 +874,7 @@
         "grade": "reports",
         "flags": [
           "concordant end-user reports",
+          "possibly-superseded",
           "saturation unverified"
         ],
         "costUsd": 0.3533783127796302
@@ -524,8 +895,8 @@
       "total": 101.3,
       "costUsd": 3.89,
       "costKind": "list",
-      "rank": 18,
-      "plantedRank": 18,
+      "rank": 32,
+      "plantedRank": 23,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.2-sol-xhigh",
@@ -535,6 +906,7 @@
         "grade": "reports",
         "flags": [
           "concordant end-user reports",
+          "possibly-superseded",
           "saturation unverified"
         ],
         "costUsd": 0.33203904268424195
@@ -555,8 +927,8 @@
       "total": 100.8,
       "costUsd": 31.71,
       "costKind": "list",
-      "rank": 19,
-      "plantedRank": 9,
+      "rank": 33,
+      "plantedRank": 11,
       "frontier": false,
       "plan": {
         "modelId": "gemini-4-neon-high",
@@ -566,6 +938,7 @@
         "grade": "reports",
         "flags": [
           "concordant end-user reports",
+          "possibly-superseded",
           "saturation unverified"
         ],
         "costUsd": 1.135320117374
@@ -586,8 +959,8 @@
       "total": 100.0,
       "costUsd": 33.03,
       "costKind": "list",
-      "rank": 20,
-      "plantedRank": 26,
+      "rank": 34,
+      "plantedRank": 33,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-astra",
@@ -618,8 +991,8 @@
       "total": 99.4,
       "costUsd": 4.35,
       "costKind": "list",
-      "rank": 21,
-      "plantedRank": 33,
+      "rank": 35,
+      "plantedRank": 46,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.1-sol-xhigh",
@@ -651,8 +1024,8 @@
       "total": 98.0,
       "costUsd": 11.1,
       "costKind": "list",
-      "rank": 22,
-      "plantedRank": 13,
+      "rank": 36,
+      "plantedRank": 16,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.3-astra-medium",
@@ -683,8 +1056,8 @@
       "total": 98.0,
       "costUsd": 52.75,
       "costKind": "list",
-      "rank": 22,
-      "plantedRank": 45,
+      "rank": 36,
+      "plantedRank": 60,
       "frontier": false,
       "plan": {
         "modelId": "gpt-5.6-sol",
@@ -716,17 +1089,16 @@
       "total": 96.6,
       "costUsd": 8.23,
       "costKind": "list",
-      "rank": 24,
-      "plantedRank": 15,
+      "rank": 38,
+      "plantedRank": 20,
       "frontier": false,
       "plan": {
-        "modelId": "gpt-6.3-astra",
+        "modelId": "gpt-6.3-astra-low",
         "valueMultiple": 10.772,
-        "routeId": "chatgpt-pro500-gpt-6.3-astra-common-gpt-assumption",
+        "routeId": "chatgpt-pro500-gpt-6.3-astra-low-common-gpt-assumption",
         "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
         "grade": "assumption",
         "flags": [
-          "effort-invariant allowance (O87/O88)",
           "owner assumption: owner-named transfer",
           "possibly-superseded",
           "measured inside an acknowledged accounting-fault window (O91, O92)"
@@ -749,8 +1121,8 @@
       "total": 96.0,
       "costUsd": 24.22,
       "costKind": "list",
-      "rank": 25,
-      "plantedRank": 30,
+      "rank": 39,
+      "plantedRank": 43,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-astra-xhigh",
@@ -781,8 +1153,8 @@
       "total": 95.0,
       "costUsd": 3.22,
       "costKind": "list",
-      "rank": 26,
-      "plantedRank": 25,
+      "rank": 40,
+      "plantedRank": 32,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.2-sol-medium",
@@ -792,10 +1164,31 @@
         "grade": "reports",
         "flags": [
           "concordant end-user reports",
+          "possibly-superseded",
           "saturation unverified"
         ],
         "costUsd": 0.27484979882860133
       },
+      "planFrontier": false
+    },
+    {
+      "id": "Gemini Helium (high effort, Antigravity CLI 1.6.1) - mean of 3",
+      "model": "Gemini Helium",
+      "vendor": "Google",
+      "harness": "Antigravity CLI",
+      "effort": "high",
+      "nRuns": 3,
+      "date": "2026-12-20",
+      "local": false,
+      "planted": 43.3,
+      "unplanted": 51.3,
+      "total": 94.6,
+      "costUsd": 8.56,
+      "costKind": "list",
+      "rank": 41,
+      "plantedRank": 42,
+      "frontier": false,
+      "plan": null,
       "planFrontier": false
     },
     {
@@ -812,8 +1205,8 @@
       "total": 92.0,
       "costUsd": 95.35,
       "costKind": "list",
-      "rank": 27,
-      "plantedRank": 29,
+      "rank": 42,
+      "plantedRank": 41,
       "frontier": false,
       "plan": {
         "modelId": "gpt-5.6-sol",
@@ -845,8 +1238,8 @@
       "total": 88.7,
       "costUsd": 3.88,
       "costKind": "list",
-      "rank": 28,
-      "plantedRank": 41,
+      "rank": 43,
+      "plantedRank": 56,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.1-terra",
@@ -878,18 +1271,17 @@
       "total": 88.0,
       "costUsd": 0.42,
       "costKind": "list",
-      "rank": 29,
-      "plantedRank": 56,
+      "rank": 44,
+      "plantedRank": 74,
       "frontier": true,
       "plan": {
-        "modelId": "muse-ember-1-1",
+        "modelId": "muse-ember-1-1-high",
         "valueMultiple": 10.92,
-        "routeId": "muse-code-power-muse-ember-1-1-owner-reading",
-        "planLabel": "Muse Code Power $50 · Muse Ember 1.1 · owner measurement counted as a concordant report pair (O234)",
-        "grade": "reports",
+        "routeId": "muse-code-power-muse-ember-1-1-high-assumption",
+        "planLabel": "Muse Code Power $50 · Muse Ember 1.1 (high) · labelled assumption (donor muse-code-power-muse-ember-1-1-owner-reading, E372)",
+        "grade": "assumption",
         "flags": [
-          "owner measurement counted as a concordant report pair (O234)",
-          "effort-invariant allowance (O87/O88)",
+          "owner assumption: owner-named transfer",
           "observed usage; capacity not established"
         ],
         "costUsd": 0.038461538461538464
@@ -910,8 +1302,8 @@
       "total": 86.7,
       "costUsd": 1.84,
       "costKind": "bill",
-      "rank": 30,
-      "plantedRank": 33,
+      "rank": 45,
+      "plantedRank": 46,
       "frontier": false,
       "plan": {
         "modelId": "deepseek-v4-1-flash-1017",
@@ -943,8 +1335,8 @@
       "total": 86.0,
       "costUsd": 3.15,
       "costKind": "list",
-      "rank": 31,
-      "plantedRank": 66,
+      "rank": 46,
+      "plantedRank": 84,
       "frontier": false,
       "plan": {
         "modelId": "gpt-5.6-luna",
@@ -976,8 +1368,8 @@
       "total": 85.3,
       "costUsd": 7.28,
       "costKind": "list",
-      "rank": 32,
-      "plantedRank": 22,
+      "rank": 47,
+      "plantedRank": 29,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.2-astra",
@@ -996,6 +1388,37 @@
       "planFrontier": false
     },
     {
+      "id": "Sonnet 5.6 (medium effort) - mean of 3",
+      "model": "Sonnet 5.6",
+      "vendor": "Anthropic",
+      "harness": "Claude Code",
+      "effort": "medium",
+      "nRuns": 3,
+      "date": "2026-12-22",
+      "local": false,
+      "planted": 37.3,
+      "unplanted": 47.7,
+      "total": 85.0,
+      "costUsd": 7.08,
+      "costKind": "list",
+      "rank": 48,
+      "plantedRank": 62,
+      "frontier": false,
+      "plan": {
+        "modelId": "claude-sonnet-5-6-medium",
+        "valueMultiple": 44.4167,
+        "routeId": "claude-pro-claude-sonnet-5-6-medium-common-wokey-assumption",
+        "planLabel": "Claude Pro $20 · Claude Sonnet 5.6 (claude-sonnet-5-6-medium) on Wokey, labelled assumption (O235, E371)",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "observed usage; capacity not established"
+        ],
+        "costUsd": 0.15939950514108434
+      },
+      "planFrontier": false
+    },
+    {
       "id": "DeepSeek V4.1 Flash 1017 (high effort, DeepSeek Harness) - mean of 5",
       "model": "DeepSeek V4.1 Flash 1017",
       "vendor": "DeepSeek",
@@ -1009,8 +1432,8 @@
       "total": 83.0,
       "costUsd": 1.27,
       "costKind": "bill",
-      "rank": 33,
-      "plantedRank": 44,
+      "rank": 49,
+      "plantedRank": 59,
       "frontier": false,
       "plan": {
         "modelId": "deepseek-v4-1-flash-1017",
@@ -1042,8 +1465,8 @@
       "total": 82.7,
       "costUsd": 139.65,
       "costKind": "list",
-      "rank": 34,
-      "plantedRank": 8,
+      "rank": 50,
+      "plantedRank": 9,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5-2",
@@ -1056,6 +1479,37 @@
           "observed usage; capacity not established"
         ],
         "costUsd": 3.265139116202946
+      },
+      "planFrontier": false
+    },
+    {
+      "id": "Sonnet 5.6 (low effort) - mean of 3",
+      "model": "Sonnet 5.6",
+      "vendor": "Anthropic",
+      "harness": "Claude Code",
+      "effort": "low",
+      "nRuns": 3,
+      "date": "2026-12-22",
+      "local": false,
+      "planted": 38.3,
+      "unplanted": 44.3,
+      "total": 82.6,
+      "costUsd": 5.32,
+      "costKind": "list",
+      "rank": 51,
+      "plantedRank": 61,
+      "frontier": false,
+      "plan": {
+        "modelId": "claude-sonnet-5-6-low",
+        "valueMultiple": 44.4167,
+        "routeId": "claude-pro-claude-sonnet-5-6-low-common-wokey-assumption",
+        "planLabel": "Claude Pro $20 · Claude Sonnet 5.6 (claude-sonnet-5-6-low) on Wokey, labelled assumption (O235, E371)",
+        "grade": "assumption",
+        "flags": [
+          "owner assumption: owner-named transfer",
+          "observed usage; capacity not established"
+        ],
+        "costUsd": 0.11977476939979784
       },
       "planFrontier": false
     },
@@ -1073,8 +1527,8 @@
       "total": 82.3,
       "costUsd": 31.32,
       "costKind": "list",
-      "rank": 35,
-      "plantedRank": 10,
+      "rank": 52,
+      "plantedRank": 12,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -1093,8 +1547,28 @@
       "total": 79.3,
       "costUsd": 9.63,
       "costKind": "list",
-      "rank": 36,
-      "plantedRank": 39,
+      "rank": 53,
+      "plantedRank": 54,
+      "frontier": false,
+      "plan": null,
+      "planFrontier": false
+    },
+    {
+      "id": "Gemini Helium (xhigh effort, Antigravity CLI 1.6.1) - mean of 3",
+      "model": "Gemini Helium",
+      "vendor": "Google",
+      "harness": "Antigravity CLI",
+      "effort": "xhigh",
+      "nRuns": 3,
+      "date": "2026-12-20",
+      "local": false,
+      "planted": 45.0,
+      "unplanted": 34.0,
+      "total": 79.0,
+      "costUsd": 10.76,
+      "costKind": "list",
+      "rank": 54,
+      "plantedRank": 33,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -1113,8 +1587,8 @@
       "total": 78.6,
       "costUsd": 0.31,
       "costKind": "list",
-      "rank": 37,
-      "plantedRank": 84,
+      "rank": 55,
+      "plantedRank": 102,
       "frontier": true,
       "plan": {
         "modelId": "muse-ember-1-1",
@@ -1145,8 +1619,8 @@
       "total": 78.5,
       "costUsd": null,
       "costKind": "unknown",
-      "rank": 38,
-      "plantedRank": 35,
+      "rank": 56,
+      "plantedRank": 48,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -1165,8 +1639,8 @@
       "total": 77.6,
       "costUsd": 154.03,
       "costKind": "list",
-      "rank": 39,
-      "plantedRank": 14,
+      "rank": 57,
+      "plantedRank": 17,
       "frontier": false,
       "plan": {
         "modelId": "claude-sonnet-5-5",
@@ -1197,8 +1671,8 @@
       "total": 77.0,
       "costUsd": 27.98,
       "costKind": "list",
-      "rank": 40,
-      "plantedRank": 63,
+      "rank": 58,
+      "plantedRank": 81,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -1217,8 +1691,8 @@
       "total": 76.5,
       "costUsd": 3.26,
       "costKind": "list",
-      "rank": 41,
-      "plantedRank": 46,
+      "rank": 59,
+      "plantedRank": 63,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.1-sol-high",
@@ -1250,8 +1724,8 @@
       "total": 76.0,
       "costUsd": 2.5,
       "costKind": "list",
-      "rank": 42,
-      "plantedRank": 95,
+      "rank": 60,
+      "plantedRank": 114,
       "frontier": false,
       "plan": {
         "modelId": "gpt-5.6-luna",
@@ -1283,8 +1757,8 @@
       "total": 75.0,
       "costUsd": 20.6,
       "costKind": "list",
-      "rank": 43,
-      "plantedRank": 52,
+      "rank": 61,
+      "plantedRank": 70,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-astra-high",
@@ -1315,8 +1789,8 @@
       "total": 70.6,
       "costUsd": 9.33,
       "costKind": "list",
-      "rank": 44,
-      "plantedRank": 71,
+      "rank": 62,
+      "plantedRank": 89,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-sol",
@@ -1348,8 +1822,8 @@
       "total": 69.2,
       "costUsd": 1.06,
       "costKind": "bill",
-      "rank": 45,
-      "plantedRank": 53,
+      "rank": 63,
+      "plantedRank": 71,
       "frontier": false,
       "plan": {
         "modelId": "deepseek-v4-1-flash-1017",
@@ -1381,8 +1855,8 @@
       "total": 68.3,
       "costUsd": 11.26,
       "costKind": "list",
-      "rank": 46,
-      "plantedRank": 28,
+      "rank": 64,
+      "plantedRank": 38,
       "frontier": false,
       "plan": {
         "modelId": "gemini-4-neon-medium",
@@ -1392,6 +1866,7 @@
         "grade": "reports",
         "flags": [
           "concordant end-user reports",
+          "possibly-superseded",
           "saturation unverified"
         ],
         "costUsd": 0.40314426116780944
@@ -1412,8 +1887,8 @@
       "total": 67.0,
       "costUsd": 15.78,
       "costKind": "list",
-      "rank": 47,
-      "plantedRank": 57,
+      "rank": 65,
+      "plantedRank": 75,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-astra",
@@ -1444,8 +1919,8 @@
       "total": 67.0,
       "costUsd": 7.07,
       "costKind": "list",
-      "rank": 47,
-      "plantedRank": 61,
+      "rank": 65,
+      "plantedRank": 79,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -1464,8 +1939,8 @@
       "total": 66.0,
       "costUsd": null,
       "costKind": "unknown",
-      "rank": 49,
-      "plantedRank": 37,
+      "rank": 67,
+      "plantedRank": 52,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -1484,8 +1959,8 @@
       "total": 65.7,
       "costUsd": 61.01,
       "costKind": "list",
-      "rank": 50,
-      "plantedRank": 18,
+      "rank": 68,
+      "plantedRank": 23,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5-2-xhigh",
@@ -1515,22 +1990,21 @@
       "total": 65.3,
       "costUsd": 13.76,
       "costKind": "bill",
-      "rank": 51,
-      "plantedRank": 47,
+      "rank": 69,
+      "plantedRank": 64,
       "frontier": false,
       "plan": {
         "modelId": "kimi-k3-1-pro",
-        "valueMultiple": 1.5,
+        "valueMultiple": 6.0,
         "routeId": "opencode-go-kimi-k3-1-pro-dollar-limit",
-        "planLabel": "OpenCode Go $10 · Kimi K3.1 Pro · published dollar limit ($15 a month)",
+        "planLabel": "OpenCode Go $10 · Kimi K3.1 Pro · published dollar limit ($60 a month)",
         "grade": "assumption",
         "flags": [
           "effort-invariant allowance (O87/O88)",
           "owner assumption: O198 published dollar limit",
-          "possibly-superseded",
           "published dollar limit: full use of the limit assumed (O198)"
         ],
-        "costUsd": 9.173333333333334
+        "costUsd": 2.2933333333333334
       },
       "planFrontier": false
     },
@@ -1548,8 +2022,8 @@
       "total": 64.7,
       "costUsd": 1.96,
       "costKind": "list",
-      "rank": 52,
-      "plantedRank": 47,
+      "rank": 70,
+      "plantedRank": 64,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.2-sol-low",
@@ -1559,6 +2033,7 @@
         "grade": "reports",
         "flags": [
           "concordant end-user reports",
+          "possibly-superseded",
           "saturation unverified"
         ],
         "costUsd": 0.16729987754784426
@@ -1579,8 +2054,8 @@
       "total": 64.0,
       "costUsd": 7.67,
       "costKind": "list",
-      "rank": 53,
-      "plantedRank": 24,
+      "rank": 71,
+      "plantedRank": 31,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -1599,8 +2074,8 @@
       "total": 62.0,
       "costUsd": 33.92,
       "costKind": "list",
-      "rank": 54,
-      "plantedRank": 57,
+      "rank": 72,
+      "plantedRank": 75,
       "frontier": false,
       "plan": {
         "modelId": "gpt-5.6-sol",
@@ -1632,8 +2107,8 @@
       "total": 61.2,
       "costUsd": 22.96,
       "costKind": "floor",
-      "rank": 55,
-      "plantedRank": 72,
+      "rank": 73,
+      "plantedRank": 90,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -1652,8 +2127,8 @@
       "total": 59.5,
       "costUsd": 46.67,
       "costKind": "list",
-      "rank": 56,
-      "plantedRank": 30,
+      "rank": 74,
+      "plantedRank": 43,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5-2-high",
@@ -1683,8 +2158,8 @@
       "total": 59.5,
       "costUsd": 1.76,
       "costKind": "list",
-      "rank": 56,
-      "plantedRank": 72,
+      "rank": 74,
+      "plantedRank": 90,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.1-sol-medium",
@@ -1716,8 +2191,8 @@
       "total": 59.0,
       "costUsd": 26.55,
       "costKind": "list",
-      "rank": 58,
-      "plantedRank": 37,
+      "rank": 76,
+      "plantedRank": 52,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5-2",
@@ -1748,8 +2223,8 @@
       "total": 56.2,
       "costUsd": 18.11,
       "costKind": "list",
-      "rank": 59,
-      "plantedRank": 62,
+      "rank": 77,
+      "plantedRank": 80,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -1768,8 +2243,8 @@
       "total": 55.5,
       "costUsd": 24.32,
       "costKind": "list",
-      "rank": 60,
-      "plantedRank": 39,
+      "rank": 78,
+      "plantedRank": 54,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5-2",
@@ -1800,8 +2275,8 @@
       "total": 54.0,
       "costUsd": 87.18,
       "costKind": "list",
-      "rank": 61,
-      "plantedRank": 30,
+      "rank": 79,
+      "plantedRank": 43,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5-1",
@@ -1832,8 +2307,8 @@
       "total": 53.0,
       "costUsd": 15.77,
       "costKind": "list",
-      "rank": 62,
-      "plantedRank": 72,
+      "rank": 80,
+      "plantedRank": 90,
       "frontier": false,
       "plan": {
         "modelId": "gpt-5.6-sol",
@@ -1865,8 +2340,8 @@
       "total": 53.0,
       "costUsd": 0.23,
       "costKind": "list",
-      "rank": 62,
-      "plantedRank": 92,
+      "rank": 80,
+      "plantedRank": 111,
       "frontier": true,
       "plan": {
         "modelId": "muse-ember-1-1",
@@ -1897,8 +2372,8 @@
       "total": 52.0,
       "costUsd": 11.69,
       "costKind": "list",
-      "rank": 64,
-      "plantedRank": 81,
+      "rank": 82,
+      "plantedRank": 99,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-astra",
@@ -1929,8 +2404,8 @@
       "total": 50.7,
       "costUsd": 58.53,
       "costKind": "list",
-      "rank": 65,
-      "plantedRank": 36,
+      "rank": 83,
+      "plantedRank": 51,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-5-5",
@@ -1940,6 +2415,7 @@
         "grade": "reports",
         "flags": [
           "Wokey gateway median admitted as a concordant report pair (O235)",
+          "effort-invariant allowance (O87/O88)",
           "observed usage; capacity not established"
         ],
         "costUsd": 1.3177476039417606
@@ -1960,22 +2436,21 @@
       "total": 50.6,
       "costUsd": 7.5,
       "costKind": "list",
-      "rank": 66,
-      "plantedRank": 43,
+      "rank": 84,
+      "plantedRank": 58,
       "frontier": false,
       "plan": {
         "modelId": "gemini-4-argon",
-        "valueMultiple": 3.0,
+        "valueMultiple": 1.5,
         "routeId": "opencode-go-gemini-4-argon-dollar-limit",
-        "planLabel": "OpenCode Go $10 · Gemini 4 Argon · published dollar limit ($30 a month)",
+        "planLabel": "OpenCode Go $10 · Gemini 4 Argon · published dollar limit ($15 a month)",
         "grade": "assumption",
         "flags": [
           "effort-invariant allowance (O87/O88)",
           "owner assumption: O198 published dollar limit",
-          "possibly-superseded",
           "published dollar limit: full use of the limit assumed (O198)"
         ],
-        "costUsd": 2.5
+        "costUsd": 5.0
       },
       "planFrontier": false
     },
@@ -1993,8 +2468,8 @@
       "total": 50.0,
       "costUsd": 42.86,
       "costKind": "list",
-      "rank": 67,
-      "plantedRank": 47,
+      "rank": 85,
+      "plantedRank": 64,
       "frontier": false,
       "plan": {
         "modelId": "claude-sonnet-5-5-xhigh",
@@ -2024,8 +2499,8 @@
       "total": 49.4,
       "costUsd": 16.76,
       "costKind": "floor",
-      "rank": 68,
-      "plantedRank": 83,
+      "rank": 86,
+      "plantedRank": 101,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2044,8 +2519,8 @@
       "total": 49.3,
       "costUsd": 34.98,
       "costKind": "list",
-      "rank": 69,
-      "plantedRank": 47,
+      "rank": 87,
+      "plantedRank": 64,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-5-5-xhigh",
@@ -2075,8 +2550,8 @@
       "total": 49.0,
       "costUsd": 7.67,
       "costKind": "list",
-      "rank": 70,
-      "plantedRank": 88,
+      "rank": 88,
+      "plantedRank": 107,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-sol",
@@ -2108,8 +2583,8 @@
       "total": 49.0,
       "costUsd": 8.98,
       "costKind": "list",
-      "rank": 70,
-      "plantedRank": 110,
+      "rank": 88,
+      "plantedRank": 129,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2128,22 +2603,21 @@
       "total": 48.0,
       "costUsd": 7.16,
       "costKind": "list",
-      "rank": 72,
-      "plantedRank": 41,
+      "rank": 90,
+      "plantedRank": 56,
       "frontier": false,
       "plan": {
         "modelId": "gemini-4-argon",
-        "valueMultiple": 3.0,
+        "valueMultiple": 1.5,
         "routeId": "opencode-go-gemini-4-argon-dollar-limit",
-        "planLabel": "OpenCode Go $10 · Gemini 4 Argon · published dollar limit ($30 a month)",
+        "planLabel": "OpenCode Go $10 · Gemini 4 Argon · published dollar limit ($15 a month)",
         "grade": "assumption",
         "flags": [
           "effort-invariant allowance (O87/O88)",
           "owner assumption: O198 published dollar limit",
-          "possibly-superseded",
           "published dollar limit: full use of the limit assumed (O198)"
         ],
-        "costUsd": 2.3866666666666667
+        "costUsd": 4.773333333333333
       },
       "planFrontier": false
     },
@@ -2161,8 +2635,8 @@
       "total": 46.7,
       "costUsd": 18.6,
       "costKind": "floor",
-      "rank": 73,
-      "plantedRank": 78,
+      "rank": 91,
+      "plantedRank": 96,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2181,8 +2655,8 @@
       "total": 46.5,
       "costUsd": 1.34,
       "costKind": "list",
-      "rank": 74,
-      "plantedRank": 99,
+      "rank": 92,
+      "plantedRank": 118,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.1-sol-low",
@@ -2214,8 +2688,8 @@
       "total": 46.3,
       "costUsd": 0.16,
       "costKind": "list",
-      "rank": 75,
-      "plantedRank": 101,
+      "rank": 93,
+      "plantedRank": 120,
       "frontier": true,
       "plan": {
         "modelId": "muse-ember-1-1",
@@ -2246,8 +2720,8 @@
       "total": 45.0,
       "costUsd": 19.85,
       "costKind": "list",
-      "rank": 76,
-      "plantedRank": 55,
+      "rank": 94,
+      "plantedRank": 73,
       "frontier": false,
       "plan": {
         "modelId": "claude-sonnet-5-5-high",
@@ -2277,8 +2751,8 @@
       "total": 45.0,
       "costUsd": 27.87,
       "costKind": "list",
-      "rank": 76,
-      "plantedRank": 64,
+      "rank": 94,
+      "plantedRank": 82,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2297,8 +2771,8 @@
       "total": 43.8,
       "costUsd": 0.44,
       "costKind": "list",
-      "rank": 78,
-      "plantedRank": 118,
+      "rank": 96,
+      "plantedRank": 138,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-luna",
@@ -2330,8 +2804,8 @@
       "total": 43.6,
       "costUsd": 15.68,
       "costKind": "list",
-      "rank": 79,
-      "plantedRank": 69,
+      "rank": 97,
+      "plantedRank": 87,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-5-5-medium",
@@ -2361,8 +2835,8 @@
       "total": 42.4,
       "costUsd": 22.25,
       "costKind": "list",
-      "rank": 80,
-      "plantedRank": 64,
+      "rank": 98,
+      "plantedRank": 82,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-5-5-high",
@@ -2392,8 +2866,8 @@
       "total": 42.4,
       "costUsd": 2.1,
       "costKind": "list",
-      "rank": 80,
-      "plantedRank": 89,
+      "rank": 98,
+      "plantedRank": 108,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2412,22 +2886,21 @@
       "total": 41.0,
       "costUsd": 6.47,
       "costKind": "list",
-      "rank": 82,
-      "plantedRank": 51,
+      "rank": 100,
+      "plantedRank": 69,
       "frontier": false,
       "plan": {
         "modelId": "gemini-4-argon",
-        "valueMultiple": 3.0,
+        "valueMultiple": 1.5,
         "routeId": "opencode-go-gemini-4-argon-dollar-limit",
-        "planLabel": "OpenCode Go $10 · Gemini 4 Argon · published dollar limit ($30 a month)",
+        "planLabel": "OpenCode Go $10 · Gemini 4 Argon · published dollar limit ($15 a month)",
         "grade": "assumption",
         "flags": [
           "effort-invariant allowance (O87/O88)",
           "owner assumption: O198 published dollar limit",
-          "possibly-superseded",
           "published dollar limit: full use of the limit assumed (O198)"
         ],
-        "costUsd": 2.1566666666666667
+        "costUsd": 4.3133333333333335
       },
       "planFrontier": false
     },
@@ -2445,8 +2918,8 @@
       "total": 41.0,
       "costUsd": 4.81,
       "costKind": "list",
-      "rank": 82,
-      "plantedRank": 68,
+      "rank": 100,
+      "plantedRank": 86,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2465,8 +2938,8 @@
       "total": 41.0,
       "costUsd": 4.42,
       "costKind": "list",
-      "rank": 82,
-      "plantedRank": 79,
+      "rank": 100,
+      "plantedRank": 97,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2485,8 +2958,8 @@
       "total": 40.0,
       "costUsd": 48.58,
       "costKind": "list",
-      "rank": 85,
-      "plantedRank": 60,
+      "rank": 103,
+      "plantedRank": 78,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5-1",
@@ -2517,8 +2990,8 @@
       "total": 39.0,
       "costUsd": 15.73,
       "costKind": "floor",
-      "rank": 86,
-      "plantedRank": 95,
+      "rank": 104,
+      "plantedRank": 114,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2537,8 +3010,8 @@
       "total": 38.0,
       "costUsd": 12.94,
       "costKind": "list",
-      "rank": 87,
-      "plantedRank": 117,
+      "rank": 105,
+      "plantedRank": 137,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2557,8 +3030,8 @@
       "total": 37.6,
       "costUsd": 8.19,
       "costKind": "list",
-      "rank": 88,
-      "plantedRank": 66,
+      "rank": 106,
+      "plantedRank": 84,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2577,8 +3050,8 @@
       "total": 35.8,
       "costUsd": 0.45,
       "costKind": "list",
-      "rank": 89,
-      "plantedRank": 113,
+      "rank": 107,
+      "plantedRank": 132,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-luna-xhigh",
@@ -2609,8 +3082,8 @@
       "total": 35.0,
       "costUsd": 33.0,
       "costKind": "list",
-      "rank": 90,
-      "plantedRank": 72,
+      "rank": 108,
+      "plantedRank": 90,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5-1",
@@ -2641,8 +3114,8 @@
       "total": 35.0,
       "costUsd": 4.16,
       "costKind": "list",
-      "rank": 90,
-      "plantedRank": 110,
+      "rank": 108,
+      "plantedRank": 129,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-sol",
@@ -2674,8 +3147,8 @@
       "total": 35.0,
       "costUsd": 12.29,
       "costKind": "floor",
-      "rank": 90,
-      "plantedRank": 112,
+      "rank": 108,
+      "plantedRank": 131,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2694,8 +3167,8 @@
       "total": 35.0,
       "costUsd": 5.89,
       "costKind": "list",
-      "rank": 90,
-      "plantedRank": 120,
+      "rank": 108,
+      "plantedRank": 141,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2714,8 +3187,8 @@
       "total": 35.0,
       "costUsd": 0.57,
       "costKind": "list",
-      "rank": 90,
-      "plantedRank": 140,
+      "rank": 108,
+      "plantedRank": 162,
       "frontier": false,
       "plan": {
         "modelId": "gpt-5.6-luna",
@@ -2747,8 +3220,8 @@
       "total": 34.4,
       "costUsd": 5.03,
       "costKind": "list",
-      "rank": 95,
-      "plantedRank": 70,
+      "rank": 113,
+      "plantedRank": 88,
       "frontier": false,
       "plan": {
         "modelId": "gemini-4-neon",
@@ -2759,6 +3232,7 @@
         "flags": [
           "effort-invariant allowance (O87/O88)",
           "concordant end-user reports",
+          "possibly-superseded",
           "saturation unverified"
         ],
         "costUsd": 0.18009019837247617
@@ -2779,8 +3253,8 @@
       "total": 34.0,
       "costUsd": 112.4,
       "costKind": "list",
-      "rank": 96,
-      "plantedRank": 72,
+      "rank": 114,
+      "plantedRank": 90,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5",
@@ -2811,8 +3285,8 @@
       "total": 34.0,
       "costUsd": 9.36,
       "costKind": "floor",
-      "rank": 96,
-      "plantedRank": 132,
+      "rank": 114,
+      "plantedRank": 153,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2831,8 +3305,8 @@
       "total": 33.6,
       "costUsd": 13.71,
       "costKind": "list",
-      "rank": 98,
-      "plantedRank": 109,
+      "rank": 116,
+      "plantedRank": 128,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2851,8 +3325,8 @@
       "total": 33.0,
       "costUsd": 53.61,
       "costKind": "list",
-      "rank": 99,
-      "plantedRank": 72,
+      "rank": 117,
+      "plantedRank": 90,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5-1",
@@ -2883,8 +3357,8 @@
       "total": 33.0,
       "costUsd": 1.81,
       "costKind": "list",
-      "rank": 99,
-      "plantedRank": 85,
+      "rank": 117,
+      "plantedRank": 103,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2903,8 +3377,8 @@
       "total": 33.0,
       "costUsd": 5.8,
       "costKind": "floor",
-      "rank": 99,
-      "plantedRank": 101,
+      "rank": 117,
+      "plantedRank": 120,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2923,8 +3397,8 @@
       "total": 32.7,
       "costUsd": 26.76,
       "costKind": "list",
-      "rank": 102,
-      "plantedRank": 87,
+      "rank": 120,
+      "plantedRank": 105,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -2943,8 +3417,8 @@
       "total": 32.0,
       "costUsd": 11.11,
       "costKind": "list",
-      "rank": 103,
-      "plantedRank": 92,
+      "rank": 121,
+      "plantedRank": 111,
       "frontier": false,
       "plan": {
         "modelId": "claude-sonnet-5-5-medium",
@@ -2974,8 +3448,8 @@
       "total": 32.0,
       "costUsd": 8.34,
       "costKind": "list",
-      "rank": 103,
-      "plantedRank": 100,
+      "rank": 121,
+      "plantedRank": 119,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-5-5",
@@ -3006,8 +3480,8 @@
       "total": 31.0,
       "costUsd": null,
       "costKind": "unknown",
-      "rank": 105,
-      "plantedRank": 80,
+      "rank": 123,
+      "plantedRank": 98,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3026,8 +3500,8 @@
       "total": 30.6,
       "costUsd": 0.49,
       "costKind": "bill",
-      "rank": 106,
-      "plantedRank": 92,
+      "rank": 124,
+      "plantedRank": 111,
       "frontier": false,
       "plan": {
         "modelId": "mimo-v2-6-flash",
@@ -3059,8 +3533,8 @@
       "total": 30.5,
       "costUsd": 5.83,
       "costKind": "list",
-      "rank": 107,
-      "plantedRank": 105,
+      "rank": 125,
+      "plantedRank": 124,
       "frontier": false,
       "plan": {
         "modelId": "claude-haiku-5-5-max",
@@ -3090,8 +3564,8 @@
       "total": 30.3,
       "costUsd": 9.24,
       "costKind": "list",
-      "rank": 108,
-      "plantedRank": 140,
+      "rank": 126,
+      "plantedRank": 162,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3110,8 +3584,8 @@
       "total": 30.0,
       "costUsd": 1.37,
       "costKind": "list",
-      "rank": 109,
-      "plantedRank": 95,
+      "rank": 127,
+      "plantedRank": 114,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3130,8 +3604,8 @@
       "total": 29.0,
       "costUsd": 54.94,
       "costKind": "list",
-      "rank": 110,
-      "plantedRank": 81,
+      "rank": 128,
+      "plantedRank": 99,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-5",
@@ -3162,8 +3636,8 @@
       "total": 29.0,
       "costUsd": 63.25,
       "costKind": "list",
-      "rank": 110,
-      "plantedRank": 85,
+      "rank": 128,
+      "plantedRank": 103,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-5",
@@ -3194,8 +3668,8 @@
       "total": 29.0,
       "costUsd": 13.99,
       "costKind": "list",
-      "rank": 110,
-      "plantedRank": 125,
+      "rank": 128,
+      "plantedRank": 146,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3214,8 +3688,8 @@
       "total": 28.4,
       "costUsd": 0.78,
       "costKind": "bill",
-      "rank": 113,
-      "plantedRank": 104,
+      "rank": 131,
+      "plantedRank": 123,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3234,8 +3708,8 @@
       "total": 28.3,
       "costUsd": 0.75,
       "costKind": "list",
-      "rank": 114,
-      "plantedRank": 145,
+      "rank": 132,
+      "plantedRank": 167,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.1-terra-xhigh",
@@ -3266,8 +3740,8 @@
       "total": 28.0,
       "costUsd": 37.4,
       "costKind": "list",
-      "rank": 115,
-      "plantedRank": 90,
+      "rank": 133,
+      "plantedRank": 109,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-5",
@@ -3298,8 +3772,8 @@
       "total": 28.0,
       "costUsd": 0.86,
       "costKind": "bill",
-      "rank": 115,
-      "plantedRank": 98,
+      "rank": 133,
+      "plantedRank": 117,
       "frontier": false,
       "plan": {
         "modelId": "mimo-v2-6-pro",
@@ -3310,11 +3784,30 @@
         "flags": [
           "effort-invariant allowance (O87/O88)",
           "owner assumption: O198 published dollar limit",
-          "possibly-superseded",
           "published dollar limit: full use of the limit assumed (O198)"
         ],
         "costUsd": 0.5733333333333334
       },
+      "planFrontier": false
+    },
+    {
+      "id": "Gemini Helium (medium effort, Antigravity CLI 1.6.1) - mean of 3",
+      "model": "Gemini Helium",
+      "vendor": "Google",
+      "harness": "Antigravity CLI",
+      "effort": "medium",
+      "nRuns": 3,
+      "date": "2026-12-20",
+      "local": false,
+      "planted": 25.7,
+      "unplanted": 2.0,
+      "total": 27.7,
+      "costUsd": 1.94,
+      "costKind": "list",
+      "rank": 135,
+      "plantedRank": 105,
+      "frontier": false,
+      "plan": null,
       "planFrontier": false
     },
     {
@@ -3331,8 +3824,8 @@
       "total": 27.0,
       "costUsd": 74.52,
       "costKind": "list",
-      "rank": 117,
-      "plantedRank": 90,
+      "rank": 136,
+      "plantedRank": 109,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5",
@@ -3363,8 +3856,8 @@
       "total": 27.0,
       "costUsd": 25.27,
       "costKind": "list",
-      "rank": 117,
-      "plantedRank": 106,
+      "rank": 136,
+      "plantedRank": 125,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3383,8 +3876,8 @@
       "total": 27.0,
       "costUsd": 41.51,
       "costKind": "list",
-      "rank": 117,
-      "plantedRank": 106,
+      "rank": 136,
+      "plantedRank": 125,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-5",
@@ -3415,8 +3908,8 @@
       "total": 27.0,
       "costUsd": 5.73,
       "costKind": "list",
-      "rank": 117,
-      "plantedRank": 113,
+      "rank": 136,
+      "plantedRank": 132,
       "frontier": false,
       "plan": {
         "modelId": "claude-sonnet-5-5-low",
@@ -3446,8 +3939,8 @@
       "total": 27.0,
       "costUsd": 8.5,
       "costKind": "floor",
-      "rank": 117,
-      "plantedRank": 125,
+      "rank": 136,
+      "plantedRank": 146,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3466,8 +3959,8 @@
       "total": 27.0,
       "costUsd": 2.39,
       "costKind": "list",
-      "rank": 117,
-      "plantedRank": 138,
+      "rank": 136,
+      "plantedRank": 160,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-sol",
@@ -3499,8 +3992,8 @@
       "total": 26.0,
       "costUsd": 8.43,
       "costKind": "list",
-      "rank": 123,
-      "plantedRank": 101,
+      "rank": 142,
+      "plantedRank": 120,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3519,8 +4012,8 @@
       "total": 25.0,
       "costUsd": 4.8,
       "costKind": "list",
-      "rank": 124,
-      "plantedRank": 119,
+      "rank": 143,
+      "plantedRank": 139,
       "frontier": false,
       "plan": {
         "modelId": "claude-haiku-5-5",
@@ -3529,11 +4022,32 @@
         "planLabel": "Claude Pro $20 · common Claude assumption (Wokey, O235)",
         "grade": "assumption",
         "flags": [
+          "effort-invariant allowance (O87/O88)",
           "owner assumption: owner-named transfer",
           "observed usage; capacity not established"
         ],
         "costUsd": 0.10806746111259954
       },
+      "planFrontier": false
+    },
+    {
+      "id": "Muse Glimmer 1.5 4-bit (OpenRouter/DeepInfra) - mean of 3",
+      "model": "Muse Glimmer 1.5 4-bit",
+      "vendor": "Meta",
+      "harness": "Claude Code / OpenRouter",
+      "effort": "default",
+      "nRuns": 3,
+      "date": "2026-12-21",
+      "local": true,
+      "planted": 18.3,
+      "unplanted": 6.0,
+      "total": 24.3,
+      "costUsd": 0.69,
+      "costKind": "bill",
+      "rank": 144,
+      "plantedRank": 139,
+      "frontier": false,
+      "plan": null,
       "planFrontier": false
     },
     {
@@ -3550,8 +4064,8 @@
       "total": 24.0,
       "costUsd": 23.73,
       "costKind": "list",
-      "rank": 125,
-      "plantedRank": 106,
+      "rank": 145,
+      "plantedRank": 125,
       "frontier": false,
       "plan": {
         "modelId": "claude-fable-5-1",
@@ -3582,8 +4096,8 @@
       "total": 24.0,
       "costUsd": 4.14,
       "costKind": "floor",
-      "rank": 125,
-      "plantedRank": 133,
+      "rank": 145,
+      "plantedRank": 154,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3602,8 +4116,8 @@
       "total": 23.0,
       "costUsd": 0.31,
       "costKind": "bill",
-      "rank": 127,
-      "plantedRank": 113,
+      "rank": 147,
+      "plantedRank": 132,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3622,8 +4136,8 @@
       "total": 22.0,
       "costUsd": 0.59,
       "costKind": "list",
-      "rank": 128,
-      "plantedRank": 120,
+      "rank": 148,
+      "plantedRank": 141,
       "frontier": false,
       "plan": {
         "modelId": "mimo-v2-6-pro",
@@ -3634,7 +4148,6 @@
         "flags": [
           "effort-invariant allowance (O87/O88)",
           "owner assumption: O198 published dollar limit",
-          "possibly-superseded",
           "published dollar limit: full use of the limit assumed (O198)"
         ],
         "costUsd": 0.3933333333333333
@@ -3655,8 +4168,28 @@
       "total": 22.0,
       "costUsd": 11.03,
       "costKind": "list",
-      "rank": 128,
-      "plantedRank": 120,
+      "rank": 148,
+      "plantedRank": 141,
+      "frontier": false,
+      "plan": null,
+      "planFrontier": false
+    },
+    {
+      "id": "Qwen4-35B-A3B (xhigh effort, Alibaba API) - mean of 3",
+      "model": "Qwen4-35B-A3B",
+      "vendor": "Alibaba",
+      "harness": "Claude Code / Alibaba API",
+      "effort": "xhigh",
+      "nRuns": 3,
+      "date": "2026-12-21",
+      "local": false,
+      "planted": 19.0,
+      "unplanted": 2.3,
+      "total": 21.3,
+      "costUsd": 0.5,
+      "costKind": "list",
+      "rank": 150,
+      "plantedRank": 132,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3675,8 +4208,8 @@
       "total": 21.0,
       "costUsd": 15.93,
       "costKind": "list",
-      "rank": 130,
-      "plantedRank": 113,
+      "rank": 151,
+      "plantedRank": 132,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3695,8 +4228,8 @@
       "total": 21.0,
       "costUsd": 1.03,
       "costKind": "list",
-      "rank": 130,
-      "plantedRank": 124,
+      "rank": 151,
+      "plantedRank": 145,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3715,8 +4248,8 @@
       "total": 21.0,
       "costUsd": 3.87,
       "costKind": "list",
-      "rank": 130,
-      "plantedRank": 133,
+      "rank": 151,
+      "plantedRank": 154,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3735,8 +4268,8 @@
       "total": 20.0,
       "costUsd": 3.13,
       "costKind": "bill",
-      "rank": 133,
-      "plantedRank": 120,
+      "rank": 154,
+      "plantedRank": 141,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3755,8 +4288,8 @@
       "total": 20.0,
       "costUsd": 0.94,
       "costKind": "list",
-      "rank": 133,
-      "plantedRank": 127,
+      "rank": 154,
+      "plantedRank": 148,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3775,8 +4308,8 @@
       "total": 20.0,
       "costUsd": 1.89,
       "costKind": "bill",
-      "rank": 133,
-      "plantedRank": 127,
+      "rank": 154,
+      "plantedRank": 148,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3795,8 +4328,8 @@
       "total": 20.0,
       "costUsd": 3.56,
       "costKind": "list",
-      "rank": 133,
-      "plantedRank": 127,
+      "rank": 154,
+      "plantedRank": 148,
       "frontier": false,
       "plan": {
         "modelId": "claude-haiku-5-5-high",
@@ -3826,8 +4359,8 @@
       "total": 19.0,
       "costUsd": 0.0,
       "costKind": "free",
-      "rank": 137,
-      "plantedRank": 127,
+      "rank": 158,
+      "plantedRank": 148,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3846,8 +4379,8 @@
       "total": 18.3,
       "costUsd": 11.95,
       "costKind": "bill",
-      "rank": 138,
-      "plantedRank": 133,
+      "rank": 159,
+      "plantedRank": 154,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3866,8 +4399,8 @@
       "total": 18.0,
       "costUsd": 6.36,
       "costKind": "list",
-      "rank": 139,
-      "plantedRank": 127,
+      "rank": 160,
+      "plantedRank": 148,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3886,8 +4419,8 @@
       "total": 18.0,
       "costUsd": 58.11,
       "costKind": "list",
-      "rank": 139,
-      "plantedRank": 133,
+      "rank": 160,
+      "plantedRank": 154,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-4.8",
@@ -3905,6 +4438,26 @@
       "planFrontier": false
     },
     {
+      "id": "Qwen4-35B-A3B 4-bit (xhigh effort, OpenRouter/DeepInfra) - mean of 3",
+      "model": "Qwen4-35B-A3B 4-bit",
+      "vendor": "Alibaba",
+      "harness": "Claude Code / OpenRouter",
+      "effort": "xhigh",
+      "nRuns": 3,
+      "date": "2026-12-21",
+      "local": true,
+      "planted": 15.0,
+      "unplanted": 2.3,
+      "total": 17.3,
+      "costUsd": 0.52,
+      "costKind": "bill",
+      "rank": 162,
+      "plantedRank": 154,
+      "frontier": false,
+      "plan": null,
+      "planFrontier": false
+    },
+    {
       "id": "Qwen3.8-27B (xhigh effort, Alibaba API) - mean of 3",
       "model": "Qwen3.8-27B",
       "vendor": "Alibaba",
@@ -3918,8 +4471,8 @@
       "total": 17.3,
       "costUsd": 5.55,
       "costKind": "list",
-      "rank": 141,
-      "plantedRank": 133,
+      "rank": 162,
+      "plantedRank": 154,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3938,8 +4491,8 @@
       "total": 17.0,
       "costUsd": 0.79,
       "costKind": "bill",
-      "rank": 142,
-      "plantedRank": 140,
+      "rank": 164,
+      "plantedRank": 162,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -3958,8 +4511,8 @@
       "total": 16.4,
       "costUsd": 0.56,
       "costKind": "list",
-      "rank": 143,
-      "plantedRank": 149,
+      "rank": 165,
+      "plantedRank": 171,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.1-terra-high",
@@ -3990,8 +4543,8 @@
       "total": 16.4,
       "costUsd": 5.61,
       "costKind": "list",
-      "rank": 143,
-      "plantedRank": 149,
+      "rank": 165,
+      "plantedRank": 171,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4010,8 +4563,8 @@
       "total": 16.3,
       "costUsd": 0.43,
       "costKind": "list",
-      "rank": 145,
-      "plantedRank": 148,
+      "rank": 167,
+      "plantedRank": 170,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4030,8 +4583,8 @@
       "total": 16.0,
       "costUsd": 2.66,
       "costKind": "list",
-      "rank": 146,
-      "plantedRank": 144,
+      "rank": 168,
+      "plantedRank": 166,
       "frontier": false,
       "plan": {
         "modelId": "claude-haiku-5-5-medium",
@@ -4061,8 +4614,8 @@
       "total": 14.6,
       "costUsd": 0.31,
       "costKind": "list",
-      "rank": 147,
-      "plantedRank": 157,
+      "rank": 169,
+      "plantedRank": 180,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.1-terra-medium",
@@ -4093,8 +4646,8 @@
       "total": 14.0,
       "costUsd": 1.52,
       "costKind": "bill",
-      "rank": 148,
-      "plantedRank": 138,
+      "rank": 170,
+      "plantedRank": 160,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4113,8 +4666,8 @@
       "total": 14.0,
       "costUsd": 1.08,
       "costKind": "bill",
-      "rank": 148,
-      "plantedRank": 140,
+      "rank": 170,
+      "plantedRank": 162,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4133,8 +4686,8 @@
       "total": 14.0,
       "costUsd": 0.33,
       "costKind": "list",
-      "rank": 148,
-      "plantedRank": 151,
+      "rank": 170,
+      "plantedRank": 173,
       "frontier": false,
       "plan": {
         "modelId": "gpt-5.6-luna",
@@ -4166,8 +4719,8 @@
       "total": 13.0,
       "costUsd": 1.61,
       "costKind": "list",
-      "rank": 151,
-      "plantedRank": 146,
+      "rank": 173,
+      "plantedRank": 168,
       "frontier": false,
       "plan": {
         "modelId": "claude-haiku-5-5-low",
@@ -4197,8 +4750,8 @@
       "total": 13.0,
       "costUsd": 0.42,
       "costKind": "list",
-      "rank": 151,
-      "plantedRank": 151,
+      "rank": 173,
+      "plantedRank": 173,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4217,8 +4770,8 @@
       "total": 13.0,
       "costUsd": 11.38,
       "costKind": "list",
-      "rank": 151,
-      "plantedRank": 151,
+      "rank": 173,
+      "plantedRank": 173,
       "frontier": false,
       "plan": {
         "modelId": "claude-sonnet-5",
@@ -4249,8 +4802,8 @@
       "total": 12.4,
       "costUsd": 2.97,
       "costKind": "bill",
-      "rank": 154,
-      "plantedRank": 147,
+      "rank": 176,
+      "plantedRank": 169,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4269,8 +4822,8 @@
       "total": 12.0,
       "costUsd": 17.96,
       "costKind": "list",
-      "rank": 155,
-      "plantedRank": 151,
+      "rank": 177,
+      "plantedRank": 173,
       "frontier": false,
       "plan": {
         "modelId": "claude-sonnet-5",
@@ -4301,8 +4854,8 @@
       "total": 11.8,
       "costUsd": 0.12,
       "costKind": "list",
-      "rank": 156,
-      "plantedRank": 156,
+      "rank": 178,
+      "plantedRank": 179,
       "frontier": true,
       "plan": {
         "modelId": "gpt-6-luna-high",
@@ -4333,8 +4886,8 @@
       "total": 11.0,
       "costUsd": 0.3,
       "costKind": "list",
-      "rank": 157,
-      "plantedRank": 158,
+      "rank": 179,
+      "plantedRank": 181,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6.1-terra-low",
@@ -4365,8 +4918,8 @@
       "total": 11.0,
       "costUsd": 1.08,
       "costKind": "list",
-      "rank": 157,
-      "plantedRank": 158,
+      "rank": 179,
+      "plantedRank": 181,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-sol",
@@ -4398,8 +4951,8 @@
       "total": 10.0,
       "costUsd": 21.3,
       "costKind": "list",
-      "rank": 159,
-      "plantedRank": 151,
+      "rank": 181,
+      "plantedRank": 173,
       "frontier": false,
       "plan": {
         "modelId": "claude-opus-4.8",
@@ -4417,6 +4970,26 @@
       "planFrontier": false
     },
     {
+      "id": "Gemini Helium (low effort, Antigravity CLI 1.6.1) - mean of 3",
+      "model": "Gemini Helium",
+      "vendor": "Google",
+      "harness": "Antigravity CLI",
+      "effort": "low",
+      "nRuns": 3,
+      "date": "2026-12-20",
+      "local": false,
+      "planted": 9.0,
+      "unplanted": 0.0,
+      "total": 9.0,
+      "costUsd": 0.6,
+      "costKind": "list",
+      "rank": 182,
+      "plantedRank": 173,
+      "frontier": false,
+      "plan": null,
+      "planFrontier": false
+    },
+    {
       "id": "GPT-6 Luna (low effort) - mean of 3",
       "model": "GPT-6 Luna",
       "vendor": "OpenAI",
@@ -4430,8 +5003,8 @@
       "total": 8.4,
       "costUsd": 0.22,
       "costKind": "list",
-      "rank": 160,
-      "plantedRank": 160,
+      "rank": 183,
+      "plantedRank": 183,
       "frontier": false,
       "plan": {
         "modelId": "gpt-6-luna-low",
@@ -4462,8 +5035,8 @@
       "total": 6.0,
       "costUsd": 8.61,
       "costKind": "bill",
-      "rank": 161,
-      "plantedRank": 161,
+      "rank": 184,
+      "plantedRank": 185,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4482,8 +5055,8 @@
       "total": 6.0,
       "costUsd": 0.07,
       "costKind": "list",
-      "rank": 161,
-      "plantedRank": 163,
+      "rank": 184,
+      "plantedRank": 187,
       "frontier": true,
       "plan": {
         "modelId": "gpt-6-luna-medium",
@@ -4501,6 +5074,26 @@
       "planFrontier": true
     },
     {
+      "id": "Muse Glimmer 1.0 (OpenRouter/DeepInfra) - mean of 3",
+      "model": "Muse Glimmer 1.0",
+      "vendor": "Meta",
+      "harness": "Claude Code / OpenRouter",
+      "effort": "default",
+      "nRuns": 3,
+      "date": "2026-12-21",
+      "local": true,
+      "planted": 4.3,
+      "unplanted": 0.7,
+      "total": 5.0,
+      "costUsd": 0.38,
+      "costKind": "bill",
+      "rank": 186,
+      "plantedRank": 184,
+      "frontier": false,
+      "plan": null,
+      "planFrontier": false
+    },
+    {
       "id": "GPT-5.6 Luna (low effort)",
       "model": "GPT-5.6 Luna",
       "vendor": "OpenAI",
@@ -4514,8 +5107,8 @@
       "total": 5.0,
       "costUsd": 0.1,
       "costKind": "list",
-      "rank": 163,
-      "plantedRank": 161,
+      "rank": 186,
+      "plantedRank": 185,
       "frontier": false,
       "plan": {
         "modelId": "gpt-5.6-luna-low",
@@ -4546,8 +5139,8 @@
       "total": 5.0,
       "costUsd": 0.56,
       "costKind": "bill",
-      "rank": 163,
-      "plantedRank": 164,
+      "rank": 186,
+      "plantedRank": 188,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4566,8 +5159,8 @@
       "total": 4.0,
       "costUsd": 2.22,
       "costKind": "list",
-      "rank": 165,
-      "plantedRank": 165,
+      "rank": 189,
+      "plantedRank": 189,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4586,8 +5179,8 @@
       "total": 0.3,
       "costUsd": 0.11,
       "costKind": "bill",
-      "rank": 166,
-      "plantedRank": 166,
+      "rank": 190,
+      "plantedRank": 190,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4606,8 +5199,8 @@
       "total": 0.0,
       "costUsd": 0.11,
       "costKind": "bill",
-      "rank": 167,
-      "plantedRank": 166,
+      "rank": 191,
+      "plantedRank": 190,
       "frontier": false,
       "plan": null,
       "planFrontier": false
@@ -4630,14 +5223,15 @@
     "GLM-5.4 (max effort, Z.ai API)",
     "Ox Alpha (stealth; free)"
   ],
-  "planPricedRows": 104,
-  "pricedBasisRows": 163,
+  "planPricedRows": 114,
+  "pricedBasisRows": 187,
   "planFrontier": [
-    "GPT-6.2 Astra (high effort) - mean of 5",
-    "GPT-6.3 Astra (high effort) - mean of 3",
-    "GPT-6.2 Astra (medium effort) - mean of 3",
-    "GPT-6.2 Sol (max effort) - mean of 3",
-    "GPT-6.1 Sol (max effort) - mean of 3",
+    "Opus 5.6 (max effort) - mean of 3",
+    "Sonnet 5.6 (max effort) - mean of 3",
+    "Opus 5.6 (xhigh effort) - mean of 3",
+    "Opus 5.6 (medium effort) - mean of 3",
+    "Opus 5.6 (low effort) - mean of 3",
+    "Sonnet 5.6 (high effort) - mean of 3",
     "Muse Ember 1.1 (xhigh effort, Muse Code, Meta API) - mean of 5",
     "Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 5",
     "Muse Ember 1.1 (high effort, Muse Code, Meta API) - mean of 5",
@@ -4647,5 +5241,5 @@
     "GPT-6 Luna (high effort) - mean of 5",
     "GPT-6 Luna (medium effort) - mean of 3"
   ],
-  "planFrontierRows": 13
+  "planFrontierRows": 14
 }

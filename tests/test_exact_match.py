@@ -67,7 +67,10 @@ def test_select_tb4_row_gives_each_ranked_effort_of_a_family_only_its_own_row():
     assert em.tb4_model_ids("Opus 5.5") == ("claude-opus-5-5",)
     assert em.tb4_model_ids("Unknown") == ()
     assert em.tb4_model_ids("GPT-6.3 Astra") == ("gpt-6.3-astra-persistent", "gpt-6.3-astra-medium", "gpt-6.3-astra-high", "gpt-6.3-astra-xhigh", "gpt-6.3-astra")
-    assert em.tb4_model_ids("Muse Ember 1.1") == ("muse-ember-1-1",)
+    # WBS 1.4 (2026-12-27 cohort): Muse Ember 1.1 high/xhigh are their own configurations beside max.
+    assert em.tb4_model_ids("Muse Ember 1.1") == ("muse-ember-1-1", "muse-ember-1-1-high", "muse-ember-1-1-xhigh")
+    assert em.tb4_model_ids("Opus 5.6") == ("claude-opus-5-6", "claude-opus-5-6-xhigh", "claude-opus-5-6-high", "claude-opus-5-6-medium", "claude-opus-5-6-low")
+    assert em.tb4_model_ids("Sonnet 5.6") == ("claude-sonnet-5-6", "claude-sonnet-5-6-high", "claude-sonnet-5-6-medium", "claude-sonnet-5-6-low")
     assert em.tb4_model_ids("Tencent Hy4 Flash") == ("tencent-hy4-flash",)
     assert em.tb4_model_ids("Hy4 Flash") == ("tencent-hy4-flash",)
 

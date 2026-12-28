@@ -93,8 +93,12 @@ def index_version(scores: dict) -> str:
 def aa_dependence_note(index_version: str, observed_at: str) -> str:
     """The upstream-dependence note, naming the Intelligence Index version of the capture and its observation date."""
 
+    from valuerank import quality as _q
+
+    leading = _q.TRACKS[_q.DEFAULT_TRACK]
+    aa_leaves = sum(1 for leaf in leading if leaf.source == "aa")
     return (
-        f"The basket's API cost, 8 of the ValueRank ranking's 9 quality leaves and the cohort itself come from one upstream, "
+        f"The basket's API cost, {aa_leaves} of the ValueRank ranking's {len(leading)} quality leaves and the cohort itself come from one upstream, "
         f"Artificial Analysis (Intelligence Index v{index_version}), observed {observed_at}. Five of the "
         f"twelve tabled price-performance aggregators surveyed on {RESEARCH_DATE} inherit the same upstream, so agreement with them "
         "is not independent confirmation."

@@ -60,7 +60,8 @@ def test_an_empty_bar_population_pins_no_level(data):
 
 def test_a_row_without_observed_leaves_grades_as_missing_and_saturated_leaves_carry_a_note(data):
     def change(scores):
-        row = v3_row(scores, "gpt-6.1-sol")
+        # v3.14.0: GPT-6.1 Sol is unranked; GPT-6 Luna (low) takes the cleared-row probe (same properties).
+        row = v3_row(scores, "gpt-6-luna-low")
         row["quality"]["leaves"] = {}
         row["quality"]["clipAudit"] = []
         other = v3_row(scores, "gpt-6.2-sol")
@@ -68,30 +69,31 @@ def test_a_row_without_observed_leaves_grades_as_missing_and_saturated_leaves_ca
         other["quality"]["leaves"][other["quality"]["clipAudit"][0]["leaf"]].pop("configuration", None)
     edit(data, "scores.json", change)
     bundle = viewmodel.build_bundle(data)
-    sol = next(m for m in bundle.rankings["models"] if m["slug"] == "gpt-6-1-sol")
+    sol = next(m for m in bundle.rankings["models"] if m["slug"] == "gpt-6-luna-low")
     assert sol["grade"] == "missing" and all(value is None for key, value in sol["dims"].items())
-    assert all(leaf["grade"] == "missing" and leaf["source"] is None for leaf in bundle.models["gpt-6-1-sol"]["dimensions"])
+    assert all(leaf["grade"] == "missing" and leaf["source"] is None for leaf in bundle.models["gpt-6-luna-low"]["dimensions"])
     saturated = [leaf for leaf in bundle.models["gpt-6-2-sol"]["dimensions"] if leaf["note"]]
     assert len(saturated) == 1 and saturated[0]["note"] == "Saturates the scoring anchor (at or above the upper anchor)."
 
 
 def test_route_costs_need_an_api_cost_and_a_positive_multiple(data):
+    # v3.14.0: GPT-6.1 Sol carries no plan route; zero GPT-6.2 Sol (max)'s pooled route multiple instead.
     def change(routes):
         for route in routes["routes"]:
-            if route["id"] == "chatgpt-plus-gpt61sol-semianalysis":
+            if route["id"] == "chatgpt-plus-gpt-6.2-sol-user-reports":
                 route["valueMultiple"] = 0.0
     edit(data, "plan_cost_routes.json", change)
     edit(data, "scores.json", lambda scores: v3_row(scores, "gpt-6.2-sol")["api"].__setitem__("costUsd", None))
     bundle = viewmodel.build_bundle(data)
-    plus = next(plan for plan in bundle.models["gpt-6-1-sol"]["plans"] if plan["id"] == "chatgpt-plus-gpt61sol-semianalysis")
+    plus = next(plan for plan in bundle.models["gpt-6-2-sol"]["plans"] if plan["id"] == "chatgpt-plus-gpt-6.2-sol-user-reports")
     assert plus["usdPerRun"] is None
     assert bundle.models["gpt-6-2-sol"]["plans"] and all(plan["usdPerRun"] is None for plan in bundle.models["gpt-6-2-sol"]["plans"])
 
 
 def test_the_plans_worked_example_needs_routed_models(data):
     bundle = viewmodel.build_bundle(data)
-    bundle.plans["workedExample"]["slugs"] = ["gemini-4-carbon"]  # on the roster, ranked nowhere, so no plan route
-    with pytest.raises(ValueError, match="gemini-4-carbon has no plan route"):
+    bundle.plans["workedExample"]["slugs"] = ["gpt-6-1-sol"]  # on the roster, ranked nowhere, so no plan route (v3.14.0)
+    with pytest.raises(ValueError, match="gpt-6-1-sol has no plan route"):
         viewmodel.plans_page(bundle)
 
 

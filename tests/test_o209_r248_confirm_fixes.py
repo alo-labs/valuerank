@@ -1,9 +1,9 @@
 """E4g TDD tests for the O209 confirmation round of r248 / v3.13.0.
 
-Item 2 (Medium): O166 compares against the previous release. The previous release for v3.13.0 is
-v3.12.0 (the v3.13.0 RELEASE_NOTES in valuerank/site/changelog.py compares ranks against v3.12.0),
-so data/previous_ranking_coverage.json must pin v3.12.0 with the counts v3.12.0 published in
-origin/main data/scores.json (commit 844a7493): max 7 of 31, aicd 14 of 31, common 28 of 31.
+Item 2 (Medium): O166 compares against the previous release. The previous release for v3.14.0 is
+v3.13.0 (the v3.14.0 RELEASE_NOTES in valuerank/site/changelog.py compares ranks against v3.13.0),
+so data/previous_ranking_coverage.json must pin v3.13.0 with the counts v3.13.0 published in
+origin/main data/scores.json: max 8 of 38, aicd 14 of 38, common 29 of 38.
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def test_previous_coverage_pin_equals_previous_release():
 
 def test_previous_coverage_counts_are_v312_published():
     pin = json.loads((DATA / "previous_ranking_coverage.json").read_text())
-    assert pin["version"] == "v3.12.0", pin["version"]
-    assert pin["tracks"]["max"]["ranked"] == 7 and pin["tracks"]["max"]["cohort"] == 31
-    assert pin["tracks"]["aicd"]["ranked"] == 14 and pin["tracks"]["aicd"]["cohort"] == 31
-    assert pin["tracks"]["common"]["ranked"] == 28 and pin["tracks"]["common"]["cohort"] == 31
+    assert pin["version"] == "v3.13.0", pin["version"]
+    assert pin["tracks"]["max"]["ranked"] == 8 and pin["tracks"]["max"]["cohort"] == 38
+    assert pin["tracks"]["aicd"]["ranked"] == 14 and pin["tracks"]["aicd"]["cohort"] == 38
+    assert pin["tracks"]["common"]["ranked"] == 29 and pin["tracks"]["common"]["cohort"] == 38

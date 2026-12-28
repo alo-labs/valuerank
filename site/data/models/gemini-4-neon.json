@@ -7,15 +7,15 @@
   "selectedPage": "https://artificialanalysis.ai/models/gemini-4-neon",
   "summary": {
     "rank": {
-      "api": 12,
-      "plan": 10
+      "api": 8,
+      "plan": 9
     },
     "overall": {
-      "api": 51.87831076653268,
-      "plan": 51.854974777066595
+      "api": 49.47114896901077,
+      "plan": 50.978521469205326
     },
-    "quality": 64.46943612064399,
-    "qualityRank": 4,
+    "quality": 63.222124672423575,
+    "qualityRank": 1,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -39,10 +39,10 @@
       "unit": "AA score (0-1)",
       "normalized": 44.4105303030303,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -60,7 +60,7 @@
         "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
         "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
@@ -70,15 +70,15 @@
       "label": "AutomationBench-AA",
       "category": "Professional work",
       "weightPct": 10.0,
-      "value": 0.7933804374911678,
+      "value": 0.8925338458326743,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": 79.33804374911678,
+      "normalized": 89.25338458326742,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -90,13 +90,13 @@
       "weightPct": 9.375,
       "value": 109.0,
       "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 69.4267515923567,
+      "unit": "bugs fixed (planted plus unplanted; scored as % of the board's best planted plus best unplanted, O163, O170)",
+      "normalized": 51.00608329433786,
       "source": {
         "name": "Bug Hunt Bench published runs",
         "url": "https://bughunt.productcompass.pm/"
       },
-      "observedAt": "2026-12-14",
+      "observedAt": "2026-12-25",
       "evaluatedVariant": "Gemini 4 Neon (xhigh effort, Antigravity CLI 1.5.20) - mean of 5 / Antigravity CLI",
       "note": null,
       "grade": "measured"
@@ -111,10 +111,10 @@
       "unit": "combined score (0-100)",
       "normalized": 87.7024,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "VulcanBench (Morgan Linton)",
         "url": "https://vulcanbench.com/leaderboard.html"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": "Gemini 4 Neon (extra-high) / Antigravity",
       "note": null,
       "grade": "measured"
@@ -129,10 +129,10 @@
       "unit": "AA Omniscience Index (-100 to 100)",
       "normalized": 77.38333333333333,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/omniscience"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -142,15 +142,15 @@
       "label": "GDP.pdf (AA)",
       "category": "Professional work",
       "weightPct": 5.0,
-      "value": 0.28,
+      "value": 0.41,
       "decimals": 3,
       "unit": "share of tasks fully passed (0-1)",
-      "normalized": 28.000000000000004,
+      "normalized": 41.0,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -165,10 +165,10 @@
       "unit": "accuracy (0-1)",
       "normalized": 71.3,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -178,47 +178,50 @@
       "label": "Terminal-Bench-Science 0.1",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": 0.7,
+      "value": 0.719047619047619,
       "decimals": 3,
       "unit": "% resolved (0-1)",
-      "normalized": 70.0,
+      "normalized": 71.9047619047619,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
     },
     {
-      "key": "critpt",
-      "label": "CritPt v2 (hard subset)",
+      "key": "frontierPhysics",
+      "label": "FrontierPhysics",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": 0.605,
+      "value": 0.24592037429593877,
       "decimals": 3,
       "unit": "score (0-1)",
-      "normalized": 60.5,
+      "normalized": 24.592037429593876,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/frontierphysics"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
     }
   ],
   "cost": {
-    "apiUsd": 4518.996313753299,
-    "planUsd": 161.79462079290658,
+    "apiUsd": 3830.2761549249567,
+    "planUsd": 137.13622118524864,
     "notRanked": null,
     "route": {
       "id": "google-ai-pro-gemini-4-neon-user-reports",
       "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · end-user reports (O223, O218 precedent)",
       "planFeeUsd": 19.99,
       "valueMultiple": 27.93,
+      "comparisonMultiple": 27.93044843893488,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
       "grade": "estimate",
       "assumptionKind": null,
       "evidenceLabel": "end user report",
@@ -231,18 +234,19 @@
     "workload": "9c122a3ecb672aae",
     "planFlags": [
       "workload-unmatched",
+      "possibly-superseded",
       "valuation basis unverified",
       "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
-      "api": 14.104934704198726,
-      "plan": 14.011590746334395
+      "api": 8.218221858772345,
+      "plan": 14.24771185955057
     },
     "components": [
       {
         "key": "coding-agent-index",
         "label": "Coding Agent Index",
-        "costUsd": 2209.0261589866723,
+        "costUsd": 2210.4938132053694,
         "completeness": "confirmed-complete",
         "source": "AA Coding Agent Index v2.1 cost to run (mean API cost per task) x 322 tasks",
         "agent": "Antigravity CLI",
@@ -260,7 +264,7 @@
       {
         "key": "gdp-pdf",
         "label": "GDP.pdf",
-        "costUsd": 87.498411,
+        "costUsd": 106.89725659224078,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -269,7 +273,7 @@
       {
         "key": "automationbench-aa",
         "label": "AutomationBench-AA",
-        "costUsd": 952.1247177748037,
+        "costUsd": 233.22630491408606,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -296,7 +300,7 @@
       {
         "key": "terminal-bench-science",
         "label": "Terminal-Bench-Science",
-        "costUsd": 1286.9380028758794,
+        "costUsd": 1297.717411316014,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -331,6 +335,9 @@
       "planLabel": "Google AI Pro $19.99 · Gemini 4 Neon · end-user reports (O223, O218 precedent)",
       "planFeeUsd": 19.99,
       "valueMultiple": 27.93,
+      "comparisonMultiple": 27.93044843893488,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "end user report",
@@ -339,10 +346,10 @@
       "case": 3,
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 161.79721853753307,
+      "usdPerRun": 137.13622118524864,
       "selected": true,
-      "planRank": 10,
-      "planValue": 51.854974777066595
+      "planRank": 9,
+      "planValue": 50.978521469205326
     }
   ],
   "scenarios": {
@@ -355,7 +362,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 1.0
       },
       {
         "stratum": "S1",
@@ -364,7 +371,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 1.0
       },
       {
         "stratum": "S2",
@@ -373,7 +380,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 1.0
       },
       {
         "stratum": "S1",
@@ -382,7 +389,7 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 1.0
       },
       {
         "stratum": "S1M",
@@ -391,25 +398,25 @@
         "unevaluable": null,
         "top1": 0.0,
         "top3": 0.0,
-        "frontier": 0.0
+        "frontier": 1.0
       },
       {
         "stratum": "S1T",
         "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0004,
-        "frontier": 0.0336
+        "top1": 0.0046,
+        "top3": 0.0446,
+        "frontier": 0.755
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.0,
-        "top3": 0.0008,
-        "frontier": 0.0344
+        "top1": 0.0058,
+        "top3": 0.0502,
+        "frontier": 0.7625
       }
     ],
     "plan": [
@@ -461,27 +468,27 @@
       {
         "stratum": "S1T",
         "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0069,
-        "frontier": 0.6397
+        "top3": 0.0121,
+        "frontier": 0.7645
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
         "top1": 0.0,
-        "top3": 0.0063,
-        "frontier": 0.6394
+        "top3": 0.0117,
+        "frontier": 0.764
       }
     ]
   },
   "intervals": {
     "api": {
-      "definite": "disproved",
-      "possible": "disproved"
+      "definite": "certified",
+      "possible": "certified"
     },
     "plan": null
   },
@@ -544,7 +551,7 @@
     },
     {
       "version": "v3.11.0",
-      "date": null,
+      "date": "2026-12-08",
       "rank": {
         "api": 11,
         "plan": null
@@ -552,7 +559,7 @@
     },
     {
       "version": "v3.12.0",
-      "date": null,
+      "date": "2026-12-17",
       "rank": {
         "api": 11,
         "plan": null
@@ -563,7 +570,15 @@
       "date": "2026-12-17",
       "rank": {
         "api": 12,
-        "plan": 10
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.14.0",
+      "date": "2026-12-28",
+      "rank": {
+        "api": 8,
+        "plan": 9
       }
     }
   ],
@@ -572,7 +587,7 @@
     "aaFrontierNote": "Not on the observed Artificial Analysis Intelligence Index versus total cost frontier.",
     "tier": "near",
     "configuration": "Gemini 4 Neon (xhigh)",
-    "intelligenceGap": 2,
+    "intelligenceGap": 3,
     "footnote": null
   },
   "rankings": [
@@ -583,12 +598,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 12,
-        "plan": 10
+        "api": 8,
+        "plan": 9
       },
       "overall": {
-        "api": 51.87831076653268,
-        "plan": 51.854974777066595
+        "api": 49.47114896901077,
+        "plan": 50.978521469205326
       }
     },
     {
@@ -598,12 +613,12 @@
       "shown": false,
       "rankingEligible": true,
       "rank": {
-        "api": 5,
+        "api": 3,
         "plan": 3
       },
       "overall": {
-        "api": 56.310995870759086,
-        "plan": 55.3004646115026
+        "api": 54.268368100196405,
+        "plan": 54.83949207417096
       }
     },
     {

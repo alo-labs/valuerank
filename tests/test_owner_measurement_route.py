@@ -46,7 +46,7 @@ def test_route_grades_as_reports_not_assumption_or_diagnostic(ember_route):
     assert "owner measurement" in label.lower() and "O234" in label
 
 
-def test_route_is_fresh_at_the_release_cutoff_and_flagged_dated_after_it(ember_route, routes_doc):
+def test_route_evidence_dated_2026_12_17_is_fresh_in_the_window_unflagged_at_the_cutoff_and_flagged_at_an_earlier_one(ember_route, routes_doc):
     from datetime import date
 
     from valuerank.site import planpricing
@@ -59,9 +59,15 @@ def test_route_is_fresh_at_the_release_cutoff_and_flagged_dated_after_it(ember_r
     selected = [c for c in candidates if c["route"]["id"] == ember_route["id"]]
     assert selected and selected[0]["grade"] == "reports"
     assert selected[0]["expiry"] == "fresh"
-    # The Ember 1.1 evidence window ends on the v3.13.0 cutoff day itself (2026-12-17), so it is dated on, not
-    # after, the cutoff. The dated-after-the-cutoff scenario is exercised at the original 2026-12-03 cutoff.
-    assert date.fromisoformat(selected[0]["evidenceDate"]) == day
+    # The Ember 1.1 evidence is dated 2026-12-17 (sourcePublicationDate): the exact date is pinned. Rule check: O60
+    # (value_v3.check_source_clocks) lets material dated after the cutoff stand only if its own last update predates
+    # the cutoff's DAY, i.e. strictly `< release_day`; the plan-side flag (plan_routes.plan_cost) fires on `> release_day`.
+    # 2026-12-17 < 2026-12-28 satisfies the stricter O60 form, so both are asserted (strict <, inside the report window).
+    evidence_date = date.fromisoformat(selected[0]["evidenceDate"])
+    assert evidence_date == date(2026, 12, 17)
+    assert date.fromisoformat(window["start"]) <= evidence_date < day == date.fromisoformat(window["end"])
+    assert not any("dated after" in flag for flag in plan_routes.plan_cost(1000.0, selected[0], day)["flags"])
+    # The dated-after-the-cutoff scenario is the same route at the earlier 2026-12-03 cutoff, below.
     fixture_day = date(2026, 12, 3)
     fixture_candidates = plan_routes.route_candidates(
         "muse-ember-1-1", "max", routes_doc["routes"], fixture_day, window=window, faults=faults,

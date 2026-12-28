@@ -499,8 +499,8 @@ def test_every_claude_model_resolves_to_a_claude_plan_route_on_wokey_medians(rep
     routes = plan_costs.load_plan_routes(repo_copy / "data" / "plan_cost_routes.json")
     mapping = json.loads((repo_copy / "data" / "aa_mapping.json").read_text(encoding="utf-8"))
     claude_ids = [entry["id"] for entry in mapping if entry["id"].startswith("claude-")]
-    # O223/O145 (2026-12-03): Claude Haiku 5.5 (high) and Claude Sonnet 5.5 left the cohort; Haiku's other efforts remain.
-    assert "claude-haiku-5-5-medium" in claude_ids and "claude-haiku-5-5" in claude_ids and "claude-opus-5-5" in claude_ids
+    # v3.14.0 cohort: the Claude 5.5 family left; Opus/Sonnet 5.6 are the current Claude primaries.
+    assert "claude-opus-5-6" in claude_ids and "claude-sonnet-5-6-high" in claude_ids
     opus = plan_costs.select_best_route("claude-opus-5-5", routes)
     assert opus["provider"] == "Anthropic" and opus["evidenceClass"] == "controlled_account_workload_projection"  # recorded, outranked in v3
     wokey = {route["plan"]: route for route in routes["routes"] if route["id"].endswith("-wokey-o235")}
@@ -515,7 +515,7 @@ def test_every_claude_model_resolves_to_a_claude_plan_route_on_wokey_medians(rep
             continue
         assert route is not None, model_id
         assert route["provider"] == "Anthropic"
-        if model_id == "claude-opus-5-5":
+        if model_id == "claude-opus-5-5":  # departed probe subject retained: its recorded figure is asserted above
             continue
         # Every other Claude model takes the plan's Wokey median as the labelled transfer, and no model carries a SemiAnalysis multiple.
         assert route["evidenceClass"] == "user_assumption" and route["sourceEvidenceId"] == "wokey-2026-12-14" and route["sourceModel"] is None

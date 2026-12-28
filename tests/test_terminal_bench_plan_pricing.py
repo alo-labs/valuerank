@@ -55,6 +55,7 @@ def test_cohort_rows_get_exactly_plans_candidate_multiple_and_route(tb4, scores,
         for item in scores["v3"]["planRows"] if item.get("representative")
     }
     checked = 0
+    zero_cost_cohort = {}
     for row in tb4["rows"]:
         cohort_id = row["cohortModelId"]
         if cohort_id is None:
@@ -76,6 +77,12 @@ def test_cohort_rows_get_exactly_plans_candidate_multiple_and_route(tb4, scores,
                 assert row["plan"]["routeId"] == registry_selected["route"]["id"], row["model"]
                 assert row["plan"]["valueMultiple"] == pytest.approx(plan_routes.comparison_multiple(registry_selected["route"])), row["model"]
             continue
+        # A zero-cost cohort row stays null (plan cost is cost/multiple); its representative exists and would have
+        # priced it at a positive cost. Recorded, then checked against the explicit expectation after the loop.
+        if not row["costUsd"]:
+            assert row["plan"] is None, row["model"]
+            zero_cost_cohort[row["model"]] = (cohort_id, expected["routeId"].split("#")[0], expected["multiple"])
+            continue
         checked += 1
         assert row["plan"] is not None, row["model"]
         assert row["plan"]["modelId"] == cohort_id, row["model"]
@@ -83,6 +90,11 @@ def test_cohort_rows_get_exactly_plans_candidate_multiple_and_route(tb4, scores,
         assert row["plan"]["valueMultiple"] == pytest.approx(expected["multiple"]), row["model"]
         assert row["plan"]["costUsd"] == pytest.approx(row["costUsd"] / expected["multiple"]), row["model"]
     assert checked > 0
+    # Zero-cost cohort rows (data/tb4.json costUsd 0.0): exactly Muse Ember 1.1 (xhigh) at v3.14.0. It has a representative
+    # Plan row (the E372 xhigh assumption route at the 10.92 donor multiple) yet no Plan cost, since 0 / multiple has no
+    # basis; a second such row, or one that gains a cost, fails here instead of being skipped.
+    assert zero_cost_cohort == {
+        "Muse Ember 1.1 (xhigh)": ("muse-ember-1-1-xhigh", "muse-code-power-muse-ember-1-1-xhigh-assumption", pytest.approx(10.92))}
 
 
 def test_non_cohort_rows_with_route_records_are_priced(tb4):
@@ -126,10 +138,13 @@ def test_rows_without_a_route_are_null_and_no_sibling_transfer(tb4):
 
 def test_rows_without_a_positive_cost_stay_null(tb4):
     rows = by_model(tb4)
-    assert rows["Muse Spark 1.3 (xhigh)"]["costUsd"] is None
-    assert rows["Muse Spark 1.3 (xhigh)"]["plan"] is None
+    # v3.14.0 board: Muse Spark 1.3 (xhigh) now carries a positive cost; the zero-cost rows are below.
+    assert rows["Muse Spark 1.3 (xhigh)"]["costUsd"] == 2000.0
     assert rows["Hy4 Flash (none)"]["costUsd"] == 0
     assert rows["Hy4 Flash (none)"]["plan"] is None
+    # The zero-cost rows of the board are exactly these three (Muse Ember 1.1 (xhigh) is a cohort row, the other two are not).
+    zero = {row["model"] for row in tb4["rows"] if not row["costUsd"]}
+    assert zero == {"Muse Ember 1.1 (xhigh)", "Hy4 Flash (none)", "Inkling Small (none)"}
     for row in tb4["rows"]:
         if not row["costUsd"]:
             assert row["plan"] is None, row["model"]
@@ -147,8 +162,8 @@ def test_effort_is_matched_model_first_then_effort(tb4):
 def test_counts_and_plan_frontier(tb4):
     priced = [row for row in tb4["rows"] if (row["costUsd"] or 0) > 0]
     plan_priced = [row for row in priced if row["plan"] is not None]
-    assert tb4["pricedBasisRows"] == len(priced) == 56
-    assert tb4["planPricedRows"] == len(plan_priced) == 25
+    assert tb4["pricedBasisRows"] == len(priced) == 60
+    assert tb4["planPricedRows"] == len(plan_priced) == 27
     # Frontier recomputed independently on plan cost against the resolution rate.
     expected = {
         row["model"] for row in plan_priced
@@ -172,7 +187,7 @@ def test_api_document_and_frontier_count_are_unchanged(tb4, source_rows):
         if row["costUsd"] is not None and row["resolutionRate"] > best:
             best, frontier = row["resolutionRate"], frontier + 1
     assert tb4["frontierCount"] == frontier
-    assert tb4["rowN"] == len(source_rows) == 60
+    assert tb4["rowN"] == len(source_rows) == 63
 
 
 def test_tb4_page_carries_the_priced_document(bundle):

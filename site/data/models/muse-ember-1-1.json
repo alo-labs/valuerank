@@ -1,21 +1,21 @@
 {
   "slug": "muse-ember-1-1",
-  "name": "Muse Ember 1.1",
+  "name": "Muse Ember 1.1 (max)",
   "developer": "Meta",
   "aaUrl": "https://artificialanalysis.ai/models/muse-ember-1-1",
   "aaVariant": "max",
   "selectedPage": "https://artificialanalysis.ai/models/muse-ember-1-1",
   "summary": {
     "rank": {
-      "api": 1,
+      "api": 3,
       "plan": 1
     },
     "overall": {
-      "api": 56.649356653548594,
-      "plan": 60.67284920913637
+      "api": 51.47169037150946,
+      "plan": 57.76042220890889
     },
-    "quality": 52.23432919429329,
-    "qualityRank": 17,
+    "quality": 48.42980023172871,
+    "qualityRank": 11,
     "coverage": {
       "pct": 100.0,
       "costAvailable": true,
@@ -39,10 +39,10 @@
       "unit": "AA score (0-1)",
       "normalized": 29.7312878787879,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -60,7 +60,7 @@
         "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
         "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": "mini-SWE-agent",
       "note": null,
       "grade": "measured"
@@ -70,15 +70,15 @@
       "label": "AutomationBench-AA",
       "category": "Professional work",
       "weightPct": 10.0,
-      "value": 0.7159383396642525,
+      "value": 0.6144358037539388,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": 71.59383396642525,
+      "normalized": 61.44358037539388,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -90,13 +90,13 @@
       "weightPct": 9.375,
       "value": 106.0,
       "decimals": 1,
-      "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": 67.51592356687898,
+      "unit": "bugs fixed (planted plus unplanted; scored as % of the board's best planted plus best unplanted, O163, O170)",
+      "normalized": 49.60224613944783,
       "source": {
         "name": "Bug Hunt Bench published runs",
         "url": "https://bughunt.productcompass.pm/"
       },
-      "observedAt": "2026-12-14",
+      "observedAt": "2026-12-25",
       "evaluatedVariant": "Muse Ember 1.1 (max effort, Muse Code, Meta API) - mean of 5 / Muse Code / Meta API",
       "note": null,
       "grade": "measured"
@@ -111,10 +111,10 @@
       "unit": "combined score (0-100)",
       "normalized": 84.5848,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "VulcanBench (Morgan Linton)",
         "url": "https://vulcanbench.com/leaderboard.html"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": "Muse Ember 1.1 (max) / Muse Code",
       "note": null,
       "grade": "measured"
@@ -129,10 +129,10 @@
       "unit": "AA Omniscience Index (-100 to 100)",
       "normalized": 53.416666666666664,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/omniscience"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -142,15 +142,15 @@
       "label": "GDP.pdf (AA)",
       "category": "Professional work",
       "weightPct": 5.0,
-      "value": 0.274,
+      "value": 0.43,
       "decimals": 3,
       "unit": "share of tasks fully passed (0-1)",
-      "normalized": 27.400000000000002,
+      "normalized": 43.0,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -165,10 +165,10 @@
       "unit": "accuracy (0-1)",
       "normalized": 28.999999999999996,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
@@ -178,47 +178,50 @@
       "label": "Terminal-Bench-Science 0.1",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": 0.271428571428571,
+      "value": 0.29047619047619,
       "decimals": 3,
       "unit": "% resolved (0-1)",
-      "normalized": 27.142857142857103,
+      "normalized": 29.047619047619,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
         "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
     },
     {
-      "key": "critpt",
-      "label": "CritPt v2 (hard subset)",
+      "key": "frontierPhysics",
+      "label": "FrontierPhysics",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": 0.465,
+      "value": 0.0703667393529324,
       "decimals": 3,
       "unit": "score (0-1)",
-      "normalized": 46.5,
+      "normalized": 7.036673935293241,
       "source": {
-        "name": "Artificial Analysis model page (Intelligence Index v5.0.2)",
-        "url": "https://artificialanalysis.ai/evaluations/critpt-v2"
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/frontierphysics"
       },
-      "observedAt": "2026-12-17",
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
       "grade": "measured"
     }
   ],
   "cost": {
-    "apiUsd": 50.21242148658399,
-    "planUsd": 4.598207095841025,
+    "apiUsd": 46.19599763424801,
+    "planUsd": 4.230402713758975,
     "notRanked": null,
     "route": {
       "id": "muse-code-power-muse-ember-1-1-owner-reading",
       "planLabel": "Muse Code Power $50 · Muse Ember 1.1 · owner measurement counted as a concordant report pair (O234)",
       "planFeeUsd": 50,
       "valueMultiple": 11.48,
+      "comparisonMultiple": 10.92,
+      "valueMultipleLower": 10.92,
+      "valueMultipleUpper": 12.05,
       "grade": "estimate",
       "assumptionKind": null,
       "evidenceLabel": "Owner measurement counted as a concordant report pair (O234)",
@@ -234,8 +237,8 @@
       "observed-usage multiple; full utilisation not established"
     ],
     "costScore": {
-      "api": 69.8944390313145,
-      "plan": 85.98840925366561
+      "api": 60.597360790851695,
+      "plan": 85.75228814044944
     },
     "components": [
       {
@@ -259,7 +262,7 @@
       {
         "key": "gdp-pdf",
         "label": "GDP.pdf",
-        "costUsd": 1.27341655,
+        "costUsd": 1.2660847089519998,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -268,7 +271,7 @@
       {
         "key": "automationbench-aa",
         "label": "AutomationBench-AA",
-        "costUsd": 7.764147471583999,
+        "costUsd": 1.3722004798879999,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -277,7 +280,7 @@
       {
         "key": "terminalbench-4-1",
         "label": "Terminal-Bench 4.1 (AA Index run)",
-        "costUsd": 9.183780987527998,
+        "costUsd": 9.321053383207996,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -295,7 +298,7 @@
       {
         "key": "terminal-bench-science",
         "label": "Terminal-Bench-Science",
-        "costUsd": 16.763730704391993,
+        "costUsd": 19.009313289120012,
         "completeness": "confirmed-complete",
         "source": "AA Intelligence Index evaluation cost (cost per task x task count)",
         "agent": null,
@@ -303,7 +306,7 @@
       }
     ],
     "aaCostCaveat": null,
-    "selectionReason": "only remaining eligible route",
+    "selectionReason": "higher identification class",
     "planAmount": {
       "amountKind": "identified target-workload capacity",
       "amountTarget": "target-workload capacity",
@@ -330,6 +333,9 @@
       "planLabel": "Muse Code Power $50 · Muse Ember 1.1 · owner measurement counted as a concordant report pair (O234)",
       "planFeeUsd": 50,
       "valueMultiple": 11.48,
+      "comparisonMultiple": 10.92,
+      "valueMultipleLower": 10.92,
+      "valueMultipleUpper": 12.05,
       "grade": "assumption",
       "assumptionKind": null,
       "evidenceLabel": "Owner measurement counted as a concordant report pair (O234)",
@@ -338,10 +344,31 @@
       "case": "identified",
       "officialDisplayEligible": true,
       "planIntervalEligible": false,
-      "usdPerRun": 4.598207095841025,
+      "usdPerRun": 4.230402713758975,
       "selected": true,
       "planRank": 1,
-      "planValue": 60.67284920913637
+      "planValue": 57.76042220890889
+    },
+    {
+      "id": "opencode-go-muse-ember-1-1-dollar-limit",
+      "planLabel": "OpenCode Go $10 · Muse Ember 1.1 · published dollar limit ($60 a month)",
+      "planFeeUsd": 10,
+      "valueMultiple": 6.0,
+      "comparisonMultiple": 6.0,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Published dollar limit (owner decisions O198 and O203; the plan's terms, read after the release cutoff, not a measurement)",
+      "sourceUrl": "https://opencode.ai/inference/go/v1/models",
+      "sourceDate": "2026-12-26",
+      "case": 2,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 7.6993329390413345,
+      "selected": false,
+      "planRank": null,
+      "planValue": null
     }
   ],
   "scenarios": {
@@ -352,7 +379,7 @@
         "kernel": "primary",
         "targetProfile": "published-record reporting precision",
         "unevaluable": null,
-        "top1": 1.0,
+        "top1": 0.0,
         "top3": 1.0,
         "frontier": 1.0
       },
@@ -361,7 +388,7 @@
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 1.0,
+        "top1": 0.0,
         "top3": 1.0,
         "frontier": 1.0
       },
@@ -370,8 +397,8 @@
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + weight-specification stress",
         "unevaluable": null,
-        "top1": 0.6327,
-        "top3": 0.9563,
+        "top1": 0.4001,
+        "top3": 0.5833,
         "frontier": 1.0
       },
       {
@@ -379,7 +406,7 @@
         "kernel": "endpoint-heavy",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 1.0,
+        "top1": 0.0,
         "top3": 1.0,
         "frontier": 1.0
       },
@@ -388,27 +415,27 @@
         "kernel": "primary",
         "targetProfile": "published-record reporting precision + conventional identification of missing leaves + conventional range sensitivity inside published 95% confidence intervals (no tail model)",
         "unevaluable": null,
-        "top1": 1.0,
+        "top1": 0.0,
         "top3": 1.0,
         "frontier": 1.0
       },
       {
         "stratum": "S1T",
         "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.3728,
-        "top3": 0.753,
-        "frontier": 1.0
+        "top1": 0.1996,
+        "top3": 0.5571,
+        "frontier": 0.764
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.3418,
-        "top3": 0.7293,
-        "frontier": 1.0
+        "top1": 0.1961,
+        "top3": 0.5379,
+        "frontier": 0.7808
       }
     ],
     "plan": [
@@ -460,19 +487,19 @@
       {
         "stratum": "S1T",
         "kernel": "primary",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.9992,
-        "top3": 1.0,
+        "top1": 0.9779,
+        "top3": 0.9996,
         "frontier": 1.0
       },
       {
         "stratum": "S1T",
         "kernel": "recentred",
-        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation) and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
+        "targetProfile": "mixed-target performance dispersion stress, not a common confidence interval for published mean performance (reviewer 101): published-record leaf values redrawn from task-count approximations (binomial leaves from their Jeffreys Beta posterior, O142, with its recentred, clipped alternative, O154, whose realised mean shift is reported; independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion + conventional identification of missing leaves",
         "unevaluable": null,
-        "top1": 0.9987,
-        "top3": 1.0,
+        "top1": 0.9752,
+        "top3": 0.9994,
         "frontier": 1.0
       }
     ]
@@ -490,6 +517,14 @@
       "date": "2026-12-17",
       "rank": {
         "api": 1,
+        "plan": null
+      }
+    },
+    {
+      "version": "v3.14.0",
+      "date": "2026-12-28",
+      "rank": {
+        "api": 3,
         "plan": 1
       }
     }
@@ -510,12 +545,12 @@
       "shown": true,
       "rankingEligible": true,
       "rank": {
-        "api": 1,
+        "api": 3,
         "plan": 1
       },
       "overall": {
-        "api": 56.649356653548594,
-        "plan": 60.67284920913637
+        "api": 51.47169037150946,
+        "plan": 57.76042220890889
       }
     },
     {
@@ -529,8 +564,8 @@
         "plan": 1
       },
       "overall": {
-        "api": 63.848466443700005,
-        "plan": 63.08348841309402
+        "api": 61.3194749330045,
+        "plan": 60.74835095902995
       }
     },
     {

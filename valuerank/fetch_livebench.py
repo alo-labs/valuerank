@@ -53,16 +53,23 @@ COHORT_MAP = {
     # verified exact rows in the pinned release (GPT-6 Astra and GPT-6 Luna at max) left the cohort, so every cohort
     # configuration is unmatched in the pinned legacy release (released after it, or no exact effort row verified).
     **{model_id: None for model_id in (
-        "gpt-6-luna-low", "gpt-6-luna-medium", "claude-haiku-5-5-low", "gpt-6-luna-high", "claude-haiku-5-5-medium",
-        "muse-ember-xhigh", "muse-ember", "gpt-6.1-terra-medium", "gpt-6.2-sol-low", "gpt-6.1-terra-high",
-        "gpt-6.1-sol-medium", "gpt-6.2-sol-medium", "gpt-6.2-sol-high", "gpt-6.2-sol-xhigh", "gpt-6.2-sol",
+        "gpt-6-luna-low", "gpt-6-luna-medium", "gpt-6-luna-high",
+        "gpt-6.1-terra-medium", "gpt-6.2-sol-low", "gpt-6.1-terra-high",
+        "gpt-6.2-sol-medium", "gpt-6.2-sol-high", "gpt-6.2-sol-xhigh", "gpt-6.2-sol",
         "gpt-6.2-astra-high", "gpt-6.2-astra-xhigh", "gpt-6.2-astra", "claude-fable-5-2-xhigh", "claude-fable-5-2",
-        "claude-fable-5-2-high", "gemini-4-neon", "gemini-4-carbon", "gemini-4-neon-high", "claude-opus-5-5",
-        "gpt-6.2-astra-medium", "gemini-4-neon-medium", "gpt-6.1-sol", "gpt-6.1-terra-xhigh", "claude-haiku-5-5",
-        "gpt-6-luna-xhigh",
+        "claude-fable-5-2-high", "gemini-4-neon", "gemini-4-neon-high",
+        "gpt-6.2-astra-medium", "gemini-4-neon-medium", "gpt-6.1-sol", "gpt-6.1-terra-xhigh",
+        # WBS 1.4 prune (2026-12-27 cohort): claude-haiku-5-5, -low, -medium, claude-opus-5-5, gemini-4-carbon,
+        # gpt-6-luna-xhigh, gpt-6.1-sol-medium, muse-ember and muse-ember-xhigh left the cohort and are removed, so the
+        # key set equals aa/cohort.json exactly.
         # E4a (2026-12-17 cohort): no verified exact row in the pinned legacy release for the new configurations.
         "gpt-6.3-astra", "gpt-6.3-astra-medium", "gpt-6.3-astra-high", "gpt-6.3-astra-xhigh", "gpt-6.3-astra-persistent",
         "muse-ember-1-1", "tencent-hy4-flash",
+        # WBS 1.4 (2026-12-27 cohort, PLAN.md): the pinned legacy release (2026_06_25) predates these configurations;
+        # no verified exact row exists there, so each is explicitly unmatched (never a bare-name assignment, O135/O66).
+        "claude-opus-5-6-low", "claude-opus-5-6-medium", "claude-opus-5-6-high", "claude-opus-5-6-xhigh", "claude-opus-5-6",
+        "claude-sonnet-5-6-low", "claude-sonnet-5-6-medium", "claude-sonnet-5-6-high", "claude-sonnet-5-6",
+        "muse-ember-1-1-high", "muse-ember-1-1-xhigh", "gpt-6.3-astra-low",
     )},
 }
 

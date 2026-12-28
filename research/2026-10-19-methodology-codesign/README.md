@@ -27,6 +27,8 @@ Six models (GPT Sol, Claude Sonnet, Kimi, GLM, Grok and a Gemini) reviewed succe
 
 ## Open for the next release
 
+- N1 — Anthropic's holiday promotion ends; standing Claude usage limits resume (2x limits were usable to 2027-01-03). Re-run the Claude 5.6 plan cells for post-promotion readings; until then any 5.6 reading is either O112-excluded or measures doubled limits. Typed record: `{"provider": "Anthropic", "type": "limit", "date": "2027-01-03", "record": {"change": "holiday promotion ends; standing limits resume", "direction": "adverse"}}`.
+
 - AA's chart of 2026-11-12 (Index v5.0.1, 122 models) re-cohorts the ranking and thins the max-effort ranking; see `../2026-11-12-recapture-dry-run/`.
 - A three-stage plan search for Meta, Claude Fable 5.2 plan cells and the Anthropic and OpenAI changes found by the freshness check.
 - Monthly controlled saturation measurements (owner action); the unbuilt O193 path (the API basis migrating alone when Plan references are short).

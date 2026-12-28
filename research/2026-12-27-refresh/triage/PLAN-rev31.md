@@ -1,0 +1,395 @@
+# ValueRank v3.14.0 refresh plan (2026-12-27 AEDT; UTC day 2026-12-26), revision 31
+
+Owner request (Shafqat, 2026-12-26 22:39Z): continue from the handoff and refresh all ValueRank benchmarks, autonomously.
+Base: origin/main 88771952 (v3.13.0 data, methodology 3.11.0, anchors a14, cutoff 2026-12-17T08:32:22Z). Branch: claude/project-thread-tepg88.
+Next ids: O237 onward (owner decisions only; none taken here), E367 onward (this plan uses E367–E376, E378 and E379, plus E377 only if 3e registers a banded record). Runbook: docs/refresh-and-release.md. New methodology version: 3.12.0
+(leaf succession and basket redefinition are methodology changes).
+
+Revision 2 applies the round-1 review: 21 objections, 20 accepted by the Triager (t1-plan, Opus Medium), #5 rejected (facts correct).
+Triage log: triage/r1-objections.md and triage/r1.md.
+Revision 3 applies the Advisor review (a1-plan, Fable Medium, report in triage/a1-advice.md): new leaf key for FrontierPhysics,
+carried stubs score nothing, Orchestrator calls numbered as E (pending owner ratification), LiveBench stays on 20261106 (O211),
+Claude 5.6 routes as separate labelled assumptions after a mandatory four-stage search, and the missing WBS items.
+Revision 4 applies R-loop round 2 (Reviewer r2-plan, Ember Max; Triager t2-plan, Opus Medium; triage/r2-objections.md, triage/r2.md):
+11 of 12 accepted (Critical 1, High 1, Medium 6, Low 3), #2 rejected as resolved in rev 3. Changes: a15 refreeze inside the cutoff build
+with scenarios and per-ranking dual runs; carried-entry merge mechanism; per-file builder/clock substeps; AA version strings; searchLog
+entries and route tests; 26 new manifest rows; runbook preflight; canonical cost-chart legend; deadline instant and VALUERANK_NOW pin
+rule; E369 narrowed; CSV rows per run.
+Revision 31 applies A-loop round 5 (Advisor a6-plan, Fable Medium, triage/a6-advice.md; Triager ta6-plan, Opus Medium, triage/ta6.md: 3/3 accepted, Medium 1, Low 2, #2 #3 narrowed; not clean): new 6a (spec draft r249 carrying E367–E370 and E379, red test on the latest draft body, r249 under the O209 review, render and check in the 7.2a rehearsal); 6b (generated O127 sentence beside the report-cell table, red test); 7.2c rehearsal-day re-read of the v5 page dating the note and the AGENTS.md clause; 7.2a records the passing-cell count; acceptance criterion for r249; housekeeping 8 records PR #7 in the decision list, not on a card (coordinator relay). The Medium change goes back through the R-loop for the changed parts, then the A-loop continues on the whole plan.
+
+Revision 30 applies R-loop round 25 (Reviewer r25-plan, Ember Max; Triager t25-plan, Opus Medium, triage/t25.md: Low 1/1 accepted, narrowed; the second consecutive clean round, closing the R-loop re-entry): E379 says E194 stops the build from the first allowed day and O81 raises by the planned build day.
+
+Revision 29 applies R-loop round 24 (Reviewer r24-plan, Ember Max; Triager t24-plan, Opus Medium, triage/t24.md: Low 4/5 accepted, #2 #3 narrowed, #5 rejected; a clean round): title and id range name E379; E379's alternative is restated under O224 (removal, since unstamped routes stop the build); the O81 red test names its cells input; 1.2b records the cohort sha256.
+
+Revision 28 applies A-loop round 4 (Advisor a5-plan, Fable Medium; Triager ta5-plan, Opus Medium, triage/ta5.md: 4/4 accepted, two narrowed; Medium 1, Low 3): E379 stamps `admittedOn` on the three report-pair routes under O127 (red tests first) and the soft-expiry crossing dates are corrected to the `partitionStage` ages; 3a reuses the existing aa/cohort.json with a hash check; the decision list offers the owner VulcanBench v4 runs on request; the Haiku 5.5 queries are kept on purpose. The changed parts go back through the R-loop.
+
+Revision 27 applies R-loop round 23 (Reviewer r23-plan, Ember Max; Triager t23-plan, Opus Medium, triage/t23.md: 4/4 accepted at Low, two narrowed; clean round; with round 22 the R-loop re-entry ends after two consecutive clean rounds): E378 names its template route and per-model fields; the DeepSeek 1017 route's published status is pinned; the separate Anthropic entry option is specified field for field; the Muse Code Power comparison multiple is 11.48 for max and 10.92 for the E372 clones.
+Revision 26 applies R-loop round 22 (Reviewer r22-plan, Ember Max; Triager t22-plan, Opus Medium, triage/t22.md: 1/1 accepted, Low; clean round): the acceptance line's Go-limit check excepts the superseded DeepSeek 1017 route (E375).
+Revision 25 applies R-loop round 21 (Reviewer r21-plan, Ember Max; Triager t21-plan, Opus Medium, triage/t21.md: 4/4 accepted, three narrowed; Medium 1, Low 3): WBS 4.3 enumerates every E375/E378 write and owns their tests, E378 routes built field for field incl. `planPriceUsd: 10`, DeepSeek 1017 excluded from the re-capture list and the API-equality map (no 1214-to-1017 transfer, O8), WBS 6 names E378, and the Fable 5.2/Haiku 5.5 queries are logged in a dated Anthropic entry written by 4.3.
+Revision 24 applies A-loop round 3 (Advisor a4-plan, Fable Medium, triage/a4-advice.md; Triager ta4-plan, Opus Medium, triage/ta4.md):
+7 of 7 accepted (Medium 3, Low 4). Changes: OpenCode Go limits cited from the archived API JSON, Kimi K3.1 Pro Go route corrected to
+$60 / 6.0, a limit-equals-API test, DeepSeek snapshot disposition, confirmed Go routes re-captured (E375); Muse Ember 1.1 Go routes (E378);
+Anthropic staged search extended to Fable 5.2 and Haiku 5.5 Claude-plan cells; degraded-search disclosure; dated VulcanBench v5 clause;
+target build day and go/no-go day.
+
+## What changed at the source (facts captured 2026-12-26/27)
+
+- AA Intelligence Index is **v5.1.1** (methodology page, saved): FrontierPhysics (54 tasks, ×3 repeats, Index weight 10%) replaces CritPt v2
+  hard subset; AutomationBench-AA v1.5 counts **100** tasks (was 657). Other seven evaluations unchanged. Recomputing each current page's
+  published total as Σ weightedCostPerTask ÷ weight × tasks reconciles all 36 current pages (worst 8.7e-4 < 1e-3).
+- AA renamed page fields: `frontierCode20`→`frontiercode20`, `frontierCode`→`frontiercode` (values identical), and
+  `automationBenchPartialScore`→`automationbenchPartialScore` (the rename coincides with v1.5: values changed).
+- Chart (108 circles, read 22:54:29Z): frontier 17, near 11; Claude Opus 5.6 (5 efforts) and Sonnet 5.6 (4) entered; Muse Ember 1.1
+  high/xhigh entered. 13 configurations left the frontier/near gap and are retained once under O145.
+- GPT-6.2 Astra (4 efforts) and GPT-6.1 Sol pages are stubs (no Index cost; Sol deprecated) and are not plotted (checked against all 108
+  chart tooltips). cohort-diff.md shows their previous-chart (2026-12-17) values; its column header says so.
+- Cost charts lag: FrontierCode 1.1 chart has no Opus/Sonnet 5.6 rows; ITBench-AA has no cohort rows. Coding Agent Index: 107 rows,
+  26 new row ids, 1 relabelled, 0 vanished (aa/manifest-proposal.json; 30 exact registrations).
+- Non-AA boards (all re-read 2026-12-26, hashes in third-party/capture-manifest.json): LiveBench latest release 20261216 (not taken; E373); Terminal-Bench 4.1
+  board updated 2026-12-22T16:34Z; VulcanBench v4 updated 2026-12-15 (v5 absent); Argo v1.4.3 2026-12-22; Bug Hunt meta 2026-12-25,
+  HEAD f74fd0b; AI Coding Daily dated December 26th 2026 (87 rows, re-scored, columns reordered).
+
+## Cutoff and anchors
+
+- Cutoff = the instant `npm run build:scores` stamps (never set VALUERANK_NOW). O60 needs every board's last update before the cutoff's
+  day, and AI Coding Daily updated 2026-12-26, so the build runs on or after 2026-12-27 UTC. The binding age rule is the inventory gate (`aa_reconciliation.py`: now − observedAt
+  ≤ 7 days, inventory observedAt 2026-12-26T22:54:29Z), so the cutoff build runs by **2027-01-02T22:54Z**; after that every AA source is
+  re-captured. Target build day: **2026-12-31 UTC** (lifecycle flags: after 4.3's E379 stamp the report pairs age on `partitionStage`, plan_routes.py:711: Google AI Pro Gemini 4 Neon is
+  possibly-superseded from 12-27 and GPT-6.2 Sol and GPT-6.2 Astra from 12-28; nothing changes from 12-28 to 01-02, so the build day inside that span does not change the flags); the 7.2a rehearsal runs the day before the build day; go/no-go on **2027-01-01 12:00Z** at the latest: if the build has not run
+  by then, it runs on 2027-01-01 or 2027-01-02 before the bound, or, if WBS 1-6 cannot finish by 2027-01-02T22:54Z, every AA source is re-captured and the plan's dates move. Any AA read after the stamp moves the cutoff, re-captures every AA source and re-freezes. The cutoff build runs unpinned;
+  every rebuild after it (freeze reruns, scenarios, verify) pins `VALUERANK_NOW` to `ranking_summary.json` observedAt (the 2026-12-17
+  regen.sh pattern).
+- O59: every non-AA capture is at most 30 days before the cutoff (all are 2026-12-26 except Cognition's FrontierCode 2.0 `data.json`, captured 2026-12-03, which WBS 3d re-captures before the build: a dated new capture, since `check_source_clocks` judges O59 on `capturedOn` alone, value_v3.py:966-981).
+- Anchors: freeze **a15** at the new cutoff (O65: AA re-captured after the 2026-12-17 cutoff; workload redefined by E367/E368; reference rows left or lost cost); unconditional. Mechanism (2026-12-17 precedent e4c/refreeze.py + regen.sh): copy the three a14 files
+  (`v3_frozen.json`, `v3_frozen_common.json`, `v3_frozen_aicd.json`) to research/2026-12-27-refresh/previous-anchors/, bump
+  `ANCHOR_POLICY` 14→15, freeze each ranking inside the cutoff build before tracks are built, then the O12/O120 dual run per ranking
+  against a14, the old-to-new bar bridge, and `value_v3 scenarios` regenerated pinned to the stamp. Own high-tier task (WBS 7.2).
+
+## Decisions (Orchestrator under the owner's 2026-12-26 delegation; editor ids, each marked "pending owner ratification")
+
+| id | decision | why |
+|---|---|---|
+| E367 | FrontierPhysics succeeds CritPt v2 (hard) at its weight (3.33 in every ranking) under a **new leaf key `frontierPhysics`** read only from AA's `frontierphysics` field. No fallback to any CritPt field (`critptAgenticHard` stays in aa_metrics as raw, unscored, as O220 did for GDPval-AA). Basket residual: 54 tasks, Index weight 0.10. Partial-credit leaf (not in SOLVED_FRACTION_LEAVES); sampling n=54 labelled an approximation. A zero score (GPT-6 Luna low) counts. | O136 used a new key when the benchmark changed (`tbScience`); CritPt v2 is still on 34 pages, so a shared key risks a cross-benchmark read; FrontierPhysics covers all 36 current pages, keeping CritPt would unrank Ember high/xhigh (O36). Real fork: flagged for ratification; a CritPt-kept comparison is cheap with separate keys. |
+| E368 | AutomationBench-AA v1.5 replaces v1.x: 100 tasks, score read only from `automationbenchPartialScore`; the old field never fills the leaf. Confirm on AA's evaluation page that the score (not only the cost) is over 100 tasks. Disclose: sampling SD about 2.6× wider (13⅓% of quality), continuing rows moved −0.104 to +0.099. | AA publishes only v1.5; O8; no transfer across versions |
+| E369 | FrontierCode 2.0 field rename only: readers of `frontierCode20` take `frontiercode20` first, the old spelling as fallback (values identical, checked on every page). The bare `frontiercode` field (FrontierCode 1.x; on 9 pages, values differ from 2.0) is not read. Not applied to any other leaf. | old captures stay readable |
+| E370 | GPT-6.2 Astra ×4 and GPT-6.1 Sol (stub pages, unplotted) retained once under O145 and listed with **no AA-sourced leaf or cost**; each takes Cognition's FrontierCode 2.0 score (the `v2_0Map` of the WBS 3d re-capture; on the 2026-12-03 capture 44.19, 44.12, 43.56, 42.20, 39.65, recomputed from the new capture, never hard-coded) as a registered O153 supplement entry written in WBS 3d, which also enters its O41 indicative quality, so check_cognition_fills (value_v3.py:2439-2446, run over ranked and listed rows at :3197-3198) passes; with no cost they stay listed: no 2026-12-17 value enters any score or indicative value (pages 9.7 days older than the chart, beyond the 7-day one-state rule). Removed from a15 anchor references (API and the `gpt-6.1-sol@chatgpt-pro-500` Plan reference); O38 searches logged. | O145, E282 precedent; one-state rule |
+| E371 | Claude Opus 5.6 and Sonnet 5.6 Plan routes: after the mandatory four-stage search (O164/O222), any cell no admitted report covers takes the O235 Wokey medians as **separate labelled assumption routes** (not added to `claude-*-wokey-o235`, which is Opus 5.5 only and graded "reports"), modelled field for field on `claude-max5x-claude-fable-5-1-common-wokey-assumption` (`valueMultipleKind: user_assumption`, `donorRouteId` naming the O235 route, `sourceEvidenceClass: owner_admitted_gateway_median`), so plan_routes.evidence_grade (:155-160) grades them `assumption`: one route per configuration id in aa_mapping (5 Opus 5.6 ids, 4 Sonnet 5.6 ids, each set including the unsuffixed max id) on each of Pro, Max 5x and Max 20x (27 routes); tests assert grade `assumption` and full id coverage. Before that, check for a limit or price announcement at the 5.6 launch (O77/O83) and confirm Pro availability (O217 precedent). | O235, O40/O217 transfer; build stops on an uncovered cell |
+| E372 | Muse Ember 1.1 high/xhigh each take a separate labelled `user_assumption` route on Muse Code Power with `donorRouteId` = `muse-code-power-muse-ember-1-1-owner-reading` (the O234 owner reading) and no `sameModelAcrossEfforts`: the same-model branch is unbuildable because that donor is `owner_measurement`, not in `CONTROLLED_KINDS` (plan_routes.py:41, rejected at :401-402). Fields, one route per configuration (O45): `modelIds` `["muse-ember-1-1-high"]` and `["muse-ember-1-1-xhigh"]` respectively; `valueMultipleKind: user_assumption`; `evidenceClass: user_assumption` (as on the Claude assumption routes; no code branches on it beyond publication.py:73, so grades and multiples are unchanged) and `sourceEvidenceClass: owner_measurement`, with `numeratorKind`, `allocationRegime` and `sourceEvidenceId` as on the donor (never the Claude routes' `owner_admitted_gateway_median`); plan, fee, `valueMultiple: 10.92` and `apiEquivalentUsd: 546` (the donor's comparison multiple, its lower bound, plan_routes.py:802-805: these routes are never rebased, :683-685, so the clones are never cheaper than the donor row; the test asserts both), a caution naming the donor (it may cite the 11.48 midpoint) and that allowances may differ by effort, in `assumptionScope` and `notes`; each clone's own `planLabel` naming plan, fee, model with effort (high / xhigh), "labelled assumption" and the donor id, as on `claude-max5x-claude-fable-5-1-common-wokey-assumption` (test: neither contains "owner measurement" or "report pair"; `publication.plan_evidence_label` returns "Provisional assumption" for both; each clone's `notes` are its own assumption-framed text, never the donor's, and contain neither "not an owner assumption" nor "counts as an admitted concordant report pair"); every remaining donor field copied (`validFrom`, `checkedOn`, `sourcePublicationDate`, `sourceUrl`, `confidence`, `provisional`) except `measurementCapacityStatus` (the donor's own measurement) and no route-level `asOf` (only the registry-level one is read, value_v3.py:1124); and none of the donor's report-pair identity fields (no `ownerMeasurementReportPair`, `independentReports`, `measurementWindow`, `identification` or `valueMultipleLower`/`Upper`: one assumed multiple). The grade test covers both `plan_routes.evidence_grade` and `site.evidence.route_grade` (evidence.py:35 grades any `ownerMeasurementReportPair` route "estimate"), each returning "assumption". A test asserts both routes grade as assumption, never measured (plan_routes.evidence_grade :155), and that check_same_model_routes is not engaged. WBS 4.0 records whether Meta now documents the meter denomination as a dated, archived note only. Everyday, High and Maximum have no Ember route. | O87, O88, O126, O234 |
+| E373 | LiveBench stays on release 20261106 (O211), re-read in full for in-place edits (O68); 20261216 is not taken. Moving is an owner choice; while the owner is away it is decided on the recommendation (stay) and recorded, with choice, reason and alternative, in the WBS 6 decision list. | O211 |
+| E374 | Cutoff disclosure: the build:scores stamp, run between 2026-12-27 and 2027-01-02 UTC; AI Coding Daily (dated 2026-12-26) then passes O60; any AA read after the stamp moves the cutoff (O65). Basket admission and O17 subset scoring are the build's existing rules (O15/O57/O17 for admitted components only); the per-ranking admission result is published, no new rule. | runbook; O60; E217; O65 |
+| E375 | O167 freshness scope: the dated all-provider freshness check's `changesFound` is a list of dicts `{provider, type, date, record}` (check_freshness reads `change["provider"]`, value_v3.py:842) listing every limit, price, metering, credit and reset change found (O167's "limit, price and metering changes"; credit O111, reset O156), on any provider's plans, whether or not a cohort route sits on them. Found in the 2026-12-26 check: Anthropic (holiday promotion, benign limit; banked reset), Kimi (weekly quota removed on all plans, limit, undated, observed 2026-12-26; O84 splits every Kimi plan) and OpenCode Go (Gemini 4 Argon allowance $30→$15, limit, undated). Kimi and OpenCode Go each get a typed `limit` change record (`date` = the first-seen day 2026-12-26 where the provider gives none, E365 style; `direction: benign` for Kimi (weekly quota removed, 5-hour window and price unchanged, plan/freshness/README.md:36; still splits every Kimi plan, O84) and `direction: adverse` for OpenCode Go, O196; record `provider` the routes' provider: `"Kimi"`; `"OpenCode"` with `plans: ["OpenCode Go"]`, `modelIds: ["gemini-4-argon"]`, since only Argon's limit changed and applies(), plan_admission.py:214-223, narrows only by `modelIds`; the Kimi record stays all-plans, O84), and the existing route `opencode-go-gemini-4-argon-dollar-limit` is updated to `monthlyLimitUsd: 15`, `apiEquivalentUsd: 15`, `valueMultiple: 1.5`, `planLabel` at $15, `notes` rewritten to derive 1.5 from $15, `sourcePublicationDate` and `checkedOn` 2026-12-26, the expired "50% off through 2026-11-30" clause dropped from `openCodePrices` (`sourceUrls` unchanged), and no `changeDetectedOn` or `blockingChangeOn` (re-captured at the new limit), `capturedOn` 2026-12-26 (the evidence clock for `provider_dollar_limit`, plan_routes.py:199/246; `checkedOn` never restarts it) and `sourceReference`/`sourceUrl` at plan/freshness archive/opencode-go-v1-models.json (the `go` limit, `gemini-4-argon` go 15; full sha256 9dc48a5eecb8b390812eeb168187479278c040de25feb2f22d3025a8fbc810cd, MANIFEST.tsv:12), the docs page archive/opencode-go-docs.html (MANIFEST.tsv:10) kept in `sourceUrls` for the fee and terms only, since it carries no Argon dollar figure (O198 recomputes the multiple from the stored limit, value_v3.py:1153, so a stale $30 would publish silently). The same archived API read shows `kimi-k3.1-pro` at go 60 (a change logged in the 2026-11-26 README, Finding 1, row 27, never applied): `opencode-go-kimi-k3-1-pro-dollar-limit` is updated the same way to `monthlyLimitUsd: 60`, `apiEquivalentUsd: 60`, `valueMultiple: 6.0`, `planLabel` at $60, `notes` deriving 6.0 from $60, `capturedOn`/`checkedOn`/`sourcePublicationDate` 2026-12-26, source the API JSON as for Argon, with a second typed OpenCode `limit` record (`provider: "OpenCode"`, `plans: ["OpenCode Go"]`, `modelIds: ["kimi-k3-1-pro"]`, `direction: benign`, `date` 2026-12-26, first-seen) in `changesFound` and `partitionSplits`. DeepSeek: the API now lists the 2026-12-14 snapshot at the same $100 limit; `opencode-go-deepseek-v4-1-flash-1017-dollar-limit` is kept at `capturedOn` 2026-11-11 (not re-captured: the archive has no 1017 row, and 1214 evidence is never transferred to 1017, O8) with a `notes` line saying OpenCode now lists the 1214 snapshot and the 1017 route is superseded; it publishes `expiry_status` "possibly-superseded" (older than `SOFT_EXPIRY_DAYS`, plan_routes.py:230; asserted in 4.3) (disposition in the decision list; alternative: retire the route; both DeepSeek snapshots are outside the cohort, so no ranked value moves). Every other `provider_dollar_limit` route whose limit the archived API read confirms unchanged (Haiku 5.5 ×5, GPT-6 Luna ×5, MiMo-V2.6-Pro) is re-captured: `capturedOn` and `checkedOn` 2026-12-26 and the API JSON added to its sources, so no confirmed route is published as possibly superseded. Each also gets a staged search entry, flagged `singleProvider: true` (else all_provider(), value_v3.py:793-797, counts it as an all-provider search and moves `searchCutoff`), dated on or after the check, whose `providers` list contains the `changesFound` provider string exactly (the `changesFound` entries use `provider: "Anthropic"`, `"Kimi"` and `"OpenCode Go (O198)"`: labels for the search check, separate from the change records' `provider` (`"OpenCode"` for OpenCode Go) that applies() reads; the staged entries carry `providers: ["Anthropic"]`, `["Kimi"]`, `["OpenCode Go (O198)"]`) (the 4.1 Claude 5.6 entry names "Anthropic"; 4.1 adds staged Kimi and OpenCode Go searches naming "Kimi" and "OpenCode Go (O198)", the strings past entries use), so check_freshness (:843-848) passes and O167's owed search is done. The 2026-12-21 Claude limit record splits the report partition (O83) but the O235 Wokey routes stand: they are owner-admitted `owner_admitted_gateway_median` evidence, not `plan_reports` cells, and their standing-limit figure is conservative during a benign temporary promotion; the routes resting on those medians gain a one-line caution in `notes` saying so: defined by rule, not by list: the three `claude-*-wokey-o235` routes plus every route whose `donorRouteId` names one of them (on the 2026-12-27 registry, 50 existing routes, all `sourceEvidenceClass: owner_admitted_gateway_median`: the two Fable `*-wokey-assumption` routes and 48 `*-opus55-assumption` routes, plus the E371 routes created, at most 27: 53 today, 80 if all 27 are created); the nine `*-opus55-assumption` routes marked `controlled_account_workload_projection` and every SemiAnalysis-backed route are controlled measurements and get no such caution (applied and tested in 4.3). Availability-only changes (Google Gemini Helium 2026-12-18, Anthropic 5.6 availability 2026-12-21) are typed O105 records recorded in the check's notes, not in `changesFound`. Providers the check could not reach (Xiaomi, Z.AI: JS shells) are retried in 4.2 through the built-in browser; any still unreached is named in the check's notes with the attempt instants. Tests: check_freshness passes with this log; fails if the only Anthropic, Kimi or OpenCode Go staged entry predates the check; a `changesFound` given as a string fails with a `ValueError` from a new list-of-dicts guard in check_freshness (owned by 4.3) rather than a TypeError; `searchCutoff` still equals the freshness check's `searchedOn` with the single-provider entries present; the Argon route publishes multiple 1.5 with no "$30", 3x/3.0 derivation or "2026-11-30" text in any string field of the route, `expiry_status` "fresh" and `label_denied` false; no OpenCode Go route other than the Argon and Kimi K3.1 Pro routes is flagged by the two OpenCode records; every `provider_dollar_limit` route's `monthlyLimitUsd` equals the archived API `go` value for its model (opencode-go-v1-models.json, matched through an explicit route-to-API-id map in the test: every effort of a model maps to its base API id, e.g. `claude-haiku-5-5-high` → `claude-haiku-5-5`, `kimi-k3-1-pro` → `kimi-k3.1-pro`; the superseded `opencode-go-deepseek-v4-1-flash-1017-dollar-limit` is excluded from the test by name, and any other route missing from the map or whose API id the archive does not list fails); the Kimi K3.1 Pro route publishes 6.0 with no "$15" or 1.5 derivation; every re-captured Go route has `capturedOn` 2026-12-26 and `expiry_status` "fresh"; and check_freshness fails when the separate Kimi or OpenCode Go staged entry is removed. | O167, O84, O105, O111, O156, O198 |
+| E376 | AI Coding Daily "Bug Fixing Test" is, subject to the WBS 1.5 evidence check, the renamed Bug Finding project and stays excluded (O236); the archived artifact proving project identity (not header name or column position alone) is named here once 1.5 archives it, and if it shows a different project nothing is applied and the question waits for the owner's return; columns bind by header text (WBS 1.5). | O236 |
+| E378 | Muse Ember 1.1 on OpenCode Go (O198/O203 pattern): the archived API read lists `muse-ember-1.1` at go 60 with `limited_regions: true`; three `provider_dollar_limit` routes (`opencode-go-muse-ember-1-1{,-high,-xhigh}-dollar-limit`, one per cohort effort, `modelIds` the exact cohort id) built field for field from the template `opencode-go-kimi-k3-1-pro-dollar-limit` as updated under E375 (structural fields such as `provider: "OpenCode"`, `evidenceClass: "provider_dollar_limit"`, `valueMultipleKind`, `numeratorKind`, `assumptionScope`, `valuationBasis`, cap shares copied; per-model fields set fresh: `openCodePrices` from the archived `muse-ember-1.1` cost block ($0.07 / $0.35 / $0.002 cache read), `aaListPrices` from the WBS 3 AA capture for Muse Ember 1.1 (never from the template, O8), `sourceReference`/`sourceUrl`/`sourceUrls` as for the Argon route under E375, `validFrom` 2026-12-26, `notes` rewritten for Muse; `plan: "OpenCode Go"`, `planPriceUsd: 10`, `monthlyLimitUsd: 60`, `apiEquivalentUsd: 60`, `valueMultiple: 6.0`, `capturedOn`/`checkedOn`/`sourcePublicationDate` 2026-12-26, `planLabel` at $60, source the API JSON; `planPriceUsd` is required by the O198 recompute, value_v3.py:1153), with a `notes` caveat quoting the docs' region limit (archive/opencode-go-docs.md, "Availability is limited to regions permitted by Meta's Geographic Use Policy"). Route-selection tests: Muse Code Power (11.48 for max; E372 clones at 10.92 for high/xhigh, the donor's lower bound, plan_routes.py:803) still wins; the Go routes appear as disclosed alternatives. Alternative: no Go routes, with the reason recorded (they cannot win). Pending owner ratification. | O198, O203 |
+| E379 | Report-pair admission stamp (O127): `chatgpt-plus-gpt-6.2-sol-user-reports`, `chatgpt-plus-gpt-6.2-astra-user-reports` and `google-ai-pro-gemini-4-neon-user-reports` rest on seven reports dated 2026-11-25 to 11-30, admitted at v3.7.0 (commit 1e2ad7f5, O223) but carrying no `admittedOn`, so from the first allowed build day (window ending 2026-12-27) `check_report_window` (plan_routes.py:326-331, E194) stops the build, and `check_routes` (plan_admission.py:516-523, O81) also raises by the planned build day. 4.3 writes `admittedOn: "2026-12-03"` on each of the seven `independentReports` items; it records an existing admission, so the multiples stay 11.72, 8.19 and 27.93. Alternative: remove the three routes (left unstamped they stop the build, E194/O81); GPT-6.2 Sol and Astra rows then fall back to their common-gpt-assumption routes, and Gemini 4 Neon configurations have no Plan row and stay ranked on the API basis (O224). Pending owner ratification. | O127, O223 |
+
+Owner-facing flags (in the final report, not holds): VulcanBench v4 is archived and has no Opus 5.6, Sonnet 5.6 or GPT-6.3 Astra low row,
+so those frontier rows are listed not ranked (O38) and the O166 coverage-drop flag will fire. No owner cards while the owner is away
+(coordinator relay 2026-12-27T01:49Z, under the owner's autonomy delegation): each of these is decided on the recommendation and written,
+with choice, reason and alternative, into the decision list for the owner's return (WBS 6): VulcanBench stays on v4 (the move to v5 stays
+the owner's, AGENTS.md:19; staying is the status quo), E367, E373, and E372 (alternative: the O235 pattern, extending the donor's `modelIds`
+at grade "reports"; E372 stays the default).
+The Anthropic holiday promotion is a benign temporary limit change; the O235 Wokey routes stand through it (E375) with a one-line caution.
+
+## Runbook §1 checklist (dated; standard command or research substitute, with evidence)
+
+| step | status | command / substitute | evidence |
+|---|---|---|---|
+| preflight (runbook prerequisites) | to do | clean worktree at base 88771952 on the working branch; `.venv` pip installs; `npx playwright install chromium`; full base `npm run verify` in a Claude cloud session (Testing rule) | log in notes/ |
+| AA chart capture | done 2026-12-26 22:54Z | built-in browser + aa/chart-capture.json | 108 hovers, path |
+| frontier roster | done | `python3 -m valuerank.frontier` | aa/frontier-output.txt |
+| roster onboarding (aa_mapping, matchers) | to do | WBS 1.4 | tests |
+| build:aa (pages) | done as substitute | aa/capture_pages.py → aa-pages.json (41 entries, 5 stubs) | file + hashes |
+| capture:basket | done as substitute | aa/capture_cost_charts_all.js, coding_agents_capture.json; canonical scripts/capture-aa-cost-charts.js extended to record the legend and notes verbatim (replacing hardcoded `DECLINED_NOTE`), with a test (WBS 2.4) | files |
+| capture:deepswe | n/a | DeepSWE withdrawn (O49) | — |
+| refresh:external | done as substitute | third-party/ captures (LiveBench, tbench 4.1) | capture-manifest.json |
+| 7-day inventory gate | to do | aa_reconciliation_inventory.json dated 2026-12-26 | reconcile:aa |
+| O64 manifest | to do | classify and register all 26 new row ids + 1 relabelled (closed world over 107 rows) | manifest diff |
+| O100/O103 notes | to do | footnote register incl. page/CAI/cost-chart notes | register diff |
+| hand-curated files | to do | per WBS 3's builder table (one builder, capture input and clock field per file) plus aa_mapping, aa_reconciliation_inventory, provider_claims, plan_cost_routes (WBS 4.3), plan_allowance_measurements (if changed) | git diff + builder second run byte-identical |
+
+## WBS (tier per item; tiers: low = local explicit edit, medium = connected/investigative, high = consequential or rule-heavy)
+
+1. **Pipeline adaptation (high)** — TDD, red first, in valuerank/:
+   1.1 Precondition: a dated note aa/automationbench-v1.5.md quoting AA's AutomationBench evaluation page that the benchmark (score and cost) covers 100 tasks, page archived with SHA-256; without it E368 is not applied. basket.py: automationbench-aa 657→100; critpt-v2-hard 40 → frontierphysics 54 / 0.10 (new key); red = a 2026-12-27 page fixture fails
+       reconciliation. (medium)
+   1.2 Field readers, named by symbol (every reader of `frontierCode20` and `automationBenchPartialScore` in build_aa_metrics, value_v3,
+       cost_diagnostics, quality, emit_docs, viewmodel; found by grep, not line number): FrontierCode 2.0 new-then-old (E369; bare
+       `frontiercode` not read); AutomationBench new only, with a red test that an old-only page is missing. (high)
+   1.2b After 1.2, fix the build_inputs.py leaf readers (old names `frontierCode20`/`automationBenchPartialScore` at :257-262), drop the
+       dead CritPt v2 entry from `leaves_cfg` (:261-264; E367 keeps `critptAgenticHard` raw and unscored, FrontierPhysics is already listed),
+       take the header capture date (:270-271) from aa-pages.json `capturedAt` instead of a literal (`CLEAN_DATE` :23 changes only if the
+       footnote register is reviewed again), and regenerate its outputs aa/aa-leaves.json (:308) and aa/missing-aa-leaves.md (written at :309; the 2026-12-27 copy was read with the old
+       field names and is wrong, e.g. Ember high listed missing FrontierCode 2.0 and AutomationBench-AA); a check asserts no page is
+       reported missing a field it carries, and aa/cohort.json (no leaf fields; regenerating it would refetch AA, a second AA state
+       against O65) stays byte-identical (sha256 ce013b3cdbefe2ca8d6703948bb371e30fcb28f4f7160e240fe592c430e47002, recorded 2026-12-27). build_inputs.py runs only before 2.2's apply_aa.py applies (after it, the data manifest it reads as
+       "previous" at :183 already holds the new rows and manifest-proposal.json would show 0 new): a pre-flight guard at the top of `main()`,
+       before any write, loads data/aa/coding_agents_manifest.json and coding_agents_capture.json, counts in memory the capture ids missing
+       from the data manifest, and exits non-zero with nothing written if the count is 0 (it checks the data manifest, not the proposal
+       file on disk). (low)
+   1.2a AA version strings: every "Index v5.0"/"v5.0.2" label (build_aa_metrics benchmarkVersion, provider-claim exact-version gate and
+       note; capture_aa.py; viewmodel `AA_SOURCE`) set to v5.1.1 consistently with test literals; the claim gate compares against v5.1.1
+       (a claim citing v5.0 is no longer exact-version); aa_reconciliation inventory-vs-metrics version check passes; every data/provider_claims.json
+       entry is re-checked against the v5.1.1 gate (build_aa_metrics.py:361) and either updated with source and date or recorded "no
+       change" in the WBS 1 notes (this owns the §1 provider_claims row). (medium)
+   1.3 FrontierPhysics leaf under new key `frontierPhysics`, every surface (about 22 refs in 9 modules, 21 in 6 test files):
+       build_aa_metrics (:38/:310; `critptAgenticHard` kept raw, unscored), value_v3 mapping and residual (:64/:79/:2164), basket
+       (:37/:44), quality labels/source/weights, build_scores (:274/:1061), emit_docs, publication/viewmodel URLs (:99), cost_diagnostics
+       (:36/:61/:72; not a solved-fraction leaf), SAMPLING_TASKS n=54 (approximation); red tests: CritPt-only page leaves the leaf
+       missing; GPT-6 Luna low scores exactly 0. (high)
+   1.4 Onboarding: Claude Opus 5.6 (5 efforts), Sonnet 5.6 (4), Muse Ember 1.1 high/xhigh, GPT-6.3 Astra low in aa_mapping, matchers,
+       provider map, LiveBench/AI Coding Daily/Argo/Vulcan/tbench alias lists; one matching test per configuration. `persistent` already
+       handled (E4a). Any bare-name effort assignment needs a research record and an id (O135/O66). (high: identity errors propagate to every leaf)
+   1.5 AI Coding Daily column reorder (Laravel, React-TS, Python, Improve-Speed, Bug Fixing, Edge-case): parse_aicd.py binds columns
+       by `<thead>` header text, not position, with a red test that fails on an unknown or missing header and a value-level test on two
+       or more rows against the capture's `rawCells`; an E-decision (E376) records, with the board's own evidence (archived), that
+       "Bug Fixing Test" is the renamed Bug Finding project and stays excluded under O236; if the evidence shows a different project,
+       the change is not applied and the question goes into the decision list for the owner's return (changing the 80-point composition alters O236; no card while the owner is away). (high)
+   1.6 Development runs: targeted pytest on Mac (light). Final gate in WBS 7.
+2. **AA inputs (high: carried pages are where cross-version contamination can occur)** —
+   2.1 merge: each of the 5 `error` entries in aa-pages.json is replaced, **in the file on disk before apply_aa.py runs** (apply_aa.py:28
+       copies aa-pages.json verbatim; build_inputs.py merges only in memory), by research/2026-12-27-refresh/aa/write_carried_stubs.py
+       (idempotent: a second run is byte-identical), with a stub of exactly this shape:
+       `{"id", "url", "requestedName" (optional, from data/aa_mapping `displayName`, matching every other page's shape), "carried": true, "capture": {"observedAt": "2026-12-17T…"}, "model": {"slug": <aaSlug>, "effort": {"slug": <aaVariant>}, "notes": []}}`
+       where `<aaSlug>`/`<aaVariant>` are the configuration's data/aa_mapping values and the script asserts `<aaSlug>` equals the Dec-17
+       page's `model.slug` (the pages dict is keyed by `model.slug`, value_v3.py:296/:1094; ids such as `gpt-6.2-astra-xhigh` differ from
+       slugs such as `gpt-6-2-astra-xhigh`) and `<aaVariant>` its `model.effort.slug` (identity checks build_aa_metrics.py:284-290 then
+       pass); no `metrics`, `costs` or other `model` keys (document stamp stays new); no 2026-12-17 metric or cost value is copied (change
+       build_inputs.py, which now copies whole Dec-17 `model` payloads at :48-50; this merge belongs to 2.1: delete :48-50 so no Dec-17 `model` payload enters `pages`, and replace
+       them with an assert that every aa/cohort.json id, cohort and retained, is in `pages` and that the 5 previously failed ids are stubs
+       with `carried: true` of the shape above). Red tests first, against the readers that touch `model`
+       (build_aa_metrics.py:273/:284-290, value_v3.py:296/:1094/:1443): the stub loads without KeyError or identity error, and a carried
+       id publishes no AA-sourced leaf, no cost and no indicative value from any AA leaf (E370), and the build passes
+       check_cognition_fills with the five stubs present (red first: the stub without the O153 supplement stops the build). If a reader cannot take the stub, add a guard there under the same
+       red test rather than adding keys to the stub (build_inputs.py readers are 1.2b). (high)
+   2.2 verify_aa.py: Ember checks moved to high/xhigh, carried pages exempt from chart tolerance (reason stated), vanished manifest rows
+   inspected rather than asserted zero; verify_aa.py reads its expected counts (new/relabelled/vanished rows, retained, circles) from manifest-proposal.json and
+       chart-capture.json (108), not literals; apply_aa.py --dry-run then apply (build_inputs.py is not rerun after this, 1.2b); then run `python3 -m valuerank.build_aa_metrics` (apply_aa.py
+       does not, apply_aa.py:16; build_tb4.py:88 and build_scores.py:803 read its output), asserting data/aa_metrics.json carries v5.1.1 and
+       the new capture stamp, before WBS 3.
+   2.3 O64 manifest: 26 new + 1 relabelled; footnote register (O100/O103). (medium) A second reader (separate Verifier run) checks every
+       `exactRegistrations` entry that binds a row to a cohort configuration against the AA row label and the configuration's model and effort,
+       and every new row the E267 grammar does not match that is classified "other", recorded in the WBS notes: `exact_agent_records`
+       (value_v3.py:1012-1026) matches a label's model and effort only against the mapping's own family and `aaVariant` strings and ignores
+       the agent prefix, so the second reader covers what the grammar cannot: whether the mapping's family and effort are right, the agent
+       prefix, and effort synonyms.
+   2.4 scripts/capture-aa-cost-charts.js: port the Select-all legend step and the cookie decline from aa/capture_cost_charts_all.js:17-32,
+       and record the legend and notes verbatim (replacing hardcoded `DECLINED_NOTE`), red test first; `test:js` (package.json:26) holds
+       100% line, branch and function coverage on `scripts/**`, so the new branches are covered before 7.5. (medium)
+
+3. **Non-AA boards (high)** — one substep per hand-curated file; each builder is copied into research/2026-12-27-refresh/third-party/
+   with its input paths pointed at this capture, run, then run again (second run byte-identical); its pin/release and source clock are
+   recorded inside the file (O60/O69):
+
+   | file | builder (copied, paths updated) | capture input | clock field the build reads |
+   |---|---|---|---|
+   | data/bug_hunt.json, data/bug_hunt_scoreboard.json | e4b/build_third_party.py (scoreboard_document, bug_hunt_document) | Bug Hunt repo pinned at f74fd0b | models[].observedAt; scoreboard capturedAt/sourceUpdated |
+   | data/bug_hunt_board.json | valuerank.build_bug_hunt_board | same pin; dated dir research/2026-12-26-bug-hunt-ranking/ (created in 3b) the board test globs | `readAt`/`boardUpdated` (site view only; not a gated source clock) |
+   | data/swe_tracks.json | e4b/build_third_party.py (swe_tracks_document) | LiveBench 20261106 table.csv (re-read 2026-12-26T23:21Z), VulcanBench v4, Argo, AI Coding Daily captures in third-party/ | `sources[key].capturedAt`/`.updated` (value_v3.py:749-752) |
+   | data/livebench.json (legacy) | e4b/build_third_party.py (livebench_legacy_document), release 20261106 kept | same LiveBench capture | observedAt |
+   | data/tb4.json | valuerank.build_tb4 | data/tb4-scrape.json (gitignored) copied from third-party/tbench/ | source.capturedAt |
+   | data/leaf_evidence.json | coverage/apply_leaf_evidence.py (searches); 3d (cognitionCapture, the five Cognition supplements) | this release's leaf-searches.json (O36/O38 searches within 7 days of cutoff; E240 open-web discovery); the 3d Cognition capture | searches[].searchedOn; cognitionCapture.capturedOn |
+   | data/source_rereads.json | hand entry under a test | one O68 record per board found unchanged, naming the pinned capture's hash | rereads[].reReadAt |
+   | data/v3_configuration_map.json | aa/build_configuration_map.py + apply_aa.py | aa_mapping + aa-pages.json | from frontier capture |
+   | data/price_records.json | e4b/prices pattern (archived pricing pages, review note) | this release's prices/ dir (E170/E366 recheck) | top-level `observedAt`, ≤7 days before the cutoff (value_v3.py:1160-1162) |
+   | data/plan_reports.json | WBS 4 | four-stage search output | reports[].windowEnd |
+
+   Substeps that the builders need before they can run byte-identical:
+   3a. build this release's coverage file (coverage/build_coverage.py on the 2026-12-17 pattern, copied
+       into research/2026-12-27-refresh/) after WBS 2; the cohort is the existing aa/cohort.json, never regenerated (aa/build_cohort.py:41-52
+       refetches AA, 1.2b, O65), its sha256 checked against the 1.2b literal before the build; point the copied e4b/build_third_party.py constants (`COV_REL`, `COVERAGE`,
+       `COHORT`, the `*_READ_AT` read instants; Dec-17 values at :35/:42) at them, and `BUG_COMMIT` (Dec-17 :36, `436b2f3…`; stamps
+       `sourceCommit`/`sourceUrl`, :73-74/:95) at the full f74fd0b SHA; a test asserts the copied builder names no 2026-12-17 path, no
+       2026-12-17 read instant and not the Dec-17 commit.
+   3b. create research/2026-12-26-bug-hunt-ranking/ (benchmark.json byte-identical to the pinned f74fd0b file, the `git ls-remote`
+       output naming the commit, the read instant) before build_bug_hunt_board runs.
+   3c. run valuerank.build_tb4 after WBS 2 (it reads data/aa_metrics.json and data/provider_claims.json) under `VALUERANK_NOW` pinned to the
+       tb4 scrape's `scrapedAt` (it stamps `observedAt: iso_z()`, build_tb4.py:114), so the second run is byte-identical.
+   3d. Cognition FrontierCode 2.0 (the standing O153 gap-fill; Cognition is in `sourceRegistry.frontierCode`): always re-capture its 2.0
+       `data.json` on the build_cognition.py pattern (research/2026-12-03-recapture/build_cognition.py, copied into
+       research/2026-12-27-refresh/third-party/ like the other builders with `ROOT` recomputed for that depth as `parents[3]`, and pointed at
+       the new files), never an O68 re-read (a re-read leaves `capturedOn` at 2026-12-03, and O59 is judged
+       on `capturedOn` alone, value_v3.py:966-981; a fresh download whose hash matches the old one is still a genuine capture on its day):
+       new dated artifact, full sha256, `lastModified` (the O60 `sourceUpdated`, value_v3.py:765) taken from the new fetch's
+       response header and `artifact` pointed at the new file, a dated capture JSON holding a reviewed `cohortMapping` for the current
+       cohort (`"exact"` or `"no row"` per configuration, the precedent tokens; exact matches only, never best-of across efforts, value_v3.py:2410), `leaf_evidence.cognitionCapture.capturedOn` = the real fetch day (clock read at value_v3.py:762-765
+       and :4583), O60 clock checked; `v2_0Map` rebuilt from the new capture. 3d then writes five `leaf_evidence.supplements` entries, one
+       per carried stub: `modelId` = the stub's configuration id, `leaf: frontierCode`, `value` = the score read from the `v2_0` board
+       through `v2_0Map`, `benchmarkVersion: "FrontierCode 2.0"` and `metric` = the literal `"main new_score (percent; Cognition FrontierCode 2.0 board, exact model and effort)"`, matching
+       `cognition_score` at value_v3.py:2415 (E237, :145-149; a test checks every entry carries exactly this string),
+       `publisher: "Cognition (FrontierCode's author)"` (E239, value_v3.py:160-164), `sourceType: independent`, `unit: percent`, `url`,
+       `artifact: "leafEvidence"` or omitted (value_v3.py:281 looks it up in `EVIDENCE_FILES`, never a path), default `locator`. Tests: each entry passes E237/E239; check_cognition_fills passes with the stubs present and
+       stops the build when an entry is removed (red first); the cross-source diagnostic (:3329) keeps working. The Cognition clock joins
+       the cutoff deadline: one more than 30 days before the cutoff stops the build. LiveBench stays on 20261106 (O211, E373; every category score identical to 2026-12-17), O67 weights from that release.
+   3e. Price records and the E170 valuation gate (high), done before 7.2a: a dated prices/ capture for this release (archived provider
+       pricing pages with SHA-256, review note, e4b pattern) and data/price_records.json top-level `observedAt` no more than 7 days before the
+       cutoff (E216, value_v3.py:1160-1162; today's 2026-12-17T09:39Z would stop the build). Run `valuation_gate` (scoping at value_v3.py:1216)
+       over all 36 current pages: today 16 return "valuation basis unverified" (the 3 known Fable 5.2 rows, all nine Claude 5.6 rows, GPT-6.3
+       Astra high, xhigh, max and persistent). For each, register a banded record from an archived provider page (E366 pattern; reserve
+       E377 only if one is registered) or record that the row stays unverified, as Fable 5.2 does; order: first save the intended per-row
+       gate result after registration as a file plus a small check script under research/2026-12-27-refresh/prices/ that compares it with
+       `valuation_gate` over the 36 pages; run it red on today's registry, register records until it is green, and rerun the same check for
+       the acceptance line. Slip action: if `observedAt` is more than 7 days before the actual cutoff, take a fresh dated prices capture
+       (archived pages with SHA-256, review note) and rerun the check.
+   VulcanBench v4 is archived (a configuration with no v4 row is listed not ranked). O36/O38: a logged search for every configuration
+   missing any leaf, within 7 days of the cutoff; E240 open-web discovery for listed frontier/near families, every candidate resolved.
+4. **Plan checks (high)**, split. Real order: 4.0; the Claude 5.6 part of 4.1 and its Fable 5.2/Haiku 5.5 queries; 4.2 (dated on or before 2026-12-27, the Claude 5.6
+   staged entry's `searchedOn`, or the Anthropic search re-run if it slips, check_freshness value_v3.py:843-848); the Kimi and OpenCode Go
+   staged searches of 4.1; 4.3.
+   4.0 Meta meter re-check for E372 (dated, archived source), before 4.1; a dated note only, it changes no route. (low)
+   4.1 four-stage search (web, Claude Deep Research, Silver Bullet Deep Research, HyperResearch; O222), mandatory (O164): Claude Opus
+       5.6 and Sonnet 5.6 × Pro / Max 5x / Max 20x, incl. a limit/price announcement check at the 5.6 launch and Pro availability, plus, in every stage, incremental queries for Claude Fable 5.2 and Claude Haiku 5.5 × Pro / Max 5x / Max 20x (their Claude-plan routes, last searched 2026-12-17, sit on plans the 2026-12-21 limit change covers; O167 owes a search for the provider, and narrowing it to the 5.6 models is not taken on our authority; the Haiku 5.5 queries are kept on purpose, not droppable, because its 15 Claude-plan routes are still published, recorded in the WBS 6 decision list), logged either by amending the Anthropic entry to name all four models with `searchedOn` the day the last query ran (on or after the 4.2 check) or as a separate staged Anthropic entry so dated with the Claude 5.6 entry's flags (`targetedCells: true`, no `freshnessCheck`, `providers: ["Anthropic"]`, `models` Claude Fable 5.2 and Claude Haiku 5.5, `plans` Claude Pro / Max 5x / Max 20x, the four O222 stages; the `searchCutoff` = D test covers it) (written by 4.3); any new
+       report archived with SHA-256 (O165); each stage logged as an `evidencePolicy.searchLog` entry naming model, provider and plans,
+       dated on or after O222; then E371 routes; the two E372 Ember high/xhigh assumption routes; one route-selection test per new
+       configuration (9 Claude 5.6 rows, Ember high/xhigh), plus the E378 test that Muse Code Power (11.48 for max; E372 clones at 10.92 for high/xhigh) still wins for Ember max/high/xhigh with the Go routes as disclosed alternatives. Also, under E375, the owed staged searches for Kimi (all Kimi plans × Kimi
+       K3.1 Pro, O84 split) and OpenCode Go (its plans × cohort models it serves), each stage logged with `providers` "Kimi" /
+       "OpenCode Go (O198)", dated on or after the 4.2 check. These and the extended Anthropic queries use real search tools (WebSearch, the built-in browser) and the headless `/hyperresearch` pipeline for stage 4 (O222); any limit that remains (unreachable site, missing tool) is logged in the entry's `unreachable` field and named in the decision list. (high, the long pole)
+   4.2 dated O167 all-provider freshness check within 7 days of the cutoff; O130 SemiAnalysis figure-table re-read (latest read
+   within 30 days); any limit, price, metering, credit or availability change found is entered as a typed plan-change record
+   (O99/O105/O111) before the build, scoped by E375; Xiaomi and Z.AI retried through the built-in browser, any still unreached named
+   in the check's notes with attempt instants; the check's `searchedOn` fixes the release's plan-evidence day (4.3); O224: no configuration published as missing a Plan row without its completed
+   four-stage search. (medium)
+   4.3 apply script research/2026-12-27-refresh/plan/apply_plan_registry.py on the 2026-12-17 e4c pattern (idempotent, second run a
+       no-op): writes into data/plan_cost_routes.json the staged per-stage `evidencePolicy.searchLog` entries (the targeted Claude 5.6
+       four-stage entry naming models, provider "Anthropic" and plans, with `targetedCells: true` and **no** `freshnessCheck` key, its
+       string `changesFound` removed from plan/anthropic-56/search-log-entry.json before writing; the Kimi and OpenCode Go staged entries;
+       and the all-provider freshness entry with `freshnessCheck: true`, `changesFound` as the E375 list of `{provider, type, date,
+       record}` dicts, unstaged as on 2026-12-03 (`stages: []`: the check ran one search per provider, not the O222 stages, and a stage tuple would
+       let it satisfy its own owed-search test and become the `three_stage` clock, value_v3.py:836/843-848)), the typed change records (exactly three Claude records, each `meterFamily: "Claude"`, `date: 2026-12-21` (the provider's date): (a) `limit`, `direction: benign` (holiday promotion), (b) `reset`, no direction (O156), (c) `availability`, flag only (O105), which is the Anthropic O105 record and is not added twice; directions are never copied from plan/anthropic-56/reports.json (`favourable (temporary)` fails check_directions), `validUntil` kept only as a note; only (a) and (b) go in `changesFound`, (c) in the check's notes; plus
+       the Kimi and OpenCode Go limit records and the Google O105 record; every typed record is **appended to
+       `evidencePolicy.reportEligibilityProfile.partitionSplits`** with its `basis` text (the only list the build reads, `profile_records`,
+       value_v3.py:1140; e4c/apply_plan_registry.py:163/:326), never filed in `announcedChanges` instead; no existing `announcedChanges` item matches any new record
+       (the items are two OpenAI shared-allowance items, the already-typed Anthropic credit expiry and the Google Argon/Carbon price rise),
+       so none is edited), the E371/E372 routes, four `chatgpt-{plus,pro100,pro200,pro500}-gpt-6.3-astra-low-common-gpt-assumption`
+       routes copying the sibling Astra effort routes field for field (same donor, `modelIds: ["gpt-6.3-astra-low"]`, `notes` rewritten to name `gpt-6.3-astra-low` as e4c
+       rewrites notes, apply_plan_registry.py:359-381, `checkedOn` set to the day 4.3 is applied as e4c sets `CUTOFF` on clones (:371), `planLabel` unchanged since the siblings' label is effort-neutral; the newly entered
+       Astra low row otherwise gets no Plan row, since report_covers matches assumption routes by exact id, plan_routes.py:585-590, and
+       check_o222_unrouted skips it by prefix, value_v3.py:907; covering search: the 2026-12-17 four-stage entry for GPT-6.3 Astra ×
+       the four ChatGPT plans, efforts sharing one search, O87), any price records, and the
+       O130 SemiAnalysis `rereads` record `{readOn: 2026-12-26, result, file: archive/semianalysis-anthropic-subscriptions-offer-5x.html,
+       sha256 (full, from plan/freshness/MANIFEST.tsv:18), fetchedAt 2026-12-26T23:45:56Z}` (e4c pattern), deduped on readOn+sha256, and
+       every E375 write: the Argon and Kimi K3.1 Pro route updates, both typed OpenCode `limit` records (Argon, Kimi K3.1 Pro) in `changesFound`
+       and `partitionSplits`, the DeepSeek 1017 superseded `notes` line, the re-capture of the 11 confirmed Go routes (Haiku 5.5 ×5, GPT-6 Luna ×5,
+       MiMo-V2.6-Pro), and the O235 caution lines; and the three E378 Muse Go routes; and the E379 stamp, `admittedOn: "2026-12-03"` (O127; v3.7.0 admission, commit 1e2ad7f5) on each of the seven `independentReports` items of the three report-pair routes. Its red tests include every E375 and E378 test (limit equals
+       the API value with the id map, Argon 1.5, Kimi 6.0, re-captured routes `fresh`, only Argon and Kimi flagged, E378 fields incl. `planPriceUsd`, `evidenceClass: provider_dollar_limit`, the Muse `openCodePrices` and no Kimi string in any field; the DeepSeek 1017 route publishes `expiry_status` "possibly-superseded"). Red first for E379: on today's registry, with the reporting window ending on the planned build day, `check_report_window` (plan_routes.py:326-331) raises E194 and `check_routes` (plan_admission.py:516-523) raises O81, run on the cells `plan_admission.evaluate` produces from the real data/plan_reports.json on the build day, the test asserting that this input has no passing cell for the three (plan, model) keys (else :525-527 applies instead); after the stamp both pass and the three multiples stay 11.72, 8.19 and 27.93.
+       It also writes the Anthropic Fable 5.2/Haiku 5.5 staged entry (4.1) and tests that `cell_search_dates` for (Claude Fable 5.2 / Claude Haiku 5.5,
+       Claude Pro / Max 5x / Max 20x) equals its `searchedOn`. It also adds the check_freshness list-of-dicts guard (`ValueError`) under its red test, validating `changesFound` only on `freshnessCheck` entries inside the existing
+       loop (value_v3.py:841-842), with a test that the legacy string entries of 2026-11-26, 2026-12-02 and 2026-12-17 still pass. Dates: the plan-evidence day D is the all-provider freshness entry's `searchedOn`
+       (fixed by 4.2, checked ≤7 days before the E374 cutoff day); `evidencePolicy.searchCutoff` and the registry `asOf` = D
+       (value_v3.py:1118-1125); `evidencePolicy.reportingWindow.end` = the cutoff day and `.start` = end − 30 days (check_report_window,
+       plan_routes.py:318-328); if the 7.2 build day differs from the end it wrote, 4.3 is re-run before the build (window end/start only), and release.py
+       `DATE`/`SHORT_DATE` and the dated research README are re-set; a pre-build assertion checks `DATE` equals the build's UTC day.
+       It also appends the E375 caution to the `notes` of exactly the E375 set of Wokey-derived routes (by its rule: the three O235 routes plus every route
+       whose `donorRouteId` names one), with a test that the cautioned routes equal exactly that rule's set (53 on the 2026-12-27 registry plus the E371 routes created; no literal count is asserted)
+       and include no SemiAnalysis-backed or `controlled_account_workload_projection` route. The three O235 routes stay in `routes` as donors
+       after Opus 5.5 leaves the cohort mapping (O235 works mechanically; their `modelIds` are unchanged); a test asserts every `donorRouteId`
+       in the registry resolves, after 4.3 is applied, within `{r.id for r in routes}` (excludedRoutes excluded, chains followed as the build does,
+       value_v3.py:1107, plan_routes.py:170-179); 0 unknown donors on 2026-12-27, so the test runs green on today's registry first.
+       Red tests first: `profile_records` returns every new typed record; `splitting()` includes the Kimi record, `applies()` is true for
+       every distinct Kimi `plan` in data/plan_reports.json, and on "Kimi Allegro (legacy, CN)" the existing `kojimako-allegro-5h-1025` stays at partition 1 while a
+       synthetic report on the same plan with `windowStart` 2026-12-27 gets partition 2 (O84); Astra low selects its common-GPT route on each of the four
+       ChatGPT plans, and each low route's `notes` contains "gpt-6.3-astra-low" and names no other effort id, and its `checkedOn` is the apply day; with the 2026-12-21 records present, the SemiAnalysis routes' `changeDetectedOn`/`blockingChangeOn` stay 2026-09-28 and 2026-10-09 (Pro) or 2026-10-07 (Max 5x, Max 20x) (check_change_records takes the earliest applicable record, plan_admission.py:196-200), and the Wokey and assumption routes carry no flag (the DECISIONS-PENDING note to set 2026-12-21 on them is superseded); check_freshness passes; a 29- or 31-day window fails; an uncovered cell stops the build. (high)
+5. **Neighbour watch (low)** — RemakeBench, Wokey weekly, BenchLM, Klu, SuperCLUE; when a change is found, update positioning copy,
+   named neighbours and plan_allowance_measurements together; a new Wokey week that would change O235 figures is raised as a decision.
+6. **Docs + decisions (medium)** — E367–E376, E378 and E379 (plus E377 only if 3e registers a banded record) in the ledger, emitter and policy sources and AGENTS.md (README/methodology/scores are
+   generated in WBS 7); bump `METHODOLOGY_VERSION` (value_v3.py:50) to 3.12.0; data/previous_ranking_coverage.json → v3.13.0 (O166);
+   changelog; research README; triage log; O209-style targeted review of the changed methodology text (Advisor lane, as at v3.13.0),
+   findings fixed before 7.6; the AGENTS.md leaf sentences and the emitter's methodology text are high tier inside that review.
+   6a Specification draft (high; A-loop round 5): the latest draft source governs the published methodology (emit_docs.py:1185;
+       `latest_source`, draft_figures.py:641-645), and draft-r248.src.md still names CritPt v2 (40 problems, `critptAgenticHard`) as the
+       scored leaf, AutomationBench at 657 tasks, Index v5, `automationBenchPartialScore` and `frontierCode20`. Write
+       research/2026-10-19-methodology-codesign/draft-r249.src.md from r248 carrying E367–E370 and E379 into its body: FrontierPhysics
+       (54 tasks, leaf key `frontierPhysics`, AA field `frontierphysics`) scored at CritPt v2's weight, CritPt raw and unscored,
+       AutomationBench-AA v1.5 at 100 tasks read from `automationbenchPartialScore`, Index v5.1.1, `frontiercode20`, and the
+       subset-pooling sentence (r248 line 95, `{{fig:evidence.subsetPooledRoutes}}`) reworded so it stays true when the three stamped
+       routes count under O127 with no passing cell; plus a revision-history line. Red test first: the body of the latest draft source,
+       above its revision history, contains no "657", no "CritPt v2 40" and no CritPt key as a scored leaf (fails on r248, passes on
+       r249). Then `draft_figures render` and `check` produce draft-r249.md; r249 is the object of the O209-style review above, and the
+       ledger heading names it ("v3.14.0, draft r249").
+   6b O127 disclosure (medium): `report_cells_markdown` (emit_docs.py:1512-1522) gains one generated sentence beside the cell table
+       naming the routes that keep counting after the 30-day window because their reports were admitted at an earlier release (O127),
+       with their admission date (2026-12-03). Red test first: a registry with stamped routes and no passing cell prints the sentence
+       with the route ids and date; a registry without stamped routes prints none.
+   AGENTS.md:19 gains a dated factual clause ("as of <the 7.2c re-read date> the v5 page redirects to v4; no v5 data", or what that re-read finds), O230 and the owner's planned move unchanged; quality.py:66 stays (historical). Runbook §1: drop "do not record notes yet" and the hard-coded-legend sentence once 2.4 lands. One line in the ledger records the
+   delegation basis (owner delegation 2026-12-26 under project instructions v9) for using the Ember, Opus and Fable rungs instead of
+   AGENTS.md's GPT-6.1 Sol rule. Next-refresh list: record the end of Anthropic's holiday promotion (2027-01-03) as a typed record.
+   Final report: write the decision list for the owner's return, each item with choice, reason and alternative. First: the ranked-coverage
+   drop (forecast for the ValueRank ranking about 18-20 of 41 ranked against 29 of 38 in v3.13.0; Frontier Leaders had 8 and AI Coding
+   Daily 14, whose figures come from 7.2a: 6 ranked rows leave the cohort, 5 carried stubs become listed rows
+   under E370, all nine Claude 5.6 rows and GPT-6.3 Astra low have no VulcanBench v4 row), replaced by the 7.2a figures per ranking with
+   the names of currently ranked rows that drop, and the 7.2c VulcanBench v5 readiness note. Then VulcanBench stays on v4
+   (O230; no citable v5 board exists; alternative for the owner's return, no outreach in this release: ask VulcanBench for v4 runs of the 10
+   missing configurations, the nine Claude 5.6 rows and GPT-6.3 Astra low, since AGENTS.md:19 says v4 runs only on request), E367, E373 (stating that Claude Opus 5.6, 87.36, and Sonnet 5.6, 82.78, exist only in LiveBench release
+   20261216, so the Claude 5.6 rows need both the VulcanBench v5 move and a LiveBench release decision to rank wherever LiveBench is a
+   leaf), E372 default, the Wokey caution (E375), the Kimi K3.1 Pro Go correction and the DeepSeek 1214 disposition (E375), E378, E379 (alternative: remove the three routes, since unstamped they stop the build; GPT-6.2 Sol and Astra fall back to their common-gpt-assumption routes and Gemini 4 Neon has no Plan row, ranked on the API basis, O224), the Haiku 5.5 queries kept on purpose (its Claude-plan routes are published; O167), the v5 move having no target while the v5 page is withdrawn, the 2026-12-26/27 Anthropic search's degraded conditions (no WebSearch tool, Reddit and X unreachable, stage 4 run by hand rather than the headless `/hyperresearch` pipeline: a deviation from O222, outcome likely unchanged) and any limits logged by the later searches, and any E376 question left for the owner.
+7. **Build + release (high)**, in runbook §2 order:
+   7.1 add outgoing v3.13.0 ranks (`v3130`) to data/ranking_history_v1.5.json; bump release.py VERSION/DATE/SHORT_DATE, package.json,
+       pyproject.toml;
+   7.2 a15 refreeze-in-build (high): create research/2026-12-27-refresh/release/refreeze.py (calls `refreeze_then_build`, e4c pattern) and
+       regen.sh (pinned regen, e4c pattern), because value_v3.build loads the frozen files on disk (value_v3.py:4699); refreeze.py runs
+       once on the real clock (the only exceptions are the 7.2a rehearsal and the 7.2b recovery paths), and refuses to run if any on-disk frozen anchor file already carries `-a15` (`freeze()` stamps
+       `a{ANCHOR_POLICY['version']}` at runtime, value_v3.py:1853, so the bump comes first); copy the three a14 files to previous-anchors/;
+       bump `ANCHOR_POLICY` to 15; one unpinned cutoff
+       build that freezes each ranking before building tracks (stamps the cutoff);
+       7.2a rehearsal first: the same refreeze.py with `--rehearsal`, pinned to the planned cutoff instant, in a scratch worktree built from a committed WBS 1–7.1 checkpoint on the task branch (into which the uncommitted `ANCHOR_POLICY` bump and
+       the release/ files are then copied; a check confirms the scratch tree's diff against the real tree is only the discarded outputs) whose outputs are discarded, must clear every gate and show
+       `releaseHold.hold` false on all three rankings before the real run. The rehearsal is valid only for its pinned UTC day: report pairs
+       cross the 30-day soft expiry (plan_routes.py:230) on their `partitionStage`, which follows the most advanced report (plan_routes.py:507, :711):
+       after the E379 stamp, Google AI Pro Gemini 4 Neon is possibly-superseded from 2026-12-27 and ChatGPT Plus GPT-6.2 Sol and GPT-6.2 Astra
+       from 2026-12-28, with no change from 12-28 to 01-02, so the rehearsal records the expected count of lifecycle-flagged Plan rows (value_v3.py:3203), the real run is compared with it,
+       and if the real build day differs, 4.3's slip steps and the rehearsal are re-run. The rehearsal also records the passing report-cell
+       count beside that flag count, and runs `draft_figures render` and `draft_figures check` in the scratch tree, so a draft problem
+       shows before the stamp. Its ranked count per ranking and the names of
+       currently ranked rows that drop replace the forecast in the decision list and go to the coordinator as information (no hold);
+       7.2c VulcanBench v5 readiness note (medium; coordinator relay 2026-12-27T02:30Z): no citable v5 board exists
+       (third-party/vulcan/v5-status/: leaderboard-v5.html answers 307 to the v4 board, the repository at HEAD 9dcdd8e6 has no v5 page or
+       data, and the 2026-12-17 page was headed draft, "do not cite"; its data file was never captured), so the requested comparison cannot
+       be computed. Write research/2026-12-27-refresh/release/vulcan-v4-v5-comparison.md in the real tree: the evidence above, the 7.2a
+       ranked/listed figures, and the rows that would need a v5 row to rank (all nine Claude 5.6 rows, GPT-6.3 Astra low). If a citable v5
+       board with data appears before 7.2a, archive it with SHA-256 and its updated date and record it in the note as input for a later
+       release. On the rehearsal day, re-read leaderboard-v5.html (response headers) and the repository HEAD, hashed and saved under
+       third-party/vulcan/v5-status/ with the fetch instant (not an AA source, so the cutoff does not move); the note, the AGENTS.md:19
+       clause and the coordinator message are dated from that read; no what-if runs in this release (O230). A check asserts the real data/swe_tracks.json still names v4 after the rehearsals. v3.14.0 ships v4; the note informs a
+       later release unless the owner answers before the real 7.2 run. It goes to the coordinator before merge (7.7), saying the
+       comparison could not be computed;
+       7.2b recovery: a failure before the stamp restores the three a14 files from previous-anchors/ and reruns unpinned; a failure
+       after the stamp re-freezes in place pinned to the stamp, with a ledger entry (E366 precedent); the `-a15` guard admits exactly
+       these two paths, each only by an explicit flag (`--recover-before-stamp`, `--recover-after-stamp <stamp>`), under red tests first:
+       a plain rerun with an `-a15` file on disk is refused, each recovery flag is admitted in its own state, and either flag in the other
+       state, or any other bypass, is refused; then, pinned to the stamp, the dual run per ranking
+       against a14, the bar bridge, `value_v3 scenarios`, and a rebuild; then pin tests/conftest.py `pinned_clock` and every test literal
+       asserting it;
+   7.3 (merged into 7.2);
+   7.4 export one `VALUERANK_NOW` read from data/ranking_summary.json `observedAt` and run, under it, `npm run reconcile:aa`
+       (aa_reconciliation calls utcnow() at :153), `npm run build:publication`, `draft_figures render` and `draft_figures check`;
+   7.5 final gate: full `npm run verify` in a Claude cloud session (Testing rule), then the §4 checks on Mac: `git status --short`,
+       untracked site/ files, read the README table, `npm run preview` home + rankings, OG home + one model card;
+   7.6 review ladder (6 Ember rungs, plain Pi, Triager per rung) until two clean rounds; one subagent-model-scores.csv row per completed
+       rung, Triager run and rework run, after each assessment;
+   7.7 PR (attribution lines), CI green, squash-merge (one publication commit), deploy; verify live; tag v3.14.0 + GitHub release.
+   Rollback: revert the publication commit and push; if only the deploy job failed, re-run only that job.
+   Non-release merges to main are held until 7.7 is live.
+8. **Housekeeping (after live, low)** — PR #7: the recommendation to close it as superseded by #18 goes in the decision list, not on a card (coordinator relay); PR #41 assessment against v9.
+
+## Acceptance criteria
+
+- Every ranked row's leaves come from captures within the O59 window, match source values, and every board's clock passes O60.
+- The 36 current AA pages reconcile to their published totals within 1e-3; carried pages are exempt and flagged.
+- No value transferred across versions or efforts (negative tests for CritPt→FrontierPhysics and AutomationBench old→v1.5 pass).
+- a15 frozen inside the cutoff build; three per-ranking dual-run files and the bridge published; scenarios current (pinned to the stamp); search logs (O38, E240) and four-stage coverage (O164/O224) present and dated within 7 days.
+- Full `npm run verify` passes; red observed first for each behaviour change.
+- `releaseHold.hold` false on all three rankings with no gate state edited; `npm run reconcile:aa` exits 0; the O166 coverage-drop flag is disclosed.
+- E170/E216: price_records.json `observedAt` within 7 days of the cutoff; the valuation gate result on all 36 pages equals the 3e expected list.
+- Plan side: check_freshness passes; the O130 re-read is recorded; every E371/E372 route grades as assumption; the Argon route publishes 1.5 and the Kimi K3.1 Pro Go route 6.0, every Go limit equals the archived API value (the superseded DeepSeek 1017 route excepted, E375); the E378 routes exist or the alternative is recorded;
+  every `donorRouteId` resolves; the lifecycle-flagged Plan row count equals the 7.2a expectation.
+- The latest draft source is draft-r249.src.md, its body names FrontierPhysics as the leaf with no superseded task count or CritPt leaf, `draft_figures check` passes, and the O127 sentence prints beside the report-cell table.
+- The coverage forecast and the 7.2c VulcanBench v5 readiness note (dated from its rehearsal-day re-read) are in the decision list and were sent to the coordinator before merge.
+- Released: v3.14.0 tag + GitHub release + live site showing v3.14.0.
+
+## Risks
+
+- New Claude 5.6 and GPT-6.3 Astra low rows have no VulcanBench v4 row (board archived), so they **will** be listed not ranked (O38),
+  with logged searches; the O166 coverage drop is flagged. Forecast (ValueRank ranking): about 18-20 of 41 ranked against 29 of 38 in v3.13.0 (6 ranked rows
+  leave the cohort, 5 carried stubs become listed under E370), the most visible effect of this refresh; 7.2a gives the real figures and
+  7.2c records that no citable v5 alternative exists.
+- AutomationBench v1.5 and FrontierPhysics move quality for every row; rank shifts disclosed in the changelog.
+- Four-stage research is long; it runs in parallel with WBS 1–3 so the build stays inside the 2027-01-02 bound.

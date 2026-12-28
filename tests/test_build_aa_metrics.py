@@ -13,7 +13,7 @@ from valuerank import build_aa_metrics as bam
 
 FIXTURES = Path(__file__).parent / "fixtures" / "aa"
 PAGE_FIXTURES = Path(__file__).parent / "fixtures" / "aa_pages"
-VERSION = "Artificial Analysis Intelligence Index v5.0"
+VERSION = "Artificial Analysis Intelligence Index v5.1.1"
 
 
 def escaped_payload(model: dict) -> str:
@@ -332,7 +332,9 @@ def test_main_decodes_html_pages_into_metrics_with_units_and_nulls(world, capsys
         "slug": "full", "name": "Full (Max)", "shortName": "Full", "release": "2026-07", "isReasoning": True,
         "effort": {"slug": "max"}, "intelligenceIndex": 61, "gdpval": 1500, "lcr": 0.5, "hle": 0.25,
         "gpqa": 0.9, "scicode": 0.4, "critpt": 0.1, "gdpPdfAllPass": 0.3, "terminalBench41": 0.6,
-        "automationBenchPartialScore": 0.2, "gdpvalNormalizedDisplay": 0.5,
+        "automationbenchPartialScore": 0.2, "frontiercode20": 0.41, "frontierphysics": 0.31,
+        "frontiercode": 0.99, "critptAgenticHard": 0.29, "frontierCode20": 0.99,
+        "automationBenchPartialScore": 0.99, "gdpvalNormalizedDisplay": 0.5,
         "briefcaseBreakdown": {"overall": {"elo": 1500}, "rubricPassRate": 0.8, "totalCost": 12.5},
         "omniscienceBreakdown": {"accuracy": 0.4, "hallucinationRate": 0.3},
         "intelligenceIndexCost": {"total": 99.5}, "mmmuPro": 0.7, "tauBanking": 0.2,
@@ -353,6 +355,11 @@ def test_main_decodes_html_pages_into_metrics_with_units_and_nulls(world, capsys
     assert metrics["aaEvalCost"] == 99.5
     assert metrics["speed"] == 42.0
     assert metrics["terminalBenchV41"] == 0.6 and metrics["aaLcr"] == 0.5 and metrics["gpqaDiamond"] == 0.9
+    # WBS 1.2/1.3 (E367-E369): new spellings win; bare `frontiercode` and old AutomationBench never fill;
+    # CritPt stays raw (`critptV2Hard`) and unscored beside the scored `frontierPhysics`.
+    assert metrics["automationBenchAA"] == 0.2 and metrics["frontierCode20"] == 0.41 and metrics["frontierPhysics"] == 0.31
+    assert metrics["critptV2Hard"] == 0.29
+    assert "critpt" not in metrics
     assert model["supplemental"]["mmmuPro"] == 0.7
     assert model["supplemental"]["briefcaseElo"] == 1500.0
     assert model["supplemental"]["briefcaseRubricPassRate"] == 0.8
@@ -399,11 +406,12 @@ def test_main_decodes_markerless_html_page_through_its_slug_keyed_object(world):
     # Every retained ranking dimension is read from the new object, none silently null.
     assert metrics["briefcaseElo"] == 1531.52 and metrics["briefcaseNormalized"] == pytest.approx((1531.52 - 500) / 2000)
     assert metrics["gdpvalV21"] == 1513.05 and metrics["gdpvalV21Normalized"] == 0.506525
-    assert metrics["automationBenchAA"] == pytest.approx(0.35953889773428194)
+    # The saved pre-v5.1.1 page carries only the old AutomationBench spelling, so the leaf stays missing (E368).
+    assert metrics["automationBenchAA"] is None
     assert metrics["terminalBenchV41"] is None  # the saved page predates Terminal-Bench 4.1 (it carries `terminalBench40`, which is not read)
     # O136: the v5 successor fields this (pre-v5) page already carries are read; the ones it lacks stay missing.
     assert metrics["terminalBenchScience"] == pytest.approx(0.180952380952381) and metrics["hleDiamond"] is None
-    assert metrics["gdpPdfAllPass"] == 0.182 and metrics["critptV2Hard"] is None
+    assert metrics["gdpPdfAllPass"] == 0.182 and metrics["critptV2Hard"] is None and metrics["frontierPhysics"] is None
     assert metrics["omniAccuracy"] == 0.3495
     assert metrics["omniNonHallucination"] == pytest.approx(1 - 0.44427363566487316)
     assert metrics["aaLcr"] == pytest.approx(0.783333333333333)
@@ -471,6 +479,7 @@ def test_main_hallucination_rate_fallbacks_and_missing_values(world):
     assert (field["availableN"], field["cohortN"], field["coveragePct"]) == (2, 3, 66.67)
     assert field["missingModels"] == ["none"] and field["includedInPrimaryScore"] is False
     assert coverage["fields"]["hleDiamond"]["group"] == "primary"
+    assert coverage["fields"]["frontierPhysics"]["group"] == "primary" and "critptV2Hard" not in coverage["fields"]
     assert coverage["fields"]["gpqaDiamond"]["group"] == "additional"
     assert coverage["fields"]["mmmuPro"]["group"] == "supplemental"
     assert coverage["fields"]["speed"]["availableN"] == 3  # summary text speed present for every html page
@@ -498,8 +507,8 @@ def claim(key, value=0.5, **overrides):
 def test_main_provider_claims_fill_only_exactly_eligible_missing_metrics(world):
     claims = [
         claim("hleDiamond", 0.77),
-        {**claim("critptV2Hard", 0.4), "componentKey": None, "component": "critptV2Hard"},
-        claim("terminalBenchScience", 0.3, benchmarkVersion="Artificial Analysis Intelligence Index v4.3.2"),
+        {**claim("frontierPhysics", 0.4), "componentKey": None, "component": "frontierPhysics"},
+        claim("terminalBenchScience", 0.3, benchmarkVersion="Artificial Analysis Intelligence Index v5.0"),
         claim("aaLcr", 0.3, providerVariant="high"),
         claim("gdpvalV21", 0.3, eligibleForRanking=False),
         claim("gpqaDiamond", "0.3"),
@@ -512,7 +521,7 @@ def test_main_provider_claims_fill_only_exactly_eligible_missing_metrics(world):
     output, coverage = world.run()
     model = output["models"]["m"]
     metrics = model["metrics"]
-    assert metrics["hleDiamond"] == 0.77 and metrics["critptV2Hard"] == 0.4
+    assert metrics["hleDiamond"] == 0.77 and metrics["frontierPhysics"] == 0.4
     assert model["metricSources"]["hleDiamond"] == {"sourceType": "model_provider_claim",
                                                      "sourceUrl": "https://provider.example/claim", "claimId": "c-hleDiamond"}
     for rejected in ("terminalBenchScience", "aaLcr", "gdpvalV21", "gpqaDiamond", "terminalBenchV41"):
@@ -641,3 +650,39 @@ def test_module_guard_exits_with_main_status(tmp_path, monkeypatch, pinned_clock
     assert exit_info.value.code == 0
     assert json.loads((data / "aa_metrics.json").read_text())["models"]["z"]["metrics"]["intelligenceIndex"] == 1.0
     assert (data / "coverage_matrix.json").exists()
+
+
+def test_main_frontiercode_fallback_old_spelling_and_bare_never_read(world):
+    """WBS 1.2 (E369): FrontierCode 2.0 reads `frontiercode20` first, then the old `frontierCode20`;
+    the bare `frontiercode` field (FrontierCode 1.x) never fills the 2.0 metric."""
+    world.write(extract=[entry("new"), entry("old"), entry("nullnew"), entry("bare")])
+    world.page("new", "new", {"slug": "new", "frontiercode20": 0.41, "frontierCode20": 0.99, "frontiercode": 0.99})
+    world.page("old", "old", {"slug": "old", "frontierCode20": 0.42, "frontiercode": 0.99})
+    world.page("nullnew", "nullnew", {"slug": "nullnew", "frontiercode20": None, "frontierCode20": 0.42})
+    world.page("bare", "bare", {"slug": "bare", "frontiercode": 0.99})
+    output, _ = world.run()
+    models = output["models"]
+    assert models["new"]["metrics"]["frontierCode20"] == 0.41
+    assert models["old"]["metrics"]["frontierCode20"] == 0.42
+    assert models["nullnew"]["metrics"]["frontierCode20"] == 0.42
+    assert models["bare"]["metrics"]["frontierCode20"] is None
+
+
+def test_main_frontiercode_zero_new_value_wins_over_old_spelling(world):
+    """Retrospective coverage (V-O1-1): `frontiercode20 = 0.0` must win over `frontierCode20 = 0.42`
+    (fallback is on `is None`, never an `or` fallback, which would treat 0.0 as missing)."""
+    world.write(extract=[entry("zero")])
+    world.page("zero", "zero", {"slug": "zero", "frontiercode20": 0.0, "frontierCode20": 0.42})
+    output, _ = world.run()
+    assert output["models"]["zero"]["metrics"]["frontierCode20"] == 0.0
+
+
+def test_main_automationbench_reads_new_field_only(world):
+    """WBS 1.2 (E368): AutomationBench-AA v1.5 reads `automationbenchPartialScore` only; a page carrying
+    only the old `automationBenchPartialScore` leaves the metric missing."""
+    world.write(extract=[entry("new"), entry("old")])
+    world.page("new", "new", {"slug": "new", "automationbenchPartialScore": 0.21, "automationBenchPartialScore": 0.99})
+    world.page("old", "old", {"slug": "old", "automationBenchPartialScore": 0.22})
+    output, _ = world.run()
+    assert output["models"]["new"]["metrics"]["automationBenchAA"] == 0.21
+    assert output["models"]["old"]["metrics"]["automationBenchAA"] is None

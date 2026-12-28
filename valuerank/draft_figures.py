@@ -312,6 +312,10 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
     figures["rankedAny"] = len(set().union(*ranked.values()))
     excluded = set.intersection(*({item["id"] for item in section["incompleteEvidence"]} for section in sections.values()))
     figures["excluded"], figures["excluded.names"] = len(excluded), order(excluded)
+    # O209 M5: configurations in neither *leading* ranking = cohort minus the union of the two
+    # leading rankings' ranked rows (today they share no row, so cohort - max.ranked - aicd.ranked);
+    # this is not the O38/O226 excluded count, which also counts the ValueRank ranking.
+    figures["neitherLeading"] = figures["cohort.size"] - len(set(ranked["max"]) | set(ranked["aicd"]))
     # Reviewer 78 H: the coverage figures must close: cohort = ranked in either + ranked in neither.
     if figures["rankedAny"] + figures["excluded"] != figures["cohort.size"]:
         raise FigureError(f"coverage does not close: {figures['rankedAny']} ranked + {figures['excluded']} in neither != cohort {figures['cohort.size']}")
@@ -523,7 +527,7 @@ def known_names(scores: dict, data: Path = DATA) -> list[str]:
     routes = json.loads((data / "plan_cost_routes.json").read_text())
     names |= {route["plan"] for route in routes["routes"] if route.get("plan")}
     names |= {"LiveBench 2.0", "Terminal-Bench 4.1", "FrontierCode 1.1", "Vibe Code Bench v1.1", "Vibe Code Bench v1.1.1", "Code Migration v1.1", "Bug Hunt Bench",
-              "Coding Agent Index v2.0", "Coding Agent Index v2.1", "Intelligence Index v5.0.2", "Intelligence Index v4.3.2", "AA-LCR v1.1", "Max 5x", "Max 20x", "Pro 500"}
+              "Coding Agent Index v2.0", "Coding Agent Index v2.1", "Intelligence Index v5.0.2", "Intelligence Index v5.1.1", "Intelligence Index v4.3.2", "AA-LCR v1.1", "Max 5x", "Max 20x", "Pro 500"}
     return sorted((name for name in names if name and re.search(r"\d", name)), key=len, reverse=True)
 
 

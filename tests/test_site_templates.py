@@ -306,6 +306,40 @@ def test_answer_page(pages):
     assert "Alpha <b>x</b> One" in "".join(n.all_text() for n in table.walk())
 
 
+def test_changelog_links_only_models_with_a_page_and_names_the_rest_as_plain_text(pages):
+    """O8: a rank change names a model that left the roster (no /models/<slug>/ page); it must not link a 404."""
+
+    _, dom, page = pages["changelog"]
+    assert page["modelSlugs"] == ["alpha-one"] and [c["slug"] for c in page["changelogJson"]["versions"][0]["rankChanges"]] == ["alpha-one", "departed-two"]
+    items = dom.one("ul", **{"class": "delta-list"}).children
+    assert len(items) == 2
+    linked, plain = items
+    anchor = [n for n in linked.walk() if n.tag == "a"]
+    assert [(n.attrs["href"], n.all_text()) for n in anchor] == [("/models/alpha-one/", "Alpha <b>x</b> One")]
+    assert not [n for n in plain.walk() if n.tag == "a"]
+    assert "Departed <i>Two</i>" in plain.all_text() and "#5 → #4" in plain.all_text().replace("\u2192", "→")
+    assert "/models/departed-two/" not in "".join(n.attrs.get("href", "") for n in dom.root.walk())
+    assert "<i>Two</i>" not in "".join(n.tag for n in plain.walk())  # the name stays escaped text, never markup
+
+
+def test_changelog_omits_a_null_date_and_dimension_count(env):
+    """Finding 8a (val-r1): a historic entry with no recorded date or dimension
+    count must not render the literal text "None"."""
+
+    page = {"title": "Changelog", "description": "d", "canonical": "https://example.test/changelog/", "ogImage": "https://example.test/og.png",
+            "changelogJson": {"versions": [{"version": "v1.5.0", "date": None, "models": 3, "dimensions": None,
+                                             "summary": "3 models ranked.", "note": None, "rankChanges": [],
+                                             "removed": [], "added": []}]},
+            "modelSlugs": []}
+    html = env.get_template("changelog.html").render(site=load("_site"), page=page)
+    assert "None" not in html
+    dom = Dom()
+    dom.feed(html)
+    heads = [n.all_text().strip() for n in dom.find_all("h2")]
+    assert any("v1.5.0" in h for h in heads)
+    assert "3 models" in "".join(n.all_text() for n in dom.find_all("p"))
+
+
 def test_badge_partial(env):
     t = env.from_string('{% from "partials/badge.html" import badge %}{{ badge("claim") }}{{ badge("missing") }}')
     dom = Dom()
@@ -662,6 +696,32 @@ def test_model_page_plan_section_carries_the_caveats_and_the_allowance_range(env
     # a model whose plans no measurer has studied says so instead of showing nothing
     html = env.get_template("model.html").render(site=load("_site"), page={**page, "allowanceEvidence": []})
     assert "No independent allowance measurement" in html and "data-allowance-range" not in html
+
+
+def test_model_page_shows_the_indicative_block_for_a_listed_model(env, pages):
+    """O41 (val-r1 finding 1): a listed-but-not-ranked model page renders the indicative
+    block under the O41 label, and its plan routes as listed (not the false
+    "No subscription route names this model" empty state)."""
+
+    _, dom, page = pages["model"]
+    listed = json.loads(json.dumps(page))
+    listed["summary"].update(rankingEligible=False, quality=None, qualityRank=None,
+                               overall={"api": None, "plan": None}, rank={"api": None, "plan": None})
+    listed["indicative"] = {
+        "label": "not ranked, not comparable: quality on the leaves the configuration has, renormalised, with no imputation (O41)",
+        "quality": 72.4, "coverage": 0.9,
+        "api": {"costUsd": 6201.76, "costScore": 2.5, "value": 54.9},
+        "plan": {"costUsd": 139.63, "costScore": 13.9, "value": 57.8},
+    }
+    html = env.get_template("model.html").render(site=load("_site"), page=listed)
+    assert "not ranked, not comparable" in html
+    assert "listed, not ranked" in html
+    # The fixture plans name routes, so the empty state must not appear.
+    assert listed["plans"]
+    assert "No subscription route names this model" not in html
+    # A ranked page (no indicative block) must not gain the block.
+    ranked_html = env.get_template("model.html").render(site=load("_site"), page=json.loads(json.dumps(page)))
+    assert "not ranked, not comparable" not in ranked_html
 
 
 def test_methodology_states_positioning_plan_basis_and_licensing(pages):

@@ -47,22 +47,39 @@ from valuerank.clock import utcnow
 from valuerank.paths import DATA, ROOT
 from valuerank.plan_costs import COST_WEIGHT_PCT
 
-METHODOLOGY_VERSION = "3.11.0"
+METHODOLOGY_VERSION = "3.12.0"
 BASKET_VERSION = "SDLC basket v1"
 BETA = COST_WEIGHT_PCT / 100.0
 BASES = ("api", "plan")
 TB4_HALF_WIDTH_PCT = 0.05  # tbench.ai resolution rates are published to 0.1 percentage point
 BUG_HUNT_PLANTED = 105.0  # O163: the planted bugs, the binomial part of the leaf's sampling noise
 BUG_HUNT_HALF_WIDTH = 0.05  # owner means of bugs fixed are published to 0.1 bug
-# O136: the v5 successors' page fields (FrontierCode 2.0, HLE-Diamond, CritPt v2 hard subset, Terminal-Bench-Science).
+# O136: the v5 successors' page fields (FrontierCode 2.0, HLE-Diamond, Terminal-Bench-Science). E367-E369
+# (2026-12-27): FrontierCode 2.0 reads `frontiercode20` first with the old `frontierCode20` as fallback (see
+# `aa_fraction_leaves`); AutomationBench-AA v1.5 reads `automationbenchPartialScore` only (the old spelling never
+# fills it); FrontierPhysics reads AA's `frontierphysics` field only — CritPt v2's `critptAgenticHard` is raw,
+# unscored data and never fills the leaf.
 FRACTION_LEAVES = {
-    "frontierCode": "frontierCode20",
+    "frontierCode": "frontiercode20",
     "gdpPdf": "gdpPdfAllPass",
-    "automationBench": "automationBenchPartialScore",
+    "automationBench": "automationbenchPartialScore",
     "hle": "hleDiamond",
     "tbScience": "terminalBenchScience",
-    "critpt": "critptAgenticHard",
+    "frontierPhysics": "frontierphysics",
 }
+# E369: FrontierCode 2.0's pre-rename page field, kept only as a fallback so older captures stay readable.
+# The bare `frontiercode` field (FrontierCode 1.x) is never read for the 2.0 leaf.
+FRONTIERCODE20_FALLBACK_FIELD = "frontierCode20"
+
+
+def aa_fraction_leaves(page: dict) -> dict:
+    """The AA page fields filling each fraction leaf for one page (E368/E369): the new spellings, with
+    FrontierCode 2.0 alone falling back to its old spelling when the new one is absent."""
+
+    fields = dict(FRACTION_LEAVES)
+    if page.get(FRACTION_LEAVES["frontierCode"]) is None and page.get(FRONTIERCODE20_FALLBACK_FIELD) is not None:
+        fields["frontierCode"] = FRONTIERCODE20_FALLBACK_FIELD
+    return fields
 CHART_SOURCES = {slug: f"AA {basket.COMPONENT_LABELS[slug]} total cost chart (labels rounded to USD 1)" for slug in basket.CHART_COMPONENTS}
 DEFAULT_TB_HARNESS = "mini-SWE-agent"  # E125/O37: AA's Terminal-Bench harness; a leaf on any other agent is a gap fill
 OMNISCIENCE_TOLERANCE = 0.05  # index points: half of AA's displayed 0.1-point precision (reviewer 78)
@@ -76,7 +93,9 @@ SAMPLING_TASKS = {
     "frontierCode": basket.INDEX_SDLC_TASKS["frontiercode-2-0"], "terminalBench": basket.INDEX_SDLC_TASKS["terminalbench-4-1"], "gdpPdf": basket.INDEX_SDLC_TASKS["gdp-pdf"],
     "bugHunt": 105, "automationBench": basket.INDEX_SDLC_TASKS["automationbench-aa"],
     "tbScience": basket.INDEX_SDLC_TASKS["terminal-bench-science"], "hle": basket.INDEX_RESIDUAL_TASKS["hle-diamond"],
-    "critpt": basket.INDEX_RESIDUAL_TASKS["critpt-v2-hard"], "omniscience": basket.INDEX_RESIDUAL_TASKS["omniscience"],
+    # E367: FrontierPhysics's 54 tasks (x3 repeats), read as a binomial share — an approximation, since the leaf
+    # is a partial-credit score. AutomationBench above follows its v1.5 count (100) automatically.
+    "frontierPhysics": basket.INDEX_RESIDUAL_TASKS["frontierphysics"], "omniscience": basket.INDEX_RESIDUAL_TASKS["omniscience"],
     # O53-O55, O228: AI Coding Daily's eight graded projects (judged points read as a binomial share, an assumption). Vals
     # publishes a standard error per record, which the stream reads instead; LiveBench 2.0 Overall is read per category.
     "aiCodingDaily": 8,
@@ -239,7 +258,7 @@ def leaf_evidence(model_id: str, effort: str | None, page: dict, tb4_rows: list[
             {"source": "tbench.ai Terminal-Bench 4.1 leaderboard", "configuration": tb4["model"], "agent": tb4.get("agent"),
              "ci95HalfWidthPct": tb4.get("uncertaintyPct")},
             "tb4", f"rows[model={tb4['model']}, agent={tb4.get('agent')}].resolutionRatePct")
-    for key, field in FRACTION_LEAVES.items():
+    for key, field in aa_fraction_leaves(page).items():
         if page.get(field) is not None:
             add(key, page[field], q.fraction_z(page[field]), {"source": f"AA field {field}"}, "snapshot", f"{page_path}.{field}")
     if page.get("omniscience") is not None:
@@ -338,7 +357,7 @@ def check_open_web(model_id: str, leaf: str, step: dict | None, registry: list) 
 def row_components(page: dict, cai_record: dict | None, chart_rows: dict) -> tuple[dict, dict]:
     """Basket components for one configuration: seven Index evaluations, the Coding Agent Index and chart totals."""
 
-    components, reconciliation = basket.index_components(page.get("intelligenceIndexEvaluations") or [], (page.get("intelligenceIndexCost") or {}).get("total"))
+    components, reconciliation = basket.index_components(basket.page_evaluations(page), (page.get("intelligenceIndexCost") or {}).get("total"))
     agent_index = basket.coding_agent_component(cai_record)
     if agent_index is not None:
         components[basket.CODING_AGENT_INDEX] = agent_index
@@ -369,7 +388,7 @@ def demand_registry(page: dict, admitted: list[str]) -> dict:
     telemetry for it). Output token fields are inclusive of reasoning and answer.
     """
 
-    evaluations = {item.get("slug"): item for item in page.get("intelligenceIndexEvaluations") or []}
+    evaluations = {item.get("slug"): item for item in basket.page_evaluations(page)}
     outputs = {
         slug: evaluations[slug]["outputTokensPerTask"] * tasks
         for slug, tasks in INDEX_COMPONENTS.items()
@@ -839,7 +858,10 @@ def check_freshness(policy: dict, release_day: date) -> dict | None:
         raise ValueError(f"the latest all-provider three-stage search, {three_stage}, is more than {RESEARCH_MAX_AGE_DAYS} days before the release cutoff {release_day} (O164, O167)")
     checks = [entry for entry in log if entry.get("freshnessCheck")]
     for check in checks:
-        for provider in sorted({change["provider"] for change in check.get("changesFound") or []}):
+        found = check.get("changesFound") or []
+        if not isinstance(found, list) or not all(isinstance(item, dict) for item in found):
+            raise ValueError(f"the freshness check of {check['searchedOn']} records changesFound as a string, not a list of typed change dicts (E375)")
+        for provider in sorted({change["provider"] for change in found}):
             if not any(entry["searchedOn"] >= check["searchedOn"] and provider in (entry.get("providers") or []) for entry in staged_entries):
                 raise ValueError(f"the freshness check of {check['searchedOn']} found a {provider} change with no three-stage search after it (O167)")
     return {"threeStage": three_stage, "freshnessCheck": max((entry["searchedOn"] for entry in checks), default=None)}
@@ -1197,7 +1219,9 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
     # I89 L4, I90 L6: the editorial roster (the cohort roster O51, the same in every command), not every configuration-map row.
     check_register_subjects(documents.get("aaFootnotes"), {item["id"] for item in documents.get("roster") or []} | {item["id"] for item in configurations})
     check_shared_labels(mapping)
-    check_regime_bounds(documents["planRoutes"]["routes"], {item["id"]: pages.get(item["aaSlug"]) for item in configurations}, change_records)
+    carried_ids = {page["id"] for page in documents["snapshot"]["pages"] if page.get("carried")}  # the snapshot's carried page wrappers
+    check_regime_bounds(documents["planRoutes"]["routes"], {item["id"]: pages.get(item["aaSlug"]) for item in configurations}, change_records,
+                        carried_ids=carried_ids)
     check_surface_notes(documents, documents.get("aaFootnotes"))
     for configuration in configurations:
         model_id, effort = configuration["id"], configuration.get("effort")
@@ -1207,9 +1231,10 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
         # E267: the agent record is derived from the capture; a row without a chart label in the map has no chart cost (flagged).
         labels = mapping.get(model_id) or {}
         evidence = leaf_evidence(model_id, effort, page, documents["tb4"]["rows"], bug_hunt_by_id.get(model_id), supplements, tracks)
+        # E370: a carried stub takes no AA-sourced cost, the Coding Agent Index included, so it gets no agent record.
         components, reconciliation = row_components(
             page,
-            agent_records.get(agent_labels[model_id]),
+            None if model_id in carried_ids else agent_records.get(agent_labels[model_id]),
             {slug: chart_rows.get(slug, {}).get(labels.get(slug)) for slug in basket.CHART_COMPONENTS},
         )
         # E366: a banded record scopes a model line (aaSlugs); a superseded record scopes one configuration (aaSlug).
@@ -1477,14 +1502,17 @@ def check_shared_labels(mapping: dict) -> None:
                 raise ValueError(f"{slug}: {seen[label]} and {model_id} share the label {label!r} (I90 L5)")
 
 
-def check_regime_bounds(routes: list[dict], pages: dict, records: list[dict]) -> None:  # pages keyed by configuration ID
+def check_regime_bounds(routes: list[dict], pages: dict, records: list[dict], carried_ids: frozenset | set = frozenset()) -> None:  # pages keyed by configuration ID
     """O110, I90 L1: a route's ``modelLaunchedOn`` equals AA's release date for its model, and its ``scheduleFrom`` is the
-    date of a recorded change for its provider (the schedule's start); the build stops otherwise."""
+    date of a recorded change for its provider (the schedule's start); the build stops otherwise. Only configuration
+    IDs in ``carried_ids`` (E370 carried stubs, which fold no release date) are exempt from the date check."""
 
     for route in routes:
         launched = route.get("modelLaunchedOn")
         model = (route.get("modelIds") or [None])[0]
-        if launched is not None and model in pages:
+        # E370/WBS 2.1: a carried stub page (slug/effort/notes only) folds no release date, so modelLaunchedOn cannot
+        # be checked against it; only ids the snapshot marks carried are exempt, any other page is checked exactly.
+        if launched is not None and model in pages and model not in carried_ids:
             page = pages[model]
             if page is None or page.get("releaseDate") != launched:
                 raise ValueError(f"route {route['id']}: modelLaunchedOn {launched} is not AA's release date {(page or {}).get('releaseDate')} (I90 L1)")
@@ -1777,9 +1805,10 @@ def bar_levels(assembled: dict) -> tuple[list[str], list[dict]]:
 # E160: the registered rule that selects each workload's anchor references (separate from workload admission).
 ANCHOR_POLICY = {
     "policyId": "complete-evidence-panel",
-    "version": 14,  # a14: re-frozen for the 2026-12-17 re-capture (the 38-row cohort: Muse Ember 1.1, GPT-6.3 Astra and Tencent Hy4 Flash enter, nine O145-retained rows stay listed, and the AI Coding Daily leaf follows the board weights at 80 points, O236; the previous a13 objects are kept in research/2026-12-17-ember-1-1-admission/e4c/previous-anchors/ for the O12 dual run); a13: re-frozen for O230 and O231 (VulcanBench joins every ranking and Argo-Bench the AI Coding Daily ranking, so leaf weights and the ranked populations change); a12: re-frozen for O227 and O228 (Claude Fable 5.2 (max) enters the LiveBench leaf from its site note, and the AI Coding Daily leaf becomes 90 points with Improve-Speed, so leaf scores and the ranked populations change); a11: re-frozen for O225 (Vibe Code Bench leaves the max-effort ranking, whose leaf weights and ranked population change); a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
+    "version": 15,  # a15: re-frozen for the 2026-12-26/27 re-capture (v3.14.0; cohort 41 ids from research/2026-12-27-refresh/aa/cohort.json; the previous a14 objects are kept in research/2026-12-27-refresh/release/previous-anchors/ for the O12 dual run); a14: re-frozen for the 2026-12-17 re-capture (the 38-row cohort: Muse Ember 1.1, GPT-6.3 Astra and Tencent Hy4 Flash enter, nine O145-retained rows stay listed, and the AI Coding Daily leaf follows the board weights at 80 points, O236; the previous a13 objects are kept in research/2026-12-17-ember-1-1-admission/e4c/previous-anchors/ for the O12 dual run); a13: re-frozen for O230 and O231 (VulcanBench joins every ranking and Argo-Bench the AI Coding Daily ranking, so leaf weights and the ranked populations change); a12: re-frozen for O227 and O228 (Claude Fable 5.2 (max) enters the LiveBench leaf from its site note, and the AI Coding Daily leaf becomes 90 points with Improve-Speed, so leaf scores and the ranked populations change); a11: re-frozen for O225 (Vibe Code Bench leaves the max-effort ranking, whose leaf weights and ranked population change); a10: re-frozen for O223 (the 2026-12-03 re-capture: the cohort moves to the new cutoff and O145 drops the 14 retained configurations, so every ranked population changes); a9: re-frozen for O224 (no API-cost fallback: a configuration without an eligible Plan route has no Plan row; the Plan rule text changes, its reference population does not); a8: re-frozen for O222 (GPT-6.2 Sol and Astra gain their O45 ChatGPT routes, so their Plan rows leave the API-cost fallback); a7: re-frozen for O221 (Code Migration leaves the max-effort ranking, whose ranked population grows); a6: re-frozen for O220 (GDPval-AA and AA-LCR leave every ranking, so the ranked populations grow); a5: re-frozen for O219 (the Plan anchors over one row per configuration, on its most favorable plan); a4: O170's 0-100 Bug Hunt scale
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
+    "gateRule": "on each basis, the clip-gate population G (E312) also excludes a ranked row whose configuration fails the valuation part of anchor eligibility: E170 outcome 3 or 4 (valuationGate.outcome not in GATE_SCORED: GATE_NOT_IN_FORCE or GATE_UNVERIFIED) and, from the anchor freeze that applies it, an O94 pricing omission (aa_cost_caveat(row) true). No re-freeze can take such a row as a reference (E184), so the O120 remedy cannot reach it (analog of O157 and O29); O120's remedy applies to anchor-eligible rows (E380). The row stays ranked, is scored on the frozen anchors with its cost score clipped to 0-100, and keeps its flags and its E183/E222 blocker treatment unchanged. It is listed per gate entry in valuationOutsideGate with its reason, cost, side (above/below), factor to the anchor, whether it exceeds the factor-2 limit, its unclipped cost score and value, and the rank it would have without clipping. A non-holding review flag fires when the valuation-outside rows beyond an anchor exceed max(1, 10% of the ranking's ranked rows on that basis), or when any such row's clipped and unclipped ranks differ; it never holds a release. Partial-evidence rows (E37) stay in G.",
     "minimumReferences": 2,
     "belowMinimum": "anchors unavailable: configurations on that workload get no cost score (the main workload must meet the minimum)",
     "lifetime": "reference IDs and costs are frozen; a population or rule change is a new anchor version with an old/new bridge, and evidence lost after freezing never rebuilds an anchor",
@@ -1807,6 +1836,40 @@ def anchor_eligibility(assembled: dict, components: list[str]) -> list[dict]:
         table.append({"row": row["id"], "completeEvidence": complete, "valuationGate": outcome, "eligible": reason is None, "reason": reason,
                       "leavesAtNextFreeze": "AA cost omits a pricing term (O94)" if reason is None and aa_cost_caveat(row) else None})
     return table
+
+
+# E380: the O94 part of the valuation gate applies only from the anchor freeze that
+# applies it — a freeze with freezing=True (anchor_population leaves O94 rows out only
+# then). freeze() now records "freezing": True on its frozen objects, so freezes written
+# from this change record it; older a15 files (written before the record) are recognised
+# instead by the anchorVersion's aN suffix at or after a15.
+O94_GATE_FROM_VERSION = 15
+
+
+def _freeze_applies_o94(frozen: dict) -> bool:
+    """E380: whether the freeze that produced ``frozen`` already leaves O94 rows out of
+    its references (``anchor_population(..., freezing=True)``), so no later re-freeze can
+    take such a row either. Detected from the frozen object: an explicit ``freezing``
+    record, else its ``anchorVersion`` aN suffix at or after ``O94_GATE_FROM_VERSION``
+    (a15 is the first freeze whose policy leaves O94 rows out); no version, no application."""
+
+    if "freezing" in frozen:
+        return frozen["freezing"] is True
+    match = re.search(r"-a(\d+)(?:-|$)", frozen.get("anchorVersion") or "")
+    return match is not None and int(match.group(1)) >= O94_GATE_FROM_VERSION
+
+
+def valuation_outside_reason(row: dict, *, o94_applies: bool) -> str | None:
+    """E380: why a ranked row is outside the clip gate on the valuation part of anchor
+    eligibility, or None when it is anchor-eligible and stays in G (E37 partial rows
+    included). On the Plan basis the row carries its configuration's valuationGate."""
+
+    outcome = (row.get("valuationGate") or {}).get("outcome")
+    if outcome is not None and outcome not in GATE_SCORED:
+        return outcome
+    if o94_applies and aa_cost_caveat(row):
+        return "AA cost omits a pricing term (O94)"
+    return None
 
 
 def anchor_population(assembled: dict, components: list[str], *, freezing: bool = False) -> list[str]:
@@ -1857,6 +1920,8 @@ def freeze(assembled: dict, *, frozen_at: str) -> dict:
         "workloads": workloads,
         "barReferences": references,
         "anchorPolicy": ANCHOR_POLICY,
+        # E380: recorded so score() need not infer the O94 gate from the version alone.
+        "freezing": True,
         "barPolicy": {**BAR_POLICY, "selectionCutoff": frozen_at, "population": sorted(population), "bars": [{key: item[key] for key in ("id", "level", "levelConfiguration")} for item in references]},
     }
 
@@ -2161,7 +2226,7 @@ def source_leaves() -> dict:
 
 
 # E178: the leaves whose benchmarks O15 excludes from the cost basket (basket.INDEX_RESIDUAL_TASKS), removed jointly.
-BASKET_SCOPE_EXCLUDED = ("hle", "critpt", "omniscience")
+BASKET_SCOPE_EXCLUDED = ("hle", "frontierPhysics", "omniscience")
 # E327 (reviewer 88): the branch removes three recall/science leaves; it is not an execution-matched quality-cost comparison.
 BASKET_SCOPE_LABEL = "recall/science-leaf removal sensitivity (not an execution-matched quality-cost comparison; see the matched-cost diagnostic)"
 
@@ -2925,6 +2990,61 @@ def _rule(rule: str, status: str, detail: str) -> dict:
     return {"rule": rule, "status": status, "detail": detail}
 
 
+def _valuation_outside_entries(members: list[dict], basis: str, anchors: dict, scores_of: dict,
+                               workload_values: dict, ranks_main: dict, ranks_within: dict,
+                               main: str, *, o94_applies: bool) -> list[dict]:
+    """E380: the valuation-outside rows of one gate entry, each with its reason, cost, side,
+    factor to the anchor, factor-limit breach, unclipped cost score and value, and the rank
+    it would have without clipping (competition rank of that unclipped value among the other
+    rows' published values on the same panel/workload; None when it has no quality). Rows
+    inside the anchors are listed too (factor 1.0); only beyond-anchor rows count toward
+    the review flag. Scoring itself is untouched: these rows keep their clipped figures.
+    An outcome-3 row (GATE_NOT_IN_FORCE) with available bounds also carries
+    ``currentTariffCostUsd``: its applied cost scaled by the basis's current-tariff ratio
+    bounds (apiCost on the API basis, planCost on Plan, whose upper end stays None when
+    the bound is open); None for outcome-4 rows, O94-only rows and unavailable bounds."""
+
+    entries = []
+    for row in members:
+        reason = valuation_outside_reason(row, o94_applies=o94_applies)
+        if reason is None:
+            continue
+        cost = _basis_cost(row, basis)
+        if cost is None or cost <= 0:
+            continue
+        factor = anchor_math.beyond_factor(cost, anchors)
+        unclipped_score = anchor_math.unclipped_score(cost, anchors)
+        unclipped_value = anchor_math.value_score(unclipped_score, row["summary"].displayed, BETA)
+        if row["cost"]["workload"] == main:
+            clipped_rank = ranks_main.get(row["id"])
+        else:
+            clipped_rank = ranks_within.get(row["id"])
+        unclipped_rank = None
+        if unclipped_value is not None:
+            unclipped_rank = 1 + sum(1 for other_id, value in workload_values.items()
+                                     if other_id != row["id"] and value is not None and value > unclipped_value)
+        gate = row.get("valuationGate") or {}
+        bounds = gate.get("bounds") or {}
+        tariff = None
+        if gate.get("outcome") == GATE_NOT_IN_FORCE and bounds.get("status") == "available":
+            low, high = bounds["apiCost" if basis == "api" else "planCost"]
+            tariff = [cost * low, None if high is None else cost * high]
+        entries.append({
+            "row": row["id"],
+            "reason": reason,
+            "costUsd": cost,
+            "currentTariffCostUsd": tariff,
+            "side": "above" if cost > anchors["high"] else "below" if factor > 1.0 else "inside",
+            "beyondFactor": factor,
+            "exceedsFactorLimit": factor > anchor_math.BEYOND_FACTOR_LIMIT,
+            "unclippedCostScore": unclipped_score,
+            "unclippedValue": unclipped_value,
+            "unclippedRank": unclipped_rank,
+            "clippedRank": clipped_rank,
+        })
+    return sorted(entries, key=lambda entry: entry["row"])
+
+
 # O144, O146 (2026-11-01): route brackets. A Claude transfer (an Opus 5.5 multiple applied to another Claude model) and a
 # same-model cross-effort route (O88) assume one API-dollar multiple; a plan meter counting tokens makes the multiple scale
 # with the target's price per metered token. Each such Plan row is rescored at M x min(1, r) and M x max(1, r), the others
@@ -3164,17 +3284,66 @@ def score(assembled: dict, frozen: dict) -> dict:
     ranks = {"api": api_ranks, "plan": {row_id: plan_ranks[plan_id] for row_id, plan_id in representative.items() if plan_id in plan_ranks},
              "apiWithin": api_within, "planWithin": {row_id: plan_within[plan_id] for row_id, plan_id in representative.items() if plan_id in plan_within}}
     gates, influence, exchange = {}, {}, {}
+    o94_applies = _freeze_applies_o94(frozen)
+    valuation_flag = {"status": "vacuous", "detail": "no valuation-outside ranked row beyond an anchor and no rank changed by clipping, on either basis (E380)"}
+    valuation_fired_details = []
+    valuation_passed_details = []
     for basis in BASES:
         basis_rows, scores_of = (rows, per_row) if basis == "api" else (plan_rows, per_plan)
+        basis_ranks_main, basis_ranks_within = (api_ranks, api_within) if basis == "api" else (plan_ranks, plan_within)
         clip = []
         for workload in frozen["workloads"]:
             # O157: assumed plan rows are scored and flagged but outside the Plan clip-gate population.
+            # E380: a row failing the valuation part of anchor eligibility is likewise scored and
+            # flagged but outside G on each basis and never holds the gate, because no re-freeze
+            # can take it as a reference (E184), so O120's remedy cannot reach it. It stays in
+            # `members` for scoring and is disclosed in valuationOutsideGate. E37 partial rows stay.
             members = [row for row in basis_rows if row["cost"]["workload"] == workload]
-            costs = {row["id"]: _basis_cost(row, basis) for row in members if basis == "api" or plan_measured(row)}
+            outside_reasons = {row["id"]: valuation_outside_reason(row, o94_applies=o94_applies) for row in members}
+            costs = {row["id"]: _basis_cost(row, basis) for row in members
+                     if outside_reasons[row["id"]] is None and (basis == "api" or plan_measured(row))}
             anchors = frozen["workloads"][workload]["anchors"][basis]
-            if costs and anchors:
-                outside = sorted(row["id"] for row in members if basis == "plan" and not plan_measured(row))
-                clip.append({"workload": workload, **anchor_math.clip_gate(costs, anchors), **({"outsideGate": outside} if basis == "plan" else {})})
+            if anchors:
+                workload_values = {row["id"]: scores_of[row["id"]][basis]["value"] for row in members}
+                outside_entries = _valuation_outside_entries(
+                    members, basis, anchors, scores_of, workload_values, basis_ranks_main, basis_ranks_within, main,
+                    o94_applies=o94_applies)
+                if costs:
+                    outside = sorted(row["id"] for row in members if basis == "plan" and not plan_measured(row))
+                    clip.append({"workload": workload, **anchor_math.clip_gate(costs, anchors),
+                                 **({"outsideGate": outside} if basis == "plan" else {}),
+                                 "valuationOutsideGate": outside_entries})
+                elif outside_entries:
+                    # G is empty here (every ranked row on this workload is valuation-outside or,
+                    # on Plan, assumed): the gate tests nothing and cannot hold, but the
+                    # disclosure and the review flag still publish.
+                    entry = {"workload": workload, "basis": basis, "rows": 0, "clipped": [],
+                             "allowance": max(1.0, anchor_math.CLIP_SHARE_LIMIT * 0),
+                             "beyondFactorLimit": [], "hold": False, "remedy": None,
+                             "valuationOutsideGate": outside_entries}
+                    if basis == "plan":
+                        entry["outsideGate"] = sorted(row["id"] for row in members if not plan_measured(row))
+                    clip.append(entry)
+                # E380 review flag (informational, never holds): fired when the valuation-outside
+                # rows beyond an anchor exceed max(1, 10% of the ranking's ranked rows on this
+                # basis), or any such row's clipped and unclipped ranks differ.
+                beyond = [e for e in outside_entries if e["beyondFactor"] > 1.0]
+                ranked_on_basis = sum(1 for row in basis_rows if scores_of[row["id"]][basis]["value"] is not None)
+                allowance = max(1.0, anchor_math.CLIP_SHARE_LIMIT * ranked_on_basis)
+                rank_differs = [e for e in outside_entries
+                                if e["unclippedValue"] is not None and e["clippedRank"] != e["unclippedRank"]]
+                if beyond or rank_differs:
+                    fire = len(beyond) > allowance or bool(rank_differs)
+                    if fire:
+                        detail = (f"valuation-outside rows beyond an anchor on {basis}: "
+                                  + ", ".join(e["row"] for e in beyond)
+                                  + f" ({len(beyond)} beyond; allowance max(1, 10% of {ranked_on_basis} ranked rows on the basis) = {allowance:g}); "
+                                  + ("clipped and unclipped ranks differ for: " + ", ".join(e["row"] for e in rank_differs) if rank_differs else "no rank differs under clipping")
+                                  + "; informational review only (E380), never holds a release")
+                        valuation_fired_details.append(detail)
+                    else:
+                        valuation_passed_details.append(
+                            f"{len(beyond)} valuation-outside row(s) beyond an anchor within the allowance on the {basis} basis; clipped and unclipped ranks agree; informational only (E380), never holds")
         gates[basis] = clip
         influence[basis] = anchor_math.panel_cost_influence(
             [{"id": row["id"], "workloadId": row["cost"]["workload"], "costScore": scores_of[row["id"]][basis]["costScore"], "qualityScore": row["summary"].displayed} for row in basis_rows],
@@ -3191,6 +3360,10 @@ def score(assembled: dict, frozen: dict) -> dict:
         main_anchors = frozen["workloads"][main]["anchors"][basis]
         exchange[basis] = {**anchor_math.exchange_rate(main_anchors, BETA), "curve": anchor_math.exchange_rate_curve(BETA, [4.0, 16.0, 64.0, 256.0, 1024.0]),
                            "anchorLow": main_anchors["low"], "anchorHigh": main_anchors["high"]}
+    if valuation_fired_details:
+        valuation_flag = {"status": "fired", "detail": "; ".join(valuation_fired_details)}
+    elif valuation_passed_details:
+        valuation_flag = {"status": "passed", "detail": "; ".join(valuation_passed_details)}
     hold = any(item["hold"] for basis in BASES for item in gates[basis])
     yield_ = plan_routes.identification_yield({row["id"]: row["routeSelection"]["selected"] for row in plan_rows})
     agreement = _quality_agreement(rows)
@@ -3205,7 +3378,8 @@ def score(assembled: dict, frozen: dict) -> dict:
     caveated = sorted((row for row in rows if aa_cost_caveat(row)), key=lambda row: row["id"])
     coverage = ranking_coverage(len(rows), len(assembled.get("incomplete", [])), assembled.get("previousRankingCoverage"))
     manifest = [
-        _rule("clip gate (E20)", "fired" if hold else "passed", f"release held; remedy: {anchor_math.CLIP_REMEDY}" if hold else "no basis exceeds the clipping allowance"),
+        _rule("clip gate (E20)", "fired" if hold else "passed", f"release held; remedy: {anchor_math.CLIP_REMEDY}" if hold else f"no anchor-eligible row exceeds the clipping allowance (E380: valuation-outside rows are outside G and never hold; see valuationOutsideGate)"),
+        _rule("valuation outside gate (E380)", valuation_flag["status"], valuation_flag["detail"]),
         _rule("cost influence flag (E91)", "fired" if influence["api"]["flag"] or influence["plan"]["flag"] else "passed", "cost not discriminating (< 10%); informational only; beta never changes (O2)"),
         _rule("realised influence (E272)", "fired" if offsetting(influence) else "passed",
               "; ".join(offsetting(influence)) + "; informational only, beta never changes (O2)" if offsetting(influence)
@@ -3236,7 +3410,7 @@ def score(assembled: dict, frozen: dict) -> dict:
         _rule("source clocks and evidence freshness (O59, O60, O65, E211, E216, E217, E218)", "passed",
               "every capture is within its age gate and none after the cutoff unless its source predates the cutoff's day; the build stops otherwise"),
         _rule("build-stopping evidence gates (O64, O69, O71, O75, O99, O100, O101, O103, O105-O111, E195, E204, E225)", "passed",
-              "the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), the three-stage all-provider plan search (O71, O75), "
+              "the Coding Agent Index manifest (O64), the Terminal-Bench agent list (E225), cutoff-day row dates (O69), a staged all-provider plan search (three O71 stages, four from O222, 2026-12-02) (O71, O75), "
               "the typed change records behind every route flag and partition split, which also produce each route's label and blocking dates within its launch- and schedule-bounded span (O99, O101, O105, O107, O110, O111), the register of AA notes covering every captured one, with the chart's inventory and duplicate-entry checks, the post-O103 capture notes, the basket-chart labels and chart-level notes' named rows (O100, O103, O106, O108) "
               "and the frontier path checks (E195, E204) hold; the build stops otherwise"),
         _rule("score swing gate (E177)", "vacuous", "not evaluated: no cross-release replay bridge is built (E177)"),
@@ -3268,7 +3442,8 @@ def score(assembled: dict, frozen: dict) -> dict:
         "anchorVersion": frozen["anchorVersion"],
         "barPolicy": frozen["barPolicy"],
         # I73 L1: the frozen anchor policy with the current wording of its Plan panel rule (the rule itself is unchanged).
-        "anchorPolicy": {**frozen["anchorPolicy"], "planRule": ANCHOR_POLICY["planRule"]},
+        # E380: likewise the gate rule's current wording (a15 is unreleased; its refreeze regenerates the text).
+        "anchorPolicy": {**frozen["anchorPolicy"], "planRule": ANCHOR_POLICY["planRule"], "gateRule": ANCHOR_POLICY["gateRule"]},
         "costBoundary": {
             "label": COST_LABEL,
             "source": COST_BOUNDARY_SOURCE,
@@ -4548,7 +4723,7 @@ def attach_scenarios(scored: dict, document: dict | None, expected_hash: str) ->
 EVIDENCE_FILES = {
     "snapshot": ("aa/aa_v432_snapshot.json", "valuerank.capture_aa"),
     "bugHunt": ("bug_hunt.json", "editorial capture of the owner's published results (source commit recorded)"),
-    "tb4": ("tb4.json", "scripts/scrape-tb4.js, then valuerank.build_tb4"),
+    "tb4": ("tb4.json", "research/2026-12-27-refresh/third-party/tools/rebuild_tbench_scrape.py from the saved rendered rows (data/tb4.json source.captureMethod), then valuerank.build_tb4; scripts/scrape-tb4.js is the live capture when the page renders"),
     "codingAgents": ("aa/coding_agents_capture.json", "valuerank.capture_coding_agents"),
     "costCharts": ("aa/cost_charts_capture.json", "scripts/capture-aa-cost-charts.js"),
     "configurationMap": ("v3_configuration_map.json", "editorial pinning from the research capture"),
@@ -4560,7 +4735,7 @@ EVIDENCE_FILES = {
     "priceRecords": ("price_records.json", "editorial E141/E366 price-record registry (superseded, promotional and in-force banded tariffs)"),
     "leafEvidence": ("leaf_evidence.json", "editorial supplementary leaf evidence and the exhaustive-search log (O36)"),
     "cognitionFrontierCode": ("cognition_frontiercode.json", "Cognition's FrontierCode leaderboard data (https://cognition.com/data/frontiercode-leaderboard/data.json), captured unchanged (O37)"),
-    "sweTracks": ("swe_tracks.json", "research/2026-10-23-swe-benchmarks/build_swe_tracks.py from the verified coverage captures (O53-O55)"),
+    "sweTracks": ("swe_tracks.json", "research/2026-12-27-refresh/third-party/e4b/build_third_party.py from the 2026-12-26 board captures, carrying the VulcanBench and Argo-Bench records first written by research/2026-12-08-adopt-vulcan-argo/update_tracks.py (O230, O231); first built by research/2026-10-23-swe-benchmarks/build_swe_tracks.py (O53-O55)"),
     "planReports": ("plan_reports.json", "editorial table of every O71 user report with the facts E270 needs; the build derives admission from it (O81)"),
     "aaPreviousCapture": ("aa/aa_previous_capture.json", "valuerank.capture_aa: digest of the model-page capture this one replaced (I60)"),
     "fallbackPrices": ("fallback_prices.json", "editorial capture of the list API prices of AA's named fallback models (O158 sensitivity only)"),

@@ -68,7 +68,7 @@ def test_lint_flags_unmarked_today_figures_names_and_undated_counts():
     configurations = f.configuration_names(SCORES)
     source = "\n".join([
         "Today the margin is 4.0 and GPT-6.2 Sol (max) leads.",
-        "Today the margin is {{max:x}} under O39 and version 3, with 1.96 × √2 for Claude Opus 5.5 on 2026-10-23.",
+        "Today the margin is {{max:x}} under O39 and version 3, with 1.96 × √2 for Claude Opus 5.6 on 2026-10-23.",  # v3.14.0: Opus 5.5 left the cohort; Opus 5.6 is in known_names (data/scores.json)
         "The basket prices 7 of 9.",
         "On 2026-10-19 the basket priced 7 of 9.",
         "## Revision history",
@@ -196,7 +196,7 @@ def test_registry_figures_name_changes_and_refuse_two_semianalysis_dates():
     capture["comparison_to_previous_capture"].update(added=["A (max)"], removed=["B (low)"])
     assert f.registry_figures(capture, plan, "2026-10-23")["aa.vertexChanges"] == "A (max) entered and B (low) left"
     # O185: the gap is counted from the release cutoff, "after" it when the search followed the cutoff.
-    assert (f.registry_figures(capture, plan, "2026-10-23")["evidence.searchGapSide"], f.registry_figures(capture, plan, "2026-12-20")["evidence.searchGapSide"]) == ("after", "before")
+    assert (f.registry_figures(capture, plan, "2026-10-23")["evidence.searchGapSide"], f.registry_figures(capture, plan, "2026-12-28")["evidence.searchGapSide"]) == ("after", "before")  # searchCutoff 2026-12-26 in data/plan_cost_routes.json
     plan["routes"] = [dict(route, sourcePublicationDate="2026-01-01") if i == 0 and route.get("sourceEvidenceId") == "semianalysis" else route
                       for i, route in enumerate(sorted(plan["routes"], key=lambda route: route.get("sourceEvidenceId") != "semianalysis"))]
     plan["routes"][0]["valueMultipleKind"] = "controlled_account_workload_projection"
@@ -258,7 +258,7 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
         section["incompleteEvidence"] = []
     # Reviewer 78 H: with nothing in neither ranking, a consistent copy's cohort is the ranked rows alone, so the
     # configurations that were excluded leave the captured cohort too (or the coverage figures do not close).
-    with pytest.raises(f.FigureError, match=r"coverage does not close: 29 ranked \+ 0 in neither != cohort 38"):
+    with pytest.raises(f.FigureError, match=r"coverage does not close: 20 ranked \+ 0 in neither != cohort 41"):  # data/scores.json ranked/cohort at v3.14.0
         f.named_figures(empty)
     data = tmp_path / "data"
     shutil.copytree(DATA, data, ignore=shutil.ignore_patterns("site", "*.html"))
@@ -269,15 +269,14 @@ def test_subset_strata_and_excluded_missing_leaves_render_from_the_build(tmp_pat
     capture["retained"] = [item for item in capture["retained"] if item["sourceUrl"] not in urls]
     (data / "aa_frontier_capture.json").write_text(json.dumps(capture))
     figures = f.named_figures(empty, data)
-    assert figures["cohort.size"] == figures["rankedAny"] == "29" and figures["excluded"] == "0"
+    assert figures["cohort.size"] == figures["rankedAny"] == "20" and figures["excluded"] == "0"
     assert figures["subsetStrata"] == "no ranking has a subset stratum" and figures["excluded.missingCore"] == "none"
     # O226: an excluded configuration whose only missing leaves are another ranking's added leaves is not listed.
     added = json.loads(json.dumps(SCORES))
     for item in added["v3Tracks"]["max"]["incompleteEvidence"]:
-        if item["id"] == "muse-ember-xhigh":
+        if item["id"] == "claude-opus-5-6":
             item["missing"] = ["livebench2Overall"]
-    assert f.named_figures(added)["excluded.missingCore"] == ("GPT-6.3 Astra (persistent), Muse Ember (max) and Tencent Hy4 Flash (high) lack Bug Hunt Bench and VulcanBench Frontier v4 (archived); "
-                                                              "GPT-6.3 Astra (high), GPT-6.3 Astra (max), GPT-6.3 Astra (medium), GPT-6.3 Astra (xhigh) and Gemini 4 Carbon (high) lack VulcanBench Frontier v4 (archived)")
+    assert f.named_figures(added)["excluded.missingCore"] == ("GPT-6.1 Sol (max) lacks AutomationBench-AA, FrontierPhysics, GDP.pdf (AA), HLE-Diamond, AA-Omniscience v1.1 and Terminal-Bench-Science 0.1; GPT-6.2 Astra (high), GPT-6.2 Astra (max), GPT-6.2 Astra (medium) and GPT-6.2 Astra (xhigh) lack AutomationBench-AA, FrontierPhysics, GDP.pdf (AA), HLE-Diamond, AA-Omniscience v1.1, Terminal-Bench-Science 0.1 and Terminal-Bench 4.1 (AA run); GPT-6.3 Astra (persistent) and Tencent Hy4 Flash (high) lack Bug Hunt Bench and VulcanBench Frontier v4 (archived); Claude Opus 5.6 (high), Claude Opus 5.6 (low), Claude Opus 5.6 (medium), Claude Opus 5.6 (xhigh), Claude Sonnet 5.6 (high), Claude Sonnet 5.6 (low), Claude Sonnet 5.6 (max), Claude Sonnet 5.6 (medium), GPT-6.3 Astra (high), GPT-6.3 Astra (low), GPT-6.3 Astra (max), GPT-6.3 Astra (medium) and GPT-6.3 Astra (xhigh) lack VulcanBench Frontier v4 (archived)")  # data/scores.json excluded partition at v3.14.0
 
 
 def test_excluded_configurations_partition_into_five_classes():
@@ -288,21 +287,21 @@ def test_excluded_configurations_partition_into_five_classes():
     # O226: excluded means ranked in none of the three rankings; the ValueRank ranking ranks every other configuration.
     excluded = set.intersection(*({item["id"] for item in section["incompleteEvidence"]} for section in (SCORES["v3"], *SCORES["v3Tracks"].values())))
     figures = f.family_figures(SCORES, excluded, order)
-    # v3.13.0: GPT-6.3 Astra (max) and Tencent Hy4 Flash are frontier primaries ranked in no ranking (missing VulcanBench/Bug Hunt).
-    assert figures["excluded.frontierPrimaries"] == "GPT-6.3 Astra (max) and Tencent Hy4 Flash (high)"
-    assert figures["excluded.frontierPoints"] == "GPT-6.3 Astra (high) and GPT-6.3 Astra (xhigh)"
+    # v3.14.0 (data/scores.json frontier capture): the excluded partition computed from the build.
+    assert figures["excluded.frontierPrimaries"] == "Claude Opus 5.6 (max), Claude Sonnet 5.6 (high) and GPT-6.3 Astra (medium)"
+    assert figures["excluded.frontierPoints"] == "Claude Opus 5.6 (high), Claude Opus 5.6 (low), Claude Opus 5.6 (medium), Claude Opus 5.6 (xhigh) and GPT-6.3 Astra (low)"
     assert figures["excluded.nearPrimaries"] == "none"
-    assert figures["excluded.nearPoints"] == "GPT-6.3 Astra (medium) and GPT-6.3 Astra (persistent)"
+    assert figures["excluded.nearPoints"] == "Claude Sonnet 5.6 (max), Claude Sonnet 5.6 (low), Claude Sonnet 5.6 (medium), GPT-6.3 Astra (max), GPT-6.3 Astra (high) and GPT-6.3 Astra (xhigh)"
     assert figures["excluded.nearFamilyPoints"] == "none"
-    # O145 at this release: Gemini 4 Carbon and both Muse Ember rows are retained one release.
-    assert figures["excluded.retainedPoints"] == "Gemini 4 Carbon (high), Muse Ember (max) and Muse Ember (xhigh)"
+    # Retained one release at this capture (data/aa_frontier_capture.json).
+    assert figures["excluded.retainedPoints"] == "GPT-6.1 Sol (max), GPT-6.2 Astra (max), GPT-6.2 Astra (high), GPT-6.2 Astra (medium), GPT-6.2 Astra (xhigh), GPT-6.3 Astra (persistent) and Tencent Hy4 Flash (high)"
     with pytest.raises(f.FigureError, match="do not partition"):
         f.family_figures(SCORES, excluded | {"not-in-the-cohort"}, order)
 
 
 def test_a_model_name_with_digits_is_not_a_count():
     names = f.known_names(SCORES)
-    assert f.lint("Shown on the Claude Haiku 5.5 rows.", names, f.configuration_names(SCORES), "2026-10-25") == []
+    assert f.lint("Shown on the Claude Opus 5.6 rows.", names, f.configuration_names(SCORES), "2026-10-25") == []  # v3.14.0: Haiku 5.5 left the cohort; Opus 5.6 is a known name (data/scores.json)
     assert f.lint("Shown on 12 rows.", names, f.configuration_names(SCORES), "2026-10-25")
 
 
@@ -366,3 +365,19 @@ def test_the_generated_docs_are_held_to_the_assumption_list_rule(tmp_path):
     problems = f.assumption_list_problems(tmp_path)
     assert len(problems) == 1 and problems[0].startswith("methodology.md: line 1:")
     assert f.assumption_list_problems(ROOT) == []
+
+
+def test_neither_leading_figure_counts_cohort_minus_both_leading_rankings():
+    """O209 M5: configurations in neither leading ranking = cohort - max ranked - aicd ranked
+    (the two leading rankings share no row today), not the O38/O226 excluded count."""
+    manifest = f.named_figures(SCORES)
+    assert manifest["neitherLeading"] == str(int(manifest["cohort.size"]) - int(manifest["max.ranked"]) - int(manifest["aicd.ranked"]))
+    assert manifest["neitherLeading"] == "26"  # 41 - 5 - 10, data/scores.json at v3.14.0
+
+def test_known_names_allowlist_includes_intelligence_index_v5_1_1():
+    """The versioned-name allow-list consumed by lint (via check -> known_names) names the current
+    Intelligence Index v5.1.1 beside the historical v5.0.2, and lint does not flag the string."""
+    names = f.known_names(SCORES)
+    assert "Intelligence Index v5.1.1" in names
+    assert "Intelligence Index v5.0.2" in names  # historical captures in published drafts
+    assert f.lint("Today the Intelligence Index v5.1.1 rows lead.", names, f.configuration_names(SCORES), "2026-12-27") == []

@@ -184,7 +184,7 @@ def test_capture_fetches_and_decodes_page(net):
 
 
 def test_capture_derives_per_evaluation_costs_from_weighted_values(net):
-    """Index v5.0.2 pages list weighted cost per task only (an evaluation's cost per task times its Index weight)."""
+    """Index v5.1.1 pages list weighted cost per task only (an evaluation's cost per task times its Index weight)."""
 
     listed = {"evaluations": [{"slug": "aa-briefcase", "weightedCostPerTask": 0.3}, {"slug": "renamed-by-aa", "weightedCostPerTask": 0.1}]}
     body = page_html({"slug": "m", "intelligenceIndexCostPerTask": listed}).encode()
@@ -283,7 +283,7 @@ def test_main_writes_snapshot_with_expected_shape(world, net, capsys):
     assert ca.main() == 0
     document = json.loads((world / "aa_v432_snapshot.json").read_text())
     assert document["schemaVersion"] == "valuerank-aa-page-snapshot/v2"
-    assert document["benchmarkVersion"] == "Artificial Analysis Intelligence Index v5.0"
+    assert document["benchmarkVersion"] == "Artificial Analysis Intelligence Index v5.1.1"
     assert document["capturedAt"] == NOW and document["concurrency"] == 4
     assert document["source"].endswith("/evaluations/artificial-analysis-intelligence-index")
     assert [page["id"] for page in document["pages"]] == ["a", "b"]  # input order preserved
@@ -373,3 +373,12 @@ def test_capture_records_the_notes_aa_prints_verbatim(net):
     body = (page_html({"slug": "m"}) + f'<script>self.x("* {note}")</script><p>"* {note}"</p>').encode()
     net.pages["https://artificialanalysis.ai/models/m"] = FakeResponse(body)
     assert ca.capture(entry(), {})["model"]["notes"] == [note]
+
+
+def test_capture_labels_the_v511_benchmark_version(world, net):
+    """WBS 1.2a (retrospective coverage): the document main() writes is labelled v5.1.1."""
+    write_extract(world, [entry("a")])
+    net.pages["https://artificialanalysis.ai/models/a"] = FakeResponse(page_html({"slug": "a"}).encode())
+    assert ca.main() == 0
+    document = json.loads((world / "aa_v432_snapshot.json").read_text())
+    assert document["benchmarkVersion"] == "Artificial Analysis Intelligence Index v5.1.1"

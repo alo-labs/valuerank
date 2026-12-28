@@ -1,0 +1,271 @@
+{
+  "asOf": "2026-12-27",
+  "lane": "v3.14.0 four-stage plan search, provider Anthropic (slug anthropic), new cohort Claude Opus 5.6 + Claude Sonnet 5.6; owned folder research/2026-12-27-refresh/plan/anthropic-56/",
+  "window": {
+    "start": "2026-11-27",
+    "end": "2026-12-27",
+    "rule": "30 days ending at the 2026-12-27 as-of date. Readings dated after 2026-12-27 are queued, not used. Both 5.6 models launched 2026-12-21, so no dated 5.6 reading can exist before 2026-12-21."
+  },
+  "stageStatus": {
+    "stage1": "done (plain web search via direct HTTP/API fetches; no WebSearch tool in this Pi session; O167 freshness check done)",
+    "stage2": "done (Claude's Deep Research method run by hand)",
+    "stage3": "done (Silver Bullet Deep Research, deep mode; search-cli not installed, curl fallback; validate_report PASSED with 1 warning; verify_claim_support 10/10 supported)",
+    "stage4": "done (HyperResearch 0.13.3 full tier, 16 steps by hand; run verify PASSED, run finish done; browser-fetcher skipped, no real browser; see stage4/README.md)"
+  },
+  "admittedCells": [],
+  "cells": [
+    {
+      "cell": "Claude Pro x Claude Opus 5.6",
+      "plan": "Claude Pro ($20/month; $17 annual)",
+      "model": "claude-opus-5-6",
+      "inWindowReports": [],
+      "o86": "not applicable (no report)",
+      "verdict": "0 eligible reports in window. Opus 5.6 is available on Pro (launch post: 'models are available on all paid plans and surfaces'), so the cell exists but is unmeasured. No route change.",
+      "existingRoute": "none yet for Opus 5.6 (new cohort model); E371 fallback applies at build"
+    },
+    {
+      "cell": "Claude Max 5x x Claude Opus 5.6",
+      "plan": "Claude Max 5x ($100; named Claude Max)",
+      "model": "claude-opus-5-6",
+      "inWindowReports": [],
+      "o86": "not applicable (no report)",
+      "verdict": "0 eligible reports in window. No route change.",
+      "existingRoute": "none yet for Opus 5.6 (new cohort model); E371 fallback applies at build"
+    },
+    {
+      "cell": "Claude Max 20x (Ultra) x Claude Opus 5.6",
+      "plan": "Claude Max 20x (named Claude Ultra, $200)",
+      "model": "claude-opus-5-6",
+      "inWindowReports": [],
+      "o86": "not applicable (no eligible report)",
+      "verdict": "0 eligible reports. The only priced meter-tied measurement reached (pruthvi-itribe, GitHub #119769) mixes Opus 5.5/5.6 with Fable 5.2 and Sonnet+Haiku and uses the free banked reset in-span (2026-12-22), so it is mixed-model and O112-excluded for this cell; listed under reports.excludedCandidates. No route change.",
+      "existingRoute": "none yet for Opus 5.6 (new cohort model); E371 fallback applies at build"
+    },
+    {
+      "cell": "Claude Pro x Claude Sonnet 5.6",
+      "plan": "Claude Pro ($20/month; $17 annual)",
+      "model": "claude-sonnet-5-6",
+      "inWindowReports": [],
+      "o86": "not applicable (no report)",
+      "verdict": "0 eligible reports in window. Sonnet 5.6 is available on Pro (launch post, same sentence as Opus). No route change.",
+      "existingRoute": "none yet for Sonnet 5.6 (new cohort model); E371 fallback applies at build"
+    },
+    {
+      "cell": "Claude Max 5x x Claude Sonnet 5.6",
+      "plan": "Claude Max 5x ($100; named Claude Max)",
+      "model": "claude-sonnet-5-6",
+      "inWindowReports": [],
+      "o86": "not applicable (no report)",
+      "verdict": "0 eligible reports in window. No route change.",
+      "existingRoute": "none yet for Sonnet 5.6 (new cohort model); E371 fallback applies at build"
+    },
+    {
+      "cell": "Claude Max 20x (Ultra) x Claude Sonnet 5.6",
+      "plan": "Claude Max 20x (named Claude Ultra, $200)",
+      "model": "claude-sonnet-5-6",
+      "inWindowReports": [],
+      "o86": "not applicable (no report)",
+      "verdict": "0 eligible reports in window (the #119769 Sonnet+Haiku component is bundled into its mixed total and cannot be split). No route change.",
+      "existingRoute": "none yet for Sonnet 5.6 (new cohort model); E371 fallback applies at build"
+    },
+    {
+      "cell": "Free x Claude Sonnet 5.6 (+ Opus 5.6)",
+      "plan": "Claude Free ($0; Sonnet 5.6 is the Free default model; Opus 5.6 not stated for Free)",
+      "model": "claude-sonnet-5-6 | claude-opus-5-6",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "0 priced reports in window. Pricing page: Free = limited usage every 5 hours and every week, no numeric allowance. No Plan route (O224); no Plan row.",
+      "existingRoute": "none (Free is not a Plan-basis plan)"
+    },
+    {
+      "cell": "Team standard seat ($20/seat, billed annually) x Opus 5.6 / Sonnet 5.6",
+      "plan": "Claude Team standard seat ($20, annual; $25 monthly)",
+      "model": "claude-opus-5-6 | claude-sonnet-5-6",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "0 priced reports in window. Pricing page gives 'more usage than Pro*' with no numeric seat allowance. The 2x holiday offer covers Team, but no priced Team meter reading reached any venue. No Plan route (O224).",
+      "existingRoute": "none on the Plan basis; Team is not in listedPlans"
+    },
+    {
+      "cell": "Team premium seat ($100/seat, billed annually) x Opus 5.6 / Sonnet 5.6",
+      "plan": "Claude Team premium seat ($100, annual; $125 monthly)",
+      "model": "claude-opus-5-6 | claude-sonnet-5-6",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "0 priced reports in window. Pricing page gives '5x more usage than standard seats*' with no numeric allowance. No route change.",
+      "existingRoute": "none on the Plan basis for the window"
+    },
+    {
+      "cell": "Enterprise seat (usage at API rates) x Opus 5.6 / Sonnet 5.6",
+      "plan": "Claude Enterprise (US$20/seat/month plus usage at API rates)",
+      "model": "claude-opus-5-6 | claude-sonnet-5-6",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "Not a subscription allowance: pricing page prices Enterprise as seat price plus usage at API rates ('Usage cost scales with model and task'). The holiday 2x covers seat-based Enterprise only; usage-based Enterprise is excluded from the offer. No Plan basis; no Plan row (O224).",
+      "existingRoute": "none"
+    }
+  ],
+  "reports": [],
+  "excludedCandidates": [
+    {
+      "id": "pruthvi-itribe-ultra-mixed-119769",
+      "cell": "Claude Max 20x (Ultra) x mixed (Opus 5.5+5.6, Fable 5.2, Sonnet+Haiku)",
+      "observer": "pruthvi-itribe (GitHub anthropics/claude-code #119769)",
+      "provider": "Anthropic",
+      "plan": "Claude Ultra ($200)",
+      "model": "mixed: 'Opus 5.5 / 5.6' + Fable 5.2 + Sonnet + Haiku (published as one total)",
+      "effort": "not stated (efforts pool, O87)",
+      "entrypoint": "Claude Code (local transcripts ~/.claude/projects/**/*.jsonl, deduplicated by message id)",
+      "reportDate": "2026-12-23",
+      "window": {
+        "start": "2026-12-19T02:00:00Z",
+        "end": "2026-12-22T23:19:00Z",
+        "stated": true,
+        "unit": "week"
+      },
+      "meterMove": "'valued at the current API list prices per model (input, 5m and 1h cache writes, cache reads, output)'. Dec 19 02:00–Dec 21 19:00 (no promo): $1,710 total (Opus 5.5/5.6 $1,568; Fable $125; Sonnet+Haiku $16) across 19,400 requests. Dec 21 19:00–Dec 22 16:30 (promo): $1,394 (Opus $1,177; Fable $204; Sonnet+Haiku $13), meter 'about 100%'. 'Limit reset used, Dec 22, about 16:30' → 0%. Dec 22 16:30–23:19: $680 (Opus $498; Fable $155; Sonnet+Haiku $27) → 22%. Reporter's own arithmetic: promo counted half predicts 14% (2%) → actual 22%; without cache reads ~19%.",
+      "value": {
+        "note": "No single-model value can be derived: the Opus 5.5/5.6 column bundles both generations, and Fable/Sonnet/Haiku are separate columns. No cell arithmetic is offered."
+      },
+      "listPriceCost": "Stated by the observer at API list prices (not re-priced by this lane).",
+      "url": "https://github.com/anthropics/claude-code/issues/119769",
+      "archive": [
+        {
+          "file": "stage2/archive/gh-cc-issue-119769.json",
+          "sha256": "0079a3a684d281031175d3680c640224b0cae62f83a7288e34c223074f86f95a",
+          "fetchedAt": "2026-12-26T23:47:50Z",
+          "note": "GitHub API issue body (public)"
+        }
+      ],
+      "o124": "Found by the staged search (stage 2 code lane).",
+      "o165": "Archived with SHA-256 in this lane.",
+      "flags": [
+        "MIXED-MODEL (M): Opus 5.5 and 5.6 in one column; Fable 5.2 and Sonnet+Haiku also present. Fails the one-named-model rule for every 5.6 cell.",
+        "RESET-SPANNING (O112): 'Limit reset used, Dec 22, about 16:30' inside the measured span → excluded.",
+        "PROMO-WINDOW: Dec 21 19:00 onward is inside the temporary 2x limits; the reporter disputes full half-count application (22% actual vs 14% predicted).",
+        "Meter-weighting caveats stated by the observer (model weights and cache-read treatment unknown to them)."
+      ],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded; corroboration only (offer mechanics observable; magnitudes unusable)"
+    },
+    {
+      "id": "adzvokatix-ultra-stale-119994",
+      "cell": "Claude Max/Ultra x unstated model",
+      "observer": "Adzvokatix (GitHub anthropics/claude-code #119994)",
+      "provider": "Anthropic",
+      "plan": "Claude Max (from 2026-12-21) upgraded to Ultra (2026-12-22)",
+      "model": "unstated",
+      "effort": "not stated",
+      "entrypoint": "Claude Code logs / usage page",
+      "reportDate": "2026-12-23",
+      "window": {"start": "2026-12-19", "end": "2026-12-23", "stated": true, "unit": "week"},
+      "meterMove": "Weekly percentages only: 99%/108% (Dec 19, prior Ultra), 0% (Dec 21 new Max), 10% (Dec 22), 'after I used my free holiday limit reset: 7% weekly', 14% pre-upgrade, then stale 99%/108% after upgrade to Ultra.",
+      "value": {"note": "No dollars or token counts; no priced value derivable."},
+      "url": "https://github.com/anthropics/claude-code/issues/119994",
+      "archive": [{"file": "stage2/archive/gh-cc-issue-119994.json", "sha256": "e49dab26cef57be586eadf1bd4c0dd86b3b8445745375e0acf9275ae9f7d26ae", "fetchedAt": "2026-12-26T23:47:52Z"}],
+      "flags": ["T/M: tier changes mid-span; model unstated.", "Unpriced percentages only. Not a report under the profile."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded; corroborates reset use in-window only"
+    },
+    {
+      "id": "sangelji-ultra-anomaly-119229",
+      "cell": "Claude Max 20x (Ultra) x unstated model (Fable 0%)",
+      "observer": "sangelji (GitHub anthropics/claude-code #119229)",
+      "provider": "Anthropic",
+      "plan": "Claude Ultra (max_20x)",
+      "model": "unstated (Fable 0%; one Sonnet cloud run noted)",
+      "effort": "not stated",
+      "entrypoint": "Claude Code (local transcripts, API-list weighted)",
+      "reportDate": "2026-12-21",
+      "window": {"start": "2026-12-14", "end": "2026-12-21", "stated": true, "unit": "week"},
+      "meterMove": "'Weekly limit reset on 2026-12-21 05:00 UTC'; meter jumped 5% → 59–60% within ~1 hour and stuck, while priced transcripts for Dec 21 to ~11:00 UTC total $330 (1,833 requests) vs $3,547 for the week to Dec 17 at ~90%.",
+      "value": {"note": "Meter reported broken; no reliable gauge+dollars pairing, and no 5.6 split stated."},
+      "url": "https://github.com/anthropics/claude-code/issues/119229",
+      "archive": [{"file": "stage2/archive/gh-cc-issue-119229.json", "sha256": "7cc8a89d54597c4665c9ba4dcf94dd0cdc12b936b451076c4d32340cb2323d75", "fetchedAt": "2026-12-26T23:47:54Z"}],
+      "flags": ["Broken/stuck meter by the observer's own account.", "5.6 model split unstated; span crosses the Dec-21 11am PT promo start."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded"
+    },
+    {
+      "id": "fur1os-bsky-weekly70",
+      "cell": "unstated plan x 5.6 (launch context)",
+      "observer": "fur1os (Bluesky)",
+      "provider": "Anthropic",
+      "plan": "unstated ('paid subscribers')",
+      "model": "not named in the post",
+      "reportDate": "2026-12-22",
+      "window": {"start": null, "end": "2026-12-22", "stated": false, "unit": "week"},
+      "meterMove": "'on monday I was at 70% of my weekly claude limit, with a free reset just sitting there … most existing paid subscribers got one with opus 5.6'",
+      "value": {"note": "No dollars or tokens; tier and model unstated."},
+      "url": "https://bsky.app/profile/fur1os.bsky.social/post/3n5bjytoahs2g",
+      "archive": [{"file": "stage1/archive/bsky-0.json", "sha256": "a17533e00b4e21a9afce45136d77249b0b4574eabaac35f147ecf0d0a7b915b4", "fetchedAt": "2026-12-26T23:46:10Z"}],
+      "flags": ["T/M/L: tier unstated, model unnamed, unpriced."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded; corroborates reset existence only"
+    },
+    {
+      "id": "wokey-tracker-crosscheck",
+      "cell": "all plans (multi-account aggregate)",
+      "observer": "Wokey (wokey.ai tracker)",
+      "provider": "Anthropic",
+      "plan": "Pro / Team Standard / Team Premium / Ultra (medians)",
+      "model": "mixed (Opus 5.5, Fable 5.2, Sonnet 5.5 shares; no 5.6 split)",
+      "reportDate": "week of 2026-12-07..14 (figures); terms text current at fetch",
+      "window": {"start": "2026-12-07", "end": "2026-12-14", "stated": true, "unit": "week"},
+      "meterMove": "'The last official change was on 2026-12-21: Opus 5.6 and Sonnet 5.6 launched with a holiday 2x offer: until 4 pm PT on 2027-01-03, usage on Pro, Max, Ultra, Team and seat-based Enterprise counts half toward the 5-hour and weekly limits (Claude Code included, API excluded); plans started before Dec 21 also get one reset to use by Dec 24.'",
+      "value": {"note": "Multi-account medians; aggregator, excluded as an observer report (template rule). Terms text used for Part A corroboration only."},
+      "url": "https://wokey.ai/claude-usage-limits",
+      "archive": [{"file": "stage1/archive/wokey-claude-usage-limits.html", "sha256": "826f5acb7ca4ea9b09ed09e8c4c3b4493ce5cc8b6a23cb214c30cf6ed5112267", "fetchedAt": "2026-12-26T23:46:20Z"}],
+      "flags": ["A: aggregator.", "M: model-mixed; figures predate the 5.6 models."],
+      "eligibleInWindow": false,
+      "pairStatus": "cross-check only"
+    }
+  ],
+  "changeRecords": [
+    {
+      "id": "anthropic-holiday-2x-2026-12-21",
+      "provider": "Anthropic",
+      "plans": ["Claude Pro", "Claude Max 5x", "Claude Max 20x", "Claude Team (standard and premium seats)", "Claude Enterprise (seat-based only)"],
+      "date": "2026-12-21",
+      "validUntil": "2027-01-03T16:00:00-08:00",
+      "type": "limit",
+      "direction": "favourable (temporary)",
+      "change": "Usage limits doubled on eligible paid plans: during the offer, usage counts half as much toward the five-hour and weekly limits. Applies to accounts/organizations created before 2026-12-21 10:00 PT. Free, usage-based Enterprise, HIPAA and government/education Enterprise excluded.",
+      "status": "In force 2026-12-21 to 2027-01-03 (provider launch post + dedicated promotion terms page). Proposed for typing at the release where it takes effect (O99/O105).",
+      "effect": "Partition-relevant: any meter reading spanning Dec 21 2026–Jan 3 2027 measures doubled limits, not the standing allowance. No standing-limit change is implied after expiry.",
+      "source": "stage1/archive/anthropic-news-opus56-probe1.html (SHA-256 7c54e79e269c15950f66fdc0003fdcf311063d0c83b05e82ca1e0ac3e9322618) and stage2/archive/anthropic-holiday-promo-19096155.html (SHA-256 40569ef26d1803facd1cf3d045e3895a1cd9bfff24c51580ec68df5d54fe2694)"
+    },
+    {
+      "id": "anthropic-banked-reset-2026-12-21",
+      "provider": "Anthropic",
+      "plans": ["Claude Pro", "Claude Max 5x", "Claude Max 20x", "Claude Team (standard and premium seats)", "Claude Enterprise (seat-based only)"],
+      "date": "2026-12-21",
+      "validUntil": "2026-12-24T23:59:00-08:00",
+      "type": "reset",
+      "direction": "favourable (one-time grant)",
+      "change": "One free banked reset of usage limits for users already on an eligible plan (plans started / seats added before 2026-12-21 10:00 PT), usable by 2026-12-24 11:59 p.m. PT.",
+      "status": "In force 2026-12-21 (provider launch post + promotion terms page; in-window use corroborated by GitHub #119994 and #119769). Proposed for typing at the release where it takes effect (O99/O105/O111).",
+      "effect": "A reading whose span uses this reset is excluded (O112); a reading spanning the grant date without stated use stays flagged (O111). No partition split for standing allowances.",
+      "source": "stage1/archive/anthropic-news-opus56-probe1.html (SHA-256 7c54e79e269c15950f66fdc0003fdcf311063d0c83b05e82ca1e0ac3e9322618); use corroboration stage2/archive/gh-cc-issue-119994.json"
+    },
+    {
+      "id": "anthropic-56-availability-2026-12-21",
+      "provider": "Anthropic",
+      "plans": ["Claude Pro", "Claude Max 5x", "Claude Max 20x", "Claude Team (standard and premium seats)", "Claude Enterprise (seat-based)", "Claude Free (Sonnet 5.6 default only)"],
+      "date": "2026-12-21",
+      "type": "availability",
+      "direction": "favourable",
+      "change": "Claude Opus 5.6 and Claude Sonnet 5.6 available on all paid plans and surfaces (including Claude Pro, as included models — no credits-only restriction stated); Sonnet 5.6 becomes the default model on the Free plan. Opus 5.6 not stated for Free. API prices unchanged (Opus 5.6 $4/$20, Sonnet 5.6 $2/$10 per MTok, identical to 5.5).",
+      "status": "In force 2026-12-21 (provider launch post; prices verified on the API pricing page). Proposed for typing at the release where it takes effect (O77/O83/O99).",
+      "effect": "Both 5.6 cells exist on Pro/Max/Ultra (unlike Fable 5.2 on Pro); absence of readings is a measurement gap, not an availability gap. No price record proposed.",
+      "source": "stage1/archive/anthropic-news-opus56-probe1.html (SHA-256 7c54e79e269c15950f66fdc0003fdcf311063d0c83b05e82ca1e0ac3e9322618); stage1/archive/anthropic-api-pricing.html (SHA-256 d7b919b236de89489e0dc9119a7621ff43afb1484e98800e9072f46a89c824e0)"
+    }
+  ],
+  "notes": [
+    "No Anthropic 5.6 cell is admitted and none has any eligible report: every cell has 0 eligible in-window reports, so no O86 pair test arises.",
+    "Structural cause, stated plainly: both models launched 2026-12-21, so the only possible dated 5.6 readings (Dec 21–27) fall entirely inside the temporary 2x limits (to 2027-01-03) and overlap the banked-reset grant (usable to 2026-12-24). Re-run these cells for post-2027-01-03 readings in the next refresh.",
+    "No owner measurement of an Anthropic plan exists in this window, so O234 does not apply.",
+    "No reading dated after 2026-12-27 was used. Reddit was unreachable in all four stages (Arctic Shift HTTP 500/301); X search unavailable; LINUX DO HTTP 403 (stage 1). The absence claim is venue-bounded and declared in each stage README.",
+    "API numerators for any future repricing (archived 2026-12-26): Opus 5.6 read $0.20 / 5m-write $5 / 1h-write $8 / input $4 / output $20 per MTok; Sonnet 5.6 read $0.10 / 5m-write $2.50 / 1h-write $4 / input $2 / output $10 per MTok (stage1/archive/anthropic-api-pricing.html). Plan prices unchanged: Pro $20 ($17 annual), Max 5x $100, Ultra $200, Team standard $20/seat annual, premium $100/seat annual, Enterprise $20/seat + API-rate usage (stage1/archive/claude-pricing.html)."
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "asOf": "2026-12-27",
+  "lane": "v3.14.0 four-stage plan search, provider Anthropic (slug anthropic), incremental cohort Claude Fable 5.2 + Claude Haiku 5.5 (O167/O164); owned folder research/2026-12-27-refresh/plan/anthropic-fable-haiku/",
+  "window": {
+    "start": "2026-11-27",
+    "end": "2026-12-27",
+    "rule": "30 days ending at the 2026-12-27 as-of date. Readings dated after 2026-12-27 are queued, not used. The 2026-12-21 limit record splits the partition (O83): readings measured after 2026-12-21 sit in the post-split partition (doubled limits to 2027-01-03). All carried Fable readings here were measured before 2026-12-21 (pre-split partition)."
+  },
+  "stageStatus": {
+    "stage1": "done (plain web search via direct HTTP/API fetches; no WebSearch tool in this Pi session)",
+    "stage2": "done (Claude's Deep Research method run by hand; carried 2026-12-17 readings re-tested against window + Dec-21 split)",
+    "stage3": "done (Silver Bullet Deep Research, deep mode; search-cli not installed, curl fallback; validate_report PASSED with 2 warnings; verify_claim_support 11/11 supported; 15/15 quotes substring-verified)",
+    "stage4": "done (HyperResearch 0.13.3 full tier, 16 steps by hand; run verify PASSED, run finish done; browser-fetcher skipped, no real browser; see stage4/README.md)"
+  },
+  "admittedCells": [],
+  "cells": [
+    {
+      "cell": "Claude Pro x Claude Fable 5.2",
+      "plan": "Claude Pro ($20/month; $17 annual)",
+      "model": "claude-fable-5-2",
+      "inWindowReports": [],
+      "o86": "not applicable (no included allowance)",
+      "verdict": "No included allowance: Fable 5.2 on Pro runs only on pay-as-you-go usage credits (help article 'Claude Fable models on your plan', archived this lane; pricing page Fable row 'Usage credits' on Pro). The one included Pro Fable week (2026-11-09..11-16) ended before this window. No cell to measure; no Plan route (O224). O217 excludes Pro.",
+      "existingRoute": "none for Fable 5.2 on Pro (credits only). Note: claude-pro-claude-fable-5-common-opus55-assumption names model claude-fable-5 (not 5.2), carried from the template lane's E4 note."
+    },
+    {
+      "cell": "Claude Max 5x x Claude Fable 5.2",
+      "plan": "Claude Max 5x ($100; named Claude Max)",
+      "model": "claude-fable-5-2",
+      "inWindowReports": [],
+      "o86": "not applicable (no report in window)",
+      "verdict": "0 eligible reports in window. The only firm reading (Huryn, month, $2,560-$2,900 whole-week / ~$1,360 cap basis) was measured 2026-11-19/20, before the 2026-11-27 window start; it was counted in the template window (2026-11-17..12-17) and is not re-counted here (listed under reports.carriedOutsideWindow). GitHub #114796 (tier unstated, 98/2 mix, five-hour) is excluded. No route change.",
+      "existingRoute": "claude-max5x-claude-fable-5-2-common-opus55-assumption (57.25x, user assumption, O217) unchanged"
+    },
+    {
+      "cell": "Claude Max 20x (Ultra) x Claude Fable 5.2",
+      "plan": "Claude Max 20x (named Claude Ultra, $200)",
+      "model": "claude-fable-5-2",
+      "inWindowReports": [
+        "apprehensive-ultra-fable52-wk",
+        "orwamahmoud-ultra-fable52-wk"
+      ],
+      "o86": "tested: DISCORDANT. Full-week basis: largest lower 1,049.09 > 1.20 x smallest upper 712 = 854.40. (Template cap bases also discordant.) Both readings pre-split partition (measured before 2026-12-21).",
+      "verdict": "0 admitting pairs. Apprehensive is firm but partly in-window (4-week fit ending 2026-12-02); orwamahmoud is provisional (tier inferred from the $200 price), so it cannot be one of two admitting reports even if the pair passed. Not admitted. No route change. Sensitivity (M2): the verdict does not depend on how Apprehensive is counted. Excluding Apprehensive (4-week fit ending 2026-12-02, mostly pre-window) leaves one report, so 0 admitting pairs; taking Apprehensive at 356 (50%-cap reading of $712) or 712 against orwamahmoud at half-week $524.55-$580.89 or full-week $1,049.09-$1,161.77 is discordant on all four combinations (largest lower 524.55/712/1,049.09/1,049.09 vs 1.20 x smallest upper 427.20/697.07/427.20/854.40), and orwamahmoud is provisional, so it cannot be an admitting report on any basis. 0 admitting pairs on every basis.",
+      "existingRoute": "claude-max20x-claude-fable-5-2-common-opus55-assumption (58.63x, O217) unchanged"
+    },
+    {
+      "cell": "Claude Pro x Claude Haiku 5.5",
+      "plan": "Claude Pro ($20/month; $17 annual)",
+      "model": "claude-haiku-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable (no report)",
+      "verdict": "0 eligible reports in window. Haiku 5.5 is listed included on Pro (pricing page Haiku row 'Yes') but no priced meter-tied reading was found in any reached venue. No route change.",
+      "existingRoute": "claude-pro-claude-haiku-5-5-common-opus55-assumption (58.9x, user assumption) unchanged"
+    },
+    {
+      "cell": "Claude Max 5x x Claude Haiku 5.5",
+      "plan": "Claude Max 5x ($100; named Claude Max)",
+      "model": "claude-haiku-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable (no report)",
+      "verdict": "0 eligible reports in window. No priced Haiku 5.5 reading reached any venue (HN/Bluesky/GitHub sweeps in all four stages; #114796's Haiku 2% share is bundled into a mixed total). No route change.",
+      "existingRoute": "claude-max5x-claude-haiku-5-5-common-opus55-assumption (57.25x) unchanged"
+    },
+    {
+      "cell": "Claude Max 20x (Ultra) x Claude Haiku 5.5",
+      "plan": "Claude Max 20x (named Claude Ultra, $200)",
+      "model": "claude-haiku-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable (no report)",
+      "verdict": "0 eligible reports in window. No priced Haiku 5.5 reading reached any venue. No route change.",
+      "existingRoute": "claude-max20x-claude-haiku-5-5-common-opus55-assumption (58.63x) unchanged"
+    },
+    {
+      "cell": "Free x Claude Haiku 5.5",
+      "plan": "Claude Free ($0; Haiku 5.5 included, limited usage)",
+      "model": "claude-haiku-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "0 priced reports in window. The pricing page (archived this lane) lists Haiku 5.5 as included on Free with limited usage and no numeric allowance; no priced reading found. No Plan route (O224); no Plan row.",
+      "existingRoute": "none (Free is not a Plan-basis plan)"
+    },
+    {
+      "cell": "Team standard seat ($20/seat, billed annually) x Fable 5.2 / Haiku 5.5",
+      "plan": "Claude Team standard seat ($20, annual)",
+      "model": "claude-fable-5-2 | claude-haiku-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "0 priced in-window readings. Pricing page: 'more usage than Pro*' (no numeric seat allowance); Fable 5.2 on standard seats is usage-credits only (Fable-on-plan article). No route change (O224).",
+      "existingRoute": "none on the Plan basis; Team is not in listedPlans"
+    },
+    {
+      "cell": "Team premium seat ($100/seat, billed annually) x Fable 5.2 / Haiku 5.5",
+      "plan": "Claude Team premium seat ($100, annual)",
+      "model": "claude-fable-5-2 | claude-haiku-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "0 priced in-window readings. Pricing page: '5x more usage than standard seats*' (no numeric allowance). Fable 5.2 is included on premium seats (50% weekly) but no priced reading reached any venue. No route change.",
+      "existingRoute": "none on the Plan basis for the window"
+    },
+    {
+      "cell": "Enterprise seat (usage at API rates) x Fable 5.2 / Haiku 5.5",
+      "plan": "Claude Enterprise (US$20/seat/month plus usage at API rates)",
+      "model": "claude-fable-5-2 | claude-haiku-5-5",
+      "inWindowReports": [],
+      "o86": "not applicable",
+      "verdict": "Not a subscription allowance: pricing page prices Enterprise as seat price plus usage at API rates. No Plan basis; no Plan row (O224).",
+      "existingRoute": "none"
+    }
+  ],
+  "reports": [
+    {
+      "id": "apprehensive-ultra-fable52-wk",
+      "cell": "Claude Max 20x (Ultra) x Claude Fable 5.2",
+      "observer": "Apprehensive_Sky5123 (Reddit)",
+      "provider": "Anthropic",
+      "plan": "Claude Ultra ($200 'Ultra plan'; named Max 20x before 2026-10-30)",
+      "model": "claude-fable-5-2",
+      "effort": "not stated (efforts pool, O87)",
+      "entrypoint": "Claude Code (post)",
+      "reportDate": "2026-12-02",
+      "window": {
+        "start": null,
+        "end": "2026-12-02",
+        "stated": "4 weeks of usage; exact dates not stated; span overlaps the window",
+        "unit": "week (a fit over ~22 meter readings)"
+      },
+      "meterMove": "'Every time the weekly meter went up (about 22 readings)... A full week (100%) of my limit bought roughly: Fable: $712' (same 4-week fit as the template lane's Opus reading; Fable rests on the fewest points).",
+      "value": {
+        "lower": 712,
+        "upper": 712,
+        "basis": "full-week value as the author states it; whether $712 is the full-week value or the 50%-cap value is not stated (recorder must choose: 356 or 712 full-week)"
+      },
+      "listPriceCost": "Stated by the observer at API list prices (not re-priced).",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yazhu4/",
+      "archive": [
+        {
+          "file": "stage2/archive/arctic-author-Apprehensive_Sky5123.json",
+          "sha256": "96b9f21e28ccd2bedd88ebf436fe506583300c872c319877ad1f77b1f8cd1e49",
+          "fetchedAt": "2026-12-17T05:11:16Z",
+          "note": "Carried from the 2026-12-17 template lane (byte-identical; hash verified in this lane 2026-12-27). NOT re-fetched here: Arctic Shift is down (see unreachable)."
+        }
+      ],
+      "o124": "Found by the staged search (template stage 2; re-tested here stage 2).",
+      "o165": "Archived with SHA-256 in the template lane; carried byte-identical.",
+      "flags": [
+        "One account, a small fit, not an official figure (author's caveat).",
+        "Partly in window: the span is 4 weeks ending by 2026-12-02; exact dates not stated. Pre-split partition (measured before 2026-12-21).",
+        "Discordant with orwamahmoud under O86 on every basis (see cells[2].o86).",
+        "Sensitivity (M2): counting it at 712 or 356, or excluding it, leaves 0 admitting pairs (cells[2].verdict); the discordance and the cell verdict do not rest on the 712 choice."
+      ],
+      "eligibleInWindow": "partly (fit span overlaps the window)",
+      "pairStatus": "pair tested against orwamahmoud-ultra-fable52-wk: discordant; 0 admitting pairs"
+    },
+    {
+      "id": "orwamahmoud-ultra-fable52-wk",
+      "cell": "Claude Max 20x (Ultra) x Claude Fable 5.2",
+      "observer": "orwamahmoud (Bluesky)",
+      "provider": "Anthropic",
+      "plan": "'$200/month Claude plan' (tier not stated; inferred from the price as Max 20x / Ultra)",
+      "tierProvisional": true,
+      "model": "claude-fable-5-2 (post says 'Fable 5.2 tokens')",
+      "effort": "not stated (efforts pool, O87)",
+      "entrypoint": "Claude Code (Nightshift projects)",
+      "reportDate": "2026-12-13",
+      "window": {
+        "start": null,
+        "end": "2026-12-13",
+        "stated": false,
+        "unit": "week",
+        "note": "'overnight' before the post on 2026-12-13T19:38Z"
+      },
+      "meterMove": "'I used my entire weekly Fable allowance (50% of my $200/month Claude plan's weekly limit) overnight across two Nightshift projects.' Then 'Free reset -> 0%'.",
+      "value": {
+        "statedUsd": 563.43,
+        "repricedFiveMinuteWrites": 524.55,
+        "repricedOneHourWrites": 580.89,
+        "fullWeekEquivalentLower": 1049.09,
+        "fullWeekEquivalentUpper": 1161.77,
+        "basis": "Stated figure is for the 50% Fable half-week; full-week equivalent is x2. Repricing at Anthropic list rates: input $8, output $40, 5m write $10, 1h write $16, read $0.20 per MTok (archived this lane stage1/archive/anthropic-api-pricing.html, SHA-256 73b91be0ecb74c52b613b5d7f3590456b68224bc34c894fbdb0d65e406f74fa8; unchanged)."
+      },
+      "tokens": "5,836 input; 3.66M output; 9.39M cache writes; 1.421B cache reads",
+      "listPriceCost": "Re-priced by the template lane at list rates (arithmetic above; rates re-verified unchanged in this lane).",
+      "url": "https://api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=at://did:plc:777yavg663dyqac5dozgdcjh/app.bsky.feed.post/3n4l6cmn6xs2r&depth=2",
+      "archive": [
+        {
+          "file": "stage1/archive/bsky-0.json",
+          "sha256": "26554e4493fbc1d94170d02d765dac9eecbd2eac6eed49fe035982452dc54a83",
+          "fetchedAt": "2026-12-27T07:49:52Z",
+          "note": "Fresh Bluesky searchPosts JSON this lane (contains the orwamahmoud post text). The template lane's by-id thread fetch (SHA-256 084364105a6696246aef4f7bd5e280073a909f4babf8849e94e9a04c76a3a51a) was verified byte-identical in this lane 2026-12-27."
+        }
+      ],
+      "o124": "Found by the staged search (template stage 1; re-found fresh stage 1 here).",
+      "o165": "Archived with SHA-256 in this lane.",
+      "flags": [
+        "Tier inferred from the price, so provisional: listed in the range test, never one of the two admitting reports.",
+        "Basis: stated figure is for the 50% Fable half-week; the recorder must choose the basis (both shown).",
+        "The 'Free reset' is stated after the measured use, so on the post's own account the reading does not span it; still flagged under O111 (template flag carried).",
+        "Pre-split partition (measured 2026-12-13, before 2026-12-21)."
+      ],
+      "eligibleInWindow": "provisional (tier inferred)",
+      "pairStatus": "pair tested against apprehensive-ultra-fable52-wk: discordant"
+    }
+  ],
+  "carriedOutsideWindow": [
+    {
+      "id": "huryn-max5x-fable52-month",
+      "cell": "Claude Max 5x x Claude Fable 5.2",
+      "observer": "Pawel Huryn (@PawelHuryn, productcompass.pm)",
+      "provider": "Anthropic",
+      "plan": "Claude Max 5x ($100/month)",
+      "model": "claude-fable-5-2",
+      "effort": "not stated (efforts pool, O87)",
+      "entrypoint": "Claude Code (chart label)",
+      "reportDate": "2026-11-20",
+      "window": {
+        "start": "2026-11-19",
+        "end": "2026-11-20",
+        "stated": true,
+        "unit": "month"
+      },
+      "meterMove": "Chart: 'Fable may use only half the week: 13.6x on Fable alone'; whole-week value 27.3x ($2,560-$2,900).",
+      "value": {
+        "wholeWeekBasis": {
+          "multipleLower": 25.6,
+          "multipleUpper": 29.0,
+          "statedMultiple": 27.3,
+          "listPriceUsdLower": 2560,
+          "listPriceUsdUpper": 2900
+        },
+        "halfWeekCapBasis": {
+          "statedMultiple": 13.6,
+          "approxUsdPerMonth": 1360
+        }
+      },
+      "url": "https://x.com/PawelHuryn/status/2123650574373605874",
+      "archive": [
+        {
+          "file": "stage1/supplement/huryn-x-2123650574373605874.json",
+          "sha256": "1d71ce2661d8fd4cc06cb80c95bddcfe5fe7cc077053536eabb368630d6df4e7",
+          "fetchedAt": "2026-11-26T03:32:13Z",
+          "note": "Carried from the template lane (fxtwitter copy of the 2026-11-26 archive). Copied byte-identical into this lane 2026-12-27 from research/2026-12-17-ember-1-1-admission/plan/anthropic/stage1/supplement/huryn-x-2123650574373605874.json (Verifier H1; cmp identical, SHA-256 recomputed on both copies; MANIFEST row in stage1/MANIFEST.tsv). NOT re-fetched."
+        }
+      ],
+      "reason": "Ends 2026-11-20, before this window starts (2026-11-27). Counted in the template window (2026-11-17..12-17); not re-counted here. Pre-split partition. One observer in any case, so no pair."
+    }
+  ],
+  "excludedCandidates": [
+    {
+      "id": "gh114796-max-fable-session",
+      "cell": "Claude Max (tier unstated) x Fable 5.2 (98%) + Haiku (2%)",
+      "observer": "GitHub claude-code issue #114796 author (Claude Max subscription)",
+      "provider": "Anthropic",
+      "plan": "Claude Max (5x vs 20x unstated)",
+      "model": "Model: Fable 5.2 (98%), Haiku (2%)",
+      "effort": "not stated",
+      "entrypoint": "Claude Code (17-minute session, 11 failed subagents)",
+      "reportDate": "2026-12-07",
+      "window": {"start": "2026-12-07", "end": "2026-12-07", "stated": true, "unit": "session (5-hour + weekly snapshot)"},
+      "meterMove": "'Five-hour limit: 100% · Weekly limit (all models): 15% · Weekly Fable limit: 28%' with 'Estimated API cost: $81.86' (output ~100,200; cache reads ~4.2M; cache writes ~207,800).",
+      "value": {"note": "No one-model weekly value can be derived: tier unstated, 98/2 model mix, and the exhausted meter is the five-hour window (never converts, O80/O82)."},
+      "url": "https://github.com/anthropics/claude-code/issues/114796",
+      "archive": [{"file": "stage2/archive/gh-cc-issue-114796.json", "sha256": "0d58f55be5722402f3b2623986c910a320805303a724e580bb93ca5018ab2a57", "fetchedAt": "2026-12-27T07:51:46Z"}],
+      "flags": ["T: tier unstated (Max 5x vs 20x).", "M: two models (Fable 98% + Haiku 2%).", "5H: exhaustion is the five-hour meter; the weekly figures are a mixed-model snapshot."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded"
+    },
+    {
+      "id": "pruthvi-itribe-ultra-mixed-119769-fable",
+      "cell": "Claude Max 20x (Ultra) x mixed (Fable column only)",
+      "observer": "pruthvi-itribe (GitHub anthropics/claude-code #119769)",
+      "provider": "Anthropic",
+      "plan": "Claude Ultra ($200)",
+      "model": "mixed: 'Opus 5.5 / 5.6' + Fable 5.2 + Sonnet + Haiku (published as one total)",
+      "effort": "not stated (efforts pool, O87)",
+      "entrypoint": "Claude Code (local transcripts ~/.claude/projects/**/*.jsonl, deduplicated by message id)",
+      "reportDate": "2026-12-23",
+      "window": {"start": "2026-12-19T02:00:00Z", "end": "2026-12-22T23:19:00Z", "stated": true, "unit": "week"},
+      "meterMove": "Fable 5.2 column: $125 (Dec 19-21 pre-promo), $204 (Dec 21-22 promo), $155 (Dec 22 post-reset) inside a mixed total of $1,710 / $1,394 / $680. 'Limit reset used, Dec 22, about 16:30' → 0%. Meter percentages are for the mixed total.",
+      "value": {"note": "No Fable-only value can be derived: the meter percentages given are for the mixed total (Opus 5.5/5.6 + Fable + Sonnet/Haiku)."},
+      "url": "https://github.com/anthropics/claude-code/issues/119769",
+      "archive": [{"file": "stage2/archive/gh-cc-issue-119769.json", "sha256": "0079a3a684d281031175d3680c640224b0cae62f83a7288e34c223074f86f95a", "fetchedAt": "2026-12-27T07:51:52Z", "note": "Fresh fetch this lane; byte-identical to the 5.6 lane's copy (same SHA-256)."}],
+      "flags": ["MIXED-MODEL: Fable column bundled into a mixed total; meter % not per-model.", "RESET-SPANNING (O112): reset used Dec 22 in-span -> excluded.", "CROSSES the Dec-21 split."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded; corroboration only (as in the 5.6 lane)"
+    },
+    {
+      "id": "gh119320-runaway-fable",
+      "cell": "unstated plan x Fable 5.2",
+      "observer": "GitHub claude-code issue #119320 author",
+      "provider": "Anthropic",
+      "plan": "unstated",
+      "model": "claude-fable-5-2 (all 47 subagents)",
+      "reportDate": "2026-12-21",
+      "window": {"start": "2026-12-18", "end": "2026-12-18", "stated": true, "unit": "week"},
+      "meterMove": "'exhaustion of approximately 98-99% of my weekly Fable allowance in less than 48 minutes' (47 subagents, 2,571 calls); 'Cumulative input-token volume: approximately 776 million' incl. cache — the reporter states it 'is not a billable-token estimate'.",
+      "value": {"note": "No API pricing; tier unstated. Not a report."},
+      "url": "https://github.com/anthropics/claude-code/issues/119320",
+      "archive": [{"file": "stage2/archive/gh-cc-issue-119320.json", "sha256": "ba69c20071af795c0506be102592cec5665e89092b8d610c4e00f25741166422", "fetchedAt": "2026-12-27T07:51:44Z"}],
+      "flags": ["T/L: tier unstated, unpriced (token volumes explicitly not billable estimates)."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded; corroborates Fable weekly meter existence only"
+    },
+    {
+      "id": "gh114399-ultra-fable-exhaustion",
+      "cell": "Claude Max 20x (Ultra) x Fable 5.2",
+      "observer": "GitHub claude-code issue #114399 author",
+      "provider": "Anthropic",
+      "plan": "Claude Ultra ($200)",
+      "model": "claude-fable-5-2",
+      "reportDate": "2026-12-06",
+      "window": {"start": "2026-12-05", "end": "2026-12-06", "stated": true, "unit": "week"},
+      "meterMove": "'my Fable weekly limit hit 100% (51% of my overall all-models weekly limit)' within a day of the Dec 5 reset.",
+      "value": {"note": "No dollars or token counts priced. Not a report; corroborates the 50% cap shape only."},
+      "url": "https://github.com/anthropics/claude-code/issues/114399",
+      "archive": [{"file": "stage2/archive/gh-cc-issue-114399.json", "sha256": "150b77c3ddccb8288dcffbf0d15616f95e98a95956a36df21ebbeb10b759418b", "fetchedAt": "2026-12-27T07:51:47Z"}],
+      "flags": ["L: unpriced exhaustion only."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded"
+    },
+    {
+      "id": "gh116550-fast-consumption",
+      "cell": "Claude Max 20x ($200 x2 subscriptions) x unstated model",
+      "observer": "GitHub claude-code issue #116550 author",
+      "provider": "Anthropic",
+      "plan": "two $200/month Claude subscriptions",
+      "model": "unstated",
+      "reportDate": "2026-12-12",
+      "window": {"start": null, "end": "2026-12-12", "stated": false, "unit": "week"},
+      "meterMove": "Fast-consumption complaint: no gauge+dollars pairing for one named model on one named tier.",
+      "value": {"note": "No priced figure. Not a report."},
+      "url": "https://github.com/anthropics/claude-code/issues/116550",
+      "archive": [{"file": "stage2/archive/gh-cc-issue-116550.json", "sha256": "2b8f7a412a8f3013dae9516790a7ad40c52b40786adb27a52d3104ab83cec66c", "fetchedAt": "2026-12-27T07:51:50Z"}],
+      "flags": ["T/M/L: model unstated, unpriced."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded"
+    },
+    {
+      "id": "gh113534-ultra-fable-quota-burn",
+      "cell": "Claude Max 20x (Ultra) x Fable 5.2",
+      "observer": "GitHub claude-code issue #113534 author (fandl-matrix)",
+      "provider": "Anthropic",
+      "plan": "Claude Ultra ($200)",
+      "model": "Fable 5.2 (Claude Code)",
+      "reportDate": "2026-12-02",
+      "window": {"start": "2026-12-02", "end": "2026-12-02", "stated": true, "unit": "week (billing window 2026-11-25..2026-12-02)"},
+      "meterMove": "'the last 15% to 20% of my weekly quota was completely depleted in under 1 hour (100% reached by 14:04 UTC)'; support-pulled metrics: overall weekly 100%, Fable weekly share 74%.",
+      "value": {"note": "No dollars or token counts. Not a report; unpriced bug report (L)."},
+      "url": "https://github.com/anthropics/claude-code/issues/113534",
+      "archive": [
+        {"file": "stage1/archive/gh-search-fable52.json", "sha256": "228cc4379332b11a685904a082e7bf6431ea1f5d11b150a079f8ce70dc637ec1", "fetchedAt": "2026-12-27T07:49:57Z", "note": "GitHub issue-search result carrying the issue body (stage 1); also in stage2/archive/gh-cc-fable52.json and gh-cc-weekly-fable.json. Stage-1-only screening: reason in stage1/README.md Part B row 6; added here per Verifier L3."}
+      ],
+      "flags": ["L: unpriced (gauge percentages only)."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded"
+    },
+    {
+      "id": "gh116642-max-per-model-gap",
+      "cell": "Claude Max (5x vs 20x unstated) x Fable 5.2 / Opus",
+      "observer": "GitHub claude-code issue #116642 author (ilkrclm)",
+      "provider": "Anthropic",
+      "plan": "Claude Max (tier unstated: 5x vs 20x)",
+      "model": "Fable 5.2 compared with Opus-heavy work",
+      "reportDate": "2026-12-12",
+      "window": {"start": "2026-11-25", "end": "2026-12-12", "stated": true, "unit": "approximate multi-week fit against local token logs"},
+      "meterMove": "'Opus-heavy work gets about $14 of list-price usage per 1% of the weekly limit, but Fable 5.2 gets only about $5.60'; the 5-hour limit 'shows the same gap of about 2.5x'.",
+      "value": {"note": "Approximate per-1% list-price figures, but tier unstated ('Max': 5x vs 20x), the span starts before the window (2026-11-25), and the post does not say whether the 1% is the all-models or the Fable weekly meter; no one-model, one-tier reading can be derived. Excluded on T (tier unstated) and window/meter ambiguity; no cell verdict depends on it."},
+      "url": "https://github.com/anthropics/claude-code/issues/116642",
+      "archive": [
+        {"file": "stage1/archive/gh-search-fable52.json", "sha256": "228cc4379332b11a685904a082e7bf6431ea1f5d11b150a079f8ce70dc637ec1", "fetchedAt": "2026-12-27T07:49:57Z", "note": "GitHub issue-search result carrying the issue body (stage 1); also in stage2/archive/gh-cc-fable52.json and gh-cc-weekly-fable.json. Added per Verifier L3."}
+      ],
+      "flags": ["T: tier unstated (Max 5x vs Max 20x).", "W: span 2026-11-25..12-12 starts before the window; meter (all-models vs Fable weekly) not stated."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded"
+    },
+    {
+      "id": "digitalmatters-fable-reset-explainer",
+      "cell": "not a measurement (explainer)",
+      "observer": "digitalmatters (Bluesky, digitalmatters.bsky.social)",
+      "provider": "Anthropic",
+      "plan": "various",
+      "model": "Fable (limit-reset explainer)",
+      "reportDate": "2026-12-05",
+      "window": {"start": null, "end": "2026-12-05", "stated": false, "unit": "n/a"},
+      "meterMove": "Post/link title 'Claude Fable Limit Reset: How It Works, How Many You Have, and When to Use One Before March 8' (explainer about the Nov-9 launch resets).",
+      "value": {"note": "No meter measurement. Not a report (A: explainer)."},
+      "url": "at://did:plc:o2tegs33tsffpw4rfpq6zu7i/app.bsky.feed.post/3n3wdb3q3px2u",
+      "archive": [
+        {"file": "stage1/archive/bsky-0.json", "sha256": "26554e4493fbc1d94170d02d765dac9eecbd2eac6eed49fe035982452dc54a83", "fetchedAt": "2026-12-27T07:49:52Z", "note": "Bluesky searchPosts JSON (stage 1) carrying the post. Reason also in stage1/README.md Part B row 2; added here per Verifier L3."}
+      ],
+      "flags": ["A: explainer, no measurement."],
+      "eligibleInWindow": false,
+      "pairStatus": "excluded"
+    },
+    {
+      "id": "wokey-tracker-crosscheck",
+      "cell": "all plans (multi-account aggregate)",
+      "observer": "Wokey (wokey.ai tracker)",
+      "provider": "Anthropic",
+      "plan": "Pro / Team Standard / Team Premium / Ultra (medians)",
+      "model": "mixed (no Fable 5.2 / Haiku 5.5 split)",
+      "reportDate": "current week (terms text); figures model-mixed",
+      "window": {"start": null, "end": null, "stated": true, "unit": "week"},
+      "meterMove": "Terms text confirms the Dec-21 2x/reset; $-medians are model-mixed across accounts.",
+      "value": {"note": "Multi-account medians; aggregator, excluded as an observer report (template rule). Terms text used for Part A corroboration only."},
+      "url": "https://wokey.ai/claude-usage-limits",
+      "archive": [{"file": "stage1/archive/wokey-claude-usage-limits.html", "sha256": "34487070a97af07ab4a2b61fbdebf2b8b6b3edca784bb9f5b3526d30f2f536c3", "fetchedAt": "2026-12-27T07:50:01Z"}],
+      "flags": ["A: aggregator.", "M: model-mixed; no Fable/Haiku split."],
+      "eligibleInWindow": false,
+      "pairStatus": "cross-check only"
+    }
+  ],
+  "changeRecords": [
+    {
+      "id": "anthropic-fable-pro-credits-only-confirmed-2026-12-27",
+      "provider": "Anthropic",
+      "proposeToRegistry": false,
+      "registryGuard": "CONFIRMATION ONLY, NOT A CHANGE RECORD. WBS 4.3 must not write this entry to partitionSplits, changesFound or any registry (Verifier M1): `direction` below is free text, not the registry grammar (benign/adverse/unclear, O196), and `date` is the 2026-12-27 confirmation date, not a change or first-seen date. If it were ever ingested it is availability-typed (O105: flags, splits nothing) and, through modelIds + plans, applies to Anthropic Pro, Team standard and Enterprise standard-legacy x Fable 5.2 only (applies(), plan_admission.py:214); load proof recorded in the lane report.",
+      "plans": ["Claude Pro", "Claude Team (standard seats)", "Claude Enterprise (standard legacy seats)"],
+      "plansScope": "The plans field covers ONLY the Fable-credits scope (Fable 5.2 runs on pay-as-you-go usage credits only on Pro, Team standard seats and Enterprise standard legacy seats). It deliberately omits Free, Max 5x, Max 20x/Ultra, Team premium and usage-based Enterprise, and the Haiku 5.5 inclusion and API-price statements in `change` are context for the confirmation, not a plan scope.",
+      "modelIds": ["claude-fable-5-2"],
+      "date": "2026-12-27",
+      "dateMeaning": "confirmation date (fresh primary read), not a change or first-seen date",
+      "type": "availability",
+      "direction": "neutral (confirmation, no change)",
+      "change": "No change since 2026-12-17: Fable models (incl. Fable 5.2) on Pro and standard seats run only on pay-as-you-go usage credits; on Max/Ultra/premium seats they are included up to 50% of weekly limits. Haiku 5.5 listed included on Free/Pro/Max/Ultra. API prices unchanged (Fable 5.2 $8/$40, Haiku 5.5 tiered $0.10/$0.50 input). No new typed record proposed for these models.",
+      "status": "Confirmed by fresh primary reads this lane (no change; recorded so the build does not re-propose it). The plan-wide Dec-21 limit + reset records typed by the 5.6 lane are the partition-relevant changes for these cells.",
+      "effect": "Fable 5.2 x Pro has no included allowance (no Plan route, O224). No partition split from this confirmation.",
+      "source": "stage1/archive/anthropic-fable-on-plan.html (SHA-256 7e145608012e09d0b3565c7f9a819a58abba7cc3d5c4099b1bb71ba2be3ce55f); stage1/archive/claude-pricing.html (SHA-256 ab138914865ac93d1af778a0bf0b3db3178dddeae9c8649e39dc554a6f2defd6); stage1/archive/anthropic-api-pricing.html (SHA-256 73b91be0ecb74c52b613b5d7f3590456b68224bc34c894fbdb0d65e406f74fa8)"
+    }
+  ],
+  "notes": [
+    "No Fable/Haiku cell is admitted: Fable x Pro has no included allowance; Fable x Max 5x has 0 in-window reports; Fable x Max 20x has 2 in-window readings that are discordant under O86 (one provisional); all Haiku cells have 0 priced reports.",
+    "Partition: the Dec-21 limit record (typed by the 5.6 lane: anthropic-holiday-2x-2026-12-21, valid to 2027-01-03) splits these cells too (O83). Every carried Fable reading here is pre-split; the post-split partition is empty (the only post-split priced span reached, #119769, is mixed + reset-spanning). Re-run these cells for post-2027-01-03 readings in the next refresh.",
+    "No owner measurement of an Anthropic plan exists in this window, so O234 does not apply.",
+    "No reading dated after 2026-12-27 was used. Reddit was unreachable in all four stages (Arctic Shift HTTP 500/301); X search not attempted (no tool, no login); LINUX DO HTTP 403 (stage 1). The absence claims are venue-bounded and declared in each stage README.",
+    "API numerators for any future repricing (archived 2026-12-27): Fable 5.2 read $0.20 / 5m-write $10 / 1h-write $16 / input $8 / output $40 per MTok; Haiku 5.5 (<=100k) read $0.01 / 5m-write $0.125 / 1h-write $0.20 / input $0.10 / output $0.50, (>100k) read $0.05 / 5m-write $0.625 / 1h-write $1 / input $0.50 / output $2.50 per MTok (stage1/archive/anthropic-api-pricing.html). Plan prices unchanged: Pro $20 ($17 annual), Max 5x $100, Ultra $200, Team standard $20/seat annual, premium $100/seat annual, Enterprise $20/seat + API-rate usage (stage1/archive/claude-pricing.html)."
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture compact first-party model payloads for AA Intelligence Index v5.0 (owner decision O132)."""
+"""Capture compact first-party model payloads for AA Intelligence Index v5.1.1 (owner decision O132)."""
 
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def capture(entry: dict, preserved_pages: dict) -> dict:
         html = payload.decode("utf-8", errors="replace")
         # O103: the notes AA prints on the page, verbatim, beside its model object.
         model = {**decode_page_model(html, page_slug(url)), "notes": printed_notes(html)}
-        # Index v5.0.2 pages list weighted cost per task only; the per-evaluation cost per task is derived (basket.evaluations_from_weighted).
+        # Index v5.1.1 pages list weighted cost per task only; the per-evaluation cost per task is derived (basket.evaluations_from_weighted).
         if not model.get("intelligenceIndexEvaluations") and (derived := basket.evaluations_from_weighted(model)):
             model["intelligenceIndexEvaluations"] = derived
         return {
@@ -120,7 +120,7 @@ def main() -> int:
         pages = list(pool.map(lambda entry: capture(entry, preserved_pages), entries))
     document = {
         "schemaVersion": "valuerank-aa-page-snapshot/v2",
-        "benchmarkVersion": "Artificial Analysis Intelligence Index v5.0",
+        "benchmarkVersion": "Artificial Analysis Intelligence Index v5.1.1",
         "capturedAt": iso_z(),
         "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
         "concurrency": MAX_WORKERS,
