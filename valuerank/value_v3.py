@@ -1231,9 +1231,10 @@ def assemble(configurations: list[dict], documents: dict, *, release_day: date, 
         # E267: the agent record is derived from the capture; a row without a chart label in the map has no chart cost (flagged).
         labels = mapping.get(model_id) or {}
         evidence = leaf_evidence(model_id, effort, page, documents["tb4"]["rows"], bug_hunt_by_id.get(model_id), supplements, tracks)
+        # E370: a carried stub takes no AA-sourced cost, the Coding Agent Index included, so it gets no agent record.
         components, reconciliation = row_components(
             page,
-            agent_records.get(agent_labels[model_id]),
+            None if model_id in carried_ids else agent_records.get(agent_labels[model_id]),
             {slug: chart_rows.get(slug, {}).get(labels.get(slug)) for slug in basket.CHART_COMPONENTS},
         )
         # E366: a banded record scopes a model line (aaSlugs); a superseded record scopes one configuration (aaSlug).

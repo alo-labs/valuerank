@@ -153,11 +153,11 @@ Benchmark sampling noise (O39, an independent-task approximation): two values mu
 | Claude Sonnet 5.6 (low) | LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived) | 52.0 | 75% | 58.0 | 53.0 | $466.10 | $10.49 |
 | Claude Sonnet 5.6 (max) | LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived) | 63.5 | 75% | 54.4 | 51.3 | $5,079.94 | $114.37 |
 | Claude Sonnet 5.6 (medium) | LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived) | 54.5 | 75% | 58.6 | 53.8 | $595.44 | $13.41 |
-| GPT-6.1 Sol | GDP.pdf (AA), AutomationBench-AA, AA-Omniscience v1.1, HLE-Diamond, Terminal-Bench-Science 0.1, FrontierPhysics | 63.9 | 60% | — | — | $485.12 | $45.04 |
-| GPT-6.2 Astra (high) | Terminal-Bench 4.1 (AA run), LiveBench 2.0 Overall, GDP.pdf (AA), AutomationBench-AA, AA-Omniscience v1.1, HLE-Diamond, Terminal-Bench-Science 0.1, FrontierPhysics | 62.1 | 33% | — | — | $763.72 | $70.90 |
-| GPT-6.2 Astra (max) | Terminal-Bench 4.1 (AA run), GDP.pdf (AA), AutomationBench-AA, AA-Omniscience v1.1, HLE-Diamond, Terminal-Bench-Science 0.1, FrontierPhysics | 68.4 | 49% | — | — | $1,647.65 | $152.96 |
-| GPT-6.2 Astra (medium) | Terminal-Bench 4.1 (AA run), LiveBench 2.0 Overall, GDP.pdf (AA), AutomationBench-AA, AA-Omniscience v1.1, HLE-Diamond, Terminal-Bench-Science 0.1, FrontierPhysics | 58.8 | 33% | — | — | $387.12 | $35.94 |
-| GPT-6.2 Astra (xhigh) | Terminal-Bench 4.1 (AA run), LiveBench 2.0 Overall, GDP.pdf (AA), AutomationBench-AA, AA-Omniscience v1.1, HLE-Diamond, Terminal-Bench-Science 0.1, FrontierPhysics | 61.9 | 33% | — | — | $1,029.73 | $95.59 |
+| GPT-6.1 Sol | GDP.pdf (AA), AutomationBench-AA, AA-Omniscience v1.1, HLE-Diamond, Terminal-Bench-Science 0.1, FrontierPhysics | 63.9 | 60% | — | — | — | — |
+| GPT-6.2 Astra (high) | Terminal-Bench 4.1 (AA run), LiveBench 2.0 Overall, GDP.pdf (AA), AutomationBench-AA, AA-Omniscience v1.1, HLE-Diamond, Terminal-Bench-Science 0.1, FrontierPhysics | 62.1 | 33% | — | — | — | — |
+| GPT-6.2 Astra (max) | Terminal-Bench 4.1 (AA run), GDP.pdf (AA), AutomationBench-AA, AA-Omniscience v1.1, HLE-Diamond, Terminal-Bench-Science 0.1, FrontierPhysics | 68.4 | 49% | — | — | — | — |
+| GPT-6.2 Astra (medium) | Terminal-Bench 4.1 (AA run), LiveBench 2.0 Overall, GDP.pdf (AA), AutomationBench-AA, AA-Omniscience v1.1, HLE-Diamond, Terminal-Bench-Science 0.1, FrontierPhysics | 58.8 | 33% | — | — | — | — |
+| GPT-6.2 Astra (xhigh) | Terminal-Bench 4.1 (AA run), LiveBench 2.0 Overall, GDP.pdf (AA), AutomationBench-AA, AA-Omniscience v1.1, HLE-Diamond, Terminal-Bench-Science 0.1, FrontierPhysics | 61.9 | 33% | — | — | — | — |
 | GPT-6.3 Astra (high) | LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived) | 60.3 | 75% | 49.8 | 53.1 | $1,932.90 | $179.44 |
 | GPT-6.3 Astra (low) | LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived) | 45.2 | 75% | 46.3 | 48.4 | $411.05 | $38.16 |
 | GPT-6.3 Astra (max) | VulcanBench Frontier v4 (archived) | 67.3 | 90% | 50.5 | 53.4 | $6,112.83 | $567.47 |

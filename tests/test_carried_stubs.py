@@ -11,11 +11,14 @@ check_cognition_fills).
 import copy
 import importlib.util
 import json
+from datetime import date
 from pathlib import Path
 
 import pytest
 
+from valuerank import basket
 from valuerank import build_aa_metrics as bam
+from valuerank import quality as q
 from valuerank import value_v3 as v
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -238,6 +241,132 @@ def test_check_cognition_fills_with_the_five_stubs_present_fraction_contract():
 
 
 # ---------------------------------------------------------------- build_inputs Dec-17 copy (2.1 part)
+
+def test_assemble_carried_stub_takes_no_coding_agent_index_cost():
+    """E370 (EXEC-STUBNULL): assemble() at value_v3.py:1234-1237 must not price a carried stub from its
+    exact Coding Agent Index record. With two full ranked pages the CAI is admitted, so at HEAD the
+    frontier-listed stub carries a CAI-only API/Plan cost (workload f3102c4ac64a6a36); it must carry none."""
+    day = date(2026, 10, 19)
+    all_tasks = {**basket.INDEX_SDLC_TASKS, **basket.INDEX_RESIDUAL_TASKS}
+
+    def full_page(slug, cost_per_task):
+        return {"model": {
+            "slug": slug,
+            "intelligenceIndexEvaluations": [{"slug": key, "costPerTask": cost_per_task} for key in all_tasks],
+            "intelligenceIndexCost": {"total": cost_per_task * sum(all_tasks.values())},
+            "gdpPdfAllPass": 0.5, "automationbenchPartialScore": 0.5, "frontiercode20": 0.45,
+            "terminalBench41": 0.5, "hleDiamond": 0.3, "terminalBenchScience": 0.4, "frontierphysics": 0.21,
+            "omniscience": 30.0, "omniscienceAccuracy": 0.5, "omniscienceHallucinationRate": 0.4,
+            "price1mInputTokens": 2.0, "price1mOutputTokens": 10.0, "cacheHitPrice": 0.2, "notes": [],
+        }}
+
+    def comparable(leaf):
+        return {"benchmarkVersion": v.SUPPLEMENT_VERSIONS.get(leaf, v.LEAF_LABELS[leaf]),
+                "metric": "headline score", "publisher": "Registered party"}
+
+    registry = {leaf.key: ["Registered party"] for leaf in q.LEAVES}
+    supplements = [{"modelId": "b", "leaf": "bugHunt", "value": 40.0, "unit": "fixedOf105",
+                    "sourceType": "independent", **comparable("bugHunt")}]
+    for leaf in q.LEAVES:
+        if leaf.key == "hle":
+            continue  # the stub's one missing leaf: it is listed (O36/O41), not ranked, via the search below
+        if leaf.key in ("frontierCode", "gdpPdf", "automationBench", "tbScience", "frontierPhysics"):
+            value, unit = 0.5, "fraction"
+        elif leaf.key == "bugHunt":
+            value, unit = 40.0, "fixedOf105"
+        else:
+            value, unit = 50.0, "percent"
+        supplements.append({"modelId": "gpt-6.1-sol", "leaf": leaf.key, "value": value, "unit": unit,
+                            "sourceType": "independent", **comparable(leaf.key)})
+    captures = [
+        {"label": "Agent - A (max)", "meanCostPerTaskUsd": 2.0, "totalCostUsd": 600.0, "components": [], "notes": []},
+        {"label": "Agent - B (max)", "meanCostPerTaskUsd": 6.0, "totalCostUsd": 1800.0, "components": [], "notes": []},
+        {"label": "Codex - GPT-6.1 Sol (Max)", "meanCostPerTaskUsd": 1.5, "totalCostUsd": 439.0, "components": [], "notes": []},
+    ]
+    manifest_rows = {}
+    for record in captures:
+        record["id"] = record["label"]
+        parsed = v.parse_agent_label(record["label"])
+        exact = parsed is not None and parsed["effort"] == "max"
+        configuration_id = {"A": "a", "B": "b", "GPT-6.1 Sol": "gpt-6.1-sol"}.get(parsed["model"]) if exact else None
+        manifest_rows[record["id"]] = {"label": record["label"], **(
+            {"classification": "exact", "configurationId": configuration_id} if configuration_id
+            else {"classification": "other", "reason": "fixture"})}
+    documents = {
+        "snapshot": {"capturedAt": "2026-10-18T00:00:00Z",
+                     "pages": [full_page("a-max", 1.0), full_page("b-max", 4.0), stub_page("gpt-6.1-sol")]},
+        "bugHunt": {"models": [{"modelId": "a", "matched": True, "effort": "max", "fixedOf105": 52.0, "extras": 0.0, "sampleN": 3},
+                               {"modelId": "b", "matched": False, "fixedOf105": None}]},
+        "tb4": {"observedAt": "2026-10-18T00:00:00Z", "rows": [], "providerClaims": []},
+        "codingAgents": {"capturedAt": "2026-10-18T00:00:00Z", "notes": [], "configurations": captures},
+        "costCharts": {"capturedAt": "2026-10-18T00:00:00Z", "notes": [], "evaluations": [
+            {"slug": "itbench-aa", "notes": [], "rows": [{"model": "A (max)", "totalUsd": 9, "declinedTasks": True, "notes": []}]}]},
+        "configurationMap": {"rows": {"a": {"coding-agent-index": None, "itbench-aa": "A (max)"},
+                                      "b": {"coding-agent-index": None, "itbench-aa": None},
+                                      "gpt-6.1-sol": {"coding-agent-index": None, "itbench-aa": None}}},
+        "planRoutes": {"routes": [
+            {"id": "plan-a", "valueMultiple": 10.0, "valueMultipleKind": "controlled_account_workload_projection",
+             "modelIds": ["a"], "planPriceUsd": 20, "checkedOn": "2026-10-10", "allocationRegime": "single-model allocation"},
+            {"id": "plan-b", "valueMultiple": 2.0, "valueMultipleKind": "controlled_account_workload_projection",
+             "modelIds": ["b"], "planPriceUsd": 20, "checkedOn": "2026-10-10", "allocationRegime": "single-model allocation",
+             "identification": "point-identified", "valuationBasis": "release"},
+            {"id": "plan-stub", "valueMultiple": 10.0, "valueMultipleKind": "controlled_account_workload_projection",
+             "modelIds": ["gpt-6.1-sol"], "planPriceUsd": 20, "checkedOn": "2026-10-10", "allocationRegime": "single-model allocation"},
+        ], "evidencePolicy": {}},
+        "priceRecords": {"records": [], "observedAt": "2026-10-18T00:00:00Z"},
+        "leafEvidence": {"supplements": supplements,
+                         "searches": [{"modelId": "gpt-6.1-sol", "leaf": "hle", "searchedOn": day.isoformat(),
+                                       "openWeb": {"queries": ["gpt-6.1-sol hle"], "candidates": []}}],
+                         "sourceRegistry": registry},
+        "sweTracks": {"capturedAt": "2026-10-18T00:00:00Z",
+                      "sources": {"vulcanBench": {"publisher": "Registered party", "benchmark": "VulcanBench Frontier v4 (archived)",
+                                                    "unit": "percent", "harness": "h", "url": "u", "updated": "2026-10-18",
+                                                    "capturedAt": "2026-10-18T00:00:00Z"}},
+                      "records": [{"modelId": "a", "leaf": "vulcanBench", "value": 50.0},
+                                  {"modelId": "b", "leaf": "vulcanBench", "value": 60.0}]},
+        "aaFootnotes": {"reviewedOn": "2026-10-18", "notes": []},
+        "codingAgentsManifest": {"rows": manifest_rows},
+        "frontierCapture": {"captured_at": "2026-10-18T00:00:00Z", "points": [], "frontier": [], "near_frontier": []},
+    }
+    configurations = [
+        {"id": "a", "name": "A", "family": "A", "effort": "max", "aaSlug": "a-max", "frontierFamily": True},
+        {"id": "b", "name": "B", "family": "B", "effort": "max", "aaSlug": "b-max", "frontierFamily": True},
+        {"id": "gpt-6.1-sol", "name": "GPT-6.1 Sol", "family": "GPT-6.1 Sol", "effort": "max",
+         "aaSlug": "gpt-6-1-sol", "frontierFamily": True},
+    ]
+    result = v.assemble(configurations, documents, release_day=day)
+    assert basket.CODING_AGENT_INDEX in result["admitted"]
+    (listed,) = result["listed"]
+    assert listed["id"] == "gpt-6.1-sol"
+    assert basket.CODING_AGENT_INDEX not in listed["components"]
+    assert listed["components"] == {}
+    assert listed["cost"]["costUsd"] is None and listed["cost"]["workload"] is None
+    assert listed["plan"]["costUsd"] is None
+    (entry,) = v.listed_indicative(result, {"workloads": {}})
+    assert entry["api"]["costUsd"] is None and entry["plan"]["costUsd"] is None
+
+
+def test_committed_outputs_give_the_five_carried_stubs_no_cost_in_any_ranking():
+    """E370: in the committed outputs the five stubs publish no cost in any ranking: api/plan costUsd None
+    (and workload None) in every track's listedIndicative, and costAvailable False in every rankings file."""
+    scores = load(ROOT / "data/scores.json")
+    sections = {"common": scores["v3"], "max": scores["v3Tracks"]["max"], "aicd": scores["v3Tracks"]["aicd"]}
+    for track, section in sections.items():
+        listed = {item["id"]: item for item in section["listedIndicative"]}
+        for model_id in CARRIED:
+            assert model_id in listed, (track, model_id)
+            assert listed[model_id]["api"]["costUsd"] is None, (track, model_id, listed[model_id]["api"])
+            assert listed[model_id]["plan"]["costUsd"] is None, (track, model_id, listed[model_id]["plan"])
+            assert listed[model_id]["workload"] is None, (track, model_id, listed[model_id]["workload"])
+    for filename in ("rankings.json", "rankings-max.json", "rankings-aicd.json"):
+        document = load(ROOT / "site/data" / filename)
+        for key in ("models", "planModels"):
+            by_slug = {entry["slug"]: entry for entry in document[key]}
+            for model_id in CARRIED:
+                slug = model_id.replace(".", "-")
+                assert slug in by_slug, (filename, key, slug)
+                assert by_slug[slug]["coverage"]["costAvailable"] is False, (filename, key, slug)
+
 
 def test_build_inputs_no_longer_copies_dec17_model_payloads_and_asserts_stubs():
     """2.1: build_inputs.py :48-50 (whole Dec-17 `model` payloads merged into `pages`) is deleted;
