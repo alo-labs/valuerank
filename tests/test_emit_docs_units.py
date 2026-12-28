@@ -408,9 +408,9 @@ def test_common_leaf_and_harness_texts():
     text = ed.common_leaf_text(diagnostic, Facts)
     assert "(FrontierCode 2.0), API 2 rows move; largest move 2 (A, B)" in text and "quality 56.7: 18 → 20" in text and text.endswith("A -5.0.")
     assert ed.common_leaf_text({**diagnostic, "sparseLeaves": [], "flagged": []}, Facts).endswith("one cost doubling's worth: none.")
-    assert ed.harness_by_leaf_text(Facts) == "- **Harness by leaf (E227):** Terminal-Bench: mini-SWE-agent 1; Bug Hunt: Claude Code 1."
+    assert ed.harness_by_leaf_text(Facts) == "- **Harness by leaf (E227):** Terminal-Bench: mini-SWE-agent 1; Bug Hunt: Claude Code 1; VulcanBench: none."
     Facts.scores = {"models": []}
-    assert ed.harness_by_leaf_text(Facts).endswith("Bug Hunt: none.")
+    assert ed.harness_by_leaf_text(Facts).endswith("VulcanBench: none.")
 
 
 def test_gap_fill_and_incomplete_texts_without_rows():

@@ -424,7 +424,8 @@ def test_o209_n1_missing_leaves_added_leaf_clause_is_conditional_without_vulcanb
     segment = line.split("Missing leaves today:", 1)[1].split("Gap fills today:", 1)[0]
     assert "the other excluded configurations each lack at least one added leaf" not in segment
     assert "each lack at least one added leaf of each ranking" not in segment
-    assert "excluded only by an added leaf would lack at least one added leaf" in segment
+    assert "is not excluded but listed beside that ranking (O38, O226)" in segment
+    assert "excluded only by an added leaf would lack" not in segment
     named = leaf_names.named_boards(segment.replace("AI Coding Daily ranking", "AI Coding ranking"))
     assert "vulcanBench" not in named, sorted(named)
     assert {"livebench2Overall", "aiCodingDaily", "argoBench"} <= named, sorted(named)
@@ -435,3 +436,74 @@ def test_o209_n1_missing_leaves_added_leaf_clause_is_conditional_without_vulcanb
     for sentence in re.split(r"(?<=[.])\s+(?=[A-Z*(])", "Missing leaves today:" + segment):
         boards = leaf_names.named_boards(sentence.replace("AI Coding Daily ranking", "AI Coding ranking"))
         assert len(boards) < 3 or boards in scopes, (sorted(boards), sentence[:160])
+
+# --- O209 confirmation round 6 (T-CONFIRM5-r249) L1-L7, L9: red-first pins ---
+
+_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_o209_r6_l1_added_leaf_configuration_is_listed_not_excluded():
+    _, body = _body()
+    assert "is not excluded but listed beside that ranking (O38, O226)" in body
+    assert "excluded only by an added leaf would lack" not in body
+    assert "AI Coding Daily runs mostly high and medium efforts" in body
+    assert "Argo-Bench runs no max effort and has not run every configuration below it" in body
+
+
+def test_o209_r6_l2_methodology_cites_o121_weights_not_o55():
+    text = (_ROOT / "methodology.md").read_text()
+    assert "at the O55 weights" not in text
+    assert "at the weights O121 took from O49, as O230 shrank them beside VulcanBench (" in text
+
+
+def test_o209_r6_l3_readme_shared_benchmarks_names_aa_leaves():
+    text = (_ROOT / "README.md").read_text()
+    assert "shared benchmarks (Bug Hunt and VulcanBench)" not in text
+    assert "shared benchmarks (Artificial Analysis' leaves, Bug Hunt and VulcanBench)" in text
+
+
+def test_o209_r6_l4_methodology_sampling_counts_no_stray_and():
+    text = (_ROOT / "methodology.md").read_text()
+    assert "tasks (mean task score read as a binomial share, an assumption), and VulcanBench's" not in text
+    assert "VulcanBench's published standard error in place of a count" in text
+
+
+def test_o209_r6_l5_sampling_noise_item_covers_vulcanbench_and_argobench():
+    _, body = _body()
+    assert "VulcanBench's published per-row standard error is read as it stands (O230)" in body
+    assert "Argo-Bench's mean task score is read as a binomial share over its task count (an assumption, O231)" in body
+
+
+def test_o209_r6_l6_scores_harness_by_leaf_includes_vulcanbench():
+    lines = [ln for ln in (_ROOT / "scores.md").read_text().splitlines() if "Harness by leaf (E227)" in ln]
+    assert lines, "no Harness by leaf lines"
+    for ln in lines:
+        assert "VulcanBench:" in ln, ln
+
+
+def test_o209_r6_l7_s1t_stream_description_names_vulcanbench_standard_error():
+    import json as _json
+    data = _json.loads((_ROOT / "data" / "scores.json").read_text())
+    found = []
+    def _walk(o):
+        if isinstance(o, dict):
+            if "streamDescriptions" in o and "S1T" in o["streamDescriptions"]:
+                found.append(o["streamDescriptions"]["S1T"])
+            for v in o.values():
+                _walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                _walk(v)
+    _walk(data)
+    assert found, "no streamDescriptions.S1T"
+    for desc in found:
+        assert "VulcanBench's published standard error" in desc, desc
+    _, body = _body()
+    assert "independent-task approximation), VulcanBench's published standard error and Bug Hunt's single-run dispersion" in body
+    assert "independent-task approximation), Bug Hunt's single-run dispersion" not in body
+
+
+def test_o209_r6_l9_max_ranking_normally_one_per_family():
+    _, body = _body()
+    assert "it normally holds one configuration per family (two for a family whose second effort is a LiveBench site note, O227) only because" in body
+    assert "it holds one configuration per family only because" not in body

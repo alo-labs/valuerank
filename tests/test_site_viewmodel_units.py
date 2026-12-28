@@ -488,7 +488,10 @@ def test_faq_ranking_clauses_name_each_rankings_added_boards():
     """A-ROOTCAUSE-r249 item 4: the FAQ's ranking clauses name VulcanBench and Argo-Bench."""
     answer = dict(viewmodel.FAQ_TEMPLATE)["What happens when a benchmark has no result for a model?"]
     assert "Artificial Analysis' benchmarks, Bug Hunt and VulcanBench, at any effort" in answer
-    assert "adding LiveBench 2.0, on the shared benchmarks with Bug Hunt and VulcanBench" in answer
+    assert "adding LiveBench 2.0, beside Artificial Analysis' benchmarks, Bug Hunt and VulcanBench" in answer
+    assert "on the shared benchmarks with Bug Hunt and VulcanBench" not in answer
+    assert "normally one per family at its top effort" in answer
+    assert "one per family, normally at its top effort" not in answer
     assert "adding AI Coding Daily and Argo-Bench" in answer
 
 

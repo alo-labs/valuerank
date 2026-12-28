@@ -11,3 +11,9 @@
 - v-72d (Verifier, Ember 1.1 Max): adequate 5/5; three Lows, all brief wording, none on the work.
 - Without E380 (owner option B) the ValueRank and Frontier Leaders holds of rh72b return, so the release cannot ship until the owner answers or Fable's valuation is verified.
 - Next: 7.2c readiness note to the coordinator; real build on the 2026-12-28 UTC day.
+### 2026-12-28 08:42Z — O209 round 6 clean; ten Lows fixed
+- The Advisor (a-o209-confirm5, Fable 5.2 Medium) found 0 High/Medium. The Triager (Opus 5.5 Medium) accepted 10 Lows, so the round counts as clean: streak 1 of 2.
+- x-o209-r6 (Ember 1.1 XHigh) fixed L1–L7 and L9, red first. L10 was recorded in the test docstring. Verifier v-o209-r6 (Ember 1.1 Max) passed, with a text-only data diff.
+- Deferred to the next capture (log only, L8): set `sources.vulcanBench.harness` in data/swe_tracks.json to "(Claude Code, Codex, Antigravity, Muse Code)". The field is not rendered.
+- Deferred to v3.15 (L10): add a per-parenthesis pass to the leaf-list scan. The triage rejected adding the added-leaves union to scope_sets(), because that would loosen the guard.
+- Verifier N-V1 rejected: the CSV rows are this thread's run log, which the project policy keeps. N-V2 noted: the fixer's 364 count included the scenario tests.

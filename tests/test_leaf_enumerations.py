@@ -3,6 +3,14 @@ its scope includes (O230 VulcanBench in every ranking; O231 Argo-Bench in the AI
 ranking). The registry in ``valuerank.leaf_names`` is held complete against ``quality.TRACKS``;
 every sentence in the corpus that enumerates the boards must name exactly one of
 ``leaf_names.scope_sets()`` unless it is allowlisted history or a deliberate property subset.
+
+Known limits of this scan (T-CONFIRM5-r249 L10, recorded 2026-12-27; strengthen-only):
+sentence-level union (boards are pooled over a whole period-ended sentence, so a revert
+inside one parenthesis of a multi-parenthesis sentence can still pass), membership not
+truth (a sentence passes when its board set is any scope set, whichever ranking it is
+about), and a corpus without ``scores.md``/``raw-data.md``. The added-leaves union is
+deliberately not admitted to ``scope_sets()`` (rejected in the same triage), and a
+per-parenthesis pass is deferred to v3.15.
 """
 
 from __future__ import annotations
