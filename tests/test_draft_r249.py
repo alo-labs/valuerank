@@ -313,3 +313,45 @@ def test_o209_r3_l5_frontiercode_weight_in_valuerank_ranking():
 def test_o209_r3_l6_search_cutoff_excludes_targeted_cells():
     _, body = _body()
     assert "not marked `singleProvider` or `targetedCells`" in body
+
+# --- O209 confirmation round 4 of r249 (T-CONFIRM3-r249: L1-L7) -------------
+
+def test_o209_r4_l1_s1t_reads_vulcanbench_published_standard_error():
+    _, body = _body()
+    assert "S1T reads one source-supported uncertainty, VulcanBench's published per-row standard error" in body
+    assert "Argo-Bench with n equal to its task count" in body
+    assert "S1T reads no source-supported uncertainty" not in body
+    assert "had no source-supported standard error until O230 added VulcanBench" in body
+
+def test_o209_r4_l2_harness_band_registered_leaves_only():
+    _, body = _body()
+    assert "to every agent-run leaf the branch registers (Bug Hunt and a Terminal-Bench gap fill; AI Coding Daily and VulcanBench, also run in agents, are not stressed)" in body
+    assert "transfers to Bug Hunt" in body
+    assert "Bug Hunt, AI Coding Daily, VulcanBench and a tbench.ai gap fill measure" in body
+    assert "(Bug Hunt, AI Coding Daily and a Terminal-Bench gap fill)" not in body
+
+def test_o209_r4_l3_independent_panel_examples_name_every_ranking():
+    _, body = _body()
+    assert "(Bug Hunt and VulcanBench in the ValueRank ranking, with LiveBench 2.0 Overall in the max-effort ranking, and with AI Coding Daily and Argo-Bench in the AI Coding Daily ranking;" in body
+    assert "Bug Hunt with LiveBench 2.0 Overall, or Bug Hunt with AI Coding Daily" not in body
+
+def test_o209_r4_l4_source_clocks_list_includes_vulcanbench_and_argobench():
+    _, body = _body()
+    assert "(LiveBench 2.0, AI Coding Daily, VulcanBench, Argo-Bench, the Bug Hunt scoreboard" in body
+
+def test_o209_r4_l5_single_leaf_source_list_includes_vulcanbench_and_argobench():
+    _, body = _body()
+    assert "(Bug Hunt Bench and VulcanBench; LiveBench 2.0 Overall in the max-effort ranking; AI Coding Daily and Argo-Bench in the AI Coding Daily ranking)" in body
+    assert "(Bug Hunt Bench; LiveBench 2.0 Overall in the max-effort ranking; AI Coding Daily in its ranking)" not in body
+
+def test_o209_r4_l6_board_dates_rendered_from_source_clocks():
+    rendered = (Path(__file__).resolve().parents[1] / "research" / "2026-10-19-methodology-codesign" / "draft-r249.md").read_text()
+    assert "until the board's own date of 2026-12-15" in rendered
+    assert "data of 2026-12-22 at this capture" in rendered
+    assert "the board (data of 2026-11-20)" not in rendered
+
+def test_o209_r4_l7_two_marks_named_and_targeted_cells_defined():
+    _, body = _body()
+    assert "is logged with one of the two marks" in body
+    assert "`targetedCells` marks a search of named model and plan cells" in body
+    assert "is logged with the mark and" not in body
