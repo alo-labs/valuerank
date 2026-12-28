@@ -1852,8 +1852,8 @@ def _freeze_applies_o94(frozen: dict) -> bool:
     record, else its ``anchorVersion`` aN suffix at or after ``O94_GATE_FROM_VERSION``
     (a15 is the first freeze whose policy leaves O94 rows out); no version, no application."""
 
-    if frozen.get("freezing") is True:
-        return True
+    if "freezing" in frozen:
+        return frozen["freezing"] is True
     match = re.search(r"-a(\d+)(?:-|$)", frozen.get("anchorVersion") or "")
     return match is not None and int(match.group(1)) >= O94_GATE_FROM_VERSION
 
@@ -3285,6 +3285,7 @@ def score(assembled: dict, frozen: dict) -> dict:
     gates, influence, exchange = {}, {}, {}
     o94_applies = _freeze_applies_o94(frozen)
     valuation_flag = {"status": "vacuous", "detail": "no valuation-outside ranked rows on either basis (E380)"}
+    valuation_fired_details = []
     for basis in BASES:
         basis_rows, scores_of = (rows, per_row) if basis == "api" else (plan_rows, per_plan)
         basis_ranks_main, basis_ranks_within = (api_ranks, api_within) if basis == "api" else (plan_ranks, plan_within)
@@ -3337,8 +3338,7 @@ def score(assembled: dict, frozen: dict) -> dict:
                                   + f" ({len(beyond)} beyond; allowance max(1, 10% of {ranked_on_basis} ranked rows on the basis) = {allowance:g}); "
                                   + ("clipped and unclipped ranks differ for: " + ", ".join(e["row"] for e in rank_differs) if rank_differs else "no rank differs under clipping")
                                   + "; informational review only (E380), never holds a release")
-                        if valuation_flag["status"] != "fired":
-                            valuation_flag = {"status": "fired", "detail": detail}
+                        valuation_fired_details.append(detail)
                     elif valuation_flag["status"] == "vacuous":
                         valuation_flag = {"status": "passed",
                                           "detail": f"{len(beyond)} valuation-outside row(s) beyond an anchor within the allowance on the {basis} basis; clipped and unclipped ranks agree; informational only (E380), never holds"}
@@ -3358,6 +3358,8 @@ def score(assembled: dict, frozen: dict) -> dict:
         main_anchors = frozen["workloads"][main]["anchors"][basis]
         exchange[basis] = {**anchor_math.exchange_rate(main_anchors, BETA), "curve": anchor_math.exchange_rate_curve(BETA, [4.0, 16.0, 64.0, 256.0, 1024.0]),
                            "anchorLow": main_anchors["low"], "anchorHigh": main_anchors["high"]}
+    if valuation_fired_details:
+        valuation_flag = {"status": "fired", "detail": "; ".join(valuation_fired_details)}
     hold = any(item["hold"] for basis in BASES for item in gates[basis])
     yield_ = plan_routes.identification_yield({row["id"]: row["routeSelection"]["selected"] for row in plan_rows})
     agreement = _quality_agreement(rows)

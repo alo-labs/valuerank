@@ -189,7 +189,7 @@ Diagnostics are published beside the ranking and never change a score: Terminal-
 | Rule | Status | Detail |
 |---|---|---|
 | clip gate (E20) | passed | no anchor-eligible row exceeds the clipping allowance (E380: valuation-outside rows are outside G and never hold; see valuationOutsideGate) |
-| valuation outside gate (E380) | fired | valuation-outside rows beyond an anchor on api: claude-fable-5-2, claude-fable-5-2-xhigh (2 beyond; allowance max(1, 10% of 20 ranked rows on the basis) = 2); clipped and unclipped ranks differ for: claude-fable-5-2, claude-fable-5-2-xhigh; informational review only (E380), never holds a release |
+| valuation outside gate (E380) | fired | valuation-outside rows beyond an anchor on api: claude-fable-5-2, claude-fable-5-2-xhigh (2 beyond; allowance max(1, 10% of 20 ranked rows on the basis) = 2); clipped and unclipped ranks differ for: claude-fable-5-2, claude-fable-5-2-xhigh; informational review only (E380), never holds a release; valuation-outside rows beyond an anchor on plan: claude-fable-5-2@claude-max-20x (1 beyond; allowance max(1, 10% of 20 ranked rows on the basis) = 2); clipped and unclipped ranks differ for: claude-fable-5-2@claude-max-20x; informational review only (E380), never holds a release |
 | cost influence flag (E91) | passed | cost not discriminating (< 10%); informational only; beta never changes (O2) |
 | realised influence (E272) | fired | API: cost term offsetting (-44% of value variance); Plan: cost term offsetting (-23% of value variance); informational only, beta never changes (O2) |
 | quality influence flag (E126) | passed | quality not discriminating (cost share > 90%); informational only |

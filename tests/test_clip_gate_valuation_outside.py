@@ -289,7 +289,7 @@ def test_valuation_outside_review_flag_fires_on_rank_difference_and_never_holds(
     score clamped at 0) beats b, while its unclipped value (negative cost score)
     falls below a. One outside row beyond an anchor is within the count allowance
     max(1, 10% of ranked), so only the rank trigger can fire."""
-    result = _dear_result(route_multiple=10.0)
+    result = _dear_result(route_multiple=0.2)
     d = _row(result, "d")
     d["valuationGate"] = {**d["valuationGate"], "outcome": v.GATE_UNVERIFIED}
     import dataclasses
@@ -301,6 +301,8 @@ def test_valuation_outside_review_flag_fires_on_rank_difference_and_never_holds(
     assert item["beyondFactor"] > 1.0 and item["clippedRank"] != item["unclippedRank"]
     rule = _manifest(output, "valuation outside gate (E380)")
     assert rule["status"] == "fired" and "never holds" in rule["detail"]
+    # F8 (review ladder round 1): this fixture fires on both bases; the detail must name each.
+    assert "on api" in rule["detail"] and "on plan" in rule["detail"]
     assert output["gates"]["hold"] is False
 
 
@@ -417,6 +419,10 @@ def test_o94_row_outside_g_only_when_freeze_applies_it():
     assert v._freeze_applies_o94(frozen) is True
     assert v._freeze_applies_o94(legacy) is False
     assert v._freeze_applies_o94(marked) is True
+    # F3 (review ladder round 1): an explicit "freezing" record decides; the aN suffix cannot override it.
+    assert v._freeze_applies_o94({"freezing": False, "anchorVersion": "v3-2026-12-28-a15"}) is False
+    assert v._freeze_applies_o94({"freezing": True, "anchorVersion": "v3-2026-10-19-a14"}) is True
+    assert v._freeze_applies_o94({"anchorVersion": "v3-2026-12-28-a15"}) is True
 
 
 def test_o94_row_inside_anchors_before_its_freeze_still_holds_when_beyond():
