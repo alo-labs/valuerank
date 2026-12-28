@@ -47,3 +47,8 @@ Triager t-rl-r1-6 (claude-opus-5-5, medium; effort medium proven in 11 router hi
 Round clean at this rung: YES.
 
 ## Round 1 result: CLEAN (no accepted Critical/High/Medium at any rung; Lows F1–F8 accepted, fixed between rounds). Clean streak 1 of 2.
+
+## Round 1 fixes (between rounds)
+- Executor x-r1fix (ember-1.1 at xhigh, proven: 224 events, 56 router hits xhigh), 02:26–02:39Z: F1, F2, F4–F7 in 0a4c0063; F3, F8 in 33441daa (E380, revertable alone). Regen CHECK_OK.
+- Verifier v-r1fix (ember-1.1 at max, proven 27 hits), 02:40–02:45Z: all six criteria pass except two Low test-strength gaps (api-only fired case lost; frozen-file pairing checked loosely). Executor run adequate.
+- Executor x-r1fix2 (ember-1.1 at minimal, proven 23 hits), 02:45–02:47Z: retrospective coverage for both gaps (9eb07ac8, ca6e1818). Verifier v-r1fix2 (max, 18 hits), 02:48–02:51Z: all pass, adequate; both test commits stay if E380 is dropped.
