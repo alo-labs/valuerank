@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "methodologyVersion": "3.11.0",
-  "anchorVersion": "v3-2026-12-17-a14",
-  "frozenAt": "2026-12-17",
+  "methodologyVersion": "3.12.0",
+  "anchorVersion": "v3-2026-12-28-a15",
+  "frozenAt": "2026-12-28",
   "basketVersion": "SDLC basket v1",
   "mainWorkload": "2774ca1a24867d8c",
   "workloads": {
@@ -23,23 +23,17 @@
           "workload": "2774ca1a24867d8c",
           "units": "USD per workload pass",
           "referenceIds": [
-            "claude-opus-5-5",
             "gemini-4-neon",
-            "gpt-6.1-sol",
-            "gpt-6.2-astra",
             "gpt-6.2-sol",
             "muse-ember-1-1"
           ],
           "referenceCosts": {
-            "claude-opus-5-5": 11109.815873733918,
-            "gemini-4-neon": 6728.022472739971,
-            "gpt-6.1-sol": 1549.7854694714986,
-            "gpt-6.2-astra": 4703.387123478778,
-            "gpt-6.2-sol": 1179.8095838206784,
-            "muse-ember-1-1": 75.13932400576972
+            "gemini-4-neon": 6040.769968130326,
+            "gpt-6.2-sol": 1006.4628220946074,
+            "muse-ember-1-1": 71.12290015343373
           },
-          "low": 37.56966200288486,
-          "high": 22219.631747467836,
+          "low": 35.561450076716866,
+          "high": 12081.539936260651,
           "padding": 2.0
         },
         "plan": {
@@ -47,21 +41,17 @@
           "workload": "2774ca1a24867d8c",
           "units": "USD per workload pass",
           "referenceIds": [
-            "claude-opus-5-5@claude-pro",
             "gemini-4-neon@google-ai-pro",
-            "gpt-6.1-sol@chatgpt-pro-500",
             "gpt-6.2-sol@chatgpt-plus",
             "muse-ember-1-1@muse-code-power"
           ],
           "referenceCosts": {
-            "claude-opus-5-5@claude-pro": 250.1269989381003,
-            "gemini-4-neon@google-ai-pro": 240.88487112728012,
-            "gpt-6.1-sol@chatgpt-pro-500": 143.87165516816734,
-            "gpt-6.2-sol@chatgpt-plus": 100.70510148110847,
-            "muse-ember-1-1@muse-code-power": 6.8808904767188395
+            "gemini-4-neon@google-ai-pro": 216.2790182670153,
+            "gpt-6.2-sol@chatgpt-plus": 85.90872800657428,
+            "muse-ember-1-1@muse-code-power": 6.513086094636789
           },
-          "low": 3.4404452383594197,
-          "high": 500.2539978762006,
+          "low": 3.2565430473183943,
+          "high": 432.5580365340306,
           "padding": 2.0
         }
       },
@@ -71,35 +61,37 @@
   "barReferences": [
     {
       "id": "bar:median-quality",
-      "level": 65.45420895627826,
-      "levelConfiguration": "gpt-6.2-sol",
-      "levelSd": 1.3868790333968175,
+      "level": 65.50489786266964,
+      "levelConfiguration": "claude-fable-5-2-xhigh",
+      "levelSd": 1.4185780514963982,
       "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
     },
     {
       "id": "bar:lower-quartile-quality",
-      "level": 63.16403107683469,
-      "levelConfiguration": "claude-opus-5-5",
-      "levelSd": 1.3307893186162534,
+      "level": 63.23631214096977,
+      "levelConfiguration": "gpt-6.2-sol",
+      "levelSd": 1.461073453140315,
       "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     },
     {
       "id": "bar:upper-quartile-quality",
-      "level": 68.76078021782274,
+      "level": 68.21608457438461,
       "levelConfiguration": "claude-fable-5-2",
-      "levelSd": 1.3245090540468214,
+      "levelSd": 1.3909646720153306,
       "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     }
   ],
   "anchorPolicy": {
     "policyId": "complete-evidence-panel",
-    "version": 14,
+    "version": 15,
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
+    "gateRule": "on each basis, the clip-gate population G (E312) also excludes a ranked row whose configuration fails the valuation part of anchor eligibility: E170 outcome 3 or 4 (valuationGate.outcome not in GATE_SCORED: GATE_NOT_IN_FORCE or GATE_UNVERIFIED) and, from the anchor freeze that applies it, an O94 pricing omission (aa_cost_caveat(row) true). No re-freeze can take such a row as a reference (E184), so the O120 remedy cannot reach it (analog of O157 and O29); O120's remedy applies to anchor-eligible rows (E380). The row stays ranked, is scored on the frozen anchors with its cost score clipped to 0-100, and keeps its flags and its E183/E222 blocker treatment unchanged. It is listed per gate entry in valuationOutsideGate with its reason, cost, side (above/below), factor to the anchor, whether it exceeds the factor-2 limit, its unclipped cost score and value, and the rank it would have without clipping. A non-holding review flag fires when the valuation-outside rows beyond an anchor exceed max(1, 10% of the ranking's ranked rows on that basis), or when any such row's clipped and unclipped ranks differ; it never holds a release. Partial-evidence rows (E37) stay in G.",
     "minimumReferences": 2,
     "belowMinimum": "anchors unavailable: configurations on that workload get no cost score (the main workload must meet the minimum)",
     "lifetime": "reference IDs and costs are frozen; a population or rule change is a new anchor version with an old/new bridge, and evidence lost after freezing never rebuilds an anchor"
   },
+  "freezing": true,
   "barPolicy": {
     "policyId": "quality-quartile-ladder",
     "version": 3,
@@ -113,31 +105,28 @@
     "ladderPopulation": "fewer than four population configurations: only the headline bar is pinned, because the quartile positions would coincide with it (E215)",
     "nonTautology": "a frozen level is never a configuration, so no bar can return its setter by construction; whether a result compares alternatives is published per result (possibleQualifierN, E198)",
     "lifetime": "fixed for the anchor version; replaced only by a versioned re-freeze that publishes old- and new-bar results on the common evaluable panel",
-    "selectionCutoff": "2026-12-17",
+    "selectionCutoff": "2026-12-28",
     "population": [
       "claude-fable-5-2",
       "claude-fable-5-2-xhigh",
-      "claude-opus-5-5",
       "gemini-4-neon",
-      "gpt-6.1-sol",
-      "gpt-6.2-astra",
       "gpt-6.2-sol",
       "muse-ember-1-1"
     ],
     "bars": [
       {
         "id": "bar:median-quality",
-        "level": 65.45420895627826,
-        "levelConfiguration": "gpt-6.2-sol"
+        "level": 65.50489786266964,
+        "levelConfiguration": "claude-fable-5-2-xhigh"
       },
       {
         "id": "bar:lower-quartile-quality",
-        "level": 63.16403107683469,
-        "levelConfiguration": "claude-opus-5-5"
+        "level": 63.23631214096977,
+        "levelConfiguration": "gpt-6.2-sol"
       },
       {
         "id": "bar:upper-quartile-quality",
-        "level": 68.76078021782274,
+        "level": 68.21608457438461,
         "levelConfiguration": "claude-fable-5-2"
       }
     ]

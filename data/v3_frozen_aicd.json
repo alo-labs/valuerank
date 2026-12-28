@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "methodologyVersion": "3.11.0",
-  "anchorVersion": "v3-2026-12-17-a14-aicd",
-  "frozenAt": "2026-12-17",
+  "methodologyVersion": "3.12.0",
+  "anchorVersion": "v3-2026-12-28-a15-aicd",
+  "frozenAt": "2026-12-28",
   "basketVersion": "SDLC basket v1",
   "mainWorkload": "9c122a3ecb672aae",
   "workloads": {
@@ -22,39 +22,31 @@
           "workload": "9c122a3ecb672aae",
           "units": "USD per workload pass",
           "referenceIds": [
-            "claude-haiku-5-5-medium",
             "gemini-4-neon-high",
             "gemini-4-neon-medium",
             "gpt-6-luna-high",
             "gpt-6-luna-medium",
-            "gpt-6-luna-xhigh",
             "gpt-6.1-terra-high",
             "gpt-6.1-terra-medium",
             "gpt-6.1-terra-xhigh",
-            "gpt-6.2-astra-high",
-            "gpt-6.2-astra-medium",
             "gpt-6.2-sol-high",
             "gpt-6.2-sol-low",
             "gpt-6.2-sol-medium"
           ],
           "referenceCosts": {
-            "claude-haiku-5-5-medium": 220.21623556489217,
-            "gemini-4-neon-high": 2729.365288133566,
-            "gemini-4-neon-medium": 1487.2619569008632,
-            "gpt-6-luna-high": 63.63201041960958,
-            "gpt-6-luna-medium": 39.28895052283473,
-            "gpt-6-luna-xhigh": 93.75500691296577,
-            "gpt-6.1-terra-high": 236.92003656268736,
-            "gpt-6.1-terra-medium": 174.91112841117481,
-            "gpt-6.1-terra-xhigh": 330.42122570274984,
-            "gpt-6.2-astra-high": 1768.7919206227386,
-            "gpt-6.2-astra-medium": 1385.559975207443,
-            "gpt-6.2-sol-high": 484.8461404075612,
-            "gpt-6.2-sol-low": 216.877518411701,
-            "gpt-6.2-sol-medium": 376.6791553650894
+            "gemini-4-neon-high": 2269.1567768266914,
+            "gemini-4-neon-medium": 1176.051713251226,
+            "gpt-6-luna-high": 50.11572592141344,
+            "gpt-6-luna-medium": 27.952944367033897,
+            "gpt-6.1-terra-high": 166.92151684517265,
+            "gpt-6.1-terra-medium": 110.74546249882002,
+            "gpt-6.1-terra-xhigh": 251.32565746249642,
+            "gpt-6.2-sol-high": 344.8851431998975,
+            "gpt-6.2-sol-low": 114.7499650833444,
+            "gpt-6.2-sol-medium": 251.05299785350337
           },
-          "low": 19.644475261417366,
-          "high": 5458.730576267132,
+          "low": 13.976472183516949,
+          "high": 4538.313553653383,
           "padding": 2.0
         },
         "plan": {
@@ -69,14 +61,14 @@
             "gpt-6.2-sol-medium@chatgpt-plus"
           ],
           "referenceCosts": {
-            "gemini-4-neon-high@google-ai-pro": 97.72006683318578,
-            "gemini-4-neon-medium@google-ai-pro": 53.2487675646349,
-            "gpt-6.2-sol-high@chatgpt-plus": 41.38505097945403,
-            "gpt-6.2-sol-low@chatgpt-plus": 18.512031772019345,
-            "gpt-6.2-sol-medium@chatgpt-plus": 32.1522329425535
+            "gemini-4-neon-high@google-ai-pro": 81.24312009482455,
+            "gemini-4-neon-medium@google-ai-pro": 42.10643863532877,
+            "gpt-6.2-sol-high@chatgpt-plus": 29.43838889051714,
+            "gpt-6.2-sol-low@chatgpt-plus": 9.79472199339945,
+            "gpt-6.2-sol-medium@chatgpt-plus": 21.429150917811388
           },
-          "low": 9.256015886009672,
-          "high": 195.44013366637157,
+          "low": 4.897360996699725,
+          "high": 162.4862401896491,
           "padding": 2.0
         }
       },
@@ -86,35 +78,37 @@
   "barReferences": [
     {
       "id": "bar:median-quality",
-      "level": 49.91390174172508,
-      "levelConfiguration": "gpt-6.1-terra-xhigh",
-      "levelSd": 1.8834618777508898,
+      "level": 47.35932626093496,
+      "levelConfiguration": "gpt-6.2-sol-low",
+      "levelSd": 1.7391227055534517,
       "rule": "lower-median displayed quality of the non-provisional cohort configurations at freeze (E192; headline bar)"
     },
     {
       "id": "bar:lower-quartile-quality",
-      "level": 33.47610166209993,
-      "levelConfiguration": "gpt-6-luna-xhigh",
-      "levelSd": 1.657696655703908,
+      "level": 42.5684084107939,
+      "levelConfiguration": "gpt-6.1-terra-medium",
+      "levelSd": 1.9141621689133823,
       "rule": "lower-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     },
     {
       "id": "bar:upper-quartile-quality",
-      "level": 60.52272144262826,
+      "level": 57.34399481991764,
       "levelConfiguration": "gpt-6.2-sol-medium",
-      "levelSd": 1.7572620840620294,
+      "levelSd": 1.765465712415613,
       "rule": "upper-quartile displayed quality of the non-provisional cohort configurations at freeze (O34)"
     }
   ],
   "anchorPolicy": {
     "policyId": "complete-evidence-panel",
-    "version": 14,
+    "version": 15,
     "populationRule": "ranked configurations with complete cost evidence (exact cost, no AA missing- or declined-task marker) on every component of the workload at the freeze cutoff; on the main workload this is the admission reference panel",
     "planRule": "the same configurations' ranked plan rows (one per configuration, on its most favorable plan, O219) whose displayed Plan cost is measured (a controlled measurement or concordant reports, O157); owner assumptions are scored on these anchors and flagged, and are outside the Plan clip gate; a configuration without an eligible route has no Plan row (O224)",
+    "gateRule": "on each basis, the clip-gate population G (E312) also excludes a ranked row whose configuration fails the valuation part of anchor eligibility: E170 outcome 3 or 4 (valuationGate.outcome not in GATE_SCORED: GATE_NOT_IN_FORCE or GATE_UNVERIFIED) and, from the anchor freeze that applies it, an O94 pricing omission (aa_cost_caveat(row) true). No re-freeze can take such a row as a reference (E184), so the O120 remedy cannot reach it (analog of O157 and O29); O120's remedy applies to anchor-eligible rows (E380). The row stays ranked, is scored on the frozen anchors with its cost score clipped to 0-100, and keeps its flags and its E183/E222 blocker treatment unchanged. It is listed per gate entry in valuationOutsideGate with its reason, cost, side (above/below), factor to the anchor, whether it exceeds the factor-2 limit, its unclipped cost score and value, and the rank it would have without clipping. A non-holding review flag fires when the valuation-outside rows beyond an anchor exceed max(1, 10% of the ranking's ranked rows on that basis), or when any such row's clipped and unclipped ranks differ; it never holds a release. Partial-evidence rows (E37) stay in G.",
     "minimumReferences": 2,
     "belowMinimum": "anchors unavailable: configurations on that workload get no cost score (the main workload must meet the minimum)",
     "lifetime": "reference IDs and costs are frozen; a population or rule change is a new anchor version with an old/new bridge, and evidence lost after freezing never rebuilds an anchor"
   },
+  "freezing": true,
   "barPolicy": {
     "policyId": "quality-quartile-ladder",
     "version": 3,
@@ -128,19 +122,15 @@
     "ladderPopulation": "fewer than four population configurations: only the headline bar is pinned, because the quartile positions would coincide with it (E215)",
     "nonTautology": "a frozen level is never a configuration, so no bar can return its setter by construction; whether a result compares alternatives is published per result (possibleQualifierN, E198)",
     "lifetime": "fixed for the anchor version; replaced only by a versioned re-freeze that publishes old- and new-bar results on the common evaluable panel",
-    "selectionCutoff": "2026-12-17",
+    "selectionCutoff": "2026-12-28",
     "population": [
-      "claude-haiku-5-5-medium",
       "gemini-4-neon-high",
       "gemini-4-neon-medium",
       "gpt-6-luna-high",
       "gpt-6-luna-medium",
-      "gpt-6-luna-xhigh",
       "gpt-6.1-terra-high",
       "gpt-6.1-terra-medium",
       "gpt-6.1-terra-xhigh",
-      "gpt-6.2-astra-high",
-      "gpt-6.2-astra-medium",
       "gpt-6.2-sol-high",
       "gpt-6.2-sol-low",
       "gpt-6.2-sol-medium"
@@ -148,17 +138,17 @@
     "bars": [
       {
         "id": "bar:median-quality",
-        "level": 49.91390174172508,
-        "levelConfiguration": "gpt-6.1-terra-xhigh"
+        "level": 47.35932626093496,
+        "levelConfiguration": "gpt-6.2-sol-low"
       },
       {
         "id": "bar:lower-quartile-quality",
-        "level": 33.47610166209993,
-        "levelConfiguration": "gpt-6-luna-xhigh"
+        "level": 42.5684084107939,
+        "levelConfiguration": "gpt-6.1-terra-medium"
       },
       {
         "id": "bar:upper-quartile-quality",
-        "level": 60.52272144262826,
+        "level": 57.34399481991764,
         "levelConfiguration": "gpt-6.2-sol-medium"
       }
     ]
