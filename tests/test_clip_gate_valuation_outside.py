@@ -306,6 +306,23 @@ def test_valuation_outside_review_flag_fires_on_rank_difference_and_never_holds(
     assert output["gates"]["hold"] is False
 
 
+def test_valuation_outside_review_flag_api_only_names_only_api():
+    """Api-only fired detail (route_multiple=10.0, the pre-F8 fixture): api fires on
+    the rank trigger while d's plan cost is inside the plan anchors, so the detail
+    names only the api basis and not plan."""
+    result = _dear_result(route_multiple=10.0)
+    d = _row(result, "d")
+    d["valuationGate"] = {**d["valuationGate"], "outcome": v.GATE_UNVERIFIED}
+    import dataclasses
+    d["summary"] = dataclasses.replace(d["summary"], displayed=70.0)
+    frozen = _freeze_without(result, "d")
+    output = v.score(result, frozen)
+    rule = _manifest(output, "valuation outside gate (E380)")
+    assert rule["status"] == "fired"
+    assert "on api" in rule["detail"]
+    assert "on plan" not in rule["detail"]
+
+
 def test_valuation_outside_review_flag_fires_on_count_and_passes_when_quiet():
     # Count trigger: two (or more) outside rows beyond an anchor exceed
     # max(1, 10% of ranked rows). Build by marking a and b unverified too, on the
