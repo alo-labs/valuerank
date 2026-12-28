@@ -24,9 +24,11 @@ async function open(path, options) {
   return { page, context, errors };
 }
 
+// One live model page per family sampled here; Gemini 4 Carbon left the roster in v3.11.0 (O230) and its page is
+// deleted by the build (site/build.py remove_stale_model_pages), so a departed model is never a generated page.
 const PAGES = [
   '/', '/rankings/', '/models/', '/plans/', '/benchmarks/', '/benchmarks/terminal-bench-4/', '/methodology/', '/changelog/', '/data/',
-  '/models/gpt-6-1-sol/', '/models/gemini-4-carbon/', '/rankings/bug-hunt/',
+  '/models/gpt-6-1-sol/', '/models/gemini-4-neon/', '/rankings/bug-hunt/',
 ];
 
 function query(page) {
@@ -109,9 +111,11 @@ describe('evidence footnotes', () => {
     await page.locator('#track-tab-max').click();
     assert.equal(await page.locator('#track-panel-max').isVisible(), true);
     assert.equal(await page.locator('#answer-table').isVisible(), false);
-    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 8); // Frontier Leaders ranked 8 (v3.13.0: Muse Ember 1.1 (max) joins; O227 added Claude Fable 5.2 (max), O230 removed Gemini 4 Carbon, which had no Plan row)
+    // Frontier Leaders ranked 5 of 41 in v3.14.0 (data/scores.json v3Tracks.max; release/real-7.2b/record.md step 4): below
+    // the 8-row floor its interval labels are withheld (O187), but every ranked row still shows, as the 7 rows did in v3.11.0.
+    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 5);
     await page.locator('#basis-toggle [data-basis="api"]').click();
-    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 8);
+    assert.equal(await page.locator('#track-panel-max tbody tr').count(), 5);
     await page.locator('#track-tab-max').press('ArrowRight');
     assert.equal(await page.locator('#track-tab-aicd').getAttribute('aria-selected'), 'true');
     assert.deepEqual(errors, []);
@@ -202,8 +206,8 @@ describe('rankings instrument', () => {
     const { page, context, errors } = await open('/rankings/');
     // O53/O219/O224: the ranking's Plan basis has one row per configuration ranked on it, on its most favorable plan, then any
     // configuration ranked only on the API basis (none since O230 removed Gemini 4 Carbon), then every roster model it does
-    // not rank, 38 rows in all (the 38-configuration cohort since v3.13.0).
-    assert.equal(await page.locator('#rankings-body tr').count(), 38);
+    // not rank, 41 rows in all (the 41-configuration cohort since v3.14.0; data/scores.json cohort.n).
+    assert.equal(await page.locator('#rankings-body tr').count(), 41);
 
     await page.locator('#filters input[name="provider"][value="OpenAI"]').check();
     assert.match(await query(page), /provider=OpenAI/);
@@ -298,6 +302,17 @@ describe('site chrome', () => {
     }
     await context.close();
   });
+
+  test('no generated page links to a departed model page', async () => {
+    const { page, context } = await open('/');
+    // O8 (d2edf105): the changelog links only slugs that have a live model page; a departed model's page is deleted, not
+    // redirected (site/build.py remove_stale_model_pages), so no generated page may link to Gemini 4 Carbon (left in v3.11.0, O230).
+    for (const path of PAGES) {
+      await page.goto(server.baseUrl + path, { waitUntil: 'load' });
+      assert.equal(await page.locator('a[href="/models/gemini-4-carbon/"]').count(), 0, path);
+    }
+    await context.close();
+  });
 });
 
 describe('charts, model, plans and listing pages', () => {
@@ -334,14 +349,16 @@ describe('charts, model, plans and listing pages', () => {
     await context.close();
   });
 
-  test('the models index lists all 38 models and links to their pages', async () => {
+  test('the models index lists all 41 models and links to their pages', async () => {
     const { page, context } = await open('/models/');
-    assert.equal(await page.locator('#models-table tbody tr').count(), 38);
+    // The 41-configuration cohort since v3.14.0 (data/scores.json cohort.n, rosterN 41).
+    assert.equal(await page.locator('#models-table tbody tr').count(), 41);
     // O33: each ranked effort of a family has its own row and page.
     assert.equal(await page.locator('#models-table a.model-name[href$="/models/gpt-6-2-sol-xhigh/"]').innerText(), 'GPT-6.2 Sol (xhigh)');
-    await page.locator('#models-table a.model-name', { hasText: /^GPT-6\.1 Sol \(max\)$/ }).click();
+    // E370: GPT-6.1 Sol is listed as a stub with no effort rows (data/scores.json models), so its name has no effort suffix.
+    await page.locator('#models-table a.model-name', { hasText: /^GPT-6\.1 Sol$/ }).click();
     await page.waitForURL(/\/models\/gpt-6-1-sol\/$/);
-    assert.equal(await page.locator('h1').innerText(), 'GPT-6.1 Sol (max)');
+    assert.equal(await page.locator('h1').innerText(), 'GPT-6.1 Sol');
     assert.equal(await page.locator('#dimension-table tbody tr').count(), 10); // O226: the page's home ranking is the ValueRank ranking, on its ten leaves since O230
     assert.equal(await page.locator('nav[aria-label="Primary"] a[aria-current="page"]').innerText(), 'Models');
     await context.close();
@@ -351,8 +368,12 @@ describe('charts, model, plans and listing pages', () => {
     const { page, context } = await open('/plans/');
     const rows = page.locator('#worked-example tbody tr');
     assert.equal(await rows.count(), 2);
-    assert.match(await rows.nth(1).innerText(), /GPT-6\.1 Sol/);
-    assert.match(await rows.nth(1).innerText(), /\$\d/);
+    // The worked example's second row since v3.14.0 (data/plan_cost_routes.json route chatgpt-plus-gpt-6.2-sol-user-reports,
+    // valueMultiple 11.72; candidate gpt-6-2-sol-high in data/scores.json: API $344.89, plan $29.44).
+    assert.match(await rows.nth(1).innerText(), /GPT-6\.2 Sol \(high\)/);
+    assert.match(await rows.nth(1).innerText(), /\$344\.89/);
+    assert.match(await rows.nth(1).innerText(), /11\.72×/);
+    assert.match(await rows.nth(1).innerText(), /\$29\.44/);
     await context.close();
   });
 
@@ -360,7 +381,9 @@ describe('charts, model, plans and listing pages', () => {
     const { page, context } = await open('/benchmarks/terminal-bench-4/');
     const offsite = [];
     page.on('request', (request) => { if (!request.url().startsWith(server.baseUrl)) offsite.push(request.url()); });
-    assert.equal(await page.locator('#official-rows tbody tr').count(), 60); // the Terminal-Bench 4.1 leaderboard's rows (data/tb4.json rowN)
+    // The Terminal-Bench 4.1 leaderboard's rows (data/tb4.json rowN 63): the 2026-12-26 capture adds Opus 5.6 (max),
+    // Sonnet 5.6 (max) and Gemini Helium (xhigh) to v3.13.0's 60.
+    assert.equal(await page.locator('#official-rows tbody tr').count(), 63);
     await page.locator('[data-chart="tb4"]').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('[data-chart="tb4"]').dataset.chartStatus === 'ready');
     assert.equal(await page.locator('[data-chart="tb4"] .main-svg').count() > 0, true);
@@ -368,14 +391,14 @@ describe('charts, model, plans and listing pages', () => {
     // The Plan / API switch (owner scope addition): Plan is the site default, syncs to ?basis=,
     // hides rows without a plan route and names the counts.
     assert.equal(await page.locator('#basis-toggle [data-basis="plan"]').getAttribute('aria-pressed'), 'true');
-    assert.match(await page.locator('#score-vs-cost').innerText(), /25 of 56 rows have a plan route/);
+    assert.match(await page.locator('#score-vs-cost').innerText(), /27 of 60 rows have a plan route/); // of the 60 priced rows (costUsd > 0)
     assert.equal(await page.locator('#official-rows tbody tr[data-basis-only="api"]:visible').count(), 0, 'unrouted rows hide in Plan mode');
-    assert.equal(await page.locator('#official-rows tbody tr[data-basis-only="api"]').count(), 35); // 60 rows - 25 plan-routed
+    assert.equal(await page.locator('#official-rows tbody tr[data-basis-only="api"]').count(), 36); // 63 rows - 27 plan-routed
     assert.ok(await page.locator('#official-rows tbody tr:visible').count() > 10);
     await page.locator('#basis-toggle [data-basis="api"]').click();
     assert.match(page.url(), /basis=api/);
-    assert.equal(await page.locator('#official-rows tbody tr').count(), 60);
-    assert.equal(await page.locator('#official-rows tbody tr:visible').count(), 60);
+    assert.equal(await page.locator('#official-rows tbody tr').count(), 63);
+    assert.equal(await page.locator('#official-rows tbody tr:visible').count(), 63);
     await context.close();
   });
 
