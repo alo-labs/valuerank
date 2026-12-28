@@ -682,8 +682,8 @@ def harness_by_leaf_text(facts):
               ("Bug Hunt", lambda row: (row.get("bugHunt") or {}).get("harness") if (row.get("bugHunt") or {}).get("matched") else None)]
     if "aiCodingDaily" in q.LEAF_BY_KEY:
         leaves.append(("AI Coding Daily", lambda row: aicd.get(row["id"])))
-    if "vulcanBench" in q.LEAF_BY_KEY:
-        leaves.append(("VulcanBench", lambda row: vulcan.get(row["id"])))
+    # O230: VulcanBench is a leaf of every ranking, so its append is unconditional.
+    leaves.append(("VulcanBench", lambda row: vulcan.get(row["id"])))
     ranked = {row["id"] for row in facts.v3["rows"]}
     parts = []
     for name, pick in leaves:

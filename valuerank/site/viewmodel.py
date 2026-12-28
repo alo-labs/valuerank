@@ -811,12 +811,9 @@ def _listed_plan_rows(source: dict, routes: dict, api_usd: float | None) -> list
     return result
 
 
-def _plan_rows(row: dict | None, routes: dict, plan_rows: list | None = None) -> list[dict]:
+def _plan_rows(row: dict, routes: dict, plan_rows: list | None = None) -> list[dict]:
     """Every route-measurement pair naming the model, classified (E106), with its cost on this model's basket and, for
     the route its plan row ranks on (O48), that row's Plan rank and value."""
-
-    if row is None:
-        return []
     ranked = {item["routeId"]: item for item in plan_rows or [] if item["configurationId"] == row["id"] and item["routeId"]}
     selected = row["plan"].get("routeId")
     api = row["api"]["costUsd"]
