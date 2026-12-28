@@ -54,6 +54,59 @@ def test_changelog_v3140_entry_with_rehearsal_figures():
     assert "v3.14.0" not in changelog.VERSION_DATES
 
 
+def test_changelog_v3140_note_names_the_departures_and_the_unranked_frontier():
+    # Finding 2 (val-r1): the counts are recomputed from the committed data
+    # (site/data/changelog.json v3.14.0 "removed"; data/scores.json
+    # v3.listedIndicative) so the literal note cannot silently drift.
+    note = changelog.RELEASE_NOTES["v3.14.0"]
+    assert "Claude Opus 5.6" in note and "no VulcanBench Frontier v4 row" in note
+    word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 11: "eleven"}
+    cl = json.loads((ROOT / "site/data/changelog.json").read_text())
+    removed = next(v for v in cl["versions"] if v["version"] == "v3.14.0")["removed"]
+    assert f"{len(removed)} configurations" in note
+    groups = [
+        ("Claude Haiku 5.5", [s for s in removed if s.startswith("claude-haiku-5-5")]),
+        ("Claude Opus 5.5", [s for s in removed if s == "claude-opus-5-5"]),
+        ("GPT-6.1 Sol", [s for s in removed if s.startswith("gpt-6-1-sol")]),
+        ("GPT-6.2 Astra", [s for s in removed if s.startswith("gpt-6-2-astra")]),
+        ("GPT-6 Luna (xhigh)", [s for s in removed if s == "gpt-6-luna-xhigh"]),
+    ]
+    assert sum(len(ids) for _, ids in groups) == len(removed)
+    for name, ids in groups:
+        assert ids, name
+        if len(ids) > 1:
+            assert f"{name} ({word[len(ids)]} efforts)" in note, name
+        else:
+            assert name in note, name
+    scores = json.loads((DATA / "scores.json").read_text())
+    listed = scores["v3"]["listedIndicative"]
+    frontier56 = [x for x in listed if x["id"].startswith(("claude-opus-5-6", "claude-sonnet-5-6"))]
+    assert frontier56 and all(x["missing"] == ["vulcanBench"] for x in frontier56)
+    assert f"({word[len(frontier56)]} configurations" in note
+    assert "listed, not ranked" in note
+    astra63 = [x for x in listed if x["id"].startswith("gpt-6.3-astra")]
+    assert astra63 and all("vulcanBench" in x["missing"] for x in astra63)
+    assert "GPT-6.3 Astra" in note
+    top = max((m for m in scores["models"] if m.get("intelligenceIndex") is not None), key=lambda m: m["intelligenceIndex"])
+    assert top["id"].startswith("claude-opus-5-6"), top["id"]
+    assert "top of AA's Intelligence Index" in note
+
+
+def test_changelog_historic_entries_carry_their_release_dates_and_dimensions():
+    # Finding 8a (val-r1): v3.11.0/v3.12.0/v3.13.0 are historic records whose
+    # dates and dimension counts are on the repository record (each release's
+    # release.py DATE and its committed site/data/changelog.json).
+    history = json.loads((DATA / "ranking_history_v1.5.json").read_text())
+    current = {"version": "v3.14.0", "dateIso": "2026-12-28", "dateHuman": "December 28, 2026",
+               "modelCount": 0, "dimensionCount": 11, "ranks": {}}
+    by_version = {v["version"]: v for v in changelog.build_changelog(history, current, {})["versions"]}
+    assert by_version["v3.11.0"]["date"] == "December 8, 2026"
+    assert by_version["v3.12.0"]["date"] == "December 17, 2026"
+    assert by_version["v3.13.0"]["date"] == "December 17, 2026"
+    assert by_version["v3.13.0"]["dimensions"] == 11
+    assert by_version["v3.11.0"]["dimensions"] == by_version["v3.12.0"]["dimensions"] == 11
+
+
 def test_ledger_e367_e379_under_v3140_draft_r249_heading():
     text = LEDGER.read_text()
     assert "v3.14.0, draft r249" in text
@@ -101,3 +154,11 @@ def test_research_readme_records_next_refresh_holiday_promotion_end():
     rec = json.loads(m.group(1))
     assert set(rec.keys()) == {"provider", "type", "date", "record"}, rec.keys()
     assert rec["provider"] == "Anthropic" and rec["date"] == "2027-01-03"
+
+def test_emitter_high_tier_livebench_release_is_2026_11_06_o67_o211():
+    # L10: render the emitter's text directly (not committed methodology.md,
+    # which only changes at regeneration).
+    from valuerank import emit_docs as ed
+    text = ed.methodology(ed.Facts(ROOT / "data"))
+    assert "release 2026-11-06, O67, O211" in text
+    assert "release 2026-10-23, O67" not in text

@@ -14,16 +14,13 @@
       "api": null,
       "plan": null
     },
-    "quality": null,
+    "quality": 59.87203515712178,
     "qualityRank": null,
     "coverage": {
-      "pct": 0.0,
+      "pct": 43.33,
       "costAvailable": false,
       "missing": [
-        "FrontierCode 2.0",
         "Terminal-Bench 4.1 (AA run)",
-        "Bug Hunt Bench",
-        "VulcanBench Frontier v4 (archived)",
         "GDP.pdf (AA)",
         "AutomationBench-AA",
         "AA-Omniscience v1.1",
@@ -47,15 +44,18 @@
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
       "weightPct": 15.625,
-      "value": null,
+      "value": 0.4356,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 43.56,
+      "source": {
+        "name": "Cognition (FrontierCode's author)",
+        "url": "https://cognition.com/data/frontier-code-2.0/data.json"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "terminalBench",
@@ -92,30 +92,36 @@
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
       "weightPct": 9.375,
-      "value": null,
+      "value": 135.8,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
+      "normalized": 63.54702854468883,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-25",
+      "evaluatedVariant": "GPT-6.2 Astra (high effort) - mean of 5 / Codex CLI",
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "vulcanBench",
       "label": "VulcanBench Frontier v4 (archived)",
       "category": "Software engineering",
       "weightPct": 7.5,
-      "value": null,
+      "value": 89.2617,
       "decimals": 1,
       "unit": "combined score (0-100)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
+      "normalized": 89.2617,
+      "source": {
+        "name": "VulcanBench (Morgan Linton)",
+        "url": "https://vulcanbench.com/leaderboard.html"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": "GPT-6.2 Astra (high) / Codex",
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "omniscience",
@@ -211,7 +217,142 @@
     "selectionReason": null,
     "planAmount": null
   },
-  "plans": [],
+  "indicative": {
+    "label": "not ranked, not comparable: quality on the leaves the configuration has, renormalised, with no imputation (O41)",
+    "quality": 59.87203515712178,
+    "coverage": 0.4333333333333333,
+    "missing": [
+      "terminalBench",
+      "gdpPdf",
+      "automationBench",
+      "omniscience",
+      "hle",
+      "tbScience",
+      "frontierPhysics"
+    ],
+    "api": {
+      "costUsd": null,
+      "costScore": null,
+      "value": null
+    },
+    "plan": {
+      "costUsd": null,
+      "costScore": null,
+      "value": null
+    }
+  },
+  "plans": [
+    {
+      "id": "chatgpt-plus-gpt-6.2-astra-high-common-gpt-assumption",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "comparisonMultiple": 8.1,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": null,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.2-astra-user-reports",
+      "planLabel": "ChatGPT Plus $20 · GPT-6.2 Astra · two end-user reports (O223, O218 precedent)",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.19,
+      "comparisonMultiple": 8.19,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "end user report",
+      "sourceUrl": "https://www.reddit.com/r/codex/comments/1y8h9ix/",
+      "sourceDate": "2026-11-29",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": null,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.2-astra-high-common-gpt-assumption",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "comparisonMultiple": 10.55,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": null,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.2-astra-high-common-gpt-assumption",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "comparisonMultiple": 10.42,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": null,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "chatgpt-pro500-gpt-6.2-astra-high-common-gpt-assumption",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "comparisonMultiple": 10.772,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": null,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    }
+  ],
   "scenarios": {
     "status": "current",
     "api": [],
@@ -240,7 +381,7 @@
     },
     {
       "version": "v3.11.0",
-      "date": null,
+      "date": "2026-12-08",
       "rank": {
         "api": 2,
         "plan": null
@@ -248,7 +389,7 @@
     },
     {
       "version": "v3.12.0",
-      "date": null,
+      "date": "2026-12-17",
       "rank": {
         "api": 2,
         "plan": null
@@ -256,7 +397,7 @@
     },
     {
       "version": "v3.13.0",
-      "date": null,
+      "date": "2026-12-17",
       "rank": {
         "api": 3,
         "plan": null

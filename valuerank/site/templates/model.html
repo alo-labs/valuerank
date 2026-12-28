@@ -41,6 +41,13 @@
   </p>
 </header>
 
+{% if page.get("indicative") %}
+{%- set ind = page.indicative %}
+<section class="block" id="indicative" aria-labelledby="indicative-title">
+  <h2 id="indicative-title" class="section-title">Indicative value (listed, not ranked)</h2>
+  <p class="muted">{{ ind.label }}. Quality <strong>{{ num(ind.quality, 1) }}</strong> over {{ (ind.coverage * 100) | round(0) | int }}% of the quality weight; indicative value <strong>{{ num(ind.api.value, 1) }} pts</strong> at API rates{% if ind.plan.value is not none %} and <strong>{{ num(ind.plan.value, 1) }} pts</strong> on the plan basis{% endif %}, with no rank. These figures are listed, not ranked, and are not comparable with ranked values.</p>
+</section>
+{% endif %}
 <section class="block" id="score-breakdown" aria-labelledby="breakdown-title">
   <h2 id="breakdown-title" class="section-title">Score breakdown</h2>
   <p class="muted">Each dimension shows the raw value, how it scales to 0&ndash;100, and where it came from. Missing values are left out and the score is renormalised over what remains. The number after each dimension links to its evidence grade and provenance in the <a href="#evidence-notes">Evidence</a> section.</p>
@@ -106,7 +113,7 @@
           <td class="cell-num">{{ usd(r.planFeeUsd, 0) }}</td>
           <td class="cell-num">{{ num(r.get("comparisonMultiple", r.valueMultiple), 2) }}&times;{{ range_note(r, r.valueMultiple) }}</td>
           <td class="cell-num">{{ usd(r.usdPerRun, 2) }}</td>
-          <td class="cell-num">{{ r.get("planRank") if r.get("planRank") is not none else "—" }}</td>
+          <td class="cell-num">{% if r.get("listed") %}listed, not ranked{% elif r.get("planRank") is not none %}{{ r.planRank }}{% else %}—{% endif %}</td>
         </tr>
         {%- endfor %}
       </tbody>

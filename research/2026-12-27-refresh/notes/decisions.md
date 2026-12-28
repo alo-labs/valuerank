@@ -186,3 +186,4 @@ Alternative: join divergent notes into one string (rejected: invents a composite
   - x-declist4 at sonnet-high applied all six objections and scored 4 (one Low left: E380 was misattributed to PLAN.md);
   - x-declist5 at ember-minimal fixed it and was verified 5/5.
   The dropped-row names are rehearsal candidates. They and three placeholders get final figures after the 7.2b build. The PR #7 and #41 assessment was verified 4/5, its four Lows were fixed and verified 5/5, and it was committed as ef0501c1.
+- 2026-12-28: Vals (Vibe Code Bench, Code Migration) was deliberately not re-captured in this refresh because it scores in no ranking since O221/O225 (Val-loop round 1, finding 7a).

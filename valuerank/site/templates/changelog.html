@@ -14,8 +14,8 @@
 {%- if page.changelogJson.versions %}
 {%- for v in page.changelogJson.versions %}
 <section class="release" id="{{ v.version }}" aria-labelledby="rel-{{ loop.index }}">
-  <h2 id="rel-{{ loop.index }}" class="section-title"><span class="mono">{{ v.version }}</span> <span class="muted">{{ v.date }}</span></h2>
-  <p class="muted">{{ v.models }} models &middot; {{ v.dimensions }} dimensions</p>
+  <h2 id="rel-{{ loop.index }}" class="section-title"><span class="mono">{{ v.version }}</span>{% if v.date %} <span class="muted">{{ v.date }}</span>{% endif %}</h2>
+  <p class="muted">{{ v.models }} models{% if v.dimensions is not none %} &middot; {{ v.dimensions }} dimensions{% endif %}</p>
   <p>{{ v.summary }}</p>
   {%- if v.note %}
   <p class="note">{{ v.note }}</p>

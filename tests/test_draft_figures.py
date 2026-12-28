@@ -367,6 +367,13 @@ def test_the_generated_docs_are_held_to_the_assumption_list_rule(tmp_path):
     assert f.assumption_list_problems(ROOT) == []
 
 
+def test_neither_leading_figure_counts_cohort_minus_both_leading_rankings():
+    """O209 M5: configurations in neither leading ranking = cohort - max ranked - aicd ranked
+    (the two leading rankings share no row today), not the O38/O226 excluded count."""
+    manifest = f.named_figures(SCORES)
+    assert manifest["neitherLeading"] == str(int(manifest["cohort.size"]) - int(manifest["max.ranked"]) - int(manifest["aicd.ranked"]))
+    assert manifest["neitherLeading"] == "26"  # 41 - 5 - 10, data/scores.json at v3.14.0
+
 def test_known_names_allowlist_includes_intelligence_index_v5_1_1():
     """The versioned-name allow-list consumed by lint (via check -> known_names) names the current
     Intelligence Index v5.1.1 beside the historical v5.0.2, and lint does not flag the string."""

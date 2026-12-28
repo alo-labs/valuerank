@@ -14,22 +14,13 @@
       "api": null,
       "plan": null
     },
-    "quality": null,
+    "quality": 53.226573081789084,
     "qualityRank": null,
     "coverage": {
-      "pct": 0.0,
-      "costAvailable": false,
+      "pct": 90.0,
+      "costAvailable": true,
       "missing": [
-        "FrontierCode 2.0",
-        "Terminal-Bench 4.1 (AA run)",
-        "Bug Hunt Bench",
-        "VulcanBench Frontier v4 (archived)",
-        "GDP.pdf (AA)",
-        "AutomationBench-AA",
-        "AA-Omniscience v1.1",
-        "HLE-Diamond",
-        "Terminal-Bench-Science 0.1",
-        "FrontierPhysics"
+        "VulcanBench Frontier v4 (archived)"
       ],
       "provisional": null,
       "provisionalReasons": []
@@ -47,60 +38,72 @@
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
       "weightPct": 15.625,
-      "value": null,
+      "value": 0.482468434343434,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 48.246843434343404,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
       "weightPct": 12.5,
-      "value": null,
+      "value": 52.020202020202,
       "decimals": 1,
       "unit": "% resolved",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
+      "normalized": 52.020202020202,
+      "source": {
+        "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
+        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": "mini-SWE-agent",
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "automationBench",
       "label": "AutomationBench-AA",
       "category": "Professional work",
       "weightPct": 10.0,
-      "value": null,
+      "value": 0.7410124804961412,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 74.10124804961413,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "bugHunt",
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
       "weightPct": 9.375,
-      "value": null,
+      "value": 85.0,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
+      "normalized": 39.775386055217595,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-25",
+      "evaluatedVariant": "Sonnet 5.6 (medium effort) - mean of 3 / Claude Code",
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "vulcanBench",
@@ -122,80 +125,95 @@
       "label": "AA-Omniscience v1.1",
       "category": "Reliability",
       "weightPct": 7.5,
-      "value": null,
+      "value": 56.76666666666665,
       "decimals": 1,
       "unit": "AA Omniscience Index (-100 to 100)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 78.38333333333333,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/omniscience"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "gdpPdf",
       "label": "GDP.pdf (AA)",
       "category": "Professional work",
       "weightPct": 5.0,
-      "value": null,
+      "value": 0.402,
       "decimals": 3,
       "unit": "share of tasks fully passed (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 40.2,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "hle",
       "label": "HLE-Diamond",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": null,
+      "value": 0.538,
       "decimals": 3,
       "unit": "accuracy (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 53.800000000000004,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "tbScience",
       "label": "Terminal-Bench-Science 0.1",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": null,
+      "value": 0.433333333333333,
       "decimals": 3,
       "unit": "% resolved (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 43.3333333333333,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "frontierPhysics",
       "label": "FrontierPhysics",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": null,
+      "value": 0.1722766840379317,
       "decimals": 3,
       "unit": "score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 17.22766840379317,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/frontierphysics"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     }
   ],
   "cost": {
-    "apiUsd": null,
-    "planUsd": null,
+    "apiUsd": 383.95009356789006,
+    "planUsd": 8.644273292880607,
     "notRanked": null,
     "route": null,
     "subset": null,
@@ -211,7 +229,92 @@
     "selectionReason": null,
     "planAmount": null
   },
-  "plans": [],
+  "indicative": {
+    "label": "not ranked, not comparable: quality on the leaves the configuration has, renormalised, with no imputation (O41)",
+    "quality": 53.226573081789084,
+    "coverage": 0.9,
+    "missing": [
+      "vulcanBench"
+    ],
+    "api": {
+      "costUsd": 383.95009356789006,
+      "costScore": 35.49004352147819,
+      "value": 48.79244069171136
+    },
+    "plan": {
+      "costUsd": 8.644273292880607,
+      "costScore": 71.0636142010335,
+      "value": 57.68583336160019
+    }
+  },
+  "plans": [
+    {
+      "id": "claude-pro-claude-sonnet-5-6-medium-common-wokey-assumption",
+      "planLabel": "Claude Pro $20 · Claude Sonnet 5.6 (claude-sonnet-5-6-medium) on Wokey, labelled assumption (O235, E371)",
+      "planFeeUsd": 20,
+      "valueMultiple": 44.4167,
+      "comparisonMultiple": 44.4167,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://wokey.ai/claude-pro-vs-max",
+      "sourceDate": "2026-12-14",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 8.644273292880607,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "claude-max20x-claude-sonnet-5-6-medium-common-wokey-assumption",
+      "planLabel": "Claude Max 20x $200 · Claude Sonnet 5.6 (claude-sonnet-5-6-medium) on Wokey, labelled assumption (O235, E371)",
+      "planFeeUsd": 200,
+      "valueMultiple": 42.77,
+      "comparisonMultiple": 42.77,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 8.977088930743278,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "claude-max5x-claude-sonnet-5-6-medium-common-wokey-assumption",
+      "planLabel": "Claude Max 5x $100 · Claude Sonnet 5.6 (claude-sonnet-5-6-medium) on Wokey, labelled assumption (O235, E371)",
+      "planFeeUsd": 100,
+      "valueMultiple": 34.0167,
+      "comparisonMultiple": 34.0167,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://wokey.ai/claude-max-limits",
+      "sourceDate": "2026-12-14",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 11.287105850005734,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    }
+  ],
   "scenarios": {
     "status": "current",
     "api": [],

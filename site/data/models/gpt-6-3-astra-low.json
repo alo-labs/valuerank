@@ -14,22 +14,13 @@
       "api": null,
       "plan": null
     },
-    "quality": null,
+    "quality": 44.033700454136216,
     "qualityRank": null,
     "coverage": {
-      "pct": 0.0,
-      "costAvailable": false,
+      "pct": 90.0,
+      "costAvailable": true,
       "missing": [
-        "FrontierCode 2.0",
-        "Terminal-Bench 4.1 (AA run)",
-        "Bug Hunt Bench",
-        "VulcanBench Frontier v4 (archived)",
-        "GDP.pdf (AA)",
-        "AutomationBench-AA",
-        "AA-Omniscience v1.1",
-        "HLE-Diamond",
-        "Terminal-Bench-Science 0.1",
-        "FrontierPhysics"
+        "VulcanBench Frontier v4 (archived)"
       ],
       "provisional": null,
       "provisionalReasons": []
@@ -47,60 +38,72 @@
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
       "weightPct": 15.625,
-      "value": null,
+      "value": 0.232504292929293,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 23.2504292929293,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
       "weightPct": 12.5,
-      "value": null,
+      "value": 48.4848484848485,
       "decimals": 1,
       "unit": "% resolved",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
+      "normalized": 48.4848484848485,
+      "source": {
+        "name": "Artificial Analysis Terminal-Bench 4.1 run (mini-SWE-agent)",
+        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": "mini-SWE-agent",
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "automationBench",
       "label": "AutomationBench-AA",
       "category": "Professional work",
       "weightPct": 10.0,
-      "value": null,
+      "value": 0.6096409049312458,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 60.96409049312458,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "bugHunt",
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
       "weightPct": 9.375,
-      "value": null,
+      "value": 96.6,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
+      "normalized": 45.20355638745906,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-25",
+      "evaluatedVariant": "GPT-6.3 Astra (low effort) - mean of 3 / Codex CLI",
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "vulcanBench",
@@ -122,80 +125,95 @@
       "label": "AA-Omniscience v1.1",
       "category": "Reliability",
       "weightPct": 7.5,
-      "value": null,
+      "value": 37.5,
       "decimals": 1,
       "unit": "AA Omniscience Index (-100 to 100)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 68.75,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/omniscience"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "gdpPdf",
       "label": "GDP.pdf (AA)",
       "category": "Professional work",
       "weightPct": 5.0,
-      "value": null,
+      "value": 0.422,
       "decimals": 3,
       "unit": "share of tasks fully passed (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 42.199999999999996,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "hle",
       "label": "HLE-Diamond",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": null,
+      "value": 0.459,
       "decimals": 3,
       "unit": "accuracy (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 45.9,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "tbScience",
       "label": "Terminal-Bench-Science 0.1",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": null,
+      "value": 0.419047619047619,
       "decimals": 3,
       "unit": "% resolved (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 41.9047619047619,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "frontierPhysics",
       "label": "FrontierPhysics",
       "category": "Knowledge and science",
       "weightPct": 2.5,
-      "value": null,
+      "value": 0.09346026426395417,
       "decimals": 3,
       "unit": "score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 9.346026426395417,
+      "source": {
+        "name": "Artificial Analysis model page (Intelligence Index v5.1.1)",
+        "url": "https://artificialanalysis.ai/evaluations/frontierphysics"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     }
   ],
   "cost": {
-    "apiUsd": null,
-    "planUsd": null,
+    "apiUsd": 243.50573435722447,
+    "planUsd": 22.605433935873048,
     "notRanked": null,
     "route": null,
     "subset": null,
@@ -211,7 +229,114 @@
     "selectionReason": null,
     "planAmount": null
   },
-  "plans": [],
+  "indicative": {
+    "label": "not ranked, not comparable: quality on the leaves the configuration has, renormalised, with no imputation (O41)",
+    "quality": 44.033700454136216,
+    "coverage": 0.9,
+    "missing": [
+      "vulcanBench"
+    ],
+    "api": {
+      "costUsd": 243.50573435722447,
+      "costScore": 40.889111639171084,
+      "value": 43.24755325039494
+    },
+    "plan": {
+      "costUsd": 22.605433935873048,
+      "costScore": 51.30413194505634,
+      "value": 45.851308326866246
+    }
+  },
+  "plans": [
+    {
+      "id": "chatgpt-pro500-gpt-6.3-astra-low-common-gpt-assumption",
+      "planLabel": "ChatGPT Pro 500 $500 · common GPT assumption",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "comparisonMultiple": 10.772,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 22.605433935873048,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "chatgpt-pro100-gpt-6.3-astra-low-common-gpt-assumption",
+      "planLabel": "ChatGPT Pro 100 $100 · common GPT assumption",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "comparisonMultiple": 10.55,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 23.081112261348288,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "chatgpt-pro200-gpt-6.3-astra-low-common-gpt-assumption",
+      "planLabel": "ChatGPT Pro 200 $200 · common GPT assumption",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "comparisonMultiple": 10.42,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 23.36907239512711,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "chatgpt-plus-gpt-6.3-astra-low-common-gpt-assumption",
+      "planLabel": "ChatGPT Plus $20 · common GPT assumption",
+      "planFeeUsd": 20,
+      "valueMultiple": 8.1,
+      "comparisonMultiple": 8.1,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "assumption",
+      "assumptionKind": null,
+      "evidenceLabel": "Provisional assumption",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": 30.062436340398083,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    }
+  ],
   "scenarios": {
     "status": "current",
     "api": [],

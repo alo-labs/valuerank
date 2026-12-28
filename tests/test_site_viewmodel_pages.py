@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from valuerank import plan_routes
+from valuerank import plan_routes, value_v3
 from valuerank.paths import DATA
 from valuerank.site import export, viewmodel
 
@@ -256,6 +256,47 @@ def test_methodology_worked_example_shows_a_missing_leaf_at_zero_weight(bundle):
     step = next(step for step in example["steps"] if step["key"] == "frontierCode")
     assert example["slug"] == first["slug"] and example["missing"] == [step["label"]]
     assert step["included"] is False and step["effectiveWeightPct"] == 0.0 and step["contribution"] == 0.0
+
+
+def test_listed_model_page_shows_its_indicative_value_leaves_and_listed_plans(bundle, data):
+    """O41 (val-r1 finding 1): a listed-but-not-ranked model (claude-opus-5-6, missing only
+    VulcanBench) must not render as data-less: its page carries the listedIndicative
+    coverage/quality/views under the O41 label, sourced leaves for every leaf it has
+    (missing leaves stay missing), and its plan routes as listed, not ranked."""
+
+    scores = json.loads((data / "scores.json").read_text())
+    entry = next(item for item in scores["v3"]["listedIndicative"] if item["id"] == "claude-opus-5-6")
+    page = viewmodel.model_page(bundle, "claude-opus-5-6")
+    # Coverage in the same unit as ranked rows (pct), nonzero and matching listedIndicative.
+    assert page["summary"]["coverage"]["pct"] == pytest.approx(100.0 * entry["coverage"])
+    assert page["summary"]["coverage"]["pct"] != 0.0
+    assert page["summary"]["coverage"]["missing"] == ["VulcanBench Frontier v4 (archived)"]
+    # Indicative block: quality and both basis values from listedIndicative, under O41's label.
+    indicative = page["indicative"]
+    assert indicative["label"] == value_v3.INDICATIVE_LABEL
+    assert indicative["quality"] == pytest.approx(entry["quality"])
+    assert page["summary"]["quality"] == pytest.approx(entry["quality"])
+    assert indicative["api"]["value"] == pytest.approx(entry["api"]["value"])
+    assert indicative["plan"]["value"] == pytest.approx(entry["plan"]["value"])
+    assert indicative["api"]["costUsd"] == pytest.approx(entry["api"]["costUsd"])
+    assert indicative["plan"]["costUsd"] == pytest.approx(entry["plan"]["costUsd"])
+    # Leaves: every non-missing leaf has a value and a source; the missing leaf stays missing.
+    leaves = {leaf["key"]: leaf for leaf in page["dimensions"]}
+    for key, leaf in leaves.items():
+        if key in entry["missing"]:
+            assert leaf["value"] is None and leaf["source"] is None and leaf["grade"] == "missing", key
+        else:
+            assert leaf["value"] is not None and leaf["source"] is not None and leaf["grade"] != "missing", key
+    assert leaves["frontierCode"]["value"] == pytest.approx(0.508742171717172)
+    assert leaves["hle"]["value"] == pytest.approx(0.759)
+    assert leaves["bugHunt"]["value"] == pytest.approx(64.3 + 149.0)
+    # Plans: every route naming the model in the registry, shown listed and not ranked.
+    routes = json.loads((data / "plan_cost_routes.json").read_text())["routes"]
+    expected = {route["id"] for route in routes if "claude-opus-5-6" in (route.get("modelIds") or [])}
+    assert expected, "claude-opus-5-6 is named by plan routes in the committed registry"
+    assert {plan["id"] for plan in page["plans"]} == expected
+    assert all(plan.get("planRank") is None and plan.get("planValue") is None for plan in page["plans"])
+    assert all(not plan.get("selected") for plan in page["plans"])
 
 
 def test_leaf_sources_name_the_gap_fill_publisher():

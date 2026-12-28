@@ -312,6 +312,10 @@ def named_figures(scores: dict, data: Path = DATA) -> dict:
     figures["rankedAny"] = len(set().union(*ranked.values()))
     excluded = set.intersection(*({item["id"] for item in section["incompleteEvidence"]} for section in sections.values()))
     figures["excluded"], figures["excluded.names"] = len(excluded), order(excluded)
+    # O209 M5: configurations in neither *leading* ranking = cohort minus the union of the two
+    # leading rankings' ranked rows (today they share no row, so cohort - max.ranked - aicd.ranked);
+    # this is not the O38/O226 excluded count, which also counts the ValueRank ranking.
+    figures["neitherLeading"] = figures["cohort.size"] - len(set(ranked["max"]) | set(ranked["aicd"]))
     # Reviewer 78 H: the coverage figures must close: cohort = ranked in either + ranked in neither.
     if figures["rankedAny"] + figures["excluded"] != figures["cohort.size"]:
         raise FigureError(f"coverage does not close: {figures['rankedAny']} ranked + {figures['excluded']} in neither != cohort {figures['cohort.size']}")

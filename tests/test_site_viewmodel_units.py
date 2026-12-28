@@ -408,6 +408,70 @@ def test_leaf_info_frontierphysics_and_v511_aa_source():
     assert viewmodel.AA_SOURCE == "Artificial Analysis model page (Intelligence Index v5.1.1)"
 
 
+def test_benchmark_provenance_names_the_real_owner_and_capture_dates():
+    """Val-r1 finding 6: the benchmarks page must not attribute a non-AA leaf to Artificial
+    Analysis, and AA leaves are dated from AA's capture (the chart observation instant in
+    scores.frontierSelection.capturedAt), not from the scores build stamp. The non-AA
+    publisher and capture instant come from the swe_tracks capture the build reads."""
+
+    import json
+    from pathlib import Path
+
+    from valuerank import quality as q
+
+    root = Path(__file__).resolve().parents[1]
+    inputs = viewmodel._load(root / "data")
+    scores = inputs["scores"]
+    aa_capture = scores["frontierSelection"]["capturedAt"][:10]
+    build_stamp = scores["observedAt"][:10]
+    assert aa_capture != build_stamp  # the committed capture and build really fall on different days
+    swe_sources = inputs["sweTracks"]["sources"]
+    tracks = (("common", scores["v3"]), *scores["v3Tracks"].items())
+    for track, v3 in tracks:
+        with q.active_track(track):
+            doc = viewmodel._benchmarks(inputs, v3)
+        by_id = {item["id"]: item for item in doc["sources"]}
+        assert by_id["vulcanBench"]["owner"] == "VulcanBench (Morgan Linton)", track
+        assert by_id["vulcanBench"]["owner"] != "Artificial Analysis", track
+        assert by_id["vulcanBench"]["observedAt"] == swe_sources["vulcanBench"]["capturedAt"][:10], track
+        assert by_id["frontierCode"]["observedAt"] == aa_capture, track
+        assert by_id["frontierCode"]["observedAt"] != build_stamp, track
+        # Every other non-AA leaf in the track gets its swe_tracks publisher and capture date,
+        # never the Artificial Analysis fallback.
+        for key, source in swe_sources.items():
+            if key in by_id:
+                assert by_id[key]["owner"] == source["publisher"], (track, key)
+                assert by_id[key]["observedAt"] == source["capturedAt"][:10], (track, key)
+    plans = viewmodel._plans(inputs, {}, scores["v3"])
+    assert plans["upstream"]["observedAt"] == aa_capture
+    assert plans["upstream"]["observedAt"] != build_stamp
+
+
+def test_model_leaf_evidence_names_non_aa_publishers_and_capture_dates():
+    """Val-r1 finding 6 (model pages): a vulcanBench leaf's public source is VulcanBench, dated
+    from its swe_tracks capture; an AA leaf (frontierCode) is dated from AA's capture, and the
+    leaf values themselves are unchanged."""
+
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    inputs = viewmodel._load(root / "data")
+    scores = inputs["scores"]
+    aa_capture = scores["frontierSelection"]["capturedAt"][:10]
+    build_stamp = scores["observedAt"][:10]
+    row = next(item for item in scores["v3"]["rows"]
+               if "vulcanBench" in item["quality"]["leaves"] and "frontierCode" in item["quality"]["leaves"])
+    docs = {item["key"]: item for item in viewmodel._leaf_docs(row, inputs)}
+    assert docs["vulcanBench"]["source"]["name"] == "VulcanBench (Morgan Linton)"
+    assert docs["vulcanBench"]["observedAt"] == inputs["sweTracks"]["sources"]["vulcanBench"]["capturedAt"][:10]
+    assert docs["frontierCode"]["observedAt"] == aa_capture
+    assert docs["frontierCode"]["observedAt"] != build_stamp
+    audit = {item["leaf"]: item for item in row["quality"]["clipAudit"]}
+    assert docs["vulcanBench"]["value"] == audit["vulcanBench"]["raw"]
+    assert docs["frontierCode"]["value"] == audit["frontierCode"]["raw"]
+
+
 def test_aicd_leaf_note_states_the_o236_board():
     """F6 (review ladder round 1): the AI Coding Daily note states the O236 board (80 points; sixth column and
     consistency penalty excluded), not the superseded 90-point mix."""

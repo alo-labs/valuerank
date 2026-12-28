@@ -160,3 +160,111 @@ def test_f5_e371_routes_are_created_not_admitted():
     _, body = _body()
     assert "the Claude 5.6 routes created under E371 are labelled user assumptions" in body
     assert "routes admitted under E371" not in body
+
+# --- O209 review of r249 (T-REVIEW-r249: M1-M8, L1-L9) ----------------------
+
+def test_o209_m1_report_routes_count_by_admission_not_window():
+    _, body = _body()
+    assert ("count under O127 by their 2026-12-03 admission; their reports are dated 2026-11-26 "
+            "to 2026-11-30, in part before the window's first day") in body
+    assert "dated 2026-11-30), are inside the window" not in body
+
+def test_o209_m2_staged_search_and_targeted_searches_named_not_search_cutoff():
+    _, body = _body()
+    assert ("the staged search of 2026-12-17 named the cohort's models of its day again; "
+            "the targeted four-stage searches of 2026-12-27 named Claude Opus 5.6 and Claude "
+            "Sonnet 5.6, which joined since (E371)") in body
+    assert "the search of {{fig:evidence.searchCutoff}} named the cohort's models again" not in body
+
+def test_o209_m3_a6_anchor_value_is_a_literal_not_the_live_placeholder():
+    _, body = _body()
+    assert "from 5,668.20 to 9,037.99 USD" in body
+    assert "{{aicd:workloads.9c122a3ecb672aae.anchors.api.high|,.2f}}" not in body
+
+def test_o209_m4_previous_capture_was_under_v5_0_2():
+    _, body = _body()
+    assert "AA Intelligence Index v5.1.1 (v5.0 was published around 2026-10-27; O132 re-captured every AA source under v5.0" in body
+    assert "({{fig:aa.previousCapture}}), which was under Index v5.0.2" in body
+    assert "also under Intelligence Index v5.1.1" not in body
+    assert "published around 2026-10-27 in its first form" not in body
+
+def test_o209_m5_neither_leading_count_and_every_ranking_wording():
+    _, body = _body()
+    assert "{{fig:neitherLeading}} are in neither ({{fig:excluded}} are in no ranking, counting the ValueRank ranking, O226)" in body
+    assert "only when it lacks every ranking's set, the ValueRank ranking's included (O226; today {{fig:excluded}})" in body
+    assert "and {{fig:excluded}} are in neither" not in body
+    assert "lacks both sets (today {{fig:excluded}})" not in body
+
+def test_o209_m6_panel_fell_from_8_to_5_for_the_named_reason():
+    _, body = _body()
+    assert ("At the 2026-12-26 capture the panel fell from 8 to 5 ranked configurations: "
+            "Claude Opus 5.5 (max) left the cohort, and GPT-6.1 Sol (max) and GPT-6.2 Astra (max), "
+            "carried stubs with no AA leaves (E370), became listed rows") in body
+    assert "the panel fell to about five ranked configurations at this capture, when the previous release's max-effort rows left the cohort" not in body
+
+def test_o209_m7_e380_marked_pending_editor_proposal():
+    source, body = _body()
+    full = source.read_text()
+    assert "editor proposal, pending owner ratification at v3.14.0; if the owner declines, these rows return to G and this release holds" in body
+    assert "E380 (editor proposal, pending owner ratification at v3.14.0; if the owner declines, these rows return to G and this release holds) takes valuation-outside rows" in full
+    assert "as amended by E380" not in full
+    assert body.count("; E380 proposes to limit that remedy to anchor-eligible rows") == 2
+    assert "At the 2026-12-26 capture, Claude Fable 5.2 (max) stands 2.27× past the factor-2 limit in the ValueRank ranking and 2.62× in Frontier Leaders, and its clipped and unclipped ValueRank API ranks differ (10 against 14)" in body
+
+def test_o209_m8_banded_rows_split_ranked_from_listed():
+    _, body = _body()
+    assert ("among ranked rows, GPT-6 Luna at medium and high verify through the E366 in-force banded record "
+            "with whole-number implied band tokens, and Claude Fable 5.2 at max, xhigh and high keep outcome "
+            "(4), valuation basis unverified") in body
+    assert ("every other ranked row is compatible as captured flat. Among listed rows, GPT-6.3 Astra "
+            "at high, xhigh, max and persistent verify through the new E377 banded record "
+            "(OpenAI Standard Long above 272,000 input tokens) with whole-number implied band tokens, "
+            "the nine Claude Opus 5.6 and Claude Sonnet 5.6 rows keep outcome (4), and the five carried "
+            "stubs gate as unverified (no displayed prices, E370)") in body
+    assert "the newest Claude generation's rows with the other Claude generation's rows named in the 3e reading keep outcome (4)" not in body
+
+def test_o209_l1_side_includes_inside():
+    _, body = _body()
+    assert "side (above, below or inside)" in body
+    assert "side (above/below)" not in body
+
+def test_o209_l2_rationale_is_not_could_never_clear():
+    _, body = _body()
+    assert "could not be cleared by any step of ours" in body
+    assert "could never clear" not in body
+
+def test_o209_l3_semianalysis_measurement_owns_its_last_current_day():
+    _, body = _body()
+    assert "The SemiAnalysis measurement's last Current day is {{fig:semianalysis.lastCurrent}} (age 30)" in body
+    assert "likewise. Its last Current day" not in body
+
+def test_o209_l4_named_with_both_multiples_today_none():
+    _, body = _body()
+    assert "is named with both multiples (today: {{fig:evidence.subsetPooledRoutes}})" in body
+    assert "is named with both multiples in {{fig:evidence.subsetPooledRoutes}}" not in body
+
+def test_o209_l5_bare_name_examples_are_current_cohort_members():
+    _, body = _body()
+    assert "(e.g. GPT-6.1 Sol, Tencent Hy4 Flash)" in body
+    assert "(e.g. Claude Opus 5.5, Gemini 4 Carbon)" not in body
+
+def test_o209_l6_carbon_offered_until_it_left():
+    _, body = _body()
+    assert "Carbon was later offered on Google AI Ultra and Pro, and had no admitted route until it left the cohort (O230)" in body
+    assert "Carbon is now offered on Google AI Ultra and Pro, but no concordant pair of reports admits a route, so it is not ranked on the Plan basis, O224" not in body
+
+def test_o209_l7_label_chronology_in_order():
+    _, body = _body()
+    assert "withheld from the O223 re-capture to O227; issued from O227 to O230; withheld from O230 to the 2026-12-17 re-capture; issued at v3.13.0 with the panel at the floor; withheld again from this re-capture" in body
+    assert "withheld from O230, as between the O223 re-capture and O227" not in body
+
+def test_o209_l8_claude_pages_named_and_only_fable_rows_ranked():
+    _, body = _body()
+    assert "the remaining 12 Claude pages: Claude Opus 5.6 at five efforts, Claude Sonnet 5.6 at four and Claude Fable 5.2 at three, within 8.75e-4" in body
+    assert "(the newest Claude generations) within 8.75e-4" not in body
+    assert "only the three Claude Fable 5.2 pages among them are ranked rows" in body
+
+def test_o209_l9_can_but_need_not_example_limited_to_aicd():
+    _, body = _body()
+    assert "a row that can but need not qualify is typically the bar's own configuration in the AI Coding Daily ranking ({{aicd:intervals.api.bars[0].reference.levelConfiguration|name}})" in body
+    assert "a row that can but need not qualify is typically the bar's own configuration ({{max:intervals.api.bars[0].reference.levelConfiguration|name}}" not in body

@@ -182,6 +182,10 @@ def _load(data: Path) -> dict[str, Any]:
         "routes": read("plan_cost_routes.json"),
         "allowances": load_allowance_measurements(data / "plan_allowance_measurements.json"),
         "sweTracks": read("swe_tracks.json"),
+        # O41: the AA page metrics build_scores reads, for a listed model's leaves (frontierCode
+        # in particular is absent from scores.json models[]).
+        "aaMetrics": read("aa_metrics.json"),
+        "leafEvidence": read("leaf_evidence.json"),
     }
 
 
@@ -608,15 +612,75 @@ def _method_summary(v3: dict, names: dict) -> dict:
 # --- per-model documents --------------------------------------------------------------------
 
 
-def _leaf_docs(row: dict | None, inputs: dict) -> list[dict]:
-    """Every quality leaf for one model in weight order, with its source and evidence (missing ones included)."""
+def _listed_leaf_evidence(source: dict, inputs: dict, v3: dict) -> dict:
+    """O41: the observed leaves of a listed-but-not-ranked model, read exactly as the score build
+    read them (valuerank.value_v3.leaf_evidence over the AA metrics page), so the model page shows
+    the same values the indicative quality was renormalised from. Ranked rows never use this:
+    their leaves come from the v3 row byte-for-byte."""
 
-    leaves = row["quality"]["leaves"] if row else {}
-    audit = {item["leaf"]: item for item in row["quality"]["clipAudit"]} if row else {}
+    metrics = (inputs.get("aaMetrics") or {}).get("models", {}).get(source["id"], {}).get("metrics", {})
+    accuracy, non_hallucination = metrics.get("omniAccuracy"), metrics.get("omniNonHallucination")
+    hallucination = 1.0 - non_hallucination if non_hallucination is not None else None
+    page = {
+        "slug": source.get("aaSlug"),
+        "frontiercode20": metrics.get("frontierCode20", metrics.get("frontiercode20")),
+        "terminalBench41": metrics.get("terminalBenchV41"),
+        "gdpPdfAllPass": metrics.get("gdpPdfAllPass"),
+        "automationbenchPartialScore": metrics.get("automationBenchAA"),
+        "hleDiamond": metrics.get("hleDiamond"),
+        "terminalBenchScience": metrics.get("terminalBenchScience"),
+        "frontierphysics": metrics.get("frontierPhysics"),
+        "omniscience": q.omniscience_index_from_rates(accuracy, hallucination)
+        if accuracy is not None and (hallucination is not None or accuracy == 1.0) else None,
+        "omniscienceAccuracy": accuracy,
+        "omniscienceHallucinationRate": hallucination,
+    }
+    documents = {"leafEvidence": inputs.get("leafEvidence") or {}, "tb4": inputs["tb4"], "sweTracks": inputs["sweTracks"]}
+    bug_hunt = {item["modelId"]: item for item in inputs["bugHunt"].get("models", [])}.get(source["id"])
+    scale = v3.get("bugHuntScale")
+    if scale:
+        q.BUG_HUNT_SCALE.update(scale)
+    return value_v3.leaf_evidence(source["id"], source.get("aaVariant"), page, inputs["tb4"].get("rows", []),
+                                  bug_hunt, value_v3.leaf_supplements(documents), value_v3.track_records(documents))
+
+
+def _aa_capture_date(scores: dict) -> str | None:
+    """AA's chart capture day (scores.frontierSelection.capturedAt, the "Chart observed" instant),
+    not scores.observedAt (the build stamp) (val-r1 finding 6)."""
+
+    captured = (scores.get("frontierSelection") or {}).get("capturedAt")
+    return captured[:10] if captured else None
+
+
+def _swe_track_provenance(inputs: dict) -> dict:
+    """{leaf: (publisher, capture day)} from the swe_tracks capture the build reads, for every
+    leaf that capture carries (val-r1 finding 6)."""
+
+    swe = inputs.get("sweTracks") or {}
+    return {key: (source.get("publisher"), (source.get("capturedAt") or swe.get("capturedAt") or "")[:10] or None)
+            for key, source in (swe.get("sources") or {}).items() if source.get("publisher")}
+
+
+def _leaf_docs(row: dict | None, inputs: dict, listed: dict | None = None) -> list[dict]:
+    """Every quality leaf for one model in weight order, with its source and evidence (missing ones included).
+
+    ``listed`` (O41) carries {leaves, auditByLeaf} rebuilt from the source record for a model with
+    no v3 row; a ranked row's docs are unchanged."""
+
+    if row:
+        leaves = row["quality"]["leaves"]
+        audit = {item["leaf"]: item for item in row["quality"]["clipAudit"]}
+    elif listed:
+        leaves, audit = listed["leaves"], listed["auditByLeaf"]
+    else:
+        leaves, audit = {}, {}
+    aa_observed = _aa_capture_date(inputs["scores"])
+    swe_provenance = _swe_track_provenance(inputs)
     observed = {
         "deepswe": inputs["deepswe"].get("observedAt"),
         "bugHunt": inputs["bugHunt"].get("snapshotDate"),
         "terminalBench": (inputs["tb4"].get("observedAt") or "")[:10] or None,
+        **{key: day for key, (_publisher, day) in swe_provenance.items()},
     }
     docs = []
     for leaf in sorted(q.LEAVES, key=lambda item: -item.weight):
@@ -632,8 +696,8 @@ def _leaf_docs(row: dict | None, inputs: dict) -> list[dict]:
             "decimals": 3 if "(0-1)" in LEAF_INFO[leaf.key]["unit"] else 1,
             "unit": LEAF_INFO[leaf.key]["unit"],
             "normalized": detail.get("z"),
-            "source": _leaf_source(leaf.key, detail) if present else None,
-            "observedAt": (observed.get(leaf.key) or (inputs["scores"]["observedAt"] or "")[:10]) if present else None,
+            "source": _leaf_source(leaf.key, detail, swe_provenance) if present else None,
+            "observedAt": (observed.get(leaf.key) or aa_observed) if present else None,
             "evaluatedVariant": variant,
             "note": (SITE_NOTE_TEXT if present and detail.get("recordType") == "siteNote"
                      else f"Saturates the scoring anchor ({audit[leaf.key]['anchorPosition']})." if present and audit[leaf.key]["anchorPosition"] != "inside" else None),
@@ -642,14 +706,20 @@ def _leaf_docs(row: dict | None, inputs: dict) -> list[dict]:
     return docs
 
 
-def _leaf_source(key: str, detail: dict) -> dict:
-    """The public source of one leaf: an O36/O37 gap fill names its publisher; a Terminal-Bench gap fill is tbench.ai's."""
+def _leaf_source(key: str, detail: dict, swe_provenance: dict | None = None) -> dict:
+    """The public source of one leaf: an O36/O37 gap fill names its publisher; a Terminal-Bench gap fill is tbench.ai's;
+    a non-AA leaf names its swe_tracks publisher (val-r1 finding 6), never the AA fallback."""
 
     if detail.get("sourceType"):
         return {"name": detail["source"], "url": detail.get("url") or LEAF_INFO[key]["url"]}
     if key == "terminalBench" and detail.get("agent") != value_v3.DEFAULT_TB_HARNESS:
         return {"name": TB_GAP_SOURCE, "url": LEAF_INFO[key]["url"]}
-    return {"name": SOURCE_NAMES.get(key, AA_SOURCE), "url": LEAF_INFO[key]["url"]}
+    if key in SOURCE_NAMES:
+        return {"name": SOURCE_NAMES[key], "url": LEAF_INFO[key]["url"]}
+    publisher = (swe_provenance or {}).get(key, (None, None))[0]
+    if publisher:
+        return {"name": publisher, "url": LEAF_INFO[key]["url"]}
+    return {"name": AA_SOURCE, "url": LEAF_INFO[key]["url"]}
 
 
 def _component_docs(row: dict | None) -> list[dict]:
@@ -670,6 +740,31 @@ def _component_docs(row: dict | None) -> list[dict]:
         for key in basket.TARGET_COMPONENTS
         if key in detail
     ]
+
+
+def _listed_plan_rows(source: dict, routes: dict, api_usd: float | None) -> list[dict]:
+    """O41: every registry route naming a listed (not ranked) model, shown as listed: no selected
+    route, no Plan rank or value. ``modelIds`` is the naming in plan_cost_routes.json."""
+
+    result = []
+    for route in (routes.values() if isinstance(routes, dict) else routes):
+        if source["id"] not in (route.get("modelIds") or []):
+            continue
+        view = _route_view(route)
+        multiple = view["comparisonMultiple"]
+        result.append({
+            **{k: v for k, v in view.items() if k != "sourceModel"},
+            "case": None,
+            "officialDisplayEligible": True,
+            "planIntervalEligible": False,
+            "usdPerRun": api_usd / multiple if api_usd is not None and multiple and multiple > 0 else None,
+            "selected": False,
+            "planRank": None,
+            "planValue": None,
+            "listed": True,
+        })
+    result.sort(key=lambda plan: (plan["usdPerRun"] is None, plan["usdPerRun"] or 0, plan["id"]))
+    return result
 
 
 def _plan_rows(row: dict | None, routes: dict, plan_rows: list | None = None) -> list[dict]:
@@ -729,7 +824,38 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
     routes = {route["id"]: route for route in inputs["routes"]["routes"]}
     frontier_rows = [item for item in inputs["report"]["frontier"] if item.get("valueRankModelId") == model_id]
     on_frontier = bool(frontier_rows)
-    return {
+    # O41: a listed-but-not-ranked model (no v3 row, present in listedIndicative) shows its
+    # indicative quality/coverage and sourced leaves instead of an empty page. Ranked rows
+    # (row is not None) take the unchanged path below, byte-for-byte.
+    listed_entry = next((item for item in v3.get("listedIndicative") or [] if item.get("id") == model_id), None) if row is None else None
+    listed_leaves = None
+    indicative = None
+    summary_quality, summary_coverage = entry["quality"], entry["coverage"]
+    if listed_entry is not None:
+        evidence = _listed_leaf_evidence(source, inputs, v3)
+        provenance = evidence["provenance"]
+        listed_leaves = {
+            "leaves": {key: {**provenance[key], "z": observation.z} for key, observation in evidence["observations"].items()},
+            "auditByLeaf": {item["leaf"]: item for item in evidence["clipAudit"]},
+        }
+        indicative = {
+            "label": value_v3.INDICATIVE_LABEL,
+            "quality": listed_entry["quality"],
+            "coverage": listed_entry["coverage"],
+            "missing": list(listed_entry.get("missing") or []),
+            "api": dict(listed_entry["api"]),
+            "plan": dict(listed_entry["plan"]),
+        }
+        summary_quality = listed_entry["quality"]
+        summary_coverage = {
+            "pct": round(100.0 * listed_entry["coverage"], 2),
+            "costAvailable": listed_entry["api"].get("costUsd") is not None,
+            "missing": [q.LEAF_BY_KEY[key].label if key in q.LEAF_BY_KEY else q.ALL_LEAVES[key].label
+                        for key in listed_entry.get("missing") or []],
+            "provisional": None,
+            "provisionalReasons": [],
+        }
+    document = {
         "slug": entry["slug"],
         "name": entry["name"],
         "developer": entry["developer"],
@@ -739,24 +865,26 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
         "summary": {
             "rank": entry["rank"],
             "overall": entry["overall"],
-            "quality": entry["quality"],
+            "quality": summary_quality,
             "qualityRank": entry["qualityRank"],
-            "coverage": entry["coverage"],
+            "coverage": summary_coverage,
             "grade": entry["grade"],
             "rankingEligible": entry["rankingEligible"],
             "exclusionReasons": entry["exclusionReasons"],
             "flags": entry["flags"],
         },
-        "dimensions": _leaf_docs(row, inputs),
+        "dimensions": _leaf_docs(row, inputs, listed_leaves),
         "cost": {
             **entry["cost"],
+            **({"apiUsd": indicative["api"]["costUsd"], "planUsd": indicative["plan"]["costUsd"]} if indicative else {}),
             "costScore": entry["costDims"],
             "components": _component_docs(row),
             "aaCostCaveat": row.get("aaCostCaveat") if row else None,
             "selectionReason": row["plan"]["selectionReason"] if row else None,
             "planAmount": row["plan"]["amount"] if row else None,
         },
-        "plans": _plan_rows(row, routes, v3.get("planRows", [])),
+        **({"indicative": indicative} if indicative else {}),
+        "plans": _plan_rows(row, routes, v3.get("planRows", [])) if row else _listed_plan_rows(source, routes, (indicative or {}).get("api", {}).get("costUsd")),
         "scenarios": _scenario_doc(v3, model_id, (row or {}).get("planRowId")),
         "intervals": {"api": entry["frontierStatus"]["api"], "plan": None},
         "history": model_history(inputs["history"], current, model_id),
@@ -773,6 +901,7 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
             "footnote": entry["aaFrontierFootnote"],
         },
     }
+    return document
 
 
 # --- plans, benchmarks, TB4 -------------------------------------------------------------------
@@ -862,7 +991,7 @@ def _plans(inputs: dict, entries: dict, v3: dict) -> dict:
     measured = {slugify(model_id): row for model_id, row in v3["measuredOnlyPlanView"]["rows"].items()}
     return {
         "asOf": routes.get("asOf"),
-        "upstream": {"aaIndexVersion": positioning.index_version(scores), "observedAt": scores["observedAt"][:10]},
+        "upstream": {"aaIndexVersion": positioning.index_version(scores), "observedAt": _aa_capture_date(scores) or scores["observedAt"][:10]},
         "policy": routes["evidencePolicy"],
         "identificationYield": v3["identificationYield"],
         "routes": [
@@ -929,10 +1058,12 @@ def _benchmarks(inputs: dict, v3: dict) -> dict:
     owners = {
         "deepswe": ("Artificial Analysis Coding Agent Index", deepswe.get("observedAt")),
         "bugHunt": ("Bug Hunt Bench benchmark owner", bug_hunt.get("snapshotDate")),
+        **_swe_track_provenance(inputs),
     }
+    aa_observed = _aa_capture_date(inputs["scores"]) or (inputs["scores"]["observedAt"] or "")[:10]
     sources = []
     for leaf in q.LEAVES:
-        owner, observed = owners.get(leaf.key, ("Artificial Analysis", (inputs["scores"]["observedAt"] or "")[:10]))
+        owner, observed = owners.get(leaf.key, ("Artificial Analysis", aa_observed))
         sources.append({
             "id": leaf.key,
             "name": leaf.label,

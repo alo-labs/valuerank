@@ -318,10 +318,24 @@ def test_model_document_leaves_components_routes_and_scenarios(bundle, v3_rows):
     assert set(doc["intervals"]["api"]) == {"withheld"} and "unverified valuation basis" in doc["intervals"]["api"]["withheld"]
 
 
-def test_unranked_and_subset_documents(bundle, synthetic, v3_rows):
-    unranked = bundle.models["gpt-6-2-astra"]  # ranked in no ranking in v3.14.0 (O36, O53; missing leaves per data/scores.json)
-    assert unranked["summary"]["rankingEligible"] is False and unranked["plans"] == [] and unranked["cost"]["components"] == []
-    assert all(d["grade"] == "missing" for d in unranked["dimensions"])
+def test_unranked_and_subset_documents(bundle, synthetic, v3_rows, data, v3):
+    from valuerank import value_v3
+
+    unranked = bundle.models["gpt-6-2-astra"]  # listed, not ranked in v3.14.0 (O36, O53; O41): measured leaves and listed routes, not an empty page
+    entry = next(item for item in v3["listedIndicative"] if item["id"] == "gpt-6.2-astra")
+    assert unranked["summary"]["rankingEligible"] is False and unranked["cost"]["components"] == []
+    routes = json.loads((data / "plan_cost_routes.json").read_text())["routes"]
+    expected_plans = {route["id"] for route in routes if "gpt-6.2-astra" in (route.get("modelIds") or [])}
+    assert expected_plans and len(unranked["plans"]) == len(expected_plans) and {plan["id"] for plan in unranked["plans"]} == expected_plans
+    assert all(plan.get("listed") is True and plan.get("planRank") is None and plan.get("planValue") is None and not plan.get("selected") for plan in unranked["plans"])
+    assert {d["key"] for d in unranked["dimensions"] if d["grade"] == "missing"} == set(entry["missing"])
+    for dimension in unranked["dimensions"]:
+        if dimension["key"] in entry["missing"]:
+            assert dimension["source"] is None and dimension["value"] is None
+        else:
+            assert dimension["source"] is not None and dimension["value"] is not None and dimension["grade"] != "missing"
+    assert unranked["indicative"]["label"] == value_v3.INDICATIVE_LABEL == entry["label"]
+    assert unranked["indicative"]["quality"] == entry["quality"]
     # O17: a subset-workload row is outside the main-workload scenario streams (no such row in this release: synthetic
     # GPT-6.2 Astra (xhigh)); every real ranked row is in them.
     assert all(bundle.models[viewmodel.slugify(row_id)]["scenarios"]["api"] for row_id in v3_rows)
@@ -639,7 +653,7 @@ def test_a_configuration_the_valuerank_ranking_leaves_out_takes_its_page_from_an
 
 def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
     plans = bundle.plans
-    assert plans["upstream"] == {"aaIndexVersion": scores["frontierSelection"]["indexVersion"], "observedAt": scores["observedAt"][:10]}
+    assert plans["upstream"] == {"aaIndexVersion": scores["frontierSelection"]["indexVersion"], "observedAt": scores["frontierSelection"]["capturedAt"][:10]}
     entries = plans["allowanceEvidence"]
     assert [e["plan"] for e in entries] == ["Claude Max 20x", "Claude Max 5x", "Claude Pro", "ChatGPT Pro 200", "Muse Code Power"]  # O234, O235
     claude, gpt = entries[0], entries[3]
@@ -679,13 +693,13 @@ def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
 
 
 def test_pages_carry_positioning_and_plan_basis_notes(bundle, scores):
-    expected_notes = positioning.basis_notes(scores["frontierSelection"]["indexVersion"], scores["observedAt"][:10])
+    expected_notes = positioning.basis_notes(scores["frontierSelection"]["indexVersion"], scores["frontierSelection"]["capturedAt"][:10])
     plans = viewmodel.plans_page(bundle)
     methodology = viewmodel.methodology_page(bundle)
     assert plans["basisNotes"] == expected_notes == methodology["basisNotes"]
     assert plans["positioning"] == positioning.positioning() == methodology["positioning"]
     assert methodology["licensing"] == positioning.LICENSING_STATUS
-    assert "v5.1.1" in expected_notes["aaDependence"] and "2026-12-28" in expected_notes["aaDependence"]  # scores observedAt/index version
+    assert "v5.1.1" in expected_notes["aaDependence"] and "2026-12-26" in expected_notes["aaDependence"]  # AA chart capture (frontierSelection.capturedAt)/index version
     fable = viewmodel.model_page(bundle, "claude-fable-5-2")
     assert fable["basisNotes"] == expected_notes
     assert [e["plan"] for e in fable["allowanceEvidence"]] == ["Claude Max 20x", "Claude Max 5x"]  # v3.14.0: Claude Opus 5.5 left the cohort; Fable 5.2 is the Claude probe

@@ -14,16 +14,12 @@
       "api": null,
       "plan": null
     },
-    "quality": null,
+    "quality": 56.09342167888524,
     "qualityRank": null,
     "coverage": {
-      "pct": 0.0,
+      "pct": 60.0,
       "costAvailable": false,
       "missing": [
-        "FrontierCode 2.0",
-        "Terminal-Bench 4.1 (AA run)",
-        "Bug Hunt Bench",
-        "VulcanBench Frontier v4 (archived)",
         "GDP.pdf (AA)",
         "AutomationBench-AA",
         "AA-Omniscience v1.1",
@@ -47,30 +43,36 @@
       "label": "FrontierCode 2.0",
       "category": "Software engineering",
       "weightPct": 15.625,
-      "value": null,
+      "value": 0.3965,
       "decimals": 3,
       "unit": "AA score (0-1)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
+      "normalized": 39.65,
+      "source": {
+        "name": "Cognition (FrontierCode's author)",
+        "url": "https://cognition.com/data/frontier-code-2.0/data.json"
+      },
+      "observedAt": "2026-12-26",
       "evaluatedVariant": null,
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "terminalBench",
       "label": "Terminal-Bench 4.1 (AA run)",
       "category": "Software engineering",
       "weightPct": 12.5,
-      "value": null,
+      "value": 60.9,
       "decimals": 1,
       "unit": "% resolved",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
+      "normalized": 60.9,
+      "source": {
+        "name": "tbench.ai Terminal-Bench 4.1 leaderboard (gap fill, O37)",
+        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": "GPT-6.1 Sol (max) / Codex",
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "automationBench",
@@ -92,30 +94,36 @@
       "label": "Bug Hunt Bench",
       "category": "Software engineering",
       "weightPct": 9.375,
-      "value": null,
+      "value": 109.6,
       "decimals": 1,
       "unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
+      "normalized": 51.286850725315865,
+      "source": {
+        "name": "Bug Hunt Bench published runs",
+        "url": "https://bughunt.productcompass.pm/"
+      },
+      "observedAt": "2026-12-25",
+      "evaluatedVariant": "GPT-6.1 Sol (max effort) - mean of 3 / Codex CLI",
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "vulcanBench",
       "label": "VulcanBench Frontier v4 (archived)",
       "category": "Software engineering",
       "weightPct": 7.5,
-      "value": null,
+      "value": 88.3478,
       "decimals": 1,
       "unit": "combined score (0-100)",
-      "normalized": null,
-      "source": null,
-      "observedAt": null,
-      "evaluatedVariant": null,
+      "normalized": 88.3478,
+      "source": {
+        "name": "VulcanBench (Morgan Linton)",
+        "url": "https://vulcanbench.com/leaderboard.html"
+      },
+      "observedAt": "2026-12-26",
+      "evaluatedVariant": "GPT-6.1 Sol (max) / Codex",
       "note": null,
-      "grade": "missing"
+      "grade": "measured"
     },
     {
       "key": "omniscience",
@@ -211,7 +219,119 @@
     "selectionReason": null,
     "planAmount": null
   },
-  "plans": [],
+  "indicative": {
+    "label": "not ranked, not comparable: quality on the leaves the configuration has, renormalised, with no imputation (O41)",
+    "quality": 56.09342167888524,
+    "coverage": 0.6,
+    "missing": [
+      "gdpPdf",
+      "automationBench",
+      "omniscience",
+      "hle",
+      "tbScience",
+      "frontierPhysics"
+    ],
+    "api": {
+      "costUsd": null,
+      "costScore": null,
+      "value": null
+    },
+    "plan": {
+      "costUsd": null,
+      "costScore": null,
+      "value": null
+    }
+  },
+  "plans": [
+    {
+      "id": "chatgpt-plus-gpt61sol-semianalysis",
+      "planLabel": "ChatGPT Plus $20 · GPT-6.1 Sol",
+      "planFeeUsd": 20,
+      "valueMultiple": 10.55,
+      "comparisonMultiple": 10.55,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "measured",
+      "assumptionKind": null,
+      "evidenceLabel": "Controlled account measurement / workload projection",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": null,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "chatgpt-pro100-gpt61sol-semianalysis",
+      "planLabel": "ChatGPT Pro 100 $100 · GPT-6.1 Sol",
+      "planFeeUsd": 100,
+      "valueMultiple": 10.55,
+      "comparisonMultiple": 10.55,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "measured",
+      "assumptionKind": null,
+      "evidenceLabel": "Controlled account measurement / workload projection",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": null,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "chatgpt-pro200-gpt61sol-semianalysis",
+      "planLabel": "ChatGPT Pro 200 $200 · GPT-6.1 Sol",
+      "planFeeUsd": 200,
+      "valueMultiple": 10.42,
+      "comparisonMultiple": 10.42,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "measured",
+      "assumptionKind": null,
+      "evidenceLabel": "Controlled account measurement / workload projection",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": null,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    },
+    {
+      "id": "chatgpt-pro500-gpt61sol-semianalysis",
+      "planLabel": "ChatGPT Pro 500 $500 · GPT-6.1 Sol",
+      "planFeeUsd": 500,
+      "valueMultiple": 10.772,
+      "comparisonMultiple": 10.772,
+      "valueMultipleLower": null,
+      "valueMultipleUpper": null,
+      "grade": "measured",
+      "assumptionKind": null,
+      "evidenceLabel": "Controlled account measurement / workload projection",
+      "sourceUrl": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
+      "sourceDate": "2026-10-06",
+      "case": null,
+      "officialDisplayEligible": true,
+      "planIntervalEligible": false,
+      "usdPerRun": null,
+      "selected": false,
+      "planRank": null,
+      "planValue": null,
+      "listed": true
+    }
+  ],
   "scenarios": {
     "status": "current",
     "api": [],
@@ -344,7 +464,7 @@
     },
     {
       "version": "v3.11.0",
-      "date": null,
+      "date": "2026-12-08",
       "rank": {
         "api": 9,
         "plan": null
@@ -352,7 +472,7 @@
     },
     {
       "version": "v3.12.0",
-      "date": null,
+      "date": "2026-12-17",
       "rank": {
         "api": 9,
         "plan": null
@@ -360,7 +480,7 @@
     },
     {
       "version": "v3.13.0",
-      "date": null,
+      "date": "2026-12-17",
       "rank": {
         "api": 10,
         "plan": null

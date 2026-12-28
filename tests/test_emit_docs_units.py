@@ -144,6 +144,34 @@ def test_model_inclusion_markdown_with_no_data_renders_only_the_rules():
     assert "Near-frontier rule" in text
 
 
+def test_basis_notes_sentence_agrees_with_the_chart_observed_date():
+    """Val-r1 finding 6: the AA-dependence sentence in the basis notes dates AA's observation
+    from the chart capture (scores.frontierSelection.capturedAt, the "Chart observed" instant),
+    not from the scores build stamp, so methodology's two AA-observed dates agree."""
+
+    import json
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    scores = json.loads((root / "data" / "scores.json").read_text())
+    chart_observed = scores["frontierSelection"]["capturedAt"]
+    assertion = model_inclusion(scores.get("frontierSelection"), scores["models"])["observation"]
+    assert assertion.startswith(f"Chart observed {chart_observed}")
+
+    class Facts:
+        pass
+
+    facts = Facts()
+    facts.scores = scores
+    notes = ed.basis_notes(facts)
+    assert notes["observedAt"] == chart_observed[:10]
+    assert notes["observedAt"] != scores["observedAt"][:10]
+    match = re.search(r"observed (\d{4}-\d{2}-\d{2})", notes["aaDependence"])
+    assert match and match.group(1) == chart_observed[:10]
+    assert f"observed {scores['observedAt'][:10]}" not in notes["aaDependence"]
+
+
 def test_plan_amount_text_names_the_kind_and_the_donor():
     amount = {"amountUsd": 1178.0, "feePeriod": "month", "amountKind": "measured-workload capacity", "donorRouteId": None}
     assert ed.plan_amount_text(amount) == "$1,178 per month: measured-workload capacity"
