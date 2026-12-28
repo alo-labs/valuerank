@@ -127,7 +127,7 @@ def test_dimensions_are_cost_and_the_leading_rankings_quality_leaves(bundle):
     assert all(d["sourceUrl"] for d in dims[1:]) and dims[0]["sourceUrl"] is None
 
 
-def test_roster_has_41_models_with_the_20_valuerank_rows_ranked_first(bundle, v3_rows, synthetic):
+def test_roster_has_41_models_with_the_20_valuerank_rows_ranked_first(bundle, v3, v3_rows, synthetic):
     # 41 configurations at the 2026-12-28 re-capture; since O226 the headline
     # ValueRank (common-leaf) ranking ranks the rows of data/scores.json v3.rows (O36), 20 at this release.
     models = bundle.rankings["models"]
@@ -147,13 +147,24 @@ def test_roster_has_41_models_with_the_20_valuerank_rows_ranked_first(bundle, v3
     assert moved[18]["rankNote"] and moved[18]["rankWithinWorkload"]["api"] == 1
     assert all(m["rank"]["plan"] is not None for m in moved[:18])
     assert moved[19]["slug"] == "gpt-6-2-sol-low" and moved[19]["rank"]["api"] and moved[19]["rank"]["plan"] is None
+    listed_by_slug = {viewmodel.slugify(item["id"]): item for item in v3["listedIndicative"]}
     for model in trailing:
         assert model["rank"] == {"api": None, "plan": None} and model["overall"] == {"api": None, "plan": None}
         assert model["costDims"] == {"api": None, "plan": None} and model["pareto"] == {"api": False, "plan": False}
         if model["rankingEligible"]:
             continue
         assert model["exclusionReasons"] and all(v is None for v in model["dims"].values())
-        assert model["grade"] == "missing" and model["coverage"]["pct"] == 0.0
+        # O41: a listed row in this ranking's own listedIndicative shows that indicative coverage (computed here from the data,
+        # not by the viewmodel helper); a row absent from it keeps 0% with every leaf missing. Rank, overall and grade stay unranked.
+        assert model["grade"] == "missing"
+        entry = listed_by_slug.get(model["slug"])
+        if entry is None:
+            assert model["coverage"]["pct"] == 0.0 and not model["coverage"]["costAvailable"]
+            assert model["coverage"]["missing"] == [leaf.label for leaf in q.LEAVES]
+        else:
+            assert model["coverage"]["pct"] == round(100 * entry["coverage"], 2)
+            assert model["coverage"]["missing"] == [q.ALL_LEAVES[key].label for key in entry["missing"]]
+            assert model["coverage"]["costAvailable"] is (entry["api"]["costUsd"] is not None)
     # O36/O38: a cohort configuration missing a benchmark after the logged search is listed with the gap, not ranked.
     # O53, O226: the reason names what each ranking lacks, the ValueRank ranking first; Muse Ember lacks Bug Hunt and VulcanBench,
     # which every ranking needs (O230), and Argo-Bench, which the AI Coding Daily ranking needs (O231).

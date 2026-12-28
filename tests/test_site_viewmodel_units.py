@@ -501,3 +501,11 @@ def test_aicd_leaf_note_states_the_o236_board():
     note = viewmodel.LEAF_NOTES["aiCodingDaily"]
     assert "max 90" not in note and "overlaps Bug Hunt" not in note
     assert "80" in note and "sixth" in note and "consistency penalty" in note and "O236" in note
+
+
+def test_bughunt_unit_names_bug_count_not_percentage():
+    """val-loop r2 objection 3: bugHunt raw value is a count; percentage is scaled score."""
+    unit = viewmodel.LEAF_INFO["bugHunt"]["unit"]
+    assert not unit.startswith("%")
+    assert "bugs fixed" in unit
+    assert "O170" in unit

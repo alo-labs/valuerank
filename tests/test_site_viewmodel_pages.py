@@ -299,6 +299,55 @@ def test_listed_model_page_shows_its_indicative_value_leaves_and_listed_plans(bu
     assert all(not plan.get("selected") for plan in page["plans"])
 
 
+def test_listed_models_show_their_indicative_coverage_in_every_ranking_table_and_the_roster(bundle, data):
+    """O41 (val-r2 objection 1): a listed model's row in each ranking table, and its roster entry, carries
+    the coverage its own ranking's listedIndicative gives (not 0% with every leaf missing), while rank,
+    overall and the evidence grade stay unranked. A listed model absent from a ranking's listedIndicative
+    keeps 0% / every leaf missing there."""
+
+    scores = json.loads((data / "scores.json").read_text())
+    sections = {"common": scores["v3"], "max": scores["v3Tracks"]["max"], "aicd": scores["v3Tracks"]["aicd"]}
+    rankings = {"common": bundle.rankings, "max": bundle.extras["tracks"]["max"].rankings, "aicd": bundle.extras["tracks"]["aicd"].rankings}
+    checked = 0
+    for track, section in sections.items():
+        listed = {item["id"]: item for item in section["listedIndicative"]}
+        assert listed, track
+        for entry in rankings[track]["models"]:
+            model_id = next(source["id"] for source in scores["models"] if viewmodel.slugify(source["id"]) == entry["slug"])
+            if entry["rankingEligible"] or model_id in {row["id"] for row in section["rows"]}:
+                continue
+            coverage = entry["coverage"]
+            if model_id in listed:
+                item = listed[model_id]
+                assert coverage["pct"] == pytest.approx(round(100 * item["coverage"], 2)), (track, model_id)
+                assert coverage["pct"] > 0.0, (track, model_id)
+                assert coverage["missing"] == [viewmodel.leaf_label(key) for key in item["missing"]], (track, model_id)
+                assert coverage["costAvailable"] is (item["api"]["costUsd"] is not None), (track, model_id)
+                assert entry["rank"] == {"api": None, "plan": None} and entry["overall"] == {"api": None, "plan": None}
+                assert entry["rankingEligible"] is False
+                assert entry["grade"] == "missing"
+                checked += 1
+            else:
+                assert coverage["pct"] == 0.0 and coverage["costAvailable"] is False, (track, model_id)
+                assert len(coverage["missing"]) == len(viewmodel.q.TRACKS[track]), (track, model_id)
+    assert checked >= 3
+
+    def opus(track):
+        return next(entry for entry in rankings[track]["models"] if entry["slug"] == "claude-opus-5-6")
+
+    assert opus("common")["coverage"]["pct"] == 90.0
+    assert opus("common")["coverage"]["missing"] == ["VulcanBench Frontier v4 (archived)"]
+    assert opus("common")["coverage"]["costAvailable"] is True
+    assert opus("max")["coverage"]["pct"] == pytest.approx(74.69, abs=0.005)
+    assert opus("max")["coverage"]["missing"] == [viewmodel.q.ALL_LEAVES[key].label for key in ("livebench2Overall", "vulcanBench")]
+    assert opus("aicd")["coverage"]["pct"] == pytest.approx(76.67, abs=0.005)
+    assert len(opus("aicd")["coverage"]["missing"]) == 3
+    # The model page and the tables share one label mapping, so they cannot diverge.
+    assert viewmodel.model_page(bundle, "claude-opus-5-6")["summary"]["coverage"] == opus("common")["coverage"]
+    roster = next(m for m in viewmodel.models_page(bundle)["models"] if m["slug"] == "claude-opus-5-6")
+    assert roster["coveragePct"] == 90.0
+
+
 def test_leaf_sources_name_the_gap_fill_publisher():
     """O36/O37: a supplement names its publisher; a Terminal-Bench leaf on another agent is tbench.ai's gap fill."""
 

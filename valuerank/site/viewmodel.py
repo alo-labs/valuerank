@@ -86,7 +86,7 @@ COST_KEY = "costComposite"
 TIERS = ((15, "Budget"), (22, "Near-Budget"), (35, "Mid-Range"), (55, "Premium"))
 LEAF_INFO = {
     "deepswe": {"unit": "% pass@1", "url": BENCHMARK_URLS["DeepSWE pass@1"]},
-    "bugHunt": {"unit": "% of the board's best planted plus best unplanted bugs fixed (O163, O170)", "url": BENCHMARK_URLS["Bug Hunt Bench"]},
+    "bugHunt": {"unit": "bugs fixed (planted plus unplanted; scored as % of the board's best planted plus best unplanted, O163, O170)", "url": BENCHMARK_URLS["Bug Hunt Bench"]},
     "frontierCode": {"unit": "AA score (0-1)", "url": BENCHMARK_URLS["FrontierCode 2.0"]},
     "terminalBench": {"unit": "% resolved", "url": BENCHMARK_URLS["Terminal-Bench 4.1"]},
     "gdpval": {"unit": "Elo", "url": BENCHMARK_URLS["GDPval-AA v2.1"]},
@@ -305,6 +305,24 @@ def _scenario_view(v3: dict) -> dict:
 FRONTIER_TIER_KEYS = ("aaFrontierTier", "aaFrontierConfiguration", "aaFrontierIntelligenceGap", "aaFrontierFootnote")
 
 
+def leaf_label(key: str) -> str:
+    """The display label of a leaf key, in the active ranking's leaves first, then any ranking's (one mapping for the tables and the model page)."""
+
+    return q.LEAF_BY_KEY[key].label if key in q.LEAF_BY_KEY else q.ALL_LEAVES[key].label
+
+
+def listed_coverage(listed_entry: dict) -> dict:
+    """O41: the coverage object of a listed-but-not-ranked model, from its ranking's ``listedIndicative`` entry."""
+
+    return {
+        "pct": round(100.0 * listed_entry["coverage"], 2),
+        "costAvailable": listed_entry["api"].get("costUsd") is not None,
+        "missing": [leaf_label(key) for key in listed_entry.get("missing") or []],
+        "provisional": None,
+        "provisionalReasons": [],
+    }
+
+
 def _entry(source: dict, row: dict | None, quality_ranks: dict, frontier: dict, shares: dict, routes: dict, pareto: dict) -> dict:
     """One ``rankings.json`` model entry (v3 values for ranked rows; nulls for unranked roster rows)."""
 
@@ -503,6 +521,12 @@ def _track_bundle(data: Path, track: str) -> Bundle:
 
     pareto = {basis: pareto_set(v3["rows"], v3["mainWorkload"], basis) for basis in BASES}
     entries = {slugify(source["id"]): _entry(source, rows.get(source["id"]), quality_ranks, frontier, shares, routes, pareto) for source in roster}
+    # O41: a listed model (no row here) in this ranking's own listedIndicative shows that indicative coverage, not 0% / every leaf
+    # missing; rank, overall and grade stay unranked.
+    listed = {item["id"]: item for item in v3.get("listedIndicative") or []}
+    for source in roster:
+        if source["id"] not in rows and source["id"] in listed:
+            entries[slugify(source["id"])]["coverage"] = listed_coverage(listed[source["id"]])
     # O53: a configuration ranked only in another ranking says which leaves this ranking lacks and where it is ranked.
     missing = {item["id"]: item["missing"] for item in v3.get("incompleteEvidence", [])}
     for source in roster:
@@ -867,14 +891,7 @@ def _model_doc(source: dict, entry: dict, row: dict | None, inputs: dict, curren
             "plan": dict(listed_entry["plan"]),
         }
         summary_quality = listed_entry["quality"]
-        summary_coverage = {
-            "pct": round(100.0 * listed_entry["coverage"], 2),
-            "costAvailable": listed_entry["api"].get("costUsd") is not None,
-            "missing": [q.LEAF_BY_KEY[key].label if key in q.LEAF_BY_KEY else q.ALL_LEAVES[key].label
-                        for key in listed_entry.get("missing") or []],
-            "provisional": None,
-            "provisionalReasons": [],
-        }
+        summary_coverage = listed_coverage(listed_entry)
     document = {
         "slug": entry["slug"],
         "name": entry["name"],

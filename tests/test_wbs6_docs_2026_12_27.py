@@ -64,12 +64,28 @@ def test_changelog_v3140_note_names_the_departures_and_the_unranked_frontier():
     cl = json.loads((ROOT / "site/data/changelog.json").read_text())
     removed = next(v for v in cl["versions"] if v["version"] == "v3.14.0")["removed"]
     assert f"{len(removed)} configurations" in note
+    # Val-r2 #2: the removed configurations split into those that left the
+    # cohort (absent from data/scores.json models) and those kept one more
+    # release as listed stubs (present in models and in
+    # v3.listedIndicative); recomputed from the committed data here.
+    scores = json.loads((DATA / "scores.json").read_text())
+    current_slugs = {changelog.slugify(m["id"]) for m in scores["models"]}
+    left = [s for s in removed if s not in current_slugs]
+    stubs = [s for s in removed if s in current_slugs]
+    assert sorted(left + stubs) == sorted(removed)
+    assert (len(left), len(stubs)) == (6, 5), (left, stubs)
+    assert f"{word[len(left)]} left the cohort under O145" in note
+    assert f"{word[len(stubs)]} stay one more release as listed stubs with no AA leaves" in note
+    listed_slugs = {changelog.slugify(x["id"]) for x in scores["v3"]["listedIndicative"]}
+    assert set(stubs) <= listed_slugs, stubs
+    assert not set(left) & listed_slugs, left
     groups = [
-        ("Claude Haiku 5.5", [s for s in removed if s.startswith("claude-haiku-5-5")]),
-        ("Claude Opus 5.5", [s for s in removed if s == "claude-opus-5-5"]),
-        ("GPT-6.1 Sol", [s for s in removed if s.startswith("gpt-6-1-sol")]),
-        ("GPT-6.2 Astra", [s for s in removed if s.startswith("gpt-6-2-astra")]),
-        ("GPT-6 Luna (xhigh)", [s for s in removed if s == "gpt-6-luna-xhigh"]),
+        ("Claude Haiku 5.5", [s for s in left if s.startswith("claude-haiku-5-5")]),
+        ("Claude Opus 5.5", [s for s in left if s == "claude-opus-5-5"]),
+        ("GPT-6.1 Sol (medium)", [s for s in left if s == "gpt-6-1-sol-medium"]),
+        ("GPT-6 Luna (xhigh)", [s for s in left if s == "gpt-6-luna-xhigh"]),
+        ("GPT-6.1 Sol", [s for s in stubs if s == "gpt-6-1-sol"]),
+        ("GPT-6.2 Astra", [s for s in stubs if s.startswith("gpt-6-2-astra")]),
     ]
     assert sum(len(ids) for _, ids in groups) == len(removed)
     for name, ids in groups:
@@ -78,7 +94,9 @@ def test_changelog_v3140_note_names_the_departures_and_the_unranked_frontier():
             assert f"{name} ({word[len(ids)]} efforts)" in note, name
         else:
             assert name in note, name
-    scores = json.loads((DATA / "scores.json").read_text())
+    # The bare stub "GPT-6.1 Sol" must appear in the stubs clause, not only
+    # as a prefix of the departed "(medium)" configuration.
+    assert "(GPT-6.1 Sol, GPT-6.2 Astra (four efforts); E370)" in note
     listed = scores["v3"]["listedIndicative"]
     frontier56 = [x for x in listed if x["id"].startswith(("claude-opus-5-6", "claude-sonnet-5-6"))]
     assert frontier56 and all(x["missing"] == ["vulcanBench"] for x in frontier56)
@@ -91,6 +109,33 @@ def test_changelog_v3140_note_names_the_departures_and_the_unranked_frontier():
     assert top["id"].startswith("claude-opus-5-6"), top["id"]
     assert "top of AA's Intelligence Index" in note
 
+
+def test_changelog_v3140_note_distinguishes_leaving_the_ranking_from_leaving_the_cohort():
+    # Val-r2 #2: five of the configurations that left the ranking are still
+    # cohort rows, kept one more release as listed stubs (E370, O145), so
+    # the note must not say all of them left the cohort.
+    note = changelog.RELEASE_NOTES["v3.14.0"]
+    assert "leaving the cohort" not in note
+    assert "leaving the ranking" in note
+    assert "listed stubs" in note
+    assert "no AA leaves" in note
+    word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+    cl = json.loads((ROOT / "site/data/changelog.json").read_text())
+    removed = next(v for v in cl["versions"] if v["version"] == "v3.14.0")["removed"]
+    scores = json.loads((DATA / "scores.json").read_text())
+    current_slugs = {changelog.slugify(m["id"]) for m in scores["models"]}
+    left = [s for s in removed if s not in current_slugs]
+    stubs = [s for s in removed if s in current_slugs]
+    assert len(left) + len(stubs) == len(removed)
+    assert (len(left), len(stubs)) == (6, 5), (left, stubs)
+    assert f"{len(removed)} configurations leaving the ranking" in note
+    assert f"{word[len(left)]} left the cohort under O145" in note
+    assert f"{word[len(stubs)]} stay one more release as listed stubs" in note
+    listed_slugs = {changelog.slugify(x["id"]) for x in scores["v3"]["listedIndicative"]}
+    assert set(stubs) <= listed_slugs, stubs
+    assert not set(left) & listed_slugs, left
+    assert "GPT-6.1 Sol (medium)" in note
+    assert "(GPT-6.1 Sol, GPT-6.2 Astra (four efforts); E370)" in note
 
 def test_changelog_historic_entries_carry_their_release_dates_and_dimensions():
     # Finding 8a (val-r1): v3.11.0/v3.12.0/v3.13.0 are historic records whose

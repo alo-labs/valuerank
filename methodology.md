@@ -126,7 +126,7 @@ Quality is the weighted mean of the leaves observed for the exact configuration,
 |---|---|---:|---:|---|---|---|---|
 | [FrontierCode 2.0](https://artificialanalysis.ai/evaluations/frontiercode-2-0) | Software engineering | 20.83% | 15.31% | 17.50% | AA score (0-1) | z = 100 × score | AA-run |
 | [Terminal-Bench 4.1 (AA run)](https://www.tbench.ai/leaderboard/terminal-bench/4.1) | Software engineering | 16.67% | 11.22% | 14.17% | % resolved | z = resolution % | AA-run |
-| [Bug Hunt Bench](https://bughunt.productcompass.pm/) | Software engineering | 12.50% | 8.16% | 10.00% | % of the board's best planted plus best unplanted bugs fixed (O163, O170) | z = planted + unplanted bugs fixed (O163; no rescaling or ceiling) | independent |
+| [Bug Hunt Bench](https://bughunt.productcompass.pm/) | Software engineering | 12.50% | 8.16% | 10.00% | bugs fixed (planted plus unplanted; scored as % of the board's best planted plus best unplanted, O163, O170) | z = planted + unplanted bugs fixed (O163; no rescaling or ceiling) | independent |
 | [VulcanBench Frontier v4 (archived)](https://vulcanbench.com/leaderboard.html) | Software engineering | 10.00% | 10.00% | 10.00% | combined score (0-100) | z = VulcanBench's combined score (Frontier v4 board, archived 2026-12-05; O230) | independent |
 | [GDP.pdf (AA)](https://artificialanalysis.ai/evaluations/gdp-pdf) | General professional work | 6.67% | 6.67% | 5.00% | share of tasks fully passed (0-1) | z = 100 × share of tasks fully passed (O210) | AA-run |
 | [AutomationBench-AA](https://artificialanalysis.ai/evaluations/automationbench-aa) | General professional work | 13.33% | 13.33% | 10.00% | AA score (0-1) | z = 100 × score | AA-run |
