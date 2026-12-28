@@ -75,23 +75,25 @@ def log_entries():
 
 
 def test_the_committed_log_sets_the_cutoff_by_its_latest_staged_search():
-    # v3.13.0 committed log: the 2026-12-17 all-provider four-stage search is both the latest staged search and the
-    # cutoff (E218), so it sets the cutoff; the 2026-12-03 freshness check predates it and is not named.
+    # v3.14.0 committed log: the latest staged all-provider search is 2026-12-17 (the 2026-12-26/27 entries are
+    # single-provider or freshness checks), so it does not set the 2026-12-26 cutoff; the 2026-12-26 freshness
+    # check on the cutoff day sets it.
     cutoff = PLAN["evidencePolicy"]["searchCutoff"]
     figures = f.registry_figures(CAPTURE, PLAN, "2026-12-03")
     staged = max(entry["searchedOn"] for entry in log_entries() if value_v3.staged(entry) and value_v3.all_provider(entry))
-    assert figures["evidence.stagedSearch"] == staged == cutoff
-    assert figures["evidence.cutoffSetBy"] == "that search"
+    assert staged == "2026-12-17"
+    assert figures["evidence.stagedSearch"] == staged
+    assert figures["evidence.cutoffSetBy"] == FRESHNESS.replace("2026-12-03", cutoff)
     # The stage figures come from that staged search (four stages), never the stageless freshness check.
     assert figures["evidence.searchStageCount"] == 4
 
 
 def test_a_freshness_check_after_the_latest_staged_search_is_named_as_the_cutoff_setter():
-    # Fixture log preserving the original scenario under the v3.13.0 cutoff: drop the 2026-12-17 staged search and
-    # move the freshness check onto the cutoff day, so the latest staged all-provider search is 2026-11-26 and the
-    # freshness check (2026-12-17) is later and on the cutoff. The branch logic is unchanged.
+    # Fixture log preserving the original scenario under the v3.14.0 cutoff: drop every staged all-provider
+    # search after 2026-11-26 and move the freshness checks onto the cutoff day, so the latest staged
+    # all-provider search is 2026-11-26 and the freshness check (the cutoff) is later and on the cutoff.
     cutoff = PLAN["evidencePolicy"]["searchCutoff"]
-    log = [entry for entry in log_entries() if entry["searchedOn"] != cutoff]
+    log = [entry for entry in log_entries() if not (value_v3.staged(entry) and value_v3.all_provider(entry) and entry["searchedOn"] > "2026-11-26")]
     log = [dict(entry, searchedOn=cutoff) if entry.get("freshnessCheck") else entry for entry in log]
     figures = figures_with_log(log)
     staged = max(entry["searchedOn"] for entry in log if value_v3.staged(entry) and value_v3.all_provider(entry))
@@ -104,17 +106,18 @@ def test_a_freshness_check_after_the_latest_staged_search_is_named_as_the_cutoff
 def test_without_a_freshness_check_the_staged_search_sets_the_cutoff():
     log = [entry for entry in log_entries() if not entry.get("freshnessCheck")]
     figures = figures_with_log(log)
-    # Committed log's latest staged all-provider search is the 2026-12-17 search (the cutoff day).
+    # Committed log's latest staged all-provider search is the 2026-12-17 search.
     assert figures["evidence.stagedSearch"] == "2026-12-17"
     assert figures["evidence.cutoffSetBy"] == "that search"
 
 
 def test_a_freshness_check_no_later_than_the_staged_search_is_not_named():
     log = log_entries()
-    # Fixture preserving the original scenario under the v3.13.0 cutoff: drop the 2026-12-17 staged search, then the
+    # Fixture preserving the original scenario: drop every staged all-provider search after 2026-11-26, then the
     # same stages as an all-provider search on the freshness check's own day (2026-12-03; the check is then not later,
     # so the search set the cutoff). The original code appended this entry to the then-latest log, whose staged search
     # was 2026-11-26; here it is again the latest staged all-provider search.
+    log = [entry for entry in log if not (value_v3.staged(entry) and value_v3.all_provider(entry) and entry["searchedOn"] > "2026-11-26")]
     log = [entry for entry in log if entry["searchedOn"] != PLAN["evidencePolicy"]["searchCutoff"]]
     targeted = next(entry for entry in log if entry["searchedOn"] == "2026-12-02")
     entry = {key: value for key, value in copy.deepcopy(targeted).items() if key != "targetedCells"}
@@ -157,11 +160,20 @@ def test_plan_aicd_rows_count_only_selected_routes_with_an_ai_coding_daily_repor
     scores = copy.deepcopy(SCORES)
     rows = scores["v3"]["planRows"]
     assert len(rows) >= 2
-    chosen, other = rows[0]["routeId"].split("#")[0], rows[1]["routeId"].split("#")[0]
-    rows[0]["routeId"] = f"{chosen}#m1"  # a pooled member's suffix still names its route
+    # v3.14.0: rows[0] and rows[1] share one pooled route, so pick the first route used by exactly
+    # one plan row (the same probe property: chosen rests on one row, other on a different row).
+    from collections import Counter
+    counts = Counter(row["routeId"].split("#")[0] for row in rows)
+    chosen = next(row["routeId"].split("#")[0] for row in rows if counts[row["routeId"].split("#")[0]] == 1)
+    other = next(row["routeId"].split("#")[0] for row in rows if row["routeId"].split("#")[0] != chosen)
+    # Point exactly one plan row at the chosen route (rows[0] may originally name a pooled route).
+    chosen_row = next(row for row in rows if row["routeId"].split("#")[0] == chosen)
+    chosen_row["routeId"] = f"{chosen}#m1"  # a pooled member's suffix still names its route
     document = json.loads((data / "plan_cost_routes.json").read_text())
     for route in document["routes"]:
-        reports = [report for report in route.get("independentReports") or [] if report.get("observer") != "AI Coding Daily"]
+        # Strip every AI Coding Daily report first (the committed pooled routes carry one), so only the
+        # synthetic chosen route counts; the mirror observer on `other` still must not count.
+        reports = [report for report in route.get("independentReports") or [] if not str(report.get("observer") or "").startswith("AI Coding Daily")]
         if route["id"] == chosen:
             reports.append({"observer": "AI Coding Daily"})
         elif route["id"] == other:
@@ -170,7 +182,7 @@ def test_plan_aicd_rows_count_only_selected_routes_with_an_ai_coding_daily_repor
     (data / "plan_cost_routes.json").write_text(json.dumps(document))
     assert f.named_figures(scores, data)[f"{value_v3.q.DEFAULT_TRACK}.planAicdRows"] == "1"
     for route in document["routes"]:
-        route["independentReports"] = [report for report in route["independentReports"] if report.get("observer") != "AI Coding Daily"]
+        route["independentReports"] = [report for report in route["independentReports"] if not str(report.get("observer") or "").startswith("AI Coding Daily")]
     (data / "plan_cost_routes.json").write_text(json.dumps(document))
     figures = f.named_figures(scores, data)
     assert all(figures[f"{track}.planAicdRows"] == "0" for track in value_v3.q.TRACKS)

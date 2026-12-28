@@ -59,9 +59,10 @@ def test_route_is_fresh_at_the_release_cutoff_and_flagged_dated_after_it(ember_r
     selected = [c for c in candidates if c["route"]["id"] == ember_route["id"]]
     assert selected and selected[0]["grade"] == "reports"
     assert selected[0]["expiry"] == "fresh"
-    # The Ember 1.1 evidence window ends on the v3.13.0 cutoff day itself (2026-12-17), so it is dated on, not
-    # after, the cutoff. The dated-after-the-cutoff scenario is exercised at the original 2026-12-03 cutoff.
-    assert date.fromisoformat(selected[0]["evidenceDate"]) == day
+    # The Ember 1.1 evidence is dated 2026-12-17 (sourcePublicationDate), before the v3.14.0 cutoff day
+    # (2026-12-28) and inside the freshness window, so it is fresh and not dated after the cutoff. The
+    # dated-after-the-cutoff scenario is exercised at the original 2026-12-03 cutoff below.
+    assert date.fromisoformat(selected[0]["evidenceDate"]) == date(2026, 12, 17) < day
     fixture_day = date(2026, 12, 3)
     fixture_candidates = plan_routes.route_candidates(
         "muse-ember-1-1", "max", routes_doc["routes"], fixture_day, window=window, faults=faults,

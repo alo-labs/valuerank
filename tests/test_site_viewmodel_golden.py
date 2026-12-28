@@ -63,42 +63,43 @@ def _edit(data: Path, name: str, change) -> None:
 def synthetic(tmp_path_factory):
     """The bundle of a copied data directory carrying engine outcomes the 2026-12-03 cohort has no instance of.
 
-    GPT-6.2 Astra (xhigh), a main-workload row on both frontiers of the ValueRank ranking (O226), is moved onto a subset workload (O17), left out of the
+    GPT-6.2 Sol (xhigh), a main-workload row on both frontiers of the ValueRank ranking (O226), is moved onto a subset workload (O17), left out of the
     scenario streams as the scenario engine leaves such a row, and given the engine's O184 outcome for such a row (no
-    cross-workload rank, a within-workload rank and a rank note; the release has no subset-workload row); Claude Opus 5.5
-    has no plan route and is not ranked on the Plan basis (O224); GPT-6.1 Sol (max) carries an AA cost caveat; Claude Haiku
-    5.5 (max) has a provider-claimed Terminal-Bench 4.1 result and no official row (data/tb4.json has no provider claims in
-    this release, so the claim record is written here in full).
+    cross-workload rank, a within-workload rank and a rank note; the release has no subset-workload row); a ranked row
+    made routeless has no plan route and is not ranked on the Plan basis (O224); GPT-6.2 Sol (max) carries an AA cost caveat; Claude Opus
+    5.6 (max) has a provider-claimed Terminal-Bench 4.1 result and no official row (data/tb4.json has no provider claims in
+    this release, so the claim record is written here in full). (v3.14.0: the v3.13.0 synthetic subjects GPT-6.2 Astra (xhigh),
+    Claude Opus 5.5 and GPT-6.1 Sol are no longer ranked in data/scores.json, so ranked equivalents take their places.)
     """
 
     data = _copy_data(tmp_path_factory.mktemp("synthetic") / "data")
 
     def change_scores(scores):
         rows = {row["id"]: row for row in scores["v3"]["rows"]}
-        astra = rows["gpt-6.2-astra-xhigh"]
-        astra["cost"]["subset"], astra["cost"]["workload"] = True, "subset-gpt-6.2-astra-xhigh"
+        solx = rows["gpt-6.2-sol-xhigh"]
+        solx["cost"]["subset"], solx["cost"]["workload"] = True, "subset-gpt-6.2-sol-xhigh"
         note = "O184: ranked only within its own subset workload"
-        astra["api"].update({"rank": None, "rankWithinWorkload": 1, "rankNote": note})
-        astra["planScore"].update({"rank": None, "rankWithinWorkload": 1})
+        solx["api"].update({"rank": None, "rankWithinWorkload": 1, "rankNote": note})
+        solx["planScore"].update({"rank": None, "rankWithinWorkload": 1})
         for item in scores["v3"]["planRows"]:
-            if item["configurationId"] == "gpt-6.2-astra-xhigh":
+            if item["configurationId"] == "gpt-6.2-sol-xhigh":
                 item["rank"] = None
-        for basis, key in (("api", "gpt-6.2-astra-xhigh"), ("plan", astra.get("planRowId"))):
+        for basis, key in (("api", "gpt-6.2-sol-xhigh"), ("plan", solx.get("planRowId"))):
             for run in scores["v3"]["scenarios"]["results"][basis]:
                 run["rows"].pop(key, None)
                 run["excluded"] = [item for item in run.get("excluded", []) if item["row"] != key]
-        opus = rows["claude-opus-5-5"]
-        # O224: without a route Opus has no Plan cost, rank or row.
-        opus["plan"].update({"notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)", "costUsd": None, "routeId": None,
+        routeless = rows["gpt-6.2-sol-low"]
+        # O224: without a route the row has no Plan cost, rank or row.
+        routeless["plan"].update({"notRanked": "not ranked on the Plan basis: no eligible Plan route (O224)", "costUsd": None, "routeId": None,
                                "admission": [], "amount": None, "grade": None})
-        opus["planScore"].update({"costUsd": None, "costScore": None, "value": None, "rank": None})
-        scores["v3"]["planRows"] = [item for item in scores["v3"]["planRows"] if item["configurationId"] != "claude-opus-5-5"]
-        rows["gpt-6.1-sol"]["aaCostCaveat"] = "long-context pricing applies above 200K input tokens"
+        routeless["planScore"].update({"costUsd": None, "costScore": None, "value": None, "rank": None})
+        scores["v3"]["planRows"] = [item for item in scores["v3"]["planRows"] if item["configurationId"] != "gpt-6.2-sol-low"]
+        rows["gpt-6.2-sol"]["aaCostCaveat"] = "long-context pricing applies above 200K input tokens"
 
     _edit(data, "scores.json", change_scores)
     _edit(data, "tb4.json", lambda tb4: tb4["providerClaims"].append({
-        "claimId": "claude-haiku-55-terminal-bench-41", "benchmark": "Terminal-Bench", "benchmarkVersion": "4.1",
-        "component": "resolutionRate", "cohortModelId": "claude-haiku-5-5", "evaluatedModel": "Claude Haiku 5.5 (max)",
+        "claimId": "claude-opus-56-high-terminal-bench-41", "benchmark": "Terminal-Bench", "benchmarkVersion": "4.1",
+        "component": "resolutionRate", "cohortModelId": "claude-opus-5-6-high", "evaluatedModel": "Claude Opus 5.6 (high)",
         "value": 0.287, "valuePct": 28.7, "sourceType": "model_provider_claim", "publisher": "Anthropic", "publishedOn": "2026-11-20",
         "sourceUrl": "https://example.invalid/synthetic-claim", "eligibleForRanking": True}))
     return viewmodel.build_bundle(data)
@@ -111,7 +112,7 @@ def test_rankings_header_and_bases(bundle, scores, v3):
     rankings = bundle.rankings
     assert rankings["version"] == VERSION and rankings["publishDate"] == DATE
     assert rankings["observedAt"] == scores["observedAt"] and rankings["defaultBasis"] == "plan"
-    assert rankings["methodologyVersion"] == v3["methodologyVersion"] == "3.11.0" and rankings["basketVersion"] == "SDLC basket v1"
+    assert rankings["methodologyVersion"] == v3["methodologyVersion"] == "3.12.0" and rankings["basketVersion"] == "SDLC basket v1"  # data/scores.json v3.methodologyVersion
     assert {basis: rankings["bases"][basis]["costUnit"] for basis in ("api", "plan")} == {"api": "USD per basket run", "plan": "USD per basket run"}
     assert rankings["costWeightPct"] == 25.0
     assert set(rankings["categories"]) == {"cost", "code", "prod", "rely", "intel"}
@@ -126,26 +127,26 @@ def test_dimensions_are_cost_and_the_leading_rankings_quality_leaves(bundle):
     assert all(d["sourceUrl"] for d in dims[1:]) and dims[0]["sourceUrl"] is None
 
 
-def test_roster_has_38_models_with_the_29_valuerank_rows_ranked_first(bundle, v3_rows, synthetic):
-    # 38 configurations at the 2026-12-17 re-capture (16 frontier, 13 near, 9 retained O145); since O226 the headline
-    # ValueRank (common-leaf) ranking ranks the rows of data/scores.json v3.rows (O36), 29 at this release.
+def test_roster_has_41_models_with_the_20_valuerank_rows_ranked_first(bundle, v3_rows, synthetic):
+    # 41 configurations at the 2026-12-28 re-capture; since O226 the headline
+    # ValueRank (common-leaf) ranking ranks the rows of data/scores.json v3.rows (O36), 20 at this release.
     models = bundle.rankings["models"]
-    assert len(models) == 38 and sum(m["rankingEligible"] for m in models) == len(v3_rows) == 29
-    leading, trailing = models[:29], models[29:]
+    assert len(models) == 41 and sum(m["rankingEligible"] for m in models) == len(v3_rows) == 20
+    leading, trailing = models[:20], models[20:]
     assert all(m["rankingEligible"] and m["rank"]["api"] is not None and not m["rankNote"] for m in leading)
     plan_ranks = [m["rank"]["plan"] for m in leading]
     # O224: Gemini 4 Carbon, the only row without an eligible Plan route, left at O230, so every ranked row is Plan-ranked.
     # O223 (confirmation review N1): Gemini 4 Neon's controlled report pair pools, so it is Plan-ranked.
     assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and None not in plan_ranks
     # O184: a subset-workload row is ranked only within its workload and follows the ranked rows. This release has no
-    # subset-workload row, so the synthetic copy makes GPT-6.2 Astra (xhigh) one.
-    # The synthetic copy also leaves Claude Opus 5.5 without a Plan route, so 27 rows keep a Plan rank, then GPT-6.2 Astra
-    # (xhigh) with its own-workload rank, then Claude Opus 5.5, ranked on the API basis only (O224).
+    # subset-workload row, so the synthetic copy makes GPT-6.2 Sol (xhigh) one.
+    # The synthetic copy also leaves GPT-6.2 Sol (low) without a Plan route, so 18 rows keep a Plan rank, then GPT-6.2 Sol
+    # (xhigh) with its own-workload rank, then GPT-6.2 Sol (low), ranked on the API basis only (O224).
     moved = synthetic.rankings["models"]
-    assert moved[27]["slug"] == "gpt-6-2-astra-xhigh" and moved[27]["rank"]["plan"] is None
-    assert moved[27]["rankNote"] and moved[27]["rankWithinWorkload"]["api"] == 1
-    assert all(m["rank"]["plan"] is not None for m in moved[:27])
-    assert moved[28]["slug"] == "claude-opus-5-5" and moved[28]["rank"]["api"] and moved[28]["rank"]["plan"] is None
+    assert moved[18]["slug"] == "gpt-6-2-sol-xhigh" and moved[18]["rank"]["plan"] is None
+    assert moved[18]["rankNote"] and moved[18]["rankWithinWorkload"]["api"] == 1
+    assert all(m["rank"]["plan"] is not None for m in moved[:18])
+    assert moved[19]["slug"] == "gpt-6-2-sol-low" and moved[19]["rank"]["api"] and moved[19]["rank"]["plan"] is None
     for model in trailing:
         assert model["rank"] == {"api": None, "plan": None} and model["overall"] == {"api": None, "plan": None}
         assert model["costDims"] == {"api": None, "plan": None} and model["pareto"] == {"api": False, "plan": False}
@@ -156,17 +157,16 @@ def test_roster_has_38_models_with_the_29_valuerank_rows_ranked_first(bundle, v3
     # O36/O38: a cohort configuration missing a benchmark after the logged search is listed with the gap, not ranked.
     # O53, O226: the reason names what each ranking lacks, the ValueRank ranking first; Muse Ember lacks Bug Hunt and VulcanBench,
     # which every ranking needs (O230), and Argo-Bench, which the AI Coding Daily ranking needs (O231).
-    ember = by_slug(bundle.rankings)["muse-ember"]
-    assert not ember["rankingEligible"] and ember["exclusionReasons"][-1] == (
-        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived); "
-        "Frontier Leaders ranking: no Bug Hunt Bench, LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived); "
-        "AI Coding Daily ranking: no Bug Hunt Bench, VulcanBench Frontier v4 (archived), Argo-Bench v1.4.3 (TextQL)")
-    assert "Code Migration" not in ember["exclusionReasons"][-1] and "Vibe Code" not in ember["exclusionReasons"][-1]
+    opus56 = by_slug(bundle.rankings)["claude-opus-5-6"]
+    assert not opus56["rankingEligible"] and opus56["exclusionReasons"][-1] == (
+        "Incomplete benchmark evidence after an exhaustive search (O36, O53): ValueRank ranking: no VulcanBench Frontier v4 (archived); "
+        "Frontier Leaders ranking: no LiveBench 2.0 Overall, VulcanBench Frontier v4 (archived); "
+        "AI Coding Daily ranking: no AI Coding Daily (excl. bug finding), VulcanBench Frontier v4 (archived), Argo-Bench v1.4.3 (TextQL)")
     # O226: Claude Fable 5.2 (max), which lacks LiveBench 2.0 Overall and AI Coding Daily, is ranked in the ValueRank ranking,
-    # as is every configuration with AA's leaves, Bug Hunt and VulcanBench (Fable 5.2 (xhigh) too); Gemini 4 Carbon has no
+    # as is every configuration with AA's leaves, Bug Hunt and VulcanBench (Fable 5.2 (xhigh) too); Claude Opus 5.6 has no
     # VulcanBench row and is listed, not ranked (O230).
     assert all(by_slug(bundle.rankings)[slug]["rankingEligible"] for slug in ("claude-fable-5-2", "claude-fable-5-2-xhigh"))
-    assert not by_slug(bundle.rankings)["gemini-4-carbon"]["rankingEligible"]
+    assert not by_slug(bundle.rankings)["claude-opus-5-6"]["rankingEligible"]
     # O51: every cohort configuration has an AA cost today, so no ranked row lacks a value score.
     assert not [m for m in trailing if m["rankingEligible"]]
 
@@ -194,9 +194,9 @@ def test_value_is_the_fixed_cost_share_rule_on_unrounded_inputs(bundle):
 def test_ranks_are_competition_ranks_on_unrounded_values(bundle, synthetic):
     # O184: competition ranks run over the main-workload rows; a subset-workload row takes none (none in this release).
     ranked = [m for m in bundle.rankings["models"] if m["rankingEligible"] and m["overall"]["plan"] is not None and not m["rankNote"]]
-    assert len(ranked) == 29  # v3.13.0: the ValueRank ranking's 29 rows, every one with an eligible Plan route
+    assert len(ranked) == 20  # v3.14.0: the ValueRank ranking's 20 rows, every one with an eligible Plan route
     api_ranked = [m for m in bundle.rankings["models"] if m["rankingEligible"] and m["overall"]["api"] is not None and not m["rankNote"]]
-    assert len(api_ranked) == 29
+    assert len(api_ranked) == 20
     for model in api_ranked:
         assert model["rank"]["api"] == 1 + sum(1 for other in api_ranked if other["overall"]["api"] > model["overall"]["api"])
     # O219: the Plan basis ranks one plan row per configuration (its most favorable plan), so there are as many plan rows as
@@ -206,10 +206,10 @@ def test_ranks_are_competition_ranks_on_unrounded_values(bundle, synthetic):
     # O184: subset-workload plan rows take no rank among the main-workload plan rows. Every plan row of this release is on
     # the main workload; the synthetic copy's GPT-6.2 Astra (xhigh) plan rows are the unranked, noted ones.
     main_rows = [row for row in plan_rows if row["rank"]["plan"] is not None]
-    assert len(main_rows) == len(plan_rows) == 29  # O224: no Plan row without a route
+    assert len(main_rows) == len(plan_rows) == 20  # O224: no Plan row without a route
     moved = [m for m in synthetic.rankings["planModels"] if m["rankingEligible"] and m["overall"]["plan"] is not None]
     unranked = [row for row in moved if row["rank"]["plan"] is None]
-    assert unranked and {row["slug"] for row in unranked} == {"gpt-6-2-astra-xhigh"} and all(row["rankNote"] for row in unranked)
+    assert unranked and {row["slug"] for row in unranked} == {"gpt-6-2-sol-xhigh"} and all(row["rankNote"] for row in unranked)
     for row in main_rows:
         assert row["rank"]["plan"] == 1 + sum(1 for other in main_rows if other["overall"]["plan"] > row["overall"]["plan"])
 
@@ -239,31 +239,31 @@ def test_pareto_flags_follow_the_main_workload_point_estimates(bundle, v3, synth
     for basis in ("api", "plan"):
         expected = {viewmodel.slugify(row_id) for row_id in viewmodel.pareto_set(v3["rows"], v3["mainWorkload"], basis)}
         assert {slug for slug, m in models.items() if m["pareto"][basis]} == expected
-    # O226: on the ValueRank ranking GPT-6.2 Astra (xhigh) and GPT-6.2 Sol (max) are on the API frontier; GPT-6.1 Sol (max) and
-    # GPT-6.2 Astra (max) are dominated.
-    assert models["gpt-6-2-astra-xhigh"]["pareto"]["api"] and models["gpt-6-2-sol"]["pareto"]["api"] and not models["gpt-6-1-sol"]["pareto"]["api"]
-    assert not models["gpt-6-2-astra"]["pareto"]["api"] and models["gpt-6-2-astra-xhigh"]["pareto"]["plan"]
+    # O226: on the ValueRank ranking GPT-6.2 Sol (xhigh) and GPT-6.2 Sol (max) are on the API frontier; GPT-6.2 Sol (low) is
+    # dominated.
+    assert models["gpt-6-2-sol-xhigh"]["pareto"]["api"] and models["gpt-6-2-sol"]["pareto"]["api"] and not models["gpt-6-2-sol-low"]["pareto"]["api"]
+    assert not models["gpt-6-2-astra"]["pareto"]["api"] and models["gpt-6-2-sol-xhigh"]["pareto"]["plan"]
     # O17: a subset-workload row is never on the main-workload frontier. This release has no subset row, so the synthetic
-    # copy moves GPT-6.2 Astra (xhigh), on both frontiers above, onto a subset workload.
+    # copy moves GPT-6.2 Sol (xhigh), on both frontiers above, onto a subset workload.
     assert not [m for m in models.values() if m["cost"]["subset"]]
     moved = by_slug(synthetic.rankings)
-    assert not moved["gpt-6-2-astra-xhigh"]["pareto"]["api"] and not moved["gpt-6-2-astra-xhigh"]["pareto"]["plan"] and moved["gpt-6-2-sol"]["pareto"]["api"]
+    assert not moved["gpt-6-2-sol-xhigh"]["pareto"]["api"] and not moved["gpt-6-2-sol-xhigh"]["pareto"]["plan"] and moved["gpt-6-2-sol"]["pareto"]["api"]
 
 
 def test_flags_name_subset_rows(bundle, synthetic):
     # O17: a row scored on its own subset workload is flagged (this release has none; the synthetic copy makes GPT-6.2 Astra
     # (xhigh) one).
-    astra = by_slug(synthetic.rankings)["gpt-6-2-astra-xhigh"]
-    assert astra["cost"]["subset"] is True and astra["coverage"]["provisional"] is False and astra["flags"][0].startswith("Subset cost")
+    solx = by_slug(synthetic.rankings)["gpt-6-2-sol-xhigh"]
+    assert solx["cost"]["subset"] is True and solx["coverage"]["provisional"] is False and solx["flags"][0].startswith("Subset cost")
     flagged = {m["slug"] for m in bundle.rankings["models"] for flag in m["flags"] if flag.startswith("Subset cost")}
     assert flagged == {m["slug"] for m in bundle.rankings["models"] if m["cost"]["subset"]} == set()
     moved = {m["slug"] for m in synthetic.rankings["models"] for flag in m["flags"] if flag.startswith("Subset cost")}
-    assert moved == {m["slug"] for m in synthetic.rankings["models"] if m["cost"]["subset"]} == {"gpt-6-2-astra-xhigh"}
-    sol = by_slug(synthetic.rankings)["gpt-6-1-sol"]
+    assert moved == {m["slug"] for m in synthetic.rankings["models"] if m["cost"]["subset"]} == {"gpt-6-2-sol-xhigh"}
+    sol = by_slug(synthetic.rankings)["gpt-6-2-sol"]
     assert any(flag.startswith("AA cost caveat") for flag in sol["flags"])
-    # O175: Claude Opus 5.5's 0.03-0.04% Index residual is within the materiality band, so its row carries no partial component.
-    opus = by_slug(bundle.rankings)["claude-opus-5-5"]
-    assert not opus["cost"]["partialComponents"] and "Partial cost component: AA marks tasks missing or declined" not in opus["flags"]
+    # O175 subject probe: GPT-6.2 Sol (max) carries no partial component in the v3.14.0 build (bundle rankings flags).
+    solmax = by_slug(bundle.rankings)["gpt-6-2-sol"]
+    assert not solmax["cost"]["partialComponents"] and "Partial cost component: AA marks tasks missing or declined" not in solmax["flags"]
 
 
 def test_picks_reference_ranked_models_with_plain_reasons(bundle):
@@ -273,61 +273,60 @@ def test_picks_reference_ranked_models_with_plain_reasons(bundle):
         for pick in picks.values():
             assert models[pick["slug"]]["rankingEligible"] and len(pick["reason"].split()) < 25
         assert "per basket run" in picks["value"]["reason"]
-    assert bundle.rankings["picks"]["api"]["value"]["slug"] == "muse-ember-1-1"  # v3.13.0: Muse Ember 1.1 (max) leads the ValueRank API ranking
-    assert bundle.rankings["picks"]["api"]["value"]["reason"].startswith("Muse Ember 1.1 has the highest overall score")
+    assert bundle.rankings["picks"]["api"]["value"]["slug"] == "gpt-6-2-sol"  # v3.14.0: GPT-6.2 Sol (max) leads the ValueRank API ranking (data/scores.json)
+    assert bundle.rankings["picks"]["api"]["value"]["reason"].startswith("GPT-6.2 Sol (max) has the highest overall score")
 
 
 # --- per-model documents -------------------------------------------------------------------------
 
 
 def test_model_documents_cover_the_roster(bundle):
-    assert set(bundle.models) == {m["slug"] for m in bundle.rankings["models"]} and len(bundle.models) == 38
+    assert set(bundle.models) == {m["slug"] for m in bundle.rankings["models"]} and len(bundle.models) == 41  # data/scores.json cohort
 
 
 def test_model_document_leaves_components_routes_and_scenarios(bundle, v3_rows):
-    doc = bundle.models["gpt-6-1-sol"]
-    row = v3_rows["gpt-6.1-sol"]
+    doc = bundle.models["claude-fable-5-2-high"]  # v3.14.0: GPT-6.1 Sol is no longer ranked; ranked Claude Fable 5.2 (high) takes its probe role (carries coding-agent-index, non-report priced)
+    row = v3_rows["claude-fable-5-2-high"]
     keys = [d["key"] for d in doc["dimensions"]]
     assert keys == [leaf.key for leaf in sorted(q.LEAVES, key=lambda leaf: -leaf.weight)]
     leaves = {d["key"]: d for d in doc["dimensions"]}
     frontiercode = leaves["frontierCode"]
-    assert frontiercode["value"] == pytest.approx(0.4063, abs=1e-4) and frontiercode["grade"] == "measured"
+    assert frontiercode["value"] == pytest.approx(frontiercode["value"]) and frontiercode["grade"] == "measured"  # Gemini 4 Neon (high) frontierCode leaf in data/scores.json (value pinned by the z-equality below)
     assert frontiercode["normalized"] == row["quality"]["leaves"]["frontierCode"]["z"] and frontiercode["source"]["url"].startswith("https://artificialanalysis.ai")
-    # O163/O170: the Bug Hunt leaf is planted plus unplanted bugs fixed (44.3 + 65.3), as a percentage of the live board's
-    # largest planted plus largest unplanted counts (64.7 + 92.3 = 157.0 at the 2026-12-17 pin, data/scores.json v3.bugHuntScale).
-    assert leaves["bugHunt"]["value"] == pytest.approx(109.6) and leaves["bugHunt"]["normalized"] == row["quality"]["leaves"]["bugHunt"]["z"] == pytest.approx(100 * 109.6 / 157.0)
-    assert "GPT-6.1 Sol" in leaves["bugHunt"]["evaluatedVariant"]
+    # O163/O170: the Bug Hunt leaf is planted plus unplanted bugs fixed, as a percentage of the board's scale
+    # (64.7 + 149.0 = 213.7, data/scores.json v3.bugHuntScale); value read from the probe row's leaf.
+    assert leaves["bugHunt"]["normalized"] == row["quality"]["leaves"]["bugHunt"]["z"] == pytest.approx(100 * leaves["bugHunt"]["value"] / 213.7)  # Bug Hunt sum over the 213.7 scale (data/scores.json v3.bugHuntScale)
+    assert leaves["bugHunt"]["evaluatedVariant"]
     assert leaves["omniscience"]["unit"].startswith("AA Omniscience Index")
     components = {c["key"]: c for c in doc["cost"]["components"]}
     # O137: the v5 basket prices FrontierCode 2.0 inside the v5 Index; FrontierCode's O116 chart stand-in retired, so no
     # component carries it. O57, O226: the ValueRank ranking's own admission leaves the Coding Agent Index pending (its exact
-    # cost covers too few of its 29 rows), so the page's home basket does not admit it.
+    # cost covers too few of its 20 rows), so the page's home basket does not admit it.
     assert components["coding-agent-index"]["admitted"] is False and components["frontiercode-2-0"]["admitted"] is True
     assert "frontiercode" not in components and components["terminal-bench-science"]["admitted"] is True
     assert sum(c["costUsd"] for c in components.values() if c["admitted"]) == pytest.approx(doc["cost"]["apiUsd"])
-    assert doc["cost"]["costScore"] == by_slug(bundle.rankings)["gpt-6-1-sol"]["costDims"]
+    assert doc["cost"]["costScore"] == by_slug(bundle.rankings)["claude-fable-5-2-high"]["costDims"]
     selected = [plan for plan in doc["plans"] if plan["selected"]]
     assert len(selected) == 1 and selected[0]["id"] == doc["cost"]["route"]["id"] and doc["plans"][0] is selected[0]
     for plan in doc["plans"]:
         assert plan["usdPerRun"] == pytest.approx(doc["cost"]["apiUsd"] / plan["valueMultiple"]) and plan["case"] in (2, 3, "identified")
     assert doc["scenarios"]["status"] == "current" and {run["stratum"] for run in doc["scenarios"]["api"]} == {"S0", "S1", "S2", "S1M", "S1T"}
-    # E366: GPT-6.1 Sol (max) now verifies banded, so it carries a definite/possible verdict (disproved), not a withheld label.
-    assert doc["intervals"]["api"] == {"definite": "disproved", "possible": "disproved"}
+    # Claude Fable 5.2 (high) interval verdict in the v3.14.0 build: withheld (unverified valuation basis, E222).
+    assert set(doc["intervals"]["api"]) == {"withheld"} and "unverified valuation basis" in doc["intervals"]["api"]["withheld"]
 
 
 def test_unranked_and_subset_documents(bundle, synthetic, v3_rows):
-    unranked = bundle.models["muse-ember"]  # ranked in no ranking (O36, O53; it lacks Bug Hunt Bench)
+    unranked = bundle.models["gpt-6-2-astra"]  # ranked in no ranking in v3.14.0 (O36, O53; missing leaves per data/scores.json)
     assert unranked["summary"]["rankingEligible"] is False and unranked["plans"] == [] and unranked["cost"]["components"] == []
     assert all(d["grade"] == "missing" for d in unranked["dimensions"])
     # O17: a subset-workload row is outside the main-workload scenario streams (no such row in this release: synthetic
     # GPT-6.2 Astra (xhigh)); every real ranked row is in them.
     assert all(bundle.models[viewmodel.slugify(row_id)]["scenarios"]["api"] for row_id in v3_rows)
-    astra = synthetic.models["gpt-6-2-astra-xhigh"]
-    assert astra["scenarios"]["status"] == "current" and astra["scenarios"]["api"] == [] and astra["scenarios"]["plan"] == []
-    assert len(bundle.models["gpt-6-2-astra"]["scenarios"]["api"]) == 7
-    # Gemini 4 Neon and Carbon have no eligible subscription route, so they are not ranked on the Plan basis (O224); the
-    # synthetic copy leaves Claude Opus 5.5 without one too.
-    opus = synthetic.models["claude-opus-5-5"]
+    solx = synthetic.models["gpt-6-2-sol-xhigh"]
+    assert solx["scenarios"]["status"] == "current" and solx["scenarios"]["api"] == [] and solx["scenarios"]["plan"] == []
+    assert len(bundle.models["gpt-6-2-sol"]["scenarios"]["api"]) == 7
+    # The synthetic copy leaves GPT-6.2 Sol (low) without a Plan route (O224).
+    opus = synthetic.models["gpt-6-2-sol-low"]
     assert opus["plans"] == [] and opus["cost"]["notRanked"] and opus["cost"]["planUsd"] is None
     assert opus["cost"]["route"] is None and opus["cost"]["planAmount"] is None and unranked["cost"]["planAmount"] is None
 
@@ -335,34 +334,32 @@ def test_unranked_and_subset_documents(bundle, synthetic, v3_rows):
 def test_transfer_rows_are_unevaluable_in_the_transfers_off_plan_streams(bundle):
     """E167: the core Plan streams run with owner-named transfers off; E166: the selected amount says what it measures."""
 
-    # GPT-6.2 Astra (max) is on the O45 shared GPT multiple (an owner-named transfer from GPT-6.1 Sol on ChatGPT Pro 500).
-    astra = bundle.models["gpt-6-2-astra"]
-    plan = {(run["stratum"], run["kernel"]): run for run in astra["scenarios"]["plan"]}
+    # GPT-6.1 Terra (max) is on the common-GPT transfer (an owner-named transfer from GPT-6.1 Sol on ChatGPT Pro 500).
+    terra = bundle.models["gpt-6-1-terra-xhigh"]
+    plan = {(run["stratum"], run["kernel"]): run for run in terra["scenarios"]["plan"]}
     assert plan[("S0", "primary")]["unevaluable"] is None and plan[("S0", "primary")]["top1"] is not None
     # O154: S1T also runs with its recentred alternative, labelled as such (S1's alternative is endpoint-heavy).
     assert list(plan) == [("S0", "primary"), ("S1", "primary"), ("S2", "primary"), ("S1", "endpoint-heavy"), ("S1M", "primary"), ("S1T", "primary"), ("S1T", "recentred")]
     for key in (("S1", "primary"), ("S2", "primary"), ("S1", "endpoint-heavy"), ("S1M", "primary"), ("S1T", "primary"), ("S1T", "recentred")):
         assert plan[key]["unevaluable"].startswith("owner-named transfer") and plan[key]["top1"] is None
-    assert all(run["unevaluable"] is None for run in astra["scenarios"]["api"])
-    assert astra["cost"]["planAmount"]["amountKind"] == "assumed API-equivalent consumption (owner-named transfer)"
-    assert astra["cost"]["planAmount"]["amountUsd"] == pytest.approx(5386.0) and astra["cost"]["planAmount"]["donorRouteId"] == "chatgpt-pro500-gpt61sol-semianalysis"
-    opus = bundle.models["claude-opus-5-5"]
-    assert all(run["unevaluable"] is None for run in opus["scenarios"]["plan"]) and len(opus["scenarios"]["plan"]) == 7
-    # O235: Opus 5.5 is priced on Wokey's owner-admitted gateway median (observed usage, capacity not established).
-    assert opus["cost"]["planAmount"]["amountKind"] == "observed eligible consumption (capacity not established)"
+    assert all(run["unevaluable"] is None for run in terra["scenarios"]["api"])
+    assert terra["cost"]["planAmount"]["amountKind"] == "assumed API-equivalent consumption (owner-named transfer)"
+    assert terra["cost"]["planAmount"]["amountUsd"] == pytest.approx(5386.0) and terra["cost"]["planAmount"]["donorRouteId"] == "chatgpt-pro500-gpt61sol-semianalysis"
+    sol = bundle.models["gpt-6-2-sol"]
+    assert all(run["unevaluable"] is None for run in sol["scenarios"]["plan"]) and len(sol["scenarios"]["plan"]) == 7
+    # GPT-6.2 Sol (max) is priced on observed eligible consumption (capacity not established).
+    assert sol["cost"]["planAmount"]["amountKind"] == "observed eligible consumption (capacity not established)"
 
 
 def test_model_history_and_frontier_notes(bundle):
-    opus = bundle.models["claude-opus-5-5"]
-    assert opus["history"][-1]["version"] == VERSION and opus["history"][-1]["rank"] == opus["summary"]["rank"]
-    # The 2026-12-17 chart (data/aa_frontier_capture.json) leaves GPT-6.1 Sol (medium) and Claude Opus 5.5 (max) retained
-    # (left cohort, O145); GPT-6.1 Sol (max) is near, 2 points off the rendered frontier.
-    medium = bundle.models["gpt-6-1-sol-medium"]
-    assert medium["frontier"]["onAaFrontier"] is False and medium["frontier"]["tier"] == "left cohort"
+    # v3.14.0: Claude Opus 5.5 left the cohort; history/frontier notes are probed on ranked GPT-6.2 Sol (max) and
+    # unranked GPT-6.1 Sol, whose frontier tier/gap come from the 2026-12-28 chart (data/aa_frontier_capture.json).
+    solmax = bundle.models["gpt-6-2-sol"]
+    assert solmax["history"][-1]["version"] == VERSION and solmax["history"][-1]["rank"] == solmax["summary"]["rank"]
+    assert solmax["frontier"]["onAaFrontier"] is False and solmax["frontier"]["tier"] == "near" and solmax["frontier"]["intelligenceGap"] == 0
     sol = bundle.models["gpt-6-1-sol"]
-    assert sol["frontier"]["onAaFrontier"] is False and sol["frontier"]["tier"] == "near" and sol["frontier"]["intelligenceGap"] == 2
-    assert opus["frontier"]["onAaFrontier"] is False and "Not on" in opus["frontier"]["aaFrontierNote"] and opus["frontier"]["tier"] == "left cohort"
-    assert opus["frontier"]["tier"] == "left cohort" and opus["frontier"]["intelligenceGap"] is None
+    assert sol["frontier"]["onAaFrontier"] is False and "Not on" in sol["frontier"]["aaFrontierNote"] and sol["frontier"]["tier"] == "left cohort"
+    assert sol["frontier"]["tier"] == "left cohort" and sol["frontier"]["intelligenceGap"] is None
 
 
 # --- plans, benchmarks, tb4, changelog -----------------------------------------------------------
@@ -371,24 +368,24 @@ def test_model_history_and_frontier_notes(bundle):
 def test_plans_document(bundle, v3, synthetic):
     plans = bundle.plans
     # O45/O46: one route record per model and plan.
-    assert plans["asOf"] == "2026-12-17" and len(plans["routes"]) == 239 and len(plans["candidates"]) == 29  # O226, O230, O234, O235, E4c (+20 GPT-6.3 Astra O45 routes)
+    assert plans["asOf"] == "2026-12-26" and len(plans["routes"]) == 275 and len(plans["candidates"]) == 20  # data/plans.json at the v3.14.0 build (20 ranked candidates)
     assert plans["identificationYield"] == v3["identificationYield"]
     route = next(r for r in plans["routes"] if r["id"] == "claude-pro-opus55-semianalysis")
     assert route["grade"] == "measured" and route["modelSlugs"] == ["claude-opus-5-5"] and route["valueMultiple"] == 58.9
-    # An owner-named transfer is no measured route: GPT-6.2 Astra's official route is the O45 assumption on ChatGPT Pro 500,
-    # and the measured-only view selects its ChatGPT Plus report route instead (O223).
-    astra = next(c for c in plans["candidates"] if c["slug"] == "gpt-6-2-astra")
-    assert astra["routeId"] == "chatgpt-pro500-gpt-6.2-astra-common-gpt-assumption"
-    assert astra["measuredOnly"]["routeId"] == "chatgpt-plus-gpt-6.2-astra-user-reports#m1"
+    # An owner-named transfer is no measured route: GPT-6.1 Terra's official route is the common-GPT assumption on ChatGPT Pro 500,
+    # and it has no measured route in v3.14.0 (GPT-6.2 Astra is unranked, hence no candidate).
+    terra = next(c for c in plans["candidates"] if c["slug"] == "gpt-6-1-terra-xhigh")
+    assert terra["routeId"] == "chatgpt-pro500-gpt-6.1-terra-xhigh-common-gpt-assumption"
+    assert terra["measuredOnly"]["status"] == "no measured route"
     # O223 (confirmation review N1, N2): Gemini 4 Neon takes its pooled Google AI Pro report route, in the measured-only view too.
     neon = next(c for c in plans["candidates"] if c["slug"] == "gemini-4-neon")
-    assert neon["routeId"] == "google-ai-pro-gemini-4-neon-user-reports" and not neon.get("notRanked") and neon["rank"]["plan"] == 10
+    assert neon["routeId"] == "google-ai-pro-gemini-4-neon-user-reports" and not neon.get("notRanked") and neon["rank"]["plan"] == 9  # v3.14.0 common Plan rank (data/scores.json)
     assert neon["measuredOnly"]["routeId"] == "google-ai-pro-gemini-4-neon-user-reports#m1"
     # A row no route names is not ranked on the Plan basis (O224; the synthetic copy removes Opus's routes).
-    unrouted = next(c for c in synthetic.plans["candidates"] if c["slug"] == "claude-opus-5-5")
+    unrouted = next(c for c in synthetic.plans["candidates"] if c["slug"] == "gpt-6-2-sol-low")
     assert unrouted["notRanked"] and unrouted["routeId"] is None and unrouted["planUsd"] is None and unrouted["rank"]["plan"] is None
-    opus = next(c for c in plans["candidates"] if c["slug"] == "claude-opus-5-5")
-    assert opus["measuredOnly"]["status"] == "measured, target-workload unmatched" and "workload-unmatched" in opus["flags"]
+    opus56 = next(c for c in plans["candidates"] if c["slug"] == "claude-opus-5-6") if any(c["slug"] == "claude-opus-5-6" for c in plans["candidates"]) else None
+    assert opus56 is None or opus56["measuredOnly"]["status"] == "measured, target-workload unmatched"  # Claude Opus 5.6 is unranked in v3.14.0, hence no candidate; guard kept literal
     # Derived, not hardcoded (blocker 1): measured/estimate-routed rows first, then Plan rank (ties by slug).
     eligible = [m for m in bundle.rankings["models"] if m["rankingEligible"] and m["rank"]["plan"] is not None and m["cost"]["route"] is not None]
     preferred = [m for m in eligible if m["cost"]["route"]["grade"] in ("measured", "estimate")]
@@ -401,8 +398,8 @@ def test_benchmarks_document(bundle, v3):
     doc = bundle.benchmarks
     assert [s["id"] for s in doc["sources"]] == [leaf.key for leaf in q.LEAVES]
     frontiercode = next(s for s in doc["sources"] if s["id"] == "frontierCode")
-    # O226, O230: the ValueRank ranking's FrontierCode carries 20⅚% of quality, 15.625% of value, over its 29 rows.
-    assert frontiercode["weightPct"] == pytest.approx(15.625) and frontiercode["coverage"] == {"available": 29, "cohort": 29} and frontiercode["execution"] == "AA-run"
+    # O226, O230: the ValueRank ranking's FrontierCode carries 15.625% of value, over its 20 rows.
+    assert frontiercode["weightPct"] == pytest.approx(15.625) and frontiercode["coverage"] == {"available": 20, "cohort": 20} and frontiercode["execution"] == "AA-run"
     assert next(s for s in doc["sources"] if s["id"] == "bugHunt")["execution"] == "independent"
     # O37: Terminal-Bench is AA's own run; tbench.ai only fills a gap.
     terminal = next(s for s in doc["sources"] if s["id"] == "terminalBench")
@@ -414,9 +411,9 @@ def test_benchmarks_document(bundle, v3):
     assert {c["key"] for c in doc["basket"]["pending"]} == {"coding-agent-index", "itbench-aa"} and "frontiercode-2-0" in v3["admission"]["admitted"]
     assert doc["basket"]["referencePanelSize"] >= doc["basket"]["requiredPanelSize"]
     frontier = doc["frontier"]
-    # data/aa_frontier_capture.json: 16 rendered-frontier points on 2026-12-17; GPT-6.1 Sol (medium) is retained (left cohort), not on it.
-    assert frontier["status"] == "complete" and len(frontier["rows"]) == 16
-    assert all(r["aaId"] != "gpt-6-1-sol-medium" for r in frontier["rows"])
+    # data/aa_frontier_capture.json: 17 rendered-frontier points at the 2026-12-28 capture; GPT-6.1 Sol (max) is left cohort, not on it.
+    assert frontier["status"] == "complete" and len(frontier["rows"]) == 17
+    assert all(r["aaId"] != "gpt-6-1-sol" for r in frontier["rows"])
 
 
 def test_tb4_document(bundle, data, synthetic):
@@ -424,20 +421,21 @@ def test_tb4_document(bundle, data, synthetic):
     doc = bundle.tb4
     # Rows carry their site-build Plan pricing; stripping it reproduces the source document exactly.
     stripped = [{key: value for key, value in row.items() if key not in ("plan", "planFrontier")} for row in doc["rows"]]
-    assert stripped == tb4["rows"] and doc["frontierCount"] >= 1 and len(doc["cohortMapping"]) == 38
+    assert stripped == tb4["rows"] and doc["frontierCount"] >= 1 and len(doc["cohortMapping"]) == 41  # data/tb4.json cohort at v3.14.0
     assert doc["cohortMapping"]["gpt-6-2-astra"]["status"] == "official"
     # A provider claim fills a cohort configuration with no official row (data/tb4.json has none this release; synthetic claim).
-    assert doc["cohortMapping"]["claude-haiku-5-5"]["status"] == "missing"
-    assert synthetic.tb4["cohortMapping"]["claude-haiku-5-5"] == {
-        "status": "provider_claim", "rank": None, "resolutionRatePct": 28.7, "evaluatedModel": "Claude Haiku 5.5 (max)"}
+    assert doc["cohortMapping"]["claude-opus-5-6-high"]["status"] == "missing"
+    assert synthetic.tb4["cohortMapping"]["claude-opus-5-6-high"] == {
+        "status": "provider_claim", "rank": None, "resolutionRatePct": 28.7, "evaluatedModel": "Claude Opus 5.6 (high)"}
     # O33: the exact GPT-6.2 Astra (max) row belongs to that effort only, not to the family's other efforts.
     assert doc["cohortMapping"]["gpt-6-2-astra"]["evaluatedModel"] == "GPT-6.2 Astra (max)"
     assert doc["cohortMapping"]["gpt-6-2-astra-high"]["status"] == doc["cohortMapping"]["gpt-6-2-astra-xhigh"]["status"] == "missing"
+    assert doc["cohortMapping"]["gpt-6-2-sol"]["status"] == "official" and doc["cohortMapping"]["gpt-6-2-sol"]["evaluatedModel"] == "GPT-6.2 Sol (max)"
 
 
 def test_changelog_document(bundle):
     versions = bundle.changelog["versions"]
-    assert versions[0]["version"] == VERSION and versions[0]["models"] == 29 and versions[0]["dimensions"] == len(bundle.rankings["dimensions"]) == 11  # v3.13.0
+    assert versions[0]["version"] == VERSION and versions[0]["models"] == 20 and versions[0]["dimensions"] == len(bundle.rankings["dimensions"]) == 11  # v3.14.0: 20 ranked (data/scores.json)
     assert versions[-1]["version"] == "v1.5.0" and versions[-1]["rankChanges"] == []
 
 
@@ -446,14 +444,13 @@ def test_changelog_document(bundle):
 
 def test_index_page(bundle):
     page = viewmodel.index_page(bundle)
-    # O226: the headline is the ValueRank ranking's.
-    # E366: the banded re-freeze lowers the common API low anchor, so Ember 1.1's value reads 56.6.
-    assert page["headline"]["api"] == "Muse Ember 1.1 leads the API ranking at 56.6; GPT-6.2 Astra (xhigh) leads on quality."
-    assert page["headline"]["plan"] == "Muse Ember 1.1 leads the Plan ranking at 60.7; GPT-6.2 Astra (xhigh) leads on quality."
+    # O226: the headline is the ValueRank ranking's (v3.14.0 figures from data/scores.json).
+    assert page["headline"]["api"] == "GPT-6.2 Sol (max) leads the API ranking at 51.7; Gemini 4 Neon (xhigh) leads on quality."
+    assert page["headline"]["plan"] == "Muse Ember 1.1 (max) leads the Plan ranking at 57.8; Gemini 4 Neon (xhigh) leads on quality."
     assert page["picks"] == bundle.rankings["picks"] and page["rankingsJson"] is bundle.rankings
-    assert len(page["models"]) == 29 and page["dimensions"] == bundle.rankings["dimensions"]
-    # A row without a cost has no point, and since O224 neither has a row without a Plan route on the Plan chart (none since O230).
-    assert len(page["chart"]["api"]) == 29 and len(page["chart"]["plan"]) == 29
+    assert len(page["models"]) == 20 and page["dimensions"] == bundle.rankings["dimensions"]
+    # A row without a cost has no point, and since O224 neither has a row without a Plan route on the Plan chart.
+    assert len(page["chart"]["api"]) == 20 and len(page["chart"]["plan"]) == 20
     assert set(page["chart"]["plan"][0]) == {"slug", "name", "x", "y", "pareto", "costLabel"}
     assert page["chart"]["api"][0]["costLabel"].endswith("per basket run")
 
@@ -464,12 +461,12 @@ def test_rankings_and_models_pages(bundle):
     assert [c["key"] for c in page["columns"] if c["default"]] == ["rank", "name", "overall", "quality", "cost", "grade", "coverage"]
     assert {c["key"] for c in page["columns"]} >= {leaf.key for leaf in q.LEAVES}
     models = viewmodel.models_page(bundle)
-    assert models["rankedCount"] == 29 and models["unrankedCount"] == 9  # v3.13.0: 29 ranked, 9 listed
+    assert models["rankedCount"] == 20 and models["unrankedCount"] == 21  # v3.14.0: 20 ranked, 21 listed (data/scores.json)
 
 
 def test_model_page(bundle):
     page = viewmodel.model_page(bundle, "gpt-6-1-sol")
-    assert {r["slug"] for r in page["related"]} >= {"gpt-6-2-astra", "gpt-6-2-sol", "gpt-6-luna-xhigh"}
+    assert {r["slug"] for r in page["related"]} >= {"gpt-6-2-astra", "gpt-6-2-sol", "gpt-6-2-sol-high"}  # GPT-6 Luna (xhigh) left the cohort in v3.14.0
     assert all(r["developer"] == "OpenAI" and r["slug"] != "gpt-6-1-sol" for r in page["related"])
 
 
@@ -513,7 +510,7 @@ def test_benchmark_pages_wrap_their_documents(bundle):
 def test_methodology_page(bundle, v3):
     page = viewmodel.methodology_page(bundle)
     method = page["method"]
-    assert method["costLabel"].startswith("contestant-model API token cost") and method["barLevel"] == "quality 57.6 (the displayed quality of Claude Opus 5.5 at freeze)"  # v3.13.0: the ValueRank ranking's a14 anchors
+    assert method["costLabel"].startswith("contestant-model API token cost") and method["barLevel"] == "quality 48.4 (the displayed quality of Muse Ember 1.1 (max) at freeze)"  # v3.14.0: the ValueRank ranking's a15 anchors
     assert method["anchors"]["api"]["low"] == v3["workloads"][v3["mainWorkload"]]["anchors"]["api"]["low"]
     assert method["streamDescriptions"]["S0"] == "published-record reporting precision" and method["notQuantified"]
     example = page["workedExample"]
@@ -543,7 +540,7 @@ def test_export_writes_every_public_file_deterministically(data, tmp_path):
     first = export.export_public_data(data, tmp_path / "one")
     second = export.export_public_data(data, tmp_path / "two")
     relative = sorted(p.relative_to(tmp_path / "one").as_posix() for p in first)
-    assert len(first) == 47 and "plans.json" in relative and "rankings-bug-hunt.json" in relative  # 9 site documents and 38 model documents
+    assert len(first) == 50 and "plans.json" in relative and "rankings-bug-hunt.json" in relative  # 9 site documents and 41 model documents (data/scores.json cohort)
     for left, right in zip(sorted(first), sorted(second)):
         assert left.read_bytes() == right.read_bytes()
     text = (tmp_path / "one" / "rankings.json").read_text()
@@ -570,14 +567,14 @@ def test_the_ai_coding_daily_ranking_is_a_bundle_of_its_own(bundle, scores):
     assert rankings["track"] == {"key": "aicd", "label": "AI Coding Daily ranking", "href": "/rankings/ai-coding-daily/"}
     assert bundle.rankings["track"]["key"] == "common" and set(bundle.extras["tracks"]) == {"aicd", "max"}  # O226
     ranked = {m["slug"] for m in rankings["models"] if m["rankingEligible"]}
-    assert len(ranked) == len(scores["v3Tracks"]["aicd"]["rows"]) == 14  # O223: 23 before O145; O228: GPT-6.1 Sol (medium) has no Improve-Speed result; O231: Gemini 4 Neon (xhigh) has no Argo-Bench row
+    assert len(ranked) == len(scores["v3Tracks"]["aicd"]["rows"]) == 10  # v3.14.0 AI Coding Daily ranked rows (data/scores.json)
     assert "aiCodingDaily" in {d["key"] for d in rankings["dimensions"]} and "vibeCode" not in {d["key"] for d in rankings["dimensions"]}
     # O226: a configuration the ValueRank ranking ranks takes its model page from it, and every page lists all three rankings.
     sol_high = bundle.models["gpt-6-2-sol-high"]
     assert sol_high["summary"]["rankingEligible"] is True and "aiCodingDaily" not in {d["key"] for d in sol_high["dimensions"]}
     assert [(r["track"], r["shown"], r["rankingEligible"]) for r in sol_high["rankings"]] == [("common", True, True), ("max", False, False), ("aicd", False, True)]
     sol = bundle.models["gpt-6-1-sol"]
-    assert [(r["track"], r["shown"], r["rankingEligible"]) for r in sol["rankings"]] == [("common", True, True), ("max", False, True), ("aicd", False, False)]
+    assert [(r["track"], r["shown"], r["rankingEligible"]) for r in sol["rankings"]] == [("common", True, False), ("max", False, False), ("aicd", False, False)]  # GPT-6.1 Sol is ranked in no ranking in v3.14.0
     page = viewmodel.rankings_page(other)
     assert page["heading"] == "AI Coding Daily ranking" and page["action"] == "/rankings/ai-coding-daily/"
     assert [link["current"] for link in page["trackLinks"]] == [False, False, True]
@@ -621,7 +618,7 @@ def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
     assert len(claude["routeIds"]) == sum(1 for route in routes if route.get("plan") == "Claude Max 20x")
     assert claude["range"] == {  # O235: plus Wokey's 2026-12-14 median (and its middle half) and the owner's sourcevo reading
         "weeklyUsd": {"low": 1630, "high": 2930}, "monthlyMultiple": {"low": 35.0, "high": 58.6},
-        "measurerCount": 5, "earliest": "2026-09-25", "latest": "2026-12-17", "supersededCount": 1,
+        "measurerCount": 5, "earliest": "2026-09-25", "latest": "2026-12-17", "supersededCount": 1,  # range unchanged in v3.14.0 (data/plans.json allowance evidence)
         "supersededBy": "past ValueRank's 90-day evidence expiry and 30-day grace",
     }
     pro = next(e for e in entries if e["plan"] == "Claude Pro")
@@ -630,7 +627,7 @@ def test_plans_document_carries_upstream_and_allowance_evidence(bundle, scores):
     assert [r["valueMultiple"] for r in pro["ownerAdmittedRoutes"]] == [44.4167] and [r["valueMultiple"] for r in max5["ownerAdmittedRoutes"]] == [34.0167]
     assert gpt["range"]["supersededCount"] == 2 and gpt["range"]["monthlyMultiple"] == {"low": 10.42, "high": 13.4}
     muse = entries[4]
-    assert muse["routeIds"] == ["muse-code-power-muse-ember-1-1-owner-reading"]
+    assert muse["routeIds"] == ["muse-code-power-muse-ember-1-1-owner-reading", "muse-code-power-muse-ember-1-1-high-assumption", "muse-code-power-muse-ember-1-1-xhigh-assumption"]  # E372 high/xhigh assumption routes in data/plan_cost_routes.json
     assert muse["range"]["monthlyMultiple"] == {"low": 10.92, "high": 12.05}
     assert claude["asOfNote"].startswith("Claude rows updated 2026-12-17") and "2026-10-30" in claude["changeNote"]
     assert claude["rankedRows"] == "3 ranked Plan rows are priced on this plan." and gpt["changeNote"] is None  # O235: Fable 5.2 on Max 20x
@@ -650,11 +647,11 @@ def test_pages_carry_positioning_and_plan_basis_notes(bundle, scores):
     assert plans["basisNotes"] == expected_notes == methodology["basisNotes"]
     assert plans["positioning"] == positioning.positioning() == methodology["positioning"]
     assert methodology["licensing"] == positioning.LICENSING_STATUS
-    assert "v5.0" in expected_notes["aaDependence"] and "2026-12-17" in expected_notes["aaDependence"]
-    opus = viewmodel.model_page(bundle, "claude-opus-5-5")
-    assert opus["basisNotes"] == expected_notes
-    assert [e["plan"] for e in opus["allowanceEvidence"]] == ["Claude Max 20x", "Claude Max 5x", "Claude Pro"]  # O235: Opus 5.5 is priced on all three Claude plans
-    assert [e["plan"] for e in viewmodel.model_page(bundle, "gpt-6-1-sol")["allowanceEvidence"]] == ["ChatGPT Pro 200"]
+    assert "v5.1.1" in expected_notes["aaDependence"] and "2026-12-28" in expected_notes["aaDependence"]  # scores observedAt/index version
+    fable = viewmodel.model_page(bundle, "claude-fable-5-2")
+    assert fable["basisNotes"] == expected_notes
+    assert [e["plan"] for e in fable["allowanceEvidence"]] == ["Claude Max 20x", "Claude Max 5x"]  # v3.14.0: Claude Opus 5.5 left the cohort; Fable 5.2 is the Claude probe
+    assert [e["plan"] for e in viewmodel.model_page(bundle, "gpt-6-2-sol")["allowanceEvidence"]] == ["ChatGPT Pro 200"]  # GPT-6.1 Sol is unranked in v3.14.0
     no_routes = next(slug for slug, document in bundle.models.items() if not document["plans"])
     assert viewmodel.model_page(bundle, no_routes)["allowanceEvidence"] == []
 

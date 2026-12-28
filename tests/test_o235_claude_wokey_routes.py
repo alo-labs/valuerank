@@ -210,9 +210,10 @@ def test_o218_ultra_report_route_is_excluded_not_a_candidate(by_id, routes_doc, 
 def test_every_anthropic_transfer_stores_its_donors_multiple(by_id):
     wokey_donors = set(WOKEY)
     transfers = [route for route in by_id.values() if route.get("provider") == "Anthropic" and route.get("donorRouteId")]
-    assert len(transfers) == 48 + 9 + 2  # 48 repointed + 9 O88 efforts left on SemiAnalysis + 2 new Fable 5.1 transfers
+    # v3.14.0 registry: 77 Wokey repointed transfers (incl. the 2 Fable 5.1) + 9 O88 efforts on SemiAnalysis.
+    assert len(transfers) == 77 + 9
     repointed = [route for route in transfers if route["donorRouteId"] in wokey_donors]
-    assert len(repointed) == 48 + 2
+    assert len(repointed) == 77
     for route in transfers:
         donor = by_id[route["donorRouteId"]]
         assert route["valueMultiple"] == donor["valueMultiple"] and route["apiEquivalentUsd"] == donor["apiEquivalentUsd"], route["id"]

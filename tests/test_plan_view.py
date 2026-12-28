@@ -29,15 +29,16 @@ def test_public_rankings_open_on_the_plan_basis(repo_copy, tmp_path):
 
 def test_public_models_carry_basket_run_plan_costs(repo_copy, tmp_path):
     models = {model["name"]: model for model in public_rankings(repo_copy, tmp_path)["models"]}
-    sol = models["GPT-6.1 Sol (max)"]["cost"]
-    opus = models["Claude Opus 5.5"]["cost"]  # O223/O145: Opus 5.5's other efforts left, so the family name is bare
+    # v3.14.0: GPT-6.1 Sol (max) is unranked; GPT-6.2 Sol (max) keeps its own pooled report route (O223),
+    # and Muse Ember 1.1 (max) carries the O234 owner-reading route at a lower Plan cost.
+    sol = models["GPT-6.2 Sol (max)"]["cost"]
+    ember = models["Muse Ember 1.1 (max)"]["cost"]
     rows = {row["id"]: row for row in json.loads((repo_copy / "data" / "scores.json").read_text())["v3"]["rows"]}
 
-    assert sol["apiUsd"] == rows["gpt-6.1-sol"]["api"]["costUsd"]
-    # O92: Sol's Pro 500 measurement is kept (flagged) until two user reports for Pro 500 replace it.
-    assert sol["planUsd"] == pytest.approx(rows["gpt-6.1-sol"]["api"]["costUsd"] / 10.772)
-    assert opus["planUsd"] > sol["planUsd"]
-    assert sol["notRanked"] is None and sol["route"]["id"] == "chatgpt-pro500-gpt61sol-semianalysis"  # O45: Sol keeps its own figure
+    assert sol["apiUsd"] == rows["gpt-6.2-sol"]["api"]["costUsd"]
+    assert sol["planUsd"] == pytest.approx(rows["gpt-6.2-sol"]["api"]["costUsd"] / rows["gpt-6.2-sol"]["plan"]["multiple"])
+    assert ember["planUsd"] < sol["planUsd"]
+    assert sol["notRanked"] is None and sol["route"]["id"] == "chatgpt-plus-gpt-6.2-sol-user-reports"
 
 
 def test_readme_prices_each_configuration_per_basket_run_on_both_bases(repo_copy, pinned_clock):
@@ -45,6 +46,6 @@ def test_readme_prices_each_configuration_per_basket_run_on_both_bases(repo_copy
     rows = {row["id"]: row for row in json.loads((repo_copy / "data" / "scores.json").read_text())["v3"]["rows"]}
 
     assert "| Plan rank | API rank | Configuration | Plan value | API value | Quality | Quality coverage | API cost (USD per basket run) | Plan cost (USD per basket run) | Plan route | Flags |" in readme
-    sol_row = next(line for line in readme.splitlines() if line.startswith("| ") and "| [GPT-6.1 Sol (max)](" in line)
-    assert f"| ${rows['gpt-6.1-sol']['api']['costUsd']:,.2f} | ${rows['gpt-6.1-sol']['api']['costUsd'] / 10.772:,.2f} |" in sol_row
+    sol_row = next(line for line in readme.splitlines() if line.startswith("| ") and "| [GPT-6.2 Sol (max)](" in line)
+    assert f"| ${rows['gpt-6.2-sol']['api']['costUsd']:,.2f} | ${rows['gpt-6.2-sol']['api']['costUsd'] / rows['gpt-6.2-sol']['plan']['multiple']:,.2f} |" in sol_row
     assert "divides the basket's API cost by a subscription route's Value Multiple" in readme

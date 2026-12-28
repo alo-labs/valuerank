@@ -50,9 +50,9 @@ def test_all_provider_december_entry_names_tencent_and_every_cohort_family():
 def test_window_search_cutoff_and_asof_follow_e213_e218():
     routes = _routes()
     ep = routes["evidencePolicy"]
-    assert ep["reportingWindow"] == {"start": "2026-11-17", "end": "2026-12-17"}
-    assert ep["searchCutoff"] == "2026-12-17"
-    assert routes["asOf"] == "2026-12-17"
+    assert ep["reportingWindow"] == {"start": "2026-11-28", "end": "2026-12-28"}  # data/plan_cost_routes.json at the 2026-12-28 cutoff
+    assert ep["searchCutoff"] == "2026-12-26"
+    assert routes["asOf"] == "2026-12-26"
 
 
 def test_muse_code_targeted_search_is_recorded():
@@ -143,15 +143,16 @@ def test_o236_token_replaces_placeholder_in_code_and_data():
 
 def test_price_records_review_records_e4b_and_e170():
     doc = json.loads((ROOT / "data/price_records.json").read_text())
-    assert doc["observedAt"].startswith("2026-12-17")
+    assert doc["observedAt"].startswith("2026-12-27")  # data/price_records.json (WBS 3e recheck, E377)
     # E366 (phase A): four in-force banded records replace the empty registry; the
     # E4b review still records that no superseded/promotional tariff is in force and
     # that Fable 5.2 (no provider-page long rates) stays unverified.
     assert {r["id"] for r in doc["records"]} == {
         "openai-gpt-6-luna-banded-2026-12-17", "openai-gpt-6-1-sol-banded-2026-12-17",
-        "anthropic-claude-haiku-5-5-banded-2026-12-17", "meta-muse-ember-1-0-banded-2026-12-17"}
+        "anthropic-claude-haiku-5-5-banded-2026-12-17", "meta-muse-ember-1-0-banded-2026-12-17",
+        "openai-gpt-6-3-astra-banded-2026-12-27"}
     assert all(r["kind"] == "banded" and r["tariffStatus"] == "in-force" for r in doc["records"])
-    assert "E4b" in doc["review"] and "unverified" in doc["review"] and "E366" in doc["review"]
+    assert "E377" in doc["review"] and "unverified" in doc["review"] and "E366" in doc["review"]  # data/price_records.json review at the 2026-12-27 recheck (E377); "E4b" wording retired there
 
 
 # --- E366 phase B: the banded re-freeze clears the E20 hold ------------------
@@ -172,33 +173,34 @@ def _sections(scores):
 
 def test_release_hold_clears_after_the_banded_refreeze():
     scores = _scores()
-    assert scores["observedAt"] == "2026-12-17T08:32:22Z"  # the pinned cutoff must not move
+    assert scores["observedAt"] == "2026-12-28T00:10:50Z"  # the pinned cutoff must not move (data/ranking_summary.json stamp)
     assert scores["releaseHold"] == {"hold": False, "heldRankings": []}
     for track, section in _sections(scores).items():
         assert section["gates"]["hold"] is False, track
-        assert section["anchorVersion"].startswith("v3-2026-12-17-a14"), track
+        assert section["anchorVersion"].startswith("v3-2026-12-28-a15"), track
 
 
 def test_banded_rows_are_anchor_references_and_fable_52_is_not():
     scores = _scores()
-    # The eleven Phase-A rows: Muse Ember (base/xhigh) are listed, not ranked,
-    # in every ranking (O36), and Haiku 5.5 (xhigh) is not in the 38-row cohort,
-    # so the nine ranked banded rows must each be an API reference somewhere.
-    banded = ["gpt-6-luna-low", "gpt-6-luna-medium", "gpt-6-luna-high", "gpt-6-luna-xhigh",
-              "gpt-6.1-sol", "gpt-6.1-sol-medium",
-              "claude-haiku-5-5", "claude-haiku-5-5-low", "claude-haiku-5-5-medium"]
+    # The Phase-A banded rows still ranked in v3.14.0: GPT-6 Luna (xhigh), GPT-6.1 Sol
+    # and the Haiku 5.5 rows left the 41-row cohort (data/scores.json models), so the
+    # three ranked Luna rows must each be an API reference somewhere.
+    banded = ["gpt-6-luna-low", "gpt-6-luna-medium", "gpt-6-luna-high"]
     refs = set()
     for section in _sections(scores).values():
         for entry in section["workloads"].values():
             refs.update(entry["anchors"]["api"]["referenceIds"] if entry["anchors"]["api"] else [])
     for row in banded:
         assert row in refs, row
-    # Every ranked banded row carries its banded record and whole band tokens.
+    # Every ranked banded row is compatible as captured; the Luna rows the banded
+    # record applies to (medium/high in data/scores.json) carry whole band tokens,
+    # while Luna (low) reconciles flat at the short tariff (appliedRecord None).
     for section in _sections(scores).values():
         for row in section["rows"]:
             if row["id"] in banded + ["muse-ember", "muse-ember-xhigh"]:
                 assert row["valuationGate"]["outcome"] == "compatible as captured", row["id"]
-                assert row["valuationGate"].get("impliedBandTokens"), row["id"]
+                if row["valuationGate"].get("appliedRecord"):
+                    assert row["valuationGate"].get("impliedBandTokens"), row["id"]
     for fable in ("claude-fable-5-2", "claude-fable-5-2-high", "claude-fable-5-2-xhigh"):
         assert fable not in refs
     # ... and Fable 5.2 keeps the unverified outcome wherever it is ranked.

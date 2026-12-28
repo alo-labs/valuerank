@@ -47,7 +47,7 @@ def repo_copy(tmp_path: Path) -> Path:
 def pinned_clock(monkeypatch: pytest.MonkeyPatch) -> str:
     """Pin ``VALUERANK_NOW`` to the instant stamped into the committed publication."""
 
-    instant = "2026-12-17T08:32:22Z"
+    instant = "2026-12-28T00:10:50Z"
     monkeypatch.setenv("VALUERANK_NOW", instant)
     return instant
 

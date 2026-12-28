@@ -134,14 +134,21 @@ def test_rows_without_a_route_are_null_and_no_sibling_transfer(view):
 def test_ember_1_1_priced_at_cost_over_lower_bound(view):
     ember = [r for r in view["rows"] if r["model"] == "Muse Ember 1.1"]
     assert ember
+    # v3.14.0: Muse Ember 1.1 (max) keeps the O234 owner-reading route (reports, 10.92x); its high/xhigh
+    # siblings take the E372 labelled assumptions on the same donor multiple (assumption grade).
     for row in ember:
         assert row["plan"] is not None, row["id"]
-        assert row["plan"]["modelId"] == "muse-ember-1-1"
-        assert row["plan"]["routeId"] == "muse-code-power-muse-ember-1-1-owner-reading"
         assert row["plan"]["valueMultiple"] == pytest.approx(10.92)
         assert row["plan"]["costUsd"] == pytest.approx(row["costUsd"] / 10.92)
-        assert row["plan"]["grade"] == "reports"
-        assert any("O234" in flag for flag in row["plan"]["flags"])
+        if row["plan"]["routeId"] == "muse-code-power-muse-ember-1-1-owner-reading":
+            assert row["plan"]["routeId"] == "muse-code-power-muse-ember-1-1-owner-reading"
+            assert row["plan"]["grade"] == "reports"
+            assert any("O234" in flag for flag in row["plan"]["flags"])
+        else:
+            assert row["plan"]["routeId"].endswith("-assumption")
+            assert "muse-code-power-muse-ember-1-1-owner-reading" in row["plan"]["routeId"] or "donor" in row["plan"]["routeId"] or row["plan"]["grade"] == "assumption"
+            assert row["plan"]["grade"] == "assumption"
+            assert any("E372" in flag or "assumption" in flag.lower() for flag in row["plan"]["flags"]) or "E372" in row["plan"].get("planLabel", "")
 
 
 def test_plan_frontier_and_counts(view, board):

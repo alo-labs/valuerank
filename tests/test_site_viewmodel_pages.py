@@ -91,32 +91,32 @@ def test_export_writes_frontier_tier_fields_and_model_inclusion(data, tmp_path):
 def test_models_index_lists_every_roster_model_ranked_first(bundle, tmp_path):
     page = viewmodel.models_page(bundle)
     models = page["models"]
-    # 38 configurations, 29 ranked in the ValueRank (common-leaf) ranking at v3.13.0 (data/scores.json v3.rows).
-    assert len(models) == 38
+    # 41 configurations, 20 ranked in the ValueRank (common-leaf) ranking at v3.14.0 (data/scores.json v3.rows).
+    assert len(models) == 41
     assert {"slug", "name", "developer", "rank", "overall", "grade", "rankingEligible", "coveragePct"} <= set(models[0])
     ranked = [m for m in models if m["rank"]["plan"] is not None]
     plan_ranks = [m["rank"]["plan"] for m in ranked]
-    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 29
-    # O224: a row ranked on the API basis only would follow the Plan-ranked rows; Gemini 4 Carbon, the only one, left at O230.
-    assert models[:29] == ranked and all(m["rank"] == {"api": None, "plan": None} for m in models[29:])
+    assert plan_ranks == sorted(plan_ranks) and plan_ranks[0] == 1 and len(ranked) == 20
+    # O224: a row ranked on the API basis only would follow the Plan-ranked rows; none does at v3.14.0.
+    assert models[:20] == ranked and all(m["rank"] == {"api": None, "plan": None} for m in models[20:])
     # O51: every configuration with the ValueRank ranking's full set has a cost and a rank there.
-    assert [m["slug"] for m in models[29:] if m["rankingEligible"]] == []
-    assert len(models) == 38 and page["rankedCount"] == 29 and page["unrankedCount"] == 9
+    assert [m["slug"] for m in models[20:] if m["rankingEligible"]] == []
+    assert len(models) == 41 and page["rankedCount"] == 20 and page["unrankedCount"] == 21
     # O184: a subset-workload row, ranked only within its workload, follows the ranked rows. This release has no subset row,
-    # so a copy of the data gives GPT-6.2 Astra (max) the engine's outcome for one.
+    # so a copy of the data gives GPT-6.2 Sol (max) the engine's outcome for one (v3.14.0: GPT-6.2 Astra (max) is unranked).
     copy = tmp_path / "data"
     copy.mkdir()
     for source in DATA.glob("*.json"):
         shutil.copy2(source, copy / source.name)
     scores = json.loads((copy / "scores.json").read_text())
-    astra = next(row for row in scores["v3"]["rows"] if row["id"] == "gpt-6.2-astra")
-    astra["cost"].update({"subset": True, "workload": "subset-gpt-6.2-astra"})
+    astra = next(row for row in scores["v3"]["rows"] if row["id"] == "gpt-6.2-sol")
+    astra["cost"].update({"subset": True, "workload": "subset-gpt-6.2-sol"})
     astra["api"].update({"rank": None, "rankWithinWorkload": 1, "rankNote": "O184: ranked only within its own subset workload"})
     astra["planScore"].update({"rank": None, "rankWithinWorkload": 1})
     (copy / "scores.json").write_text(json.dumps(scores))
     moved = viewmodel.models_page(viewmodel.build_bundle(copy))["models"]
-    # O184: the 28 other Plan-ranked rows, then GPT-6.2 Astra (max) with its own-workload rank (no API-only row since O230).
-    assert [m["rank"]["plan"] is not None for m in moved[:29]] == [True] * 28 + [False] and moved[28]["slug"] == "gpt-6-2-astra"
+    # O184: the 19 other Plan-ranked rows, then GPT-6.2 Sol (max) with its own-workload rank.
+    assert [m["rank"]["plan"] is not None for m in moved[:20]] == [True] * 19 + [False] and moved[19]["slug"] == "gpt-6-2-sol"
 
 
 def test_index_models_carry_the_coverage_object(bundle):

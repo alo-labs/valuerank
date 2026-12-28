@@ -41,8 +41,8 @@ SNAPSHOT = ROOT / "data/aa/aa_v432_snapshot.json"
 PRICE_RECORDS = ROOT / "data/price_records.json"
 E4E = ROOT / "research/2026-12-17-ember-1-1-admission/e4e"
 
-# The brief's Luna-low expectation (12-17 page, banded record).
-LUNA_LOW_BAND = {"input": 9018063, "output": 31618}
+# The 2026-12-26 snapshot's Luna-medium expectation (banded record; Luna-low reconciles flat there).
+LUNA_MEDIUM_BAND = {"input": 166637333, "output": 207783}
 
 
 def _pages() -> dict:
@@ -92,22 +92,28 @@ RECORD = {
 
 
 def test_luna_low_1217_page_with_its_record_is_compatible_as_captured():
+    # v3.14.0 snapshot (2026-12-26): Luna-low reconciles flat at the short tariff, so the banded probe is
+    # Luna-medium (same record, positive implied band tokens); Luna-low's flat outcome is asserted below.
     pages, captured = _pages()
-    page = pages["gpt-6-luna-low"]
-    records = _banded("gpt-6-luna-low")
+    page = pages["gpt-6-luna-medium"]
+    records = _banded("gpt-6-luna-medium")
     assert records, "the Luna banded record must be registered in data/price_records.json"
     gate = v.valuation_gate(page, records, captured)
     assert gate["outcome"] == v.GATE_COMPATIBLE
-    assert gate["impliedBandTokens"] == LUNA_LOW_BAND
+    assert gate["impliedBandTokens"] == LUNA_MEDIUM_BAND
     assert gate["appliedRecord"]["id"] == records[0]["id"]
     assert gate["flag"] is None and gate["factor"] is None
+    low_gate = v.valuation_gate(pages["gpt-6-luna-low"], _banded("gpt-6-luna-low"), captured)
+    assert low_gate["outcome"] == v.GATE_COMPATIBLE and not low_gate.get("impliedBandTokens")
 
 
 def test_luna_low_without_the_record_stays_unverified():
+    # Luna-low reconciles flat in the 2026-12-26 snapshot, so removing the record leaves it compatible;
+    # Luna-medium needs the banded record and stays unverified without it (same properties).
     pages, captured = _pages()
-    assert v.valuation_gate(pages["gpt-6-luna-low"], [], captured)["outcome"] == v.GATE_UNVERIFIED
-    assert v.reconciles_banded(pages["gpt-6-luna-low"], RECORD) is None or \
-        v.reconciles_banded(pages["gpt-6-luna-low"], RECORD) is False
+    assert v.valuation_gate(pages["gpt-6-luna-medium"], [], captured)["outcome"] == v.GATE_UNVERIFIED
+    assert v.reconciles_banded(pages["gpt-6-luna-medium"], RECORD) is None or \
+        v.reconciles_banded(pages["gpt-6-luna-medium"], RECORD) is False
 
 
 def test_reconciles_banded_solves_the_band_equations():
@@ -230,11 +236,12 @@ def test_every_flipped_row_now_verifies_and_fable_does_not():
     banded = [r for r in records if r.get("kind") == "banded"]
     assert {r["id"] for r in banded} == {
         "openai-gpt-6-luna-banded-2026-12-17", "openai-gpt-6-1-sol-banded-2026-12-17",
-        "anthropic-claude-haiku-5-5-banded-2026-12-17", "meta-muse-ember-1-0-banded-2026-12-17"}
-    for slug in ["gpt-6-luna-low", "gpt-6-luna-medium", "gpt-6-luna-high", "gpt-6-luna-xhigh",
-                 "gpt-6-1-sol", "gpt-6-1-sol-medium",
-                 "claude-haiku-5-5-low", "claude-haiku-5-5-medium", "claude-haiku-5-5-xhigh",
-                 "muse-ember", "muse-ember-xhigh"]:
+        "anthropic-claude-haiku-5-5-banded-2026-12-17", "meta-muse-ember-1-0-banded-2026-12-17",
+        "openai-gpt-6-3-astra-banded-2026-12-27"}
+    # 2026-12-26 snapshot pages that need their banded record (positive implied band tokens);
+    # gpt-6-luna-low and gpt-6-3-astra-low/-medium reconcile flat there and are checked separately.
+    for slug in ["gpt-6-luna-medium", "gpt-6-luna-high",
+                 "gpt-6-3-astra", "gpt-6-3-astra-high", "gpt-6-3-astra-xhigh", "gpt-6-3-astra-persistent"]:
         mine = [r for r in banded if slug in r.get("aaSlugs", [])]
         assert mine, slug
         gate = v.valuation_gate(pages[slug], mine, captured)
@@ -269,19 +276,20 @@ def test_registered_records_match_the_archived_provider_pages():
     # Muse Ember 1.1 has no long-context rates on the archived Meta page: no record scopes it.
     assert "muse-ember-1-1" not in by_slug
     assert not any("fable" in s for s in by_slug)
-    # The evidence file registers the same lines with thresholds and scopes.
+    # The evidence file registers the same lines with thresholds and scopes (the 2026-12-17 E4e file
+    # predates the E377 Astra record, which is registered only in data/price_records.json).
     evidence = json.loads((E4E / "banded-price-records.json").read_text())
-    assert evidence["bandedRecords"] == records or {r["id"]: r for r in evidence["bandedRecords"]} == records
+    assert {r["id"]: r for r in evidence["bandedRecords"]} == {k: v for k, v in records.items() if k in {r["id"] for r in evidence["bandedRecords"]}}
 
 
 def test_assemble_scopes_a_banded_record_to_every_slug_on_its_line():
     """The assemble join must reach a banded record scoped by aaSlugs, not only aaSlug."""
     pages, captured = _pages()
-    record = _banded("gpt-6-luna-xhigh")[0]
-    assert record["aaSlug"] == "gpt-6-luna-low"  # first slug only; the line still scopes xhigh
+    record = _banded("gpt-6-luna-high")[0]
+    assert record["aaSlug"] == "gpt-6-luna-low"  # first slug only; the line still scopes high
     gate = v.valuation_gate(
-        pages["gpt-6-luna-xhigh"],
-        [r for r in _records() if r.get("aaSlug") == "gpt-6-luna-xhigh" or "gpt-6-luna-xhigh" in r.get("aaSlugs", [])],
+        pages["gpt-6-luna-high"],
+        [r for r in _records() if r.get("aaSlug") == "gpt-6-luna-high" or "gpt-6-luna-high" in r.get("aaSlugs", [])],
         captured,
     )
     assert gate["outcome"] == v.GATE_COMPATIBLE and gate["appliedRecord"]["id"] == record["id"]
